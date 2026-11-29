@@ -27,7 +27,9 @@ HARI_INI = date.today().isoformat()
 ISU = {"data-center": "isu-data-center", "sampah": "isu-sampah", "tata-ruang": "isu-tata-ruang",
        "air": "isu-air", "sungai": "isu-sungai", "hutan-kota": "isu-hutan-kota",
        "iklim": "isu-iklim-kota", "iklim-kota": "isu-iklim-kota",
-       "advokasi": "isu-advokasi-kebijakan", "advokasi-kebijakan": "isu-advokasi-kebijakan"}
+       "advokasi": "isu-advokasi-kebijakan", "advokasi-kebijakan": "isu-advokasi-kebijakan",
+       "komunikasi": "isu-komunikasi-kampanye", "komunikasi-kampanye": "isu-komunikasi-kampanye",
+       "video": "isu-komunikasi-kampanye"}
 
 # Slug ganda -> slug kanonik. Diterapkan pada judul entitas DAN pada setiap [[tautan]].
 ALIAS = {

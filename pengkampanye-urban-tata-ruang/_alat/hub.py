@@ -27,6 +27,7 @@ JUDUL = {
     "isu-data-center": "Data center", "isu-sampah": "Sampah", "isu-tata-ruang": "Tata ruang",
     "isu-air": "Air", "isu-sungai": "Sungai & DAS urban", "isu-hutan-kota": "Hutan kota & RTH",
     "isu-iklim-kota": "Iklim kota", "isu-advokasi-kebijakan": "Advokasi kebijakan",
+    "isu-komunikasi-kampanye": "Komunikasi & video kampanye",
 }
 KOLOM = "| Angka | Konteks | Sumber | Status | Isu | Sesi |"
 
