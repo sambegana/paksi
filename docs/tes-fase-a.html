@@ -1,0 +1,216 @@
+<title>Tes Fase A Meowlawan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase A Fondasi · Tes</span>
+  <h1>Tes fase A</h1>
+  <p class="prose" style="font-size:1.1rem">Empat belas soal pilihan ganda tentang A1–A4 dan aturan yang kita sepakati, dinilai langsung di halaman ini. Dua soal isian di akhir dikirim ke chat. Kerjakan tanpa membuka modul dulu; itu justru yang membuat tesnya berguna.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Waktu</span><b>±25 menit</b></div>
+    <div><span class="eyebrow">Pilihan ganda</span><b>14</b></div>
+    <div><span class="eyebrow">Isian</span><b>2</b></div>
+    <div><span class="eyebrow">Lulus</span><b>≥11 benar</b></div>
+  </div>
+</header>
+
+<form id="tes" class="prose" style="max-width:none">
+  <div id="soal"></div>
+  <div class="actions">
+    <button type="submit">Periksa jawaban</button>
+    <button type="button" class="ghost" id="ulang">Ulangi</button>
+    <span class="status" id="skor" role="status" aria-live="polite"></span>
+  </div>
+</form>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Isian</span><h2>Dua soal untuk dikirim ke chat</h2></div>
+  <form id="kartu">
+    <div class="field"><label for="f-i1">15. Strategi satu isu dalam tiga kalimat</label><span class="hint">Untuk satu isu pilihanmu: tahap corong yang dituju, persona dan kanal utamanya, dan satu ukuran keberhasilan di luar jumlah tayangan.</span><textarea id="f-i1"></textarea></div>
+    <div class="field"><label for="f-i2">16. Pembuka fabel Meowlawan</label><span class="hint">Satu kalimat pembuka fabel kucing untuk isu PSEL atau insinerator, plus nama satu konsep yang tepat untuk "kartu konsep"-nya (misalnya penguncian kontrak, sunk cost). Sebutkan definisi singkat konsepnya.</span><textarea id="f-i2"></textarea></div>
+    <div class="actions">
+      <button type="submit">Salin isian</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks isian untuk disalin"></textarea>
+  </form>
+</section>
+
+<footer>
+  <span>Tes fase A dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Kalau ada soal yang salah, pembahasan di bawah tiap soal menunjuk modul yang perlu dibaca ulang.</span>
+  <span>Berikutnya: B1 Identitas Meowlawan.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var Q = [
+    {q:"Video satire PSEL Meowlawan ditonton 2 juta kali. Klaim mana yang sah?", o:["Sikap 2 juta orang terhadap PSEL berubah","Jangkauannya besar; berapa yang menonton sampai habis dan membagikan bisa dilaporkan","PSEL di kota itu kemungkinan batal","Video ini membuktikan satire lebih ampuh dari rilis pers"], a:1, e:"Satu video hampir tidak mengubah sikap (humor r=0,13; iklan politik nyaris nol). Yang sah dilaporkan adalah lapis keluaran: jangkauan, retensi, share. Lihat A1 bagian 1."},
+    {q:"Tujuan perilaku mana yang paling sesuai pemasaran sosial hulu?", o:["Meningkatkan kesadaran warga tentang bahaya insinerator","Warga yang mengikuti Meowlawan mengirim permohonan informasi dokumen lingkungan PSEL ke pemkot sebelum tanggal konsultasi","Warga memilah sampah di rumah","Video ditonton 1 juta kali dalam sebulan"], a:1, e:"Hulu berarti perilaku warga terhadap kebijakan, dengan pelaku, tindakan, dan waktu yang jelas. Memilah sampah adalah perilaku hilir. Lihat A1 bagian 4."},
+    {q:"Menurut bagan strategi Midwest Academy, siapa sasaran primer?", o:["Pemerintah Kota","Dinas Lingkungan Hidup","Wali Kota yang bisa memutuskan komitmen pasokan dan lahan","Warga di sekitar lokasi"], a:2, e:"Sasaran selalu orang yang bisa memberi yang diminta, bukan lembaga. Warga adalah audiens atau konstituen. Lihat A1 bagian 5."},
+    {q:"Sexy Killers ditonton jutaan kali. Kapasitas apa yang paling jelas terlihat menurut kerangka Tufekci?", o:["Naratif","Disruptif","Elektoral","Institusional lewat pengadilan"], a:0, e:"Film itu membangun kapasitas naratif yang sangat kuat lewat nobar dan jangkauan. Perubahan kebijakan batu bara yang bisa diatribusikan tidak ditemukan. Lihat A1 bagian 3."},
+    {q:"Pembuka mana yang celah rasa ingin tahunya paling pas?", o:["Kamu nggak bakal percaya apa yang terjadi sama sampahmu.","PSEL membakar sampah, menghasilkan abu beracun, dan dikunci kontrak 30 tahun.","Kalau kamu buang sampah ke tungku raksasa, kotamu dibayar listrik. Tapi tungkunya minta jatah tiap hari.","Halo, ini Meowlawan! Hari ini kita bahas PSEL."], a:2, e:"Pilihan A terlalu kabur, B terlalu lengkap, D membuka dengan merek. Celah yang pas spesifik dan bisa dijawab di video itu juga. Lihat A2 bagian 3."},
+    {q:"\"Rentang perhatian manusia 8 detik, kalah dari ikan mas.\" Statusnya?", o:["Terbukti oleh riset Microsoft","Benar untuk Gen Z saja","Mitos tanpa sumber studi","Benar, tapi hanya untuk video pendek"], a:2, e:"Angka itu dipinjam dari situs yang tidak bisa menunjukkan sumber; BBC melacaknya dan tidak menemukan studi asal. Lihat A2 bagian 2."},
+    {q:"Uji 105.000 varian judul Upworthy: emosi apa yang paling menggerakkan klik?", o:["Marah","Takut","Sedih","Bangga"], a:2, e:"Kata negatif menaikkan klik ±2,3% per kata, dan penggeraknya sedih, bukan marah; takut malah menurunkan klik (Robertson dkk. 2023). Lihat A2 bagian 4."},
+    {q:"\"Kamu punya 9,5 juta hektar kebun sawit… segitulah hutan yang terbakar.\" Masalahnya?", o:["Angkanya terlalu besar untuk diingat","Satuan pembandingnya tidak setara definisinya","Seharusnya memakai persen","Tidak ada masalah karena sumbernya MapBiomas"], a:1, e:"Luas area terbakar disamakan dengan luas kebun sawit. Satuan pembanding hanya membantu kalau definisinya sama. Lihat A2 bagian 5."},
+    {q:"Format \"Kalau kamu…\" punya risiko bingkai apa?", o:["Terlalu tematik, penonton bosan","Episodik, mendorong penonton menyalahkan individu","Terlalu panjang untuk Shorts","Memicu reaktansi karena memerintah"], a:1, e:"Cerita satu tokoh adalah bingkai episodik. Penangkalnya zoom out ke aktor sistem dalam ≤5 detik. Lihat A3 bagian 3."},
+    {q:"Aturan efikasi yang kita sepakati untuk Meowlawan:", o:["Setiap video wajib ditutup ajakan bertindak","Efikasi tidak perlu sama sekali","Efikasi diatur di tingkat seri dan feed; di pilar Lihat hanya muncul sebagai bagian cerita","Efikasi hanya di bio akun"], a:2, e:"Video perhatian boleh hanya menunjukkan realitas. Sekitar 1 dari 3–4 video, atau komentar tersemat, membawa efikasi. Lihat A3 bagian 4."},
+    {q:"Kalimat mana yang menormalkan perilaku buruk?", o:["Kamu siapin seratus ribu per amplop. Tapi kebanyakan warga udah hafal triknya.","Kamu beli suaranya seratus ribu. Mereka setuju, dan kamu menang.","Kamu cetak spanduk besar-besaran.","Kamu janji 19 miliar lapangan kerja."], a:1, e:"\"Mereka setuju\" mengabarkan bahwa menjual suara itu biasa (norma deskriptif). Lihat A3 bagian 6."},
+    {q:"Laporan agensi: \"TikTok menjangkau 240 juta orang Indonesia.\" Cara memakainya?", o:["Sebagai jumlah penonton potensial","Sebagai jangkauan iklan untuk membandingkan platform, bukan jumlah orang","Abaikan, semua data agensi salah","Kalikan dengan rasio penetrasi APJII"], a:1, e:"Angka itu bahkan melebihi total pengguna internet; itu jangkauan iklan. Pakai untuk peringkat relatif. Lihat A4 bagian 1."},
+    {q:"Kapan persona \"Pak Darto, 47, Facebook\" harus direvisi atau dibuang?", o:["Kalau kamu tidak menyukainya","Setelah 6–8 video, kalau analitik penonton tidak memperlihatkan segmen itu","Tidak pernah, persona adalah identitas akun","Setelah satu video sepi"], a:1, e:"Persona adalah hipotesis; analitik usia, gender, dan wilayah adalah hakimnya. Satu video terlalu sedikit untuk menilai. Lihat A4 bagian 6."},
+    {q:"Menurut takaran keberanian Meowlawan, lelucon tentang warna kulit seorang menteri masuk level mana?", o:["Level 2, karena sasarannya pejabat","Level 3, asal sumbernya diarsipkan","Tidak pernah","Level 1, karena tanpa nama"], a:2, e:"Wajah, tubuh, warna kulit, asal daerah, dan agama ada di daftar \"tidak pernah\", siapa pun sasarannya. Sifat dan keputusan publik boleh sampai level 3. Lihat konsep takaran-keberanian-satire."}
+  ];
+  var box = document.getElementById("soal");
+  Q.forEach(function(it, i){
+    var d = document.createElement("fieldset");
+    d.style.cssText = "border:0;border-bottom:1px solid var(--line);padding:14px 0;margin:0;display:grid;gap:8px";
+    var lg = document.createElement("legend"); lg.style.cssText="font-weight:600;padding:0;margin-bottom:6px"; lg.textContent = (i+1)+". "+it.q; d.appendChild(lg);
+    it.o.forEach(function(op, j){
+      var id = "q"+i+"o"+j;
+      var lab = document.createElement("label"); lab.setAttribute("for", id); lab.style.cssText="display:flex;gap:10px;align-items:flex-start;cursor:pointer";
+      var r = document.createElement("input"); r.type="radio"; r.name="q"+i; r.id=id; r.value=j; r.style.marginTop="5px";
+      var s = document.createElement("span"); s.textContent = String.fromCharCode(65+j)+". "+op;
+      lab.appendChild(r); lab.appendChild(s); d.appendChild(lab);
+    });
+    var ex = document.createElement("p"); ex.hidden = true; ex.id = "ex"+i; ex.style.cssText="margin:4px 0 0;padding:8px 12px;background:var(--panel);font-size:.92rem"; d.appendChild(ex);
+    box.appendChild(d);
+  });
+  document.getElementById("tes").addEventListener("submit", function(e){
+    e.preventDefault();
+    var benar = 0;
+    Q.forEach(function(it, i){
+      var pick = document.querySelector('input[name="q'+i+'"]:checked');
+      var ex = document.getElementById("ex"+i);
+      var ok = pick && Number(pick.value) === it.a;
+      if (ok) benar++;
+      ex.hidden = false;
+      ex.textContent = (ok ? "Benar. " : (pick ? "Belum tepat. Jawaban: " : "Belum dijawab. Jawaban: ") + String.fromCharCode(65+it.a) + ". ") + it.e;
+      ex.style.borderLeft = "4px solid " + (ok ? "var(--accent)" : "var(--warn)");
+    });
+    document.getElementById("skor").textContent = "Skor: " + benar + " dari " + Q.length + (benar >= 11 ? " · lulus fase A" : " · baca ulang modul yang ditunjuk");
+  });
+  document.getElementById("ulang").addEventListener("click", function(){
+    document.querySelectorAll('#soal input').forEach(function(r){ r.checked = false; });
+    Q.forEach(function(it, i){ document.getElementById("ex"+i).hidden = true; });
+    document.getElementById("skor").textContent = "";
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var KEY = "meowlawan-tesA-isian";
+  var ids = ["f-i1","f-i2"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["ISIAN TES FASE A · MEOWLAWAN", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Isian dikosongkan.";
+  });
+})();
+</script>
