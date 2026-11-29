@@ -19,6 +19,6 @@ Format "In this town / Di kota ini…": (1) satu aturan dunia dalam kalimat pert
 
 **Dasar.** Pembedahan 6 video (Roblox berbahasa Inggris dan versi Indonesia) di sesi 29 Nov 2026; menurut pengguna sedang ramai dan dipakai merek untuk iklan terselip (kata pengguna). Mekanisme: celah rasa ingin tahu dari aturan ganjil ([[celah-rasa-ingin-tahu]]), jarak fiksi sebagai pelanggaran yang aman, alegori.
 
-**Dipakai untuk.** Cocok langsung dengan dunia Meowlawan: "Di Kota Untung, setiap…". Contoh aturan: 'setiap izin yang diteken, satu pohon di halaman kantor tumbuh' (lalu kantor jadi hutan, kota gundul); 'sampah tidak boleh berkurang'. Model alegori kekuasaan terbaik: video angka di atas kepala (Pak Lurah selalu 0 karena menyuruh orang lain) — kritik celah akuntabilitas di tingkat jabatan fiktif (level 2).
+**Dipakai untuk.** Cocok langsung dengan dunia Meowlawan: "Di kota ini, setiap…" (kota tanpa nama; keputusan 29 Nov 2026). Contoh aturan: 'setiap izin yang diteken, satu pohon di halaman kantor tumbuh' (lalu kantor jadi hutan, kota gundul); 'sampah tidak boleh berkurang'. Model alegori kekuasaan terbaik: video angka di atas kepala (Pak Lurah selalu 0 karena menyuruh orang lain) — kritik celah akuntabilitas di tingkat jabatan fiktif (level 2).
 
 **Batas.** Aturan harus satu dan konsisten; aturan kedua di tengah cerita merusak logika. Twist harus lahir dari aturan itu sendiri. Iklan terselip wajib diungkapkan.

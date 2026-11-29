@@ -26,6 +26,7 @@ Hub: [[isu-komunikasi-kampanye]].
   disarankan: kucing kampung belel dan sinis, bukan imut-pastel; fabel memberi jarak dan lolos uji tetangga.
   Risiko: banjir video kucing AI sejak 2025; nama "melawan" terbaca sebagai akun aktivis. Audiens
   didefinisikan per pilar (lihat versi HTML).
+- **Dunia Meowlawan dibuka "Di kota ini…", kota tanpa nama** (kata pengguna, 29 Nov 2026), memakai sinyal genre "in this town" yang sedang ramai; ciri khas dari kucing, dunia visual, dan struk.
 - **Teori di depan** dipertahankan: tiap modul menghasilkan catatan aturan kerja di vault yang nanti
   dipakai Claude membuat video (kata pengguna).
 

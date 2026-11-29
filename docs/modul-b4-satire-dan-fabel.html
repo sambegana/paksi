@@ -1,0 +1,314 @@
+<title>Modul B4 Satire dan Fabel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase B Identitas dan Format · Modul B4</span>
+  <h1>Satire dan fabel yang menyindir ke atas</h1>
+  <p class="prose" style="font-size:1.1rem">Bagaimana membuat orang tertawa pada pemegang kuasa tanpa menertawakan korban, tanpa dibaca terbalik, dan tanpa mengarang fakta. Modul ini merakit tiga bentuk satire Meowlawan dan menutupnya dengan satu naskah utuh: <mark>"Di kota ini, tungku harus makan seribu ton sehari."</mark></p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±3 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Satu episode utuh</b></div>
+    <div><span class="eyebrow">Keluaran</span><b>Templat satire</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Memilih bentuk satire yang cocok untuk isu dan momen: fabel → konsep, "Di kota ini…", atau tutorial ironis.</li>
+    <li>Menetapkan takaran keberanian per video dan menulis sesuai levelnya.</li>
+    <li>Memisahkan fiksi dari fakta di layar sehingga satire tidak bisa dibaca sebagai berita bohong.</li>
+    <li>Menulis kalimat kutipan dan twist yang membalik cerita.</li>
+    <li>Menulis satu episode satire utuh yang siap diproduksi.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Tiga bentuk satire Meowlawan</h2><span class="t">±30 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Bentuk</th><th>Rujukan</th><th>Kekuatan</th><th>Risiko</th><th>Cocok untuk</th></tr></thead>
+      <tbody>
+        <tr><td><b>"Di kota ini…"</b><br>satu aturan dunia</td><td>Angka di atas kepala (Pak Lurah selalu 0)</td><td>Sinyal genre yang sedang ramai; aturan tunggal mudah dipahami; seri tanpa batas</td><td>Aturan harus konsisten; twist harus lahir dari aturan</td><td>Mekanisme kebijakan: kontrak, izin, anggaran, akuntabilitas</td></tr>
+        <tr><td><b>Fabel → konsep → kota</b></td><td>Singa–hyena (MUM effect), pipa–anak rusa (anggaran)</td><td>Berwibawa; mudah dikutip; satu konsep bernama sebagai jangkar</td><td>Label konsep meleset; fabel disajikan sebagai fakta</td><td>Pola perilaku kekuasaan: penjilat, laporan "baik-baik saja", korupsi berjamaah</td></tr>
+        <tr><td><b>Tutorial ironis "Kalau kamu…"</b></td><td>Dunia Ngonten (sawit, Blokir)</td><td>Cepat, relevansi diri, rangkaian celah</td><td>Episodik; sudah jadi templat; mudah menyindir ke bawah</td><td>Sesekali, dengan "kamu" sebagai pemegang kuasa</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">Ketiganya bisa dipadukan: "Di kota ini…" sebagai bingkai, mesin Tapi–Jadi di tengah, kartu konsep di titik balik, dan struk sebagai penutup.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Takaran keberanian dalam praktik</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Paradoks yang perlu diingat: yang membuat lelucon lucu (penonton langsung mengenali sasarannya) sama dengan yang membuatnya berisiko (hukum menilai keteridentifikasian, bukan penyebutan nama). Karena itu level dipilih sadar, sebelum menulis.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Level</th><th>Contoh dari rujukan</th><th>Kenapa di level itu</th></tr></thead>
+      <tbody>
+        <tr><td><b>1 · Sistem</b></td><td>Pipa bambu dan anak rusa: "Sungai itu tidak pernah dicuri. Ia hanya diminum."</td><td>Tidak ada tokoh; yang disindir pola anggaran</td></tr>
+        <tr><td><b>2 · Jabatan</b> (bawaan)</td><td>Video Blokir: "Kita terbuka kok sama kritik. Cuma kritiknya udah nggak ada." Angka di atas kepala: Pak Lurah fiktif</td><td>Jabatan dan kebijakan dikenali, sindiran pada keputusan dan dalih</td></tr>
+        <tr><td><b>3 · Pribadi</b></td><td>Adik serakah: utang di luar negeri, 26 jabatan</td><td>Tuduhan perbuatan pribadi kepada orang yang bisa dikenali; butuh sumber setiap tuduhan, dibaca LBH</td></tr>
+        <tr><td><b>Tidak pernah</b></td><td>Julukan berbasis wajah atau warna kulit</td><td>Lelucon termurah, menyindir ke bawah semua yang berciri sama, celah termudah bagi lawan</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Satire melebih-lebihkan fakta yang terdokumentasi, bukan mengarang fakta</b>
+    <p>"Tungkunya minta jatah seribu ton sehari" adalah eksagerasi dari pasal yang nyata. "Wali Kota X menerima suap dari operator tungku" adalah tuduhan yang dikarang. Yang pertama satire; yang kedua bukan.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Siapa yang ditertawakan</h2><span class="t">±20 menit</span></div>
+  <ol class="goals">
+    <li>Tulis nama peran setiap tokoh yang ditertawakan dalam naskah.</li>
+    <li>Untuk masing-masing, tanyakan: apakah ia memegang kuasa atas keputusan di video ini?</li>
+    <li>Kalau tidak (warga, pemulung, petani kecil, pemilih miskin): ubah. Yang lucu adalah keadaan mereka atau kebodohan sistemnya, bukan mereka.</li>
+    <li>Cek norma: apakah ada kalimat yang mengabarkan perilaku buruk sebagai kebiasaan umum? Ubah menjadi ulah minoritas berkuasa.</li>
+  </ol>
+  <div class="compare">
+    <div class="bad"><b>Menyindir ke bawah</b><p>"Warga kampung ini emang jorok, buang sampah sembarangan, makanya kota bikin tungku."</p></div>
+    <div class="good"><b>Menyindir ke atas</b><p>"Truk sampah datang seminggu sekali. Kucing kampung bingung mau buang ke mana. Kantor dinas punya jawaban: tungku raksasa."</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Garis fakta–fiksi di layar</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Literasi digital sedang turun dan video akan dipotong lalu diteruskan ke grup WhatsApp tanpa konteks. Satire yang dibaca harfiah berubah menjadi hoaks. Tiga penanda wajib:</p>
+  </div>
+  <ol class="goals">
+    <li><b>Detik 0:</b> kartu kecil "Cerita ini fiktif. Angka bertanda bukan."</li>
+    <li><b>Kartu fakta</b> dengan gaya berbeda dari dunia kucing (misalnya kertas putih dan huruf mesin ketik), selalu dengan sumber dan tahun.</li>
+    <li><b>Uji potong 15 detik:</b> ambil potongan 15 detik mana saja; apakah penonton masih bisa tahu mana yang fiksi?</li>
+  </ol>
+  <div class="prose">
+    <p><b>Petunjuk sikap tanpa ceramah.</b> Penonton yang tidak sepaham bisa membaca satire sebagai dukungan (LaMarre dkk. 2009). Penangkalnya bukan menjelaskan lelucon, tapi memberi satu isyarat yang tidak bisa dibaca dua arah: akibat yang konkret bagi warga, kartu fakta, atau struk yang menulis siapa menanggung.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Twist dan kalimat kutipan</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Kalimat terakhir adalah yang diingat dan dibagikan. Teknik yang dipakai rujukan terkuat:</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Teknik</th><th>Contoh rujukan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Membalik istilah</b></td><td>"Sungai itu tidak pernah dicuri. Ia hanya diminum."</td></tr>
+        <tr><td><b>Yang terlihat vs yang tak terlihat</b></td><td>"Semua orang bisa lihat angkamu. Tapi nggak ada yang lihat kapan angkanya berhenti."</td></tr>
+        <tr><td><b>Kabar yang datang lewat akibat</b></td><td>"Kabar buruk itu akhirnya sampai juga. Lewat perutnya sendiri."</td></tr>
+        <tr><td><b>Callback ke pembuka</b></td><td>"Banjir bandang nyapu desa tempat kamu nanam pohon pertama dulu."</td></tr>
+        <tr><td><b>Lelucon terakhir</b></td><td>"Doanya dikabulkan, semuanya kembali. Langsung ke toples gulanya."</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">Twist yang baik lahir dari aturan atau konsep video itu sendiri, bukan ditempel dari luar. Kalau twist bisa dipindah ke video lain tanpa perubahan, berarti belum cukup tajam.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Contoh episode utuh</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Naskah ±70 detik, level 2, bentuk "Di kota ini…" dengan mesin Tapi–Jadi dan kartu konsep. Fakta diambil dari catatan Perpres PSEL di vault: pasokan minimal 1.000 ton/hari (Pasal 4 ayat 1a) dan <b>kompensasi</b> bila pasokan kurang (Pasal 17 ayat 2e), keduanya sudah dibaca dari teks dalam sesi sebelumnya. Kata "denda" sengaja tidak dipakai, karena vault mencatatnya sebagai koreksi.</p>
+  </div>
+  <div class="example">
+    <span class="eyebrow">Naskah draf · "Tungku yang tidak boleh lapar"</span>
+    <dl>
+      <dt>0:00 kartu</dt><dd><i>Cerita ini fiktif. Angka bertanda bukan.</i></dd>
+      <dt>Aturan</dt><dd>"Di kota ini, ada tungku raksasa yang harus makan seribu ton sampah setiap hari."</dd>
+      <dt>Tiga contoh</dt><dd>"Truk sampah datang tepat waktu. Lebih tepat dari bus. Pemulung dilarang mendekat: jatah tungku. Kulit pisang dikawal satpam."</dd>
+      <dt>Tokoh</dt><dd>"Meowlawan cuma kucing kampung. Tapi ia perhatikan satu hal. Tungku itu nggak pernah kenyang."</dd>
+      <dt>Tapi–Jadi</dt><dd>"Tapi kucing-kucing kampung mulai memilah. Sisa ikan jadi kompos, botol dijual. Sampah turun. Jadi tungkunya lapar. Tapi di kota ini, tungku lapar itu mahal. Jadi kantor dinas bayar ganti rugi ke Juragan Tikus pemilik tungku. Tapi kas kota menipis. Jadi Kucing Gendut Kantor mengeluarkan imbauan baru: jangan buru-buru memilah."</dd>
+      <dt>Titik balik</dt><dd>"Dan di sinilah jebakannya. Sampah tidak lagi dihitung sebagai masalah. Kurang sampah, itu baru masalah."</dd>
+      <dt>Kartu fakta</dt><dd><i>Yang ini bukan fiksi: Perpres 109/2025 meminta pasokan sampah PSEL minimal 1.000 ton per hari, dan perjanjiannya memuat kompensasi bila pasokan kurang.</i></dd>
+      <dt>Kartu konsep</dt><dd>"Di dunia manusia, ini disebut jaminan pasokan minimum: janji untuk terus memasok, apa pun yang terjadi."</dd>
+      <dt>Kutipan</dt><dd>"Di kota ini, mengurangi sampah bukan prestasi. Itu wanprestasi."</dd>
+      <dt>Struk</dt><dd>UNTUNG: pemilik tungku, pasokan dijamin. TANGGUNG: kucing yang memilah, kas kota. BISA DICEK: perjanjian kerja sama PSEL kotamu.</dd>
+    </dl>
+  </div>
+  <div class="prose">
+    <p><b>Bedah draf ini:</b></p>
+  </div>
+  <ul class="tight">
+    <li><b>Level 2.</b> Sasaran: jabatan (kantor dinas) dan skema kontrak, bukan orang. Lolos uji tetangga.</li>
+    <li><b>Yang ditertawakan:</b> logika sistem, bukan kucing kampung. Pemulung muncul sebagai korban aturan, bukan bahan tawa.</li>
+    <li><b>Eksagerasi yang jelas absurd:</b> kulit pisang dikawal satpam, imbauan "jangan buru-buru memilah". Bagian ini tidak boleh terbaca sebagai klaim fakta; kartu fakta terpisah menjaga garisnya.</li>
+    <li><b>Kalimat kutipan</b> memakai istilah kontrak (wanprestasi) yang sudah ada di vault: "perjanjian memuat klausul kompensasi dan wanprestasi".</li>
+    <li><b>Yang belum:</b> durasi dan ritme harus diuji dengan rekaman (target 2,3–2,6 kata/detik); efikasi hanya di baris struk, sesuai aturan pilar Lihat.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Satu episode utuh</h2><span class="t">±50 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-s1">1. Isu, bentuk, dan level</label><span class="hint">Pilih isu (boleh PSEL, data center, RDTR, air tanah, anggaran), bentuk satire, dan level 1–3. Kenapa?</span><textarea id="f-s1"></textarea></div>
+    <div class="field"><label for="f-s2">2. Naskah utuh 60–75 detik</label><span class="hint">Kartu detik 0, aturan atau pembuka fabel, tiga contoh, tokoh, Tapi–Jadi, titik balik, kartu fakta bersumber, kartu konsep, kalimat kutipan, struk.</span><textarea id="f-s2" style="min-height:220px"></textarea></div>
+    <div class="field"><label for="f-s3">3. Audit siapa yang ditertawakan</label><span class="hint">Daftar tokoh yang ditertawakan dan apakah masing-masing memegang kuasa.</span><textarea id="f-s3"></textarea></div>
+    <div class="field"><label for="f-s4">4. Daftar klaim: fiksi atau fakta</label><span class="hint">Setiap kalimat yang bisa terdengar seperti fakta: tandai fiksi (jelas absurd?) atau fakta (sumber, status di vault).</span><textarea id="f-s4"></textarea></div>
+    <div class="field"><label for="f-s5">5. Rencana uji</label><span class="hint">Uji tetangga (siapa yang ditebak?), uji potong 15 detik, uji salah baca ke 3–5 orang di luar lingkaranmu.</span><textarea id="f-s5"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Bentuk dan level</td><td>Tidak dipilih sadar</td><td>Dipilih, tidak konsisten di naskah</td><td>Dipilih, alasan jelas, konsisten</td></tr>
+        <tr><td>Struktur</td><td>Bagian hilang</td><td>Lengkap, tanpa kenaikan</td><td>Lengkap, putaran naik, twist lahir dari aturan</td></tr>
+        <tr><td>Arah tawa</td><td>Ada yang ditertawakan dari bawah</td><td>Ke atas, tapi norma bumerang lolos</td><td>Ke atas, tanpa norma bumerang</td></tr>
+        <tr><td>Garis fakta–fiksi</td><td>Fakta tanpa sumber atau fiksi terdengar fakta</td><td>Ada kartu fakta, uji potong belum lolos</td><td>Kartu detik 0, kartu fakta bersumber, lolos uji potong</td></tr>
+        <tr><td>Kutipan dan struk</td><td>Tidak ada atau bisa dipindah ke video lain</td><td>Ada, kurang tajam</td><td>Tajam, lahir dari cerita, struk menjawab untung–tanggung</td></tr>
+        <tr><td>Uji</td><td>Tidak ada</td><td>Satu uji</td><td>Tiga uji dengan orang yang tepat</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja B4</h2>
+  <ol class="goals">
+    <li>Sebelum menulis: pilih bentuk (aturan dunia, fabel → konsep, tutorial ironis) dan level 1–3.</li>
+    <li>Pembuka dunia selalu "Di kota ini…"; kota tanpa nama.</li>
+    <li>Satire melebih-lebihkan fakta terdokumentasi; tuduhan yang dikarang dilarang.</li>
+    <li>Audit arah tawa dan norma di setiap naskah.</li>
+    <li>Kartu "Cerita ini fiktif. Angka bertanda bukan." di detik 0; kartu fakta bergaya berbeda dengan sumber dan tahun; lolos uji potong 15 detik.</li>
+    <li>Kalimat kutipan lahir dari aturan atau konsep video itu sendiri.</li>
+    <li>Istilah hukum dipakai sesuai catatan vault (mis. "kompensasi", bukan "denda", untuk Perpres PSEL).</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul B4 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: premis-aturan-dunia, fabel-konsep-kita, takaran-keberanian-satire, menyindir-ke-atas, norma-deskriptif-bumerang, garis-fakta-fiksi, uji-tetangga, satire-ambigu-dibaca-sesuai-ideologi, lock-in-psel; regulasi perpres-psel.</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/JhxLspzD2YmFscMZ1QGwCk">B3 Mesin Tapi–Jadi</a>. Berikutnya: B5 Cara kerja dan sisi kritisnya.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-b4-latihan";
+  var ids = ["f-s1","f-s2","f-s3","f-s4","f-s5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL B4", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>
