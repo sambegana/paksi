@@ -81,3 +81,4 @@ Status `[ ]` = belum diimpor.
 ## [[2026-11-29-peta-jalan-video-kampanye]]
 
 - [ ] Peta Belajar Video Kampanye (v3: 21 modul, 5 fase A–E; akun Meowlawan; audiens per pilar; tiap modul menghasilkan aturan kerja; 8 video rujukan) — `docs/peta-belajar-video-kampanye.html` — https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ
+- [ ] Modul A1 · Video di Dalam Gerakan Sosial (efek kecil satu video, lima jalur, sinyal kapasitas, tujuan perilaku hulu, latihan kartu strategi Meowlawan) — `docs/modul-a1-video-dan-gerakan.html` — https://claude.ai/artifact/8YKyBsqFSdq25HF2bXSfWs
