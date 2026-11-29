@@ -22,6 +22,13 @@ Hub: [[isu-komunikasi-kampanye]].
   kerja gambut; cara kerja PSEL dan kenapa itu [[solusi-palsu]]).
 - Konten dibedakan per tahap corong; sebagian boleh menargetkan tayangan atau pengikut.
 
+- **Nama akun: Meowlawan.** Karakter **kucing**, bukan manusia (kata pengguna, 29 Nov). Arah yang
+  disarankan: kucing kampung belel dan sinis, bukan imut-pastel; fabel memberi jarak dan lolos uji tetangga.
+  Risiko: banjir video kucing AI sejak 2025; nama "melawan" terbaca sebagai akun aktivis. Audiens
+  didefinisikan per pilar (lihat versi HTML).
+- **Teori di depan** dipertahankan: tiap modul menghasilkan catatan aturan kerja di vault yang nanti
+  dipakai Claude membuat video (kata pengguna).
+
 **Keputusan yang masih terbuka (hanya pengguna yang bisa memutuskan):**
 1. **Anonim atau terbuka?** Usul: bio jujur "dikelola perorangan, tidak mewakili lembaga mana
    pun". Alasan: pengelola bekerja di WALHI; bila akun anonim lalu ketahuan, narasi "akun lembaga
@@ -100,7 +107,7 @@ konsesi, tanggung paru-paru anak. Sambungan ke [[manfaat-terpusat-biaya-tersebar
 
 ## 5. Jalur belajar (kerangka Sekolah Ngonten + lapisan yang tidak ada di sana)
 
-> **Versi kurikulum terbaru (HTML, 17 modul):** https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ
+> **Versi kurikulum terbaru (HTML, v3 21 modul):** https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ
 > (`docs/peta-belajar-video-kampanye.html`). Fase B dipecah menjadi 7 format: riset & jangkar fakta,
 > mesin "Kalau kamu…", satire, cara kerja, tur tandingan, praktik tanpa individualisasi, penutup & aksi.
 > Daftar unit di bawah adalah versi awal; ikuti versi HTML.

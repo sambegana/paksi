@@ -80,4 +80,4 @@ Status `[ ]` = belum diimpor.
 
 ## [[2026-11-29-peta-jalan-video-kampanye]]
 
-- [ ] Peta Belajar Video Kampanye (17 modul, 5 fase A–E; corong Lihat→Bergabung; 8 video rujukan) — `docs/peta-belajar-video-kampanye.html` — https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ
+- [ ] Peta Belajar Video Kampanye (v3: 21 modul, 5 fase A–E; akun Meowlawan; audiens per pilar; tiap modul menghasilkan aturan kerja; 8 video rujukan) — `docs/peta-belajar-video-kampanye.html` — https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ
