@@ -60,6 +60,31 @@ HP (CapCut, suara sendiri, 2D/kolase) 3–6 jam; PC ringan (Claude + HyperFrames
 setelah video ke-3 (video pertama 3–5 hari); PC 3D penuh (Blender) 3–7 hari untuk pemula, butuh GPU.
 Suara AI: ElevenLabs Multilingual v2 mendukung bahasa Indonesia; harga ±US$6–22/bulan [cek ulang].
 
+## Kursus Motion Format (dipelajari 29 Nov 2026, dari halaman jual)
+
+motionformat.com/motion-course — Rp249 ribu sekali bayar, 22 video di LMS, skill Claude Code
+`motion-format`, 50+ prompt, "Racik Prompt", plugin ElevenLabs. Butuh Claude Code berbayar dan akun
+ElevenLabs. Tanpa refund.
+- **Alur kerja:** brief 5 hal (apa, untuk siapa, durasi, format) → Claude menawarkan **3 konsep visual**,
+  pengguna memilih 1 → naskah per adegan (satu adegan satu ide) → suara & efek suara (ElevenLabs)
+  **sebelum** animasi → animasi & render MP4 → revisi lewat satu kalimat. Klaim: urutan yang salah
+  membuat hasil meleset.
+- **Katalog contoh:** 107 video YouTube di halaman, 76 dari kanal Motionformat. Kategori: sains,
+  sejarah, Islami, cerita rakyat, anatomi, peta, astronomi, dan seri **"Dibongkar"**: "Kenapa AC Netes
+  Air? Ternyata dari Udara Kamarmu", "Minyak Jelantah Dibuang ke Wastafel? Ini Akibatnya",
+  "Kenapa Listrik Rumah Njeglek? MCB Dibongkar", "Air Bendungan Jadi Listrik, Caranya? PLTA Dibongkar",
+  "Isi Rumah Dibongkar: Dari Atap sampai Pondasi", "Siram Kloset Tanpa Ditutup? Semburannya 1,5 m".
+  Juga berita dijelaskan: "Penjara Rasa Vila? Kasus Lapas Premium Cibinong", "Kota termacet bukan
+  Jakarta?". Seri bernomor: Seri Tubuh Manusia #1–9, Seri Dongeng Nusantara.
+- **Gaya (dari sampul):** motion graphic sinematik gelap, potongan penampang (cutaway) mesin dan
+  bangunan, kartu judul tipografis besar dengan "eyebrow" kecil ("EKSPERIMEN DAPUR · JANGAN DITIRU",
+  "No. 02") yang sekaligus menjadi sampul; gaya dijaga konsisten oleh skill.
+- **Penilaian:** format "Dibongkar" cocok sekali untuk pilar cara kerja Meowlawan (PSEL, data center,
+  saluran kota, gambut dibongkar). Kelemahan: topik netral tanpa sisi kritis; tidak ada data tayangan di
+  halaman (hanya karya sendiri); pipeline penuh AI + suara ElevenLabs berisiko terbaca sebagai konten AI
+  bertemplat ([[kebijakan-platform-konten-sintetis]]). Video belum ditonton penuh (YouTube memblokir unduhan
+  dari cloud); perlu diunggah pengguna.
+
 ## Apa yang bisa dikerjakan sesi Claude cloud
 
 Bisa: riset & cek fakta, naskah, SHOTS, proyek Remotion, still pemeriksaan (20–40 dtk per bingkai),
