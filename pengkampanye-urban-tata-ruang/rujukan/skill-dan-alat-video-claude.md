@@ -84,6 +84,9 @@ ElevenLabs. Tanpa refund.
   halaman (hanya karya sendiri); pipeline penuh AI + suara ElevenLabs berisiko terbaca sebagai konten AI
   bertemplat ([[kebijakan-platform-konten-sintetis]]). Video belum ditonton penuh (YouTube memblokir unduhan
   dari cloud); perlu diunggah pengguna.
+- **Dikesampingkan (kata pengguna, 29 Nov):** "kureng, dia ga rame" — rujukan utama tetap Dunia Ngonten.
+  Yang dipertahankan hanya gagasan format "Dibongkar" (penampang) untuk pilar cara kerja; contoh
+  pilar itu diambil dari video yang terbukti ramai (rumah Belanda, tambak udang).
 
 ## Apa yang bisa dikerjakan sesi Claude cloud
 
