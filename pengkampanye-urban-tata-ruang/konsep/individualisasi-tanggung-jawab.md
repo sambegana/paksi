@@ -1,7 +1,7 @@
 ---
 jenis: konsep
 diperbarui: 2026-11-24
-isu: [isu-advokasi-kebijakan, isu-sampah]
+isu: [isu-advokasi-kebijakan, isu-sampah, isu-komunikasi-kampanye]
 tag: []
 ---
 
@@ -29,3 +29,8 @@ Pembingkaian sampah sebagai soal perilaku individu (buang sembarangan, kurang me
 **Dasar.** Maniates (2001); sejarah Keep America Beautiful; dokumen industri (NPR/Frontline 2020; Center for Climate Integrity 2024, *The Fraud of Plastic Recycling*); MacBride 2011; Liboiron 2021; Gille (rezim sampah); Clapp (*distancing*). Nurani Sitanggang, *Kapitalisme Hijau: Fetisisasi Gaya Hidup Hijau dalam Masyarakat Neoliberal* (Rumah Sukma, 2026; dari tesis Sanata Dharma 2017; kerangka Lacan) [diverifikasi-di-sesi: metadata; isi tidak terbaca].
 
 **Dipakai untuk.** membaca web-series Djarum Foundation di Paviliun COP31 ("small, everyday habits"); rilis WALHI menolak kantong plastik berbayar sebagai "modus pengalihan tanggung jawab perusahaan kepada konsumen". Batasnya: kota *zero waste* sukses (San Fernando, Kamikatsu) bergantung pada pemilahan rumah tangga yang didukung struktur. Posisi terkuat: tanggung jawab struktural dan individual komplementer, **berbeda menurut kuasa**.
+
+### Dari [[2026-11-29-peta-jalan-video-kampanye]]
+Isu: [[isu-komunikasi-kampanye]]
+
+**Dipakai untuk.** Membaca format satire orang kedua ('Kalau kamu tanam 1 pohon sawit…'): bila 'kamu' adalah warga biasa dan tangga eskalasi tidak berakhir di aktor sistem, video mengulang jebakan individualisasi. Versi politiknya: 'mereka menderita karena pilihannya sendiri' (video 'pejabat korup') menyalahkan pemilih miskin. Penawar: [[zoom-out-episodik-ke-tematik]], [[menyindir-ke-atas]].

@@ -1,0 +1,24 @@
+---
+jenis: konsep
+diperbarui: 2026-11-29
+isu: [isu-komunikasi-kampanye]
+tag: [naskah, komedi, struktur]
+---
+
+# Mesin 'Tapi–Jadi': rumuskan game satu kalimat, lalu naikkan bertahap
+
+Terkait: [[isu-komunikasi-kampanye]] · [[celah-rasa-ingin-tahu]] · [[satuan-pembanding]] · [[templat-naskah-satire-kampanye]]
+
+## Sumber
+<!-- gabung.py: sumber tambahan di bawah -->
+
+### Dari [[2026-11-29-peta-jalan-video-kampanye]]
+Isu: [[isu-komunikasi-kampanye]]
+
+Komedi improvisasi: temukan pola janggal (game), lalu naikkan polanya dengan bertanya 'kalau ini benar, apa lagi yang benar?' (heightening). Di video Dunia Ngonten mesinnya adalah putaran masalah ('Tapi…') → eskalasi ('Jadi…') 2–3 kali di 10–65% durasi; rule of three (dua langkah wajar, langkah ketiga melompat ke pelanggaran).
+
+**Dasar.** Besser, Roberts & Walsh (2013), *UCB Comedy Improvisation Manual* [praktisi]. Vorhaus (1994), *The Comic Toolbox* [praktisi]. Dikkers (2014), *How to Write Funny* (11 'funny filters'; daftar lengkap belum diverifikasi) [praktisi]. Benign violation: McGraw & Warren (2010, *Psychological Science*) — replikasi 2023 sebagian [SEDANG]. Pengukuran 3 transkrip di sesi ini.
+
+**Dipakai untuk.** Game video sawit: 'setiap kali uang kurang, kamu mengambil sesuatu yang lebih besar milik orang lain'. Rumuskan game sebelum menulis; setiap 'Tapi' dijawab 'Jadi'.
+
+**Batas.** Heightening tanpa jangkar fakta menjadi absurd murni dan pesannya hilang; struktur bertiga di mana-mana cepat terasa sebagai rumus.

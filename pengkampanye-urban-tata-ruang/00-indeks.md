@@ -1,6 +1,6 @@
 ---
 jenis: indeks
-diperbarui: 2026-11-24
+diperbarui: 2026-11-29
 ---
 
 # Pengkampanye Urban & Tata Ruang
@@ -22,14 +22,19 @@ klaim yang *jangan* dipakai.
 | [[isu-hutan-kota]] | Hutan Kota UI vs Sekolah Rakyat; RTH ±5,6% |
 | [[isu-iklim-kota]] | panas, subsiden, maladaptasi, pasar karbon |
 | [[isu-advokasi-kebijakan]] | kerangka Hariadi, Bacchi, Kingdon; tuas KIP/PTUN; ruang sipil |
+| [[isu-komunikasi-kampanye]] | video pendek satire & edukasi; corong Lihat→Bergabung; hukum satire pasca-MK 105 |
 
 ## Bahan kerja
 - [[angka-kunci]]: ±460 angka dengan sumber dan status verifikasi. **Cek status sebelum dikutip.**
 - [[argumen-kampanye]]: klaim → bukti → kontra-argumen, per sumber
 - [[pertanyaan-terbuka]]: kandidat permohonan KIP dan riset lanjutan
+- [[peta-jalan-video-kampanye]]: jalur belajar video pendek (fase A–E), pilar konten, bank isu, daftar periksa unggah
+- Rujukan: [[video-rujukan-dunia-ngonten]] (transkrip & bedah), [[skill-dan-alat-video-claude]]
 - [[daftar-modul]]: 48 modul dan artefak belajar (isinya diimpor setelah final)
 
 ## Pekerjaan terbuka (dari log sesi terbaru)
+- **Akun video independen**: putuskan anonim/terbuka dan ke mana orang diarahkan untuk aksi; riset biaya
+  politik & gambut; pilot satire PSEL + "cara kerja PSEL". → [[2026-11-29-peta-jalan-video-kampanye]]
 - **FGD data center**: undangan menyebut 25 Nov, lampiran KAK 18 Nov; tanggal dan peran belum
   dipastikan. Simulasi FGD dan tugas peta aktor Batam belum dikerjakan. Modul L2–L8 belum dibuat.
   → [[2026-11-17-roadmap-belajar-data-center-fgd]]
@@ -45,6 +50,7 @@ klaim yang *jangan* dipakai.
 [[privatisasi-layanan-dasar]] · [[zona-pengorbanan]] · [[maladaptasi]]
 
 ## Log sesi
+- [[2026-11-29-peta-jalan-video-kampanye]]
 - [[2026-11-21-sungai-jakarta-ruang-air]]
 - [[2026-11-17-roadmap-belajar-data-center-fgd]]
 - [[2026-11-17-hutan-kota-ui-sekolah-rakyat]]

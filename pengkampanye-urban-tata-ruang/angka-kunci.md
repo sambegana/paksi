@@ -469,3 +469,15 @@ Hub tiap isu menampilkan potongan tabel ini.
 | ±9.900 ha | Wilayah tangkap Rupat Utara dipertahankan dari tambang pasir | policy brief WALHI, Okt 2026 | [kata-pengguna] | iklim-kota, tata-ruang | [[2026-11-10-green-jobs-wkr-cop31]] |
 | Rp10–15 ribu → Rp3–4 ribu/kg | Harga kopi Solok Selatan saat pandemi | katalog WALHI, 2023 | [kata-pengguna] | iklim-kota | [[2026-11-10-green-jobs-wkr-cop31]] |
 | >20 pekerja tewas | Ledakan smelter ITSS di IMIP, Des 2023 | tidak disebut (dinilai benar di sesi) | [belum-diverifikasi] | iklim-kota | [[2026-11-10-green-jobs-wkr-cop31]] |
+| 81,72% (235,26 juta) | penetrasi internet Indonesia; 84,31% lewat smartphone | APJII 2026, n=8.700 tatap muka (dibaca lewat pemberitaan) | [diverifikasi-di-sesi] sekunder | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 31,8% / 29,4% / 27,7% | media sosial paling sering diakses: TikTok / Facebook / Instagram | APJII 2026 | [diverifikasi-di-sesi] sekunder | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 32% | kepercayaan pada berita (turun 4 poin); WhatsApp untuk berita 56% | Reuters Institute DNR 2026 Indonesia | [diverifikasi-di-sesi] | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 44% vs 25% | rutin memperhatikan kreator berita vs merek berita (peringkat 3/24) | Reuters Institute, News Creators & Influencers 2025 | [diverifikasi-di-sesi] | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 20,3% / 9,5% | minat berita kesehatan-gaya hidup vs politik-hukum-HAM | APJII 2026 | [diverifikasi-di-sesi] sekunder | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 62% | anak muda (17–35) menyebut sampah isu lingkungan teratas | Indikator × Yayasan Indonesia Cerah, Sep 2021 | [diverifikasi-di-sesi] usang | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 49,28 (−8,97) | pilar Literasi Digital Indeks Masyarakat Digital Indonesia | Komdigi IMDI 2025 | [diverifikasi-di-sesi] | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 2,37–2,50 kata/dtk | laju narasi video satire Dunia Ngonten (±5 suku kata/dtk) | pengukuran Whisper di sesi | [diverifikasi-di-sesi] | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 104–119 kata/menit | laju bicara spontan orang dewasa Surakarta | Aliyah, Sutanto & Wiliyanto 2024, Jurnal ISO 4(2), n=63 | [diverifikasi-di-sesi] satu studi | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| r = 0,13 | efek humor terhadap persuasi (U terbalik) | Walter dkk. 2018, HCR 44(4), meta-analisis 89 studi | [diverifikasi-di-sesi] | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 1,4 poin persen | efek rata-rata nudge di lapangan (vs 8,7 di jurnal) | DellaVigna & Linos 2022, Econometrica 90(1), 126 RCT | [diverifikasi-di-sesi] | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
+| 9,5 juta ha | luas hutan & lahan yang pernah terbakar 2000–2024 (dikutip video sawit; BUKAN luas sawit) | MapBiomas Indonesia via video Dunia Ngonten | [belum-diverifikasi] ke MapBiomas | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |

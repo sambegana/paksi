@@ -124,6 +124,8 @@ def blok_auto(isu: str, ent, sesi, angka) -> str:
     kunci = isu.removeprefix("isu-")
     if kunci == "iklim-kota":
         kunci = "iklim"
+    if kunci == "komunikasi-kampanye":
+        kunci = "komunikasi"
     rows = [r for r in angka if re.search(rf"\|\s*[^|]*\b{re.escape(kunci)}\b[^|]*\|[^|]*\|\s*$", r)]
     if rows:
         lines += [f"## Angka kunci ({len(rows)}) — lengkapnya di [[angka-kunci]]", "", KOLOM,

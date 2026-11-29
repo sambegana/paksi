@@ -1,7 +1,7 @@
 ---
 jenis: regulasi
 diperbarui: 2026-11-24
-isu: [isu-advokasi-kebijakan, isu-data-center, isu-hutan-kota, isu-sampah, isu-sungai, isu-tata-ruang]
+isu: [isu-advokasi-kebijakan, isu-data-center, isu-hutan-kota, isu-sampah, isu-sungai, isu-tata-ruang, isu-komunikasi-kampanye]
 tag: []
 ---
 
@@ -72,3 +72,8 @@ Isu: [[isu-sampah]], [[isu-advokasi-kebijakan]]
 **Pokok.** asas keadilan dan tanggung jawab negara. Revisinya masuk Prolegnas prioritas 2026 di Komisi XII, menjadi peluang menitipkan norma EPR dan sampah.
 
 **Status.** [belum-diverifikasi]
+
+### Dari [[2026-11-29-peta-jalan-video-kampanye]]
+Isu: [[isu-komunikasi-kampanye]]
+
+**Dipakai untuk.** Argumen pembelaan konten video advokasi lingkungan lewat Pasal 66 (anti-SLAPP); setelah MK 119/PUU-XXIII/2025 (amar belum dibaca) subjeknya disebut meluas ke 'setiap orang dalam segala bentuk partisipasi'. Lihat [[anti-slapp-untuk-konten]].

@@ -1,6 +1,6 @@
 ---
 jenis: sintesis
-diperbarui: 2026-11-24
+diperbarui: 2026-11-29
 tag: [lintas-isu]
 ---
 
@@ -169,6 +169,9 @@ surat siap pakai ke PPID BP Batam (lihat [[daftar-modul]]).
 - **Urutan kelayakan:** Pergub/Permen lebih dulu daripada UU, karena DPR dikuasai supermayoritas.
   Contohnya memilih jendela Permen EPR daripada revisi UU 18/2008.
   → [[desain-struktural-diurutkan-kelayakan]]
+- **Komunikasi publik:** video pendek (satire dan edukasi "cara kerja") sebagai lapisan penyebar semua
+  isu, dengan benang pengikat "siapa untung, siapa menanggung" dan pagar yang sama: satu fakta
+  terverifikasi, menyindir ke atas, efikasi kolektif. → [[isu-komunikasi-kampanye]], [[peta-jalan-video-kampanye]]
 - **Ruang sipil:** horizontalisasi konflik dan pengerahan ormas mengancam semua kampanye lapangan
   (penggusuran, PSN, penolakan TPA/PSEL). Karena itu, disiplin verifikasi wajib sebelum menyebut
   nama korporasi. → [[ruang-sipil]], [[horizontalisasi-konflik]]

@@ -1,7 +1,7 @@
 ---
 jenis: konsep
 diperbarui: 2026-11-24
-isu: [isu-advokasi-kebijakan]
+isu: [isu-advokasi-kebijakan, isu-komunikasi-kampanye]
 tag: []
 ---
 
@@ -20,3 +20,8 @@ Anatomi: judul dua bagian (fakta + vonis WALHI), lead (pemicu + vonis + mandat h
 **Dasar.** bedah ±40 rilis WALHI Agu–Okt 2026 [diverifikasi-di-sesi]; pola yang diamati, bukan pedoman resmi.
 
 **Dipakai untuk.** teknik "setara…" untuk angka besar; *pre-bunking* (tembak dalih lawan lebih dulu, contoh rilis "Plastik Naik"); tutup dengan ukuran keberhasilan; jujur soal keterbatasan hitungan sendiri. Rilis keras = bukti paling sulit dibantah (angka, nama, standar mereka sendiri), bukan kata sifat. Konvensi: istilah Indonesia resmi dulu, istilah asing di dalam kurung pada penyebutan pertama ("Persetujuan Paris", UU 16/2016); nama perusahaan hanya berdasar data mereka sendiri atau audit; "tercantum sebagai sponsor dan mitra", bukan "mendanai"; persetujuan senior wajib bila menyebut korporasi; hak jawab sebelum menyebut nama importir.
+
+### Dari [[2026-11-29-peta-jalan-video-kampanye]]
+Isu: [[isu-komunikasi-kampanye]]
+
+**Dipakai untuk.** Teknik 'setara…' dan pre-bunking dari rilis WALHI dipindah ke video: [[satuan-pembanding]] dan [[satire-sebagai-prebunking]].
