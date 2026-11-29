@@ -88,3 +88,4 @@ Status `[ ]` = belum diimpor.
 - [ ] Tes Fase A (14 pilihan ganda dinilai di halaman + 2 isian) — `docs/tes-fase-a.html` — https://claude.ai/artifact/1ESv2NoWNETaJvoxAtXGQt
 - [ ] Modul B1 · Identitas Meowlawan: Kucing, Suara, Fabel (aset khas, aturan fabel, dunia kucing–tikus, narator, larangan, struk untung–tanggung, latihan kitab persona) — `docs/modul-b1-identitas-meowlawan.html` — https://claude.ai/artifact/Qzn9xqFvixjauoFAooSZGo
 - [ ] Modul B2 · Pemantauan Isu dan Jangkar Fakta (dua kecepatan, pemindaian mingguan, uji isu Meowlawan, urutan sumber & status angka, protokol 24 jam, bank penjelas) — `docs/modul-b2-pemantauan-isu.html` — https://claude.ai/artifact/YYc7GeeoUNgivzZUqmhYag
+- [ ] Modul B3 · Mesin "Kalau kamu… Tapi… Jadi…" (anatomi dari 13 video, game & heightening, satu mesin tiga genre, mesin di dalam fabel Meowlawan + contoh PSEL, kejenuhan templat) — `docs/modul-b3-mesin-tapi-jadi.html` — https://claude.ai/artifact/JhxLspzD2YmFscMZ1QGwCk
