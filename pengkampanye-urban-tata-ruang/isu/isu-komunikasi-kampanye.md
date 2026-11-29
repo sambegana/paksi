@@ -31,6 +31,7 @@ Peta jalan lengkap: [[peta-jalan-video-kampanye]].
 
 ## Rujukan
 - [[video-rujukan-dunia-ngonten]] — transkrip & bedah 3 video satire
+- [[video-rujukan-cara-kerja]] — transkrip & bedah 5 video cara kerja/praktik (rumah Belanda, biogas, maggot, udang, insinerator)
 - [[skill-dan-alat-video-claude]] — skill Claude, Remotion, HyperFrames, Blender, lisensi
 
 Pola lintas isu: [[benang-merah]]

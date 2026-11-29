@@ -22,3 +22,5 @@ Komedi improvisasi: temukan pola janggal (game), lalu naikkan polanya dengan ber
 **Dipakai untuk.** Game video sawit: 'setiap kali uang kurang, kamu mengambil sesuatu yang lebih besar milik orang lain'. Rumuskan game sebelum menulis; setiap 'Tapi' dijawab 'Jadi'.
 
 **Batas.** Heightening tanpa jangkar fakta menjadi absurd murni dan pesannya hilang; struktur bertiga di mana-mana cepat terasa sebagai rumus.
+
+**Pembaruan (5 video tambahan).** Mesin yang sama dipakai di luar satire: biogas, maggot, tambak udang ("Kalau kamu… kamu udah punya X" → Tapi → Jadi → "Selamat, kamu udah punya X sendiri"), bahkan penjelas insinerator berbahasa Inggris ("If you… but… so you…"). Setiap "Tapi" menjelaskan kenapa komponen berikutnya ada. Mesin ini netral dan bisa dipakai lawan; penawarnya tur tandingan. Lihat [[video-rujukan-cara-kerja]].

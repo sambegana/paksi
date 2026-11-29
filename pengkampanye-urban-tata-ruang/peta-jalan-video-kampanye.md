@@ -7,7 +7,7 @@ tag: [roadmap-belajar, video-pendek, satire, edukasi, akun-independen]
 
 # Peta jalan: video pendek untuk isu keadilan ruang — dari perhatian sampai gerakan
 
-Disusun 29 Nov 2026 dari: bedah skill video Claude ([[skill-dan-alat-video-claude]]), tiga video
+Disusun 29 Nov 2026 dari: bedah skill video Claude ([[skill-dan-alat-video-claude]]), lima video cara kerja dan praktik ([[video-rujukan-cara-kerja]]), tiga video
 satire Dunia Ngonten yang ditranskrip dan dibedah ([[video-rujukan-dunia-ngonten]]), silabus kursus
 Sekolah Ngonten, dan enam riset paralel (psikologi & neurosains; persuasi & satire; behavioural &
 social marketing; audiens Indonesia; hukum & etika; produksi). Log: [[2026-11-29-peta-jalan-video-kampanye]].
