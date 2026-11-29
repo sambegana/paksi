@@ -1,6 +1,6 @@
 ---
 jenis: indeks
-diperbarui: 2026-11-24
+diperbarui: 2026-11-29
 ---
 
 # Daftar modul
@@ -78,3 +78,6 @@ Status `[ ]` = belum diimpor.
 - [ ] Modul 5 — Ruang Air Jakarta — https://claude.ai/artifact/W4CdWMR16juNLP4xLb5AFj
 - [ ] Modul 6 — Rencana Ruang Air Jakarta (atlas kerja) — https://claude.ai/artifact/UmPj4jyeBuS8pADfMk9n1n
 
+## [[2026-11-29-peta-jalan-video-kampanye]]
+
+- [ ] Peta Belajar Video Kampanye (17 modul, 5 fase A–E; corong Lihat→Bergabung; 8 video rujukan) — `docs/peta-belajar-video-kampanye.html` — https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ

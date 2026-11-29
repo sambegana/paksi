@@ -100,6 +100,11 @@ konsesi, tanggung paru-paru anak. Sambungan ke [[manfaat-terpusat-biaya-tersebar
 
 ## 5. Jalur belajar (kerangka Sekolah Ngonten + lapisan yang tidak ada di sana)
 
+> **Versi kurikulum terbaru (HTML, 17 modul):** https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ
+> (`docs/peta-belajar-video-kampanye.html`). Fase B dipecah menjadi 7 format: riset & jangkar fakta,
+> mesin "Kalau kamu…", satire, cara kerja, tur tandingan, praktik tanpa individualisasi, penutup & aksi.
+> Daftar unit di bawah adalah versi awal; ikuti versi HTML.
+
 Silabus Sekolah Ngonten (0 Mulai · 1 Riset · 2 Naskah · 3 Engagement · 4 Ciri khas · 5 Karakter ·
 6 Suara · 7 Render · 8 Satu episode) dipakai sebagai tulang punggung jalur produksi. Buktinya
 kuat untuk **menumbuhkan akun** (satu akun, laporan diri), belum untuk **dampak kampanye** — karena
