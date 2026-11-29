@@ -307,11 +307,11 @@ skema dana) adalah klaim kanal dan **belum diverifikasi**.
 | Video | Sasaran sindiran (tafsir) | Petunjuk dalam video | Jenis sasaran |
 |---|---|---|---|
 | V1 Sawit | Industri sawit dan pembakaran lahan; tanpa tokoh | "kamu" generik, data MapBiomas | Sistem/industri |
-| V2 Emas | Adik kepala negara + kepala negara + pejabat pengurus izin ("si Bolu Ketan", plesetan belum terbaca) | "adikmu", "pajak di luar negeri", Ujung Kulon, pemindahan badak | **Individu yang bisa dikenali** |
+| V2 Emas | Adik kepala negara + kepala negara + pejabat pengurus izin ("si Bolu Ketan": menurut pengguna plesetan untuk Menteri ESDM, dari julukan yang mengejek penampilan) | "adikmu", "pajak di luar negeri", Ujung Kulon, pemindahan badak | **Individu yang bisa dikenali** |
 | V3 Pejabat korup | Politisi umum; parodi janji kampanye nasional 2024 ("19 juta lapangan kerja" → "19 miliar") | "Partai Jilat", politik uang | Pola + alusi janji nyata |
 | V4 Adik serakah | Adik kepala negara; kepala negara; kepala negara sebelumnya ("bos lama") | "bisnis keluarga 20 tahun mandek", "kakakmu menjilat bosnya… pas pensiun dukung", "bersih-bersih antek bos lama", "utang 2 triliun di luar negeri", "26 jabatan", tambang emas + badak, pajak warteg/tukang cukur/pijat | **Individu yang bisa dikenali** |
 | V5 Raja Kokop | Kepala negara ("raja") dan program koperasi desa nasional; judul menyebut program makan gratis | "kokop" = koperasi kampung, anggaran 240 triliun dicicil 6 tahun, dana desa menalangi 30%, kipas 11 juta | Kebijakan/program + kepala negara |
-| V6 Blokir | Pejabat komunikasi/ruang digital pemerintah ("jabatan di istana", "kacung raja") | sistem pemantau konten kritik, "demi ruang digital yang sehat", akun pemuji dihapus Google karena terkoordinasi | Kebijakan + jabatan |
+| V6 Blokir | Pejabat komunikasi/ruang digital pemerintah ("jabatan di istana", "kacung raja"); menurut pengguna Menteri Komdigi | sistem pemantau konten kritik, "demi ruang digital yang sehat", akun pemuji dihapus Google karena terkoordinasi | Kebijakan + jabatan |
 
 **Pelajaran untuk Meowlawan.**
 1. **Uji tetangga gagal** di V2 dan V4: penonton yang mengikuti berita langsung menebak orang yang

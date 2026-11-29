@@ -22,3 +22,11 @@ Norma praktisi komedi: menyindir ke atas (punching up), bukan ke bawah. Humor ya
 **Dipakai untuk.** Audit naskah: siapa yang ditertawakan? Video 'pejabat korup' ('rakyat-rakyat yang goblok', 'menderita karena pilihannya sendiri') dan titik awal 'pohon sawit di pekaranganmu' berisiko menyindir pemilih miskin dan petani swadaya. Arahkan hukuman ke pembeli suara, pemegang konsesi, pemberi izin.
 
 **Batas.** Garis atas–bawah tidak selalu jelas (warga kelas menengah, ASN rendahan); putuskan per kasus dengan [[uji-tares]].
+
+**Aturan tambahan (29 Nov 2026): tidak ada ejekan fisik, warna kulit, atau asal daerah — siapa pun sasarannya.**
+Ejekan fisik menggeser satire kebijakan menjadi humor tentang tubuh; ejekan warna kulit (colorism) menyindir
+ke bawah semua orang yang berciri sama dan, pada tokoh berlatar Indonesia Timur, berkonotasi rasial — wilayah
+Pasal 28(2) UU ITE yang masih paling sering dipakai ([[uu-ite]]). Kritik negatif terhadap *Mens Rea* (Netflix,
+Des 2025) menyasar body shaming ([[serangan-buzzer]]). Contoh di rujukan: julukan "si Bolu Ketan" di video
+tambang emas Dunia Ngonten, menurut pengguna berasal dari ejekan penampilan seorang menteri ([[video-rujukan-dunia-ngonten]]).
+Model yang benar: video "Blokir" — seluruh sindiran tentang kebijakan dan dalih.
