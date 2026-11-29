@@ -57,7 +57,7 @@ Hub: [[isu-komunikasi-kampanye]].
    berikutnya ([[ancaman-dan-efikasi]]).
 9. **Masuk lewat pintu kesehatan dan dompet**; ketimpangan lebih kena daripada "selamatkan bumi"
    ([[pintu-kesehatan-dan-dompet]]).
-10. **Sindir sistem, bukan orang yang bisa dikenali**; lembaga dan korporasi tidak bisa memidanakan
+10. **Takaran keberanian dipilih sadar per video** ([[takaran-keberanian-satire]]): bawaan level 2 (jabatan & keputusan publik); level 3 hanya untuk momen layak; tidak pernah fisik/warna kulit/SARA. Sebelumnya: **Sindir sistem, bukan orang yang bisa dikenali**; lembaga dan korporasi tidak bisa memidanakan
     lewat pasal pencemaran setelah [[putusan-mk-105-2024]], tetapi risiko akun dan identitas nyata
     ([[uji-tetangga]], [[keamanan-kreator]]).
 
