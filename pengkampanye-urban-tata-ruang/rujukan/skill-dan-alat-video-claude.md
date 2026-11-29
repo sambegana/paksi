@@ -88,6 +88,18 @@ ElevenLabs. Tanpa refund.
   Yang dipertahankan hanya gagasan format "Dibongkar" (penampang) untuk pilar cara kerja; contoh
   pilar itu diambil dari video yang terbukti ramai (rumah Belanda, tambak udang).
 
+## Frameflux Studio (dipelajari 29 Nov 2026, dari halaman jual)
+
+frameflux.id/studios-page — skill Claude Code, Rp149 ribu (promo; normal Rp249 ribu), sekali bayar; butuh langganan
+Claude dan ElevenLabs; SFX disediakan. **Desainnya relevan untuk skill Meowlawan nanti:** "Kepala Studio Pak Raka"
+mengoordinasi **delapan kru AI** yang masing-masing memegang satu tahap — Mbak Sasa (brief & gaya), Bang Dimas
+(konsep), Kak Nala (naskah per adegan), Mas Ojan (voiceover), Kak Tari (animasi), Pak Gun (render), Rini (rapih &
+revisi), kru teknis — dengan tiga alternatif konsep sebelum naskah. Untuk Meowlawan, tiap peran membaca aturan kerjanya
+sendiri dari vault (mis. peran naskah membaca [[templat-naskah-satire-kampanye]] dan [[fabel-konsep-kita]], peran
+pemeriksa membaca [[takaran-keberanian-satire]] dan [[uji-tetangga]]). Contoh video di kanal mereka (13 judul: kucing
+muntah bulu, Perang Dunia I, kulkas isometrik, "Jebakan Pemecah Belah", dll.) bertopik netral; data tayangan tidak
+ditampilkan.
+
 ## Apa yang bisa dikerjakan sesi Claude cloud
 
 Bisa: riset & cek fakta, naskah, SHOTS, proyek Remotion, still pemeriksaan (20–40 dtk per bingkai),

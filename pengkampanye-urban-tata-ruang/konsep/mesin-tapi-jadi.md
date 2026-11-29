@@ -24,3 +24,5 @@ Komedi improvisasi: temukan pola janggal (game), lalu naikkan polanya dengan ber
 **Batas.** Heightening tanpa jangkar fakta menjadi absurd murni dan pesannya hilang; struktur bertiga di mana-mana cepat terasa sebagai rumus.
 
 **Pembaruan (5 video tambahan).** Mesin yang sama dipakai di luar satire: biogas, maggot, tambak udang ("Kalau kamu… kamu udah punya X" → Tapi → Jadi → "Selamat, kamu udah punya X sendiri"), bahkan penjelas insinerator berbahasa Inggris ("If you… but… so you…"). Setiap "Tapi" menjelaskan kenapa komponen berikutnya ada. Mesin ini netral dan bisa dipakai lawan; penawarnya tur tandingan. Lihat [[video-rujukan-cara-kerja]].
+
+**Pembaruan (10 video tambahan).** Mesin ini sudah **menyebar sebagai templat**: naskah biogas muncul identik kata per kata di dua video dengan visual berbeda; frasa "Eits, jangan salah paham dulu" muncul di video melon dan bawang; kos-kosan dan bawang memakai penutup "Selamat!… Habis ini mau kita… apa lagi?". Risiko kejenuhan dan label konten bertemplat. Meowlawan memakai mesin ini di dalam cerita, dipadukan dengan [[fabel-konsep-kita]], bukan sebagai satu-satunya bentuk. Lihat [[video-rujukan-fabel-dan-praktik]].
