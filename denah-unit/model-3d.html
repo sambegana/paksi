@@ -187,7 +187,9 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px}
         <h2>Belum dikonfirmasi</h2>
         <ul class="plain">
           <li>Pengeluaran rutin kamu sudah termasuk sewa, IPL, listrik, dan air.</li>
-          <li>Adik setuju menyetor ±3 jt/bulan dan membeli barang miliknya sendiri.</li>
+          <li>Adik setuju menyetor ±3 jt/bulan, mengganti kasur-meja-kursi di Februari, dan membeli barang lainnya sendiri.</li>
+          <li>Harga kasur 160 adik (di sini 2 jt, kasur saja). Ganti dengan harga asli.</li>
+          <li>Makan beli jadi ±50–75 rb/hari ≈ 1,5–2,2 jt/bulan. Pastikan sudah masuk di rutin 2,5 jt.</li>
           <li>Tanggal gajian Desember. Kalau akhir bulan, belanja awal Desember perlu ditalangi dulu.</li>
           <li>Daya listrik unit (1300 atau 2200 VA).</li>
           <li>Harga masih perkiraan pasar, belum dicek ke toko.</li>
@@ -196,8 +198,9 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px}
       <div class="card">
         <h2>Kalau mau mengubah urutan</h2>
         <ul class="plain">
+          <li>Mau mulai masak di Januari? Kompor + rice cooker + alat masak (±1,3 jt) bisa maju; kulkas tetap Februari.</li>
           <li>Tidak tahan tanpa lemari? Majukan ke Januari: talangan naik ±1,65 jt.</li>
-          <li>Tidak tahan tanpa kulkas? Kulkas bekas ±1–1,5 jt di Desember, atau majukan yang baru: talangan naik ±3 jt.</li>
+          <li>Januari terlalu berat? Kasurmu bisa mundur ke Februari, tapi selama Januari kamu tidur berbagi atau di sofa/lantai.</li>
           <li>Kulkas, lemari, atau sofa bekas yang masih bagus: hemat 30–50% per barang, tanpa garansi.</li>
           <li>Jangan pangkas meja dan kursi kerja adik: itu alat kerjanya sejak hari pertama.</li>
         </ul>
@@ -323,8 +326,8 @@ function wardrobe(g,M,x,y,w,d,h,front){const b=M(0xe7e0d3);box(g,x,y,w,d,0,h,b);
   const fy=front==='S'?y+d:y-0.8;box(g,x+w/2-0.5,fy,1,0.8,4,h-8,ln);box(g,x+w/2-7,fy,1.6,0.8,90,32,ln);box(g,x+w/2+5.4,fy,1.6,0.8,90,32,ln);}
 
 // Kamar 1 · adik
-item({id:'kasur-adik',room:'Kamar 1 · Adik',name:'Kasur 160×200 + ranjang',size:'160 × 200 cm',phase:'Feb',price:3.5,sw:'#7fa7c9',
-  note:'Dibeli adik dari gaji Februari; Januari adik tidur di kasur sorong. Kepala kasur di dinding jendela, satu sisi akses.'},(g,M)=>bed(g,M,0,140,200,160,{frame:0xb48a60,blanket:0x7fa7c9,pillows:2}));
+item({id:'kasur-adik',room:'Kamar 1 · Adik',name:'Kasur 160×200 (dipan opsional)',size:'160 × 200 cm',phase:'Des',price:2.0,sw:'#7fa7c9',
+  note:'Desember: kasur saja, kamu pakai dulu di kamar ber-AC. Januari jadi milik adik, diganti dari gaji Februari. Dipan opsional di Maret.'},(g,M)=>bed(g,M,0,140,200,160,{frame:0xb48a60,blanket:0x7fa7c9,pillows:2}));
 item({id:'lemari-adik',room:'Kamar 1 · Adik',name:'Lemari sliding 120',size:'120 × 55 × ±200 cm',phase:'Mar',price:1.5,sw:'#e7e0d3',
   note:'Di pojok dekat jendela, bukan di dinding lembap. Cek kedalaman dalam ≥55 cm.'},(g,M)=>wardrobe(g,M,30,0,120,55,200,'S'));
 item({id:'meja',room:'Kamar 1 · Adik',name:'Meja kerja + monitor arm',size:'±135 × 60 × 75 cm',phase:'Jan',price:1.7,sw:'#e9e1cf',
@@ -341,17 +344,17 @@ item({id:'ac',room:'Kamar 1 · Adik',name:'AC (sudah terpasang)',size:'±62 × 2
   note:'Posisi diperkirakan dari video. Arahkan sirip agar tidak langsung ke kepala saat kerja.'},(g,M)=>box(g,230,1,62,20,218,28,M(0xf6f6f4)));
 
 // Kamar 2 · aku
-item({id:'ranjang-sorong',room:'Kamar 2 · Aku + abang',name:'Ranjang sorong 120 + kasur sorong 100',size:'120 × 200 + 100 × 200 cm',phase:'Des',price:3.5,sw:'#c98b6b',
-  note:'Kasur sorong ditarik saat bapak/abang menginap. Ujung ranjang menahan pintu ±15 cm.'},(g,M)=>bed(g,M,0,312,200,120,{frame:0x98785a,blanket:0xc98b6b,pillows:1}));
-const sorong=item({id:'sorong',room:'Kamar 2 · Aku + abang',name:'Kasur sorong (posisi ditarik)',size:'100 × 200 cm',phase:'Des',price:0,sw:'#b9a3d6',
-  note:'Satu set dengan ranjang sorong. Saat ditarik, lemari 80 tertutup.'},(g,M)=>{box(g,0,434,200,100,0,12,M(0x98785a));box(g,3,437,194,94,12,16,M(0xeee8f6));box(g,60,437,137,94,28,3,M(0xb9a3d6));});
+item({id:'ranjang-sorong',room:'Kamar 2 · Aku + abang',name:'Kasur kamu (1,7 jt) → ranjang sorong',size:'120 × 200 cm',phase:'Jan',price:1.7,sw:'#c98b6b',
+  note:'Januari: kasur saja di lantai. Dipan sorong dan kasur kedua untuk abang di Mei. Ujung ranjang menahan pintu ±15 cm.'},(g,M)=>bed(g,M,0,312,200,120,{frame:0x98785a,blanket:0xc98b6b,pillows:1}));
+const sorong=item({id:'sorong',room:'Kamar 2 · Aku + abang',name:'Kasur sorong (posisi ditarik)',size:'100 × 200 cm',phase:'Mei',price:1.8,sw:'#b9a3d6',
+  note:'Dibeli Mei bersama dipan sorong, untuk abang. Saat ditarik, lemari tertutup.'},(g,M)=>{box(g,0,434,200,100,0,12,M(0x98785a));box(g,3,437,194,94,12,16,M(0xeee8f6));box(g,60,437,137,94,28,3,M(0xb9a3d6));});
 item({id:'lemari-80',room:'Kamar 2 · Aku + abang',name:'Lemari sliding 120 (berdua)',size:'120 × 55 × ±200 cm',phase:'Feb',price:1.5,sw:'#e7e0d3',
   note:'Sama dengan lemari adik, dengan cermin built-in di pintu geser. Bagi per sisi: aku dan abang masing-masing ±60 cm.'},(g,M)=>{wardrobe(g,M,32,525,120,55,200,'N');box(g,36,523.4,52,0.6,12,176,M(0xcfe3ec,{r:0.05,m:0.7}));});
 item({id:'rak-tinggi',room:'Kamar 2 · Aku + abang',name:'Rak tinggi 5 susun + keranjang baju kotor',size:'±80 × 40 × 170 cm',phase:'Mar',price:0.5,sw:'#cbb89a',
   note:'Menggantikan laci plastik. Susun bawah untuk keranjang baju kotor, atasnya kotak untuk pakaian dalam, charger, dan barang kecil.'},(g,M)=>{const p=M(0x5b5f5e,{m:0.4,r:0.5}),s=M(0xcbb89a);
   [[154,540],[231,540],[154,577],[231,577]].forEach(([a,b])=>box(g,a,b,3,3,0,170,p));[2,40,78,116,154].forEach(z=>box(g,154,540,80,40,z,2,s));
   box(g,160,544,44,32,4,32,M(0xd8cdb8,{r:1}));box(g,160,546,30,28,42,20,M(0xe9e4f0));box(g,195,546,30,28,42,20,M(0xe9e4f0));});
-item({id:'kipas',room:'Kamar 2 · Aku + abang',name:'Kipas dinding',size:'Ø ±40 cm',phase:'Des',price:0.3,sw:'#dfe3e2',
+item({id:'kipas',room:'Kamar 2 · Aku + abang',name:'Kipas dinding',size:'Ø ±40 cm',phase:'Jan',price:0.3,sw:'#dfe3e2',
   note:'Kamar 2 tidak ber-AC; kipas dinding tidak makan lantai.'},(g,M)=>{const s=cyl(g,252,337,19,200,7,M(0xdfe3e2,{t:0.85}));s.rotation.z=Math.PI/2;s.position.set(2.53,2.2,3.37);});
 
 // Ruang tengah
@@ -374,17 +377,17 @@ item({id:'keset',room:'Ruang tengah',name:'Keset pintu masuk',size:'±70 × 40 c
 // Pantry
 item({id:'meja-dapur',room:'Pantry',name:'Meja dapur + sink',size:'60 × 140 cm, kolong terbuka',phase:'ada',price:0,sw:'#f1f1ee',note:'Bawaan unit. Kolong terbuka: galon + pompa dan tong sampah di bawah sink.'},(g,M)=>{
   const w=M(0xf1f1ee);box(g,530,175,60,3,0,82,w);box(g,530,312,60,3,0,82,w);box(g,586,178,4,134,0,82,w);box(g,528,173,62,144,82,4,M(0xd9d6cf));box(g,545,217,34,40,64,20,M(0x9aa5ab,{m:0.6,r:0.3}));const s=box(g,545,215,34,44,85.6,0.6,M(0x9aa5ab,{m:0.6,r:0.3}));s.castShadow=false;cyl(g,583,237,1.5,86,22,M(0xb8bdbf,{m:0.8,r:0.3}));});
-item({id:'kompor',room:'Pantry',name:'Kompor portable',size:'±40 × 34 cm',phase:'Des',price:0.3,sw:'#2b2b2b',note:'Cek aturan pengelola soal kompor gas kaleng.'},(g,M)=>{box(g,538,272,40,34,86,9,M(0x2b2b2b,{r:0.5}));});
+item({id:'kompor',room:'Pantry',name:'Kompor portable',size:'±40 × 34 cm',phase:'Feb',price:0.3,sw:'#2b2b2b',note:'Cek aturan pengelola soal kompor gas kaleng.'},(g,M)=>{box(g,538,272,40,34,86,9,M(0x2b2b2b,{r:0.5}));});
 item({id:'galon',room:'Pantry',name:'Galon + pompa (kolong sink)',size:'Ø ±27 × 48 cm',phase:'Des',price:0.1,sw:'#9fd3f0',note:'Di kolong sink yang terbuka. Pompa elektrik perlu stop kontak; kalau tidak ada, pakai pompa tangan.'},(g,M)=>{cyl(g,556,248,13,0,42,M(0x9fd3f0,{t:0.65,r:0.2}));cyl(g,556,248,4,42,8,M(0xffffff));cyl(g,560,292,12,0,40,M(0x6d7472,{r:0.8}));});
 item({id:'rak-dinding',room:'Pantry',name:'Rak dinding di atas sink',size:'±25 × 110 cm, 2 susun',phase:'Mar',price:0.15,sw:'#d5c6ad',note:'Untuk piring dan bumbu.'},(g,M)=>{const m=M(0xd5c6ad);box(g,565,190,25,110,150,2.5,m);box(g,565,190,25,110,185,2.5,m);});
 item({id:'kulkas',room:'Pantry',name:'Kulkas 1 pintu + rak atas kulkas',size:'60 × 65 × ±125 cm',phase:'Feb',price:2.8,sw:'#f4f4f2',note:'Rak di atas kulkas untuk air fryer oven. Beri jarak ventilasi.'},(g,M)=>{
   box(g,525,320,65,65,0,125,M(0xf4f4f2,{r:0.4}));box(g,523.5,332,1.5,4,62,42,M(0xb8bdbf,{m:0.6}));const p=M(0x2f3433,{m:0.5,r:0.4});
   [[519,316],[587,316],[519,386],[587,386]].forEach(([a,b])=>box(g,a,b,3,3,0,182,p));box(g,519,316,71,73,135,2,p);box(g,519,316,71,73,178,2,p);});
 item({id:'airfryer',room:'Pantry',name:'Oven air fryer',size:'±36 × 38 × 38 cm',phase:'Mar',price:1.2,sw:'#1f1f1f',note:'Di rak atas kulkas. Cek daya listrik unit (1300 VA tidak kuat dinyalakan bersamaan AC).'},(g,M)=>box(g,525,326,36,38,137,38,M(0x1f1f1f,{r:0.4})));
-item({id:'ricecooker',room:'Pantry',name:'Rice cooker',size:'Ø ±26 cm',phase:'Des',price:0.4,sw:'#ffffff',note:'Di ujung meja dapur (bekas posisi galon).'},(g,M)=>cyl(g,556,195,13,86,25,M(0xffffff,{r:0.4})));
+item({id:'ricecooker',room:'Pantry',name:'Rice cooker',size:'Ø ±26 cm',phase:'Feb',price:0.4,sw:'#ffffff',note:'Di ujung meja dapur (bekas posisi galon).'},(g,M)=>cyl(g,556,195,13,86,25,M(0xffffff,{r:0.4})));
 
 // Balkon & KM
-item({id:'jemuran',room:'Balkon',name:'Jemuran lipat',size:'±60 × 50 × 100 cm',phase:'Des',price:0.2,sw:'#b8bdbf',note:'Di sisi yang jauh dari ayunan pintu kaca.'},(g,M)=>{const m=M(0xb8bdbf,{m:0.6,r:0.3});
+item({id:'jemuran',room:'Balkon',name:'Jemuran lipat',size:'±60 × 50 × 100 cm',phase:'Feb',price:0.2,sw:'#b8bdbf',note:'Di sisi yang jauh dari ayunan pintu kaca.'},(g,M)=>{const m=M(0xb8bdbf,{m:0.6,r:0.3});
   box(g,458,10,2,50,0,100,m);box(g,516,10,2,50,0,100,m);for(let i=0;i<5;i++)box(g,458,11+i*11,60,1.2,99,1.2,m);});
 item({id:'mesin-cuci',room:'Balkon',name:'Mesin cuci',size:'±58 × 58 × 85 cm',phase:'Ops',price:0,sw:'#eef2f4',note:'Hanya kalau ada keran dan saluran buang di balkon. Kalau tidak, laundry kiloan.'},(g,M)=>{
   box(g,527,8,58,58,0,85,M(0xeef2f4,{r:0.4}));const d=cyl(g,556,66,15,40,1,M(0x9fb3bf,{t:0.7,r:0.2}));d.rotation.x=Math.PI/2;d.position.set(5.56,0.55,0.665);});
@@ -477,26 +480,29 @@ applyCut();applyPhase();resize();requestAnimationFrame(tick);
 const DEF={
   set:{gk:8,sa:3,rk:2.5,ha:1.5,inet:0.4,rb:4.5,cad:10,tab:0},
   months:[
-    {k:'Des',name:'Desember',note:'Pindahan, kamu tinggal sendiri. Belum ada lemari dan kulkas: baju di koper/kotak, belanja makanan harian.',items:[
-      ['Ranjang sorong + 2 kasur (120 + 100)',3.5],['Bantal, guling, sprei',0.4],['Kompor portable + gas kaleng',0.3],['Rice cooker',0.4],
-      ['Alat masak dan makan (dasar)',0.7],['Galon + pompa',0.1],['Gorden blackout Kamar 2',0.35],['Kipas dinding Kamar 2',0.3],['Keset ×2',0.1],
-      ['Jemuran lipat',0.2],['Ember, gayung, tempat sampah, alat pel',0.4],['Bersih-bersih, cuci AC, bohlam LED, kabel ekstensi',0.6],
-      ['Angkut pindahan',0.5],['Biaya pasang internet (pesan Desember)',0.2]]},
-    {k:'Jan',name:'Januari',note:'Adik masuk dan langsung WFH. Meja dan kursi dulu; adik tidur di kasur sorong (dipindah ke Kamar 1) sampai Februari.',items:[
-      ['Meja kerja 135×60',1.25,'adik'],['Kursi kerja',1.7,'adik'],['Kabel ekstensi berpengaman',0.2,'adik'],['Bantal dan sprei adik',0.4,'adik']]},
-    {k:'Feb',name:'Februari',note:'Adik gajian: setor porsi rumah, ganti meja-kursi, beli kasurnya sendiri. Kas rumah: kulkas dan lemari kamu.',items:[
-      ['Kulkas 1 pintu + rak atas kulkas',2.8],['Lemari sliding 120 berpintu cermin (kamu + abang)',1.5],
-      ['Kasur 160×200 + ranjang',3.5,'sendiri'],['Monitor arm',0.45,'sendiri'],['UPS untuk router',0.45,'sendiri'],['Lampu meja',0.2,'sendiri']]},
-    {k:'Mar',name:'Maret',note:'Penyimpanan dan dapur dilengkapi. Adik beli lemarinya.',items:[
+    {k:'Des',name:'Desember',note:'Kamu tinggal sendiri, belum masak (makan beli jadi). Tidur di kasur 160 adik di Kamar 1 yang sudah ber-AC, jadi belum perlu kipas dan gorden.',items:[
+      ['Kasur 160×200 (kasur saja; kamu pakai dulu, Januari jadi milik adik)',2.0,'adik'],['Bantal + sprei 160',0.4],['Galon + pompa',0.1],
+      ['Ember, gayung, tempat sampah, sapu, alat pel',0.4],['Bohlam LED + kabel ekstensi',0.25],['Cuci AC Kamar 1 + bahan bersih-bersih',0.35],
+      ['Piring, gelas, sendok dasar',0.15],['Keset',0.05],['Angkut pindahan',0.5],['Biaya pasang internet (pesan Desember)',0.2]]},
+    {k:'Jan',name:'Januari',note:'Adik masuk dan langsung WFH, pakai kasur 160-nya. Kamu pindah ke Kamar 2 dengan kasur 1,7 jt di lantai dulu.',items:[
+      ['Meja kerja 135×60',1.25,'adik'],['Kursi kerja',1.7,'adik'],['Kabel ekstensi berpengaman',0.2,'adik'],
+      ['Kasur kamu (kasur sorong saja, tanpa dipan)',1.7],['Bantal + sprei kamu',0.3],['Kipas dinding Kamar 2',0.3],['Gorden blackout Kamar 2',0.35]]},
+    {k:'Feb',name:'Februari',note:'Adik gajian: setor porsi rumah dan mengganti kasur, meja, kursi. Mulai masak: kulkas, kompor, rice cooker. Lemari kamu.',items:[
+      ['Kulkas 1 pintu + rak atas kulkas',2.8],['Kompor portable + gas kaleng',0.3],['Rice cooker',0.4],['Alat masak',0.6],
+      ['Lemari sliding 120 berpintu cermin (kamu + abang)',1.5],['Jemuran lipat',0.2],
+      ['Monitor arm',0.45,'sendiri'],['UPS untuk router',0.45,'sendiri'],['Lampu meja',0.2,'sendiri']]},
+    {k:'Mar',name:'Maret',note:'Penyimpanan dan dapur dilengkapi. Adik beli lemari dan (kalau mau) dipannya.',items:[
       ['Oven air fryer',1.2],['Rak sepatu + tatakan',0.6],['Rak tinggi 5 susun + keranjang baju kotor',0.5],['Rak dinding dapur',0.15],
-      ['Rak sudut KM + gantungan handuk',0.15],['Gantungan balik pintu',0.1],['Roller blind pintu balkon',0.25],['Lemari sliding 120 (adik)',1.5,'sendiri']]},
+      ['Rak sudut KM + gantungan handuk',0.15],['Gantungan balik pintu',0.1],['Roller blind pintu balkon',0.25],
+      ['Lemari sliding 120 (adik)',1.5,'sendiri'],['Dipan 160 (opsional)',1.5,'sendiri']]},
     {k:'Apr',name:'April',note:'Ruang tengah: sofa bed dan karpet.',items:[['Sofa bed 180',3.0],['Karpet 140×200',0.5]]},
-    {k:'Mei',name:'Mei',note:'Sentuhan akhir. Sisa uang masuk dana darurat dan persiapan abang pindah.',items:[['Lampu lantai + lampu tidur',0.35]]}
+    {k:'Mei',name:'Mei',note:'Persiapan abang pindah: dipan sorong + kasur kedua. Sisa uang masuk dana darurat.',items:[
+      ['Dipan sorong + kasur sorong kedua (abang)',1.8],['Lampu lantai + lampu tidur',0.35]]}
   ]};
 const SETS=[['gk','Gaji kamu / bulan'],['sa','Setoran rutin adik / bulan','mulai Feb; porsi gaji 16 dari 24 × 4,5 ≈ 3'],['rk','Rutin kamu / bulan','sewa, IPL, listrik, air, makan'],
   ['ha','Biaya hidup adik di Januari','sebelum gajian'],['inet','Internet / bulan (Januari)','mulai Februari sudah masuk rutin berdua'],['rb','Rutin berdua / bulan (mulai Feb)','termasuk internet'],
   ['cad','Cadangan tak terduga (%)'],['tab','Tabungan awal']];
-const KEY='unit-jasmine-anggaran-v3';
+const KEY='unit-jasmine-anggaran-v4';
 let st=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.set&&s.prices){Object.assign(st.set,s.set);st.months.forEach((m,mi)=>m.items.forEach((it,ii)=>{const v=s.prices[mi+'-'+ii];if(typeof v==='number')it[1]=v;}));}}catch(e){}
 function save(){try{const prices={};st.months.forEach((m,mi)=>m.items.forEach((it,ii)=>prices[mi+'-'+ii]=it[1]));localStorage.setItem(KEY,JSON.stringify({set:st.set,prices}));}catch(e){}}
@@ -513,7 +519,7 @@ function buildMonths(){const el=document.getElementById('months');el.innerHTML='
     c.innerHTML='<h2></h2><p class="note" style="margin-top:-4px"></p><div class="tbl"><table><thead><tr><th>Barang</th><th class="num">Perkiraan (jt)</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>';
     c.querySelector('h2').textContent=m.name;c.querySelector('.note').textContent=m.note;const tb=c.querySelector('tbody');
     m.items.forEach((it,ii)=>{const tr=document.createElement('tr');const td=document.createElement('td');td.textContent=it[0];
-      if(it[2]){const o=document.createElement('span');o.className='own';o.textContent=it[2]==='adik'?'ditalangi, diganti adik Feb':'adik beli sendiri';td.appendChild(o);}
+      if(it[2]){const o=document.createElement('span');o.className='own';o.textContent=it[2]==='adik'?'milik adik, diganti Feb':'adik beli sendiri';td.appendChild(o);}
       if(it[2]==='sendiri')tr.className='sub';
       const tdn=document.createElement('td');tdn.className='num';tdn.appendChild(num('p-'+mi+'-'+ii,it[1],0.05,v=>it[1]=v));tr.append(td,tdn);tb.appendChild(tr);});
     c.querySelector('tfoot').innerHTML='<tr class="strong"><td>Subtotal</td><td class="num" data-sub="'+mi+'"></td></tr>';el.appendChild(c);});}
@@ -528,14 +534,14 @@ function calc(){const s=st.set,N=st.months.length;const val=i=>+i[1]||0;
   const T=document.getElementById('cash');const cls=v=>v<0?'neg':'';
   const row=(lab,arr,c,neg)=>'<tr class="'+(c||'')+'"><td>'+lab+'</td>'+arr.map(v=>'<td class="num '+(neg?cls(v):'')+'">'+jt(v)+'</td>').join('')+'</tr>';
   T.innerHTML='<thead><tr><th></th>'+st.months.map(m=>'<th class="num">'+m.k+'</th>').join('')+'</tr></thead><tbody>'+
-    row('Gaji kamu',gaji)+row('Setoran rutin adik',setor)+row('Penggantian meja-kursi adik',ganti)+row('Pengeluaran rutin',out.map(v=>-v))+
+    row('Gaji kamu',gaji)+row('Setoran rutin adik',setor)+row('Penggantian barang adik',ganti)+row('Pengeluaran rutin',out.map(v=>-v))+
     row('Belanja kas rumah',bel.map(v=>-v))+row('Cadangan '+f(s.cad)+'%',cad.map(v=>-v),'sub')+row('Selisih bulan ini',sel,'strong',true)+row('Saldo berjalan',sal,'strong',true)+'</tbody>';
   st.months.forEach((m,mi)=>{const e=document.querySelector('[data-sub="'+mi+'"]');if(!e)return;const sd=sendM(m);
     e.textContent=f(kasM(m))+' jt'+(sd?' · adik sendiri '+f(sd)+' jt':'');});
   document.getElementById('cash-note').textContent='Saldo negatif = uang yang perlu ditalangi ortu. Barang "adik beli sendiri" dibayar dari gaji adik, tidak lewat kas rumah. Cadangan dihitung sebagai terpakai; kalau tidak terpakai, saldo aslinya lebih besar.';
   const tiles=[['Total belanja 6 bulan',jt(kasTot+sendTot),'kas rumah '+f(kasTot)+' + adik sendiri '+f(sendTot)+' jt',''],
     ['Talangan puncak',jt(tal),tal>0?(lunas>=0?'lunas di '+st.months[lunas].name:'belum lunas s.d. Mei'):'tidak perlu talangan','hi'],
-    ['Dibayar adik untuk barangnya',jt(adik+sendTot),'termasuk ganti meja-kursi '+f(adik)+' jt',''],
+    ['Dibayar adik untuk barangnya',jt(adik+sendTot),'termasuk ganti kasur, meja, kursi '+f(adik)+' jt',''],
     ['Saldo akhir Mei',jt(sal[N-1]),'jadi dana darurat (target 3× rutin ≈ '+f(3*s.rb)+' jt)','']];
   document.getElementById('tiles').innerHTML=tiles.map(t=>'<div class="tile '+t[3]+'"><span class="k">'+t[0]+'</span><span class="v">'+t[1]+'</span><span class="s">'+t[2]+'</span></div>').join('');}
 document.getElementById('reset').addEventListener('click',()=>{st=JSON.parse(JSON.stringify(DEF));try{localStorage.removeItem(KEY);}catch(e){}buildSettings();buildMonths();calc();});
