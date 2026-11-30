@@ -1,0 +1,96 @@
+month,reservoir,date,scene_id,valid_frac,ndwi0_ha_raw,ndwi0_ha,ndwi01_ha_raw,ndwi01_ha,mndwi0_ha_raw,mndwi0_ha,mndwi01_ha_raw,mndwi01_ha,core_detect_ndwi0,core_detect_mndwi0,blue_med,suspect,use,dry_season,note
+2019-01,duriangkang,2019-01-01,S2A_48NUG_20190101_0_L2A,0.999,1825.04,1826.06,1796.25,1797.01,1841.04,1842.13,1797.51,1798.42,0.985,0.99,0.0263999998569488,False,True,False,
+2019-02,duriangkang,2019-02-20,S2A_48NUG_20190220_0_L2A,0.8677,1689.48,1854.51,1650.35,1796.35,1725.43,1899.65,1676.47,1823.01,0.993,0.994,0.0447999984025955,False,True,False,
+2019-03,duriangkang,2019-03-12,S2A_48NUG_20190312_0_L2A,0.9342,1523.25,1680.72,1417.42,1561.91,1562.31,1724.26,1456.65,1603.9,0.96,0.972,0.0516999997198581,False,True,False,
+2019-04,duriangkang,2019-04-06,S2B_48NUG_20190406_1_L2A,0.8028,1476.43,1760.42,1117.66,1384.3,1524.82,1817.75,1220.85,1487.88,0.989,0.992,0.0696999952197074,False,True,False,
+2019-05,duriangkang,2019-05-31,S2A_48NUG_20190531_1_L2A,0.8161,1527.86,1696.56,1471.64,1623.61,1518.53,1694.14,1438.39,1594.92,0.974,0.972,0.0357999987900257,False,True,False,
+2019-06,duriangkang,2019-06-05,S2B_48NUG_20190605_1_L2A,0.8861,1353.61,1748.11,1326.69,1713.66,1383.99,1780.57,1348.94,1734.44,0.991,0.994,0.0333999991416931,False,True,True,
+2019-07,duriangkang,2019-07-20,S2A_48NUG_20190720_1_L2A,0.8805,1473.07,1745.55,1435.41,1694.64,1490.44,1768.51,1437.17,1700.23,0.992,0.992,0.0346999987959861,False,True,True,
+2019-08,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2019-09,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2019-10,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2019-11,duriangkang,2019-11-17,S2A_48NUG_20191117_1_L2A,0.9449,1543.09,1583.41,1497.83,1535.83,1564.86,1606.88,1506.59,1545.41,0.987,0.989,0.0390999987721443,False,True,False,
+2019-12,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2020-01,duriangkang,2020-01-06,S2A_48NUG_20200106_1_L2A,0.9676,1297.57,1334.49,1086.11,1121.95,1374.18,1411.46,1049.16,1084.89,0.798,0.801,0.0392999984323978,True,False,False,ditandai: inti air permanen <80% terdeteksi (kabut/awan tipis/kilau/keruh) - tidak dipakai di statistik
+2020-02,duriangkang,2020-02-15,S2A_48NUG_20200215_1_L2A,0.9451,1442.78,1566.95,1384.99,1507.87,1443.24,1567.39,1373.24,1495.61,0.986,0.984,0.0361000001430511,False,True,False,
+2020-03,duriangkang,2020-03-01,S2B_48NUG_20200301_1_L2A,0.8197,1144.44,1539.14,1060.6,1446.28,1100.04,1497.78,941.83,1327.92,0.954,0.888,0.0464999973773956,False,True,False,
+2020-04,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2020-05,duriangkang,2020-05-25,S2A_48NUG_20200525_1_L2A,0.8588,1275.48,1433.56,1233.59,1388.56,1306.77,1465.55,1260.16,1414.29,0.934,0.944,0.0412000007927417,False,True,False,
+2020-06,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2020-07,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2020-08,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2020-09,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2020-10,duriangkang,2020-10-27,S2B_48NUG_20201027_1_L2A,0.8328,1186.57,1551.9,1108.82,1466.27,1186.17,1554.85,973.07,1331.7,0.969,0.966,0.0365999974310398,False,True,False,
+2020-11,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2020-12,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2021-01,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2021-02,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2021-03,duriangkang,2021-03-01,S2A_48NUG_20210301_1_L2A,0.9958,1679.87,1680.59,1631.18,1631.35,1686.91,1687.99,1587.98,1588.41,0.998,0.998,0.0420999974012374,False,True,False,
+2021-04,duriangkang,2021-04-25,S2B_48NUG_20210425_1_L2A,0.9303,1607.33,1657.47,1583.04,1630.1,1631.12,1682.33,1594.17,1640.67,0.993,0.993,0.0277999993413686,False,True,False,
+2021-05,duriangkang,2021-05-10,S2A_48NUG_20210510_1_L2A,0.9281,1556.4,1633.6,1527.19,1600.8,1545.67,1624.36,1498.23,1572.33,0.986,0.985,0.0233999993652105,False,True,False,
+2021-06,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2021-07,duriangkang,2021-07-29,S2A_48NUG_20210729_1_L2A,0.9456,1630.84,1663.77,1602.73,1629.89,1639.29,1674.55,1593.37,1622.09,0.996,0.995,0.0370999984443187,False,True,True,
+2021-08,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2021-09,duriangkang,2021-09-07,S2A_48NUG_20210907_1_L2A,0.9522,1635.71,1658.96,1575.39,1596.03,1663.87,1688.13,1583.62,1604.68,0.988,0.993,0.0665999948978424,False,True,True,
+2021-10,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2021-11,duriangkang,2021-11-16,S2A_48NUG_20211116_1_L2A,0.9392,1624.27,1659.36,1580.59,1612.56,1652.69,1688.13,1571.82,1603.85,0.982,0.984,0.0353999994695186,False,True,False,
+2021-12,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2022-01,duriangkang,2022-01-30,S2B_48NUG_20220130_0_L2A,0.8211,1505.63,1656.39,1417.11,1559.95,1565.9,1720.24,1483.56,1626.57,0.987,0.995,0.0502000004053115,False,True,False,
+2022-02,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2022-03,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2022-04,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2022-05,duriangkang,2022-05-15,S2A_48NUG_20220515_0_L2A,0.9332,1662.22,1697.47,1640.1,1670.67,1674.59,1710.71,1637.7,1668.63,0.992,0.993,0.0321999974548816,False,True,False,
+2022-06,duriangkang,2022-06-14,S2A_48NUG_20220614_0_L2A,0.8003,1419.56,1673.05,1384.47,1621.87,1428.56,1689.39,1382.55,1624.62,0.981,0.985,0.0383999980986118,False,True,True,
+2022-07,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2022-08,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2022-09,duriangkang,2022-09-12,S2A_48NUG_20220912_0_L2A,0.8311,1421.18,1752.58,1334.61,1644.44,1446.71,1786.83,1315.01,1625.28,0.99,0.991,0.058799996972084,False,True,True,
+2022-10,duriangkang,2022-10-27,S2B_48NUG_20221027_0_L2A,0.9375,1719.68,1761.08,1519.05,1551.05,1747.28,1794.13,1546.19,1577.0,0.989,0.991,0.0583999976515769,False,True,False,
+2022-11,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2022-12,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2023-01,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2023-02,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2023-03,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2023-04,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2023-05,duriangkang,2023-05-25,S2B_48NUG_20230525_0_L2A,0.9893,1955.45,1970.9,1928.53,1939.9,1975.17,1991.09,1938.41,1948.84,0.999,0.999,0.0348999984562397,False,True,False,
+2023-06,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2023-07,duriangkang,2023-07-24,S2B_48NUG_20230724_0_L2A,0.9904,1992.92,1999.67,1969.48,1975.57,2025.63,2032.53,1996.3,2002.03,0.999,1.0,0.0361000001430511,False,True,True,
+2023-08,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2023-09,duriangkang,2023-09-02,S2B_48NUG_20230902_0_L2A,0.8456,1712.51,1936.27,1499.53,1716.2,1803.57,2030.38,1712.29,1929.47,0.988,0.998,0.0767999961972236,False,True,True,
+2023-10,duriangkang,2023-10-12,S2B_48NUG_20231012_1_L2A,0.88,1732.07,2013.17,1063.26,1340.39,1698.13,1980.73,573.64,850.38,0.997,0.973,0.0741999968886375,False,True,False,
+2023-11,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2023-12,duriangkang,2023-12-16,S2A_48NUG_20231216_0_L2A,0.8806,1810.19,1948.3,1730.91,1855.41,1930.65,2074.76,1815.09,1941.69,0.988,0.995,0.0603000000119209,False,True,False,
+2024-01,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2024-02,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2024-03,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2024-04,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2024-05,duriangkang,2024-05-09,S2B_48NUG_20240509_0_L2A,0.9294,1827.21,2105.02,1780.04,2055.97,1854.55,2132.7,1812.73,2088.28,0.999,1.0,0.0313999988138675,False,True,False,
+2024-06,duriangkang,2024-06-03,S2A_48NUG_20240603_0_L2A,0.9436,2074.38,2102.79,2061.64,2084.88,2091.75,2121.32,2065.13,2085.97,1.0,1.0,0.0252999998629093,False,True,True,
+2024-07,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2024-08,duriangkang,2024-08-22,S2A_48NUG_20240822_0_L2A,0.9104,2028.43,2102.04,2001.07,2070.38,2044.5,2119.78,2006.32,2075.81,0.998,0.997,0.0320999994874,False,True,True,
+2024-09,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2024-10,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2024-11,duriangkang,2024-11-05,S2B_48NUG_20241105_0_L2A,0.9008,1926.23,2050.16,1865.67,1976.62,2042.4,2173.01,1961.5,2071.59,0.998,1.0,0.096000000834465,False,True,False,
+2024-12,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2025-01,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2025-02,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2025-03,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2025-04,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2025-05,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2025-06,duriangkang,2025-06-30,S2A_48NUG_20250630_0_L2A,0.9984,2005.53,2011.12,1953.11,1958.33,2088.29,2093.87,2045.45,2050.66,0.992,0.997,0.0469000004231929,False,True,True,
+2025-07,duriangkang,2025-07-28,S2C_48NUG_20250728_0_L2A,0.8183,1763.93,2007.26,1724.42,1962.29,1812.04,2059.09,1766.29,2004.87,0.995,0.997,0.0383000001311302,False,True,True,
+2025-08,duriangkang,2025-08-09,S2A_48NUG_20250809_0_L2A,0.8734,1832.33,1977.7,1799.56,1932.99,1876.98,2027.47,1839.68,1973.39,0.996,0.997,0.0394000001251697,False,True,True,
+2025-09,duriangkang,2025-09-06,S2C_48NUG_20250906_0_L2A,0.9188,1828.51,1997.44,1747.03,1910.39,1852.91,2024.46,1761.37,1926.77,0.988,0.984,0.0683999955654144,False,True,True,
+2025-10,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2025-11,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2025-12,duriangkang,2025-12-05,S2C_48NUG_20251205_0_L2A,0.956,1928.35,1989.83,1882.49,1940.32,1978.83,2041.11,1931.9,1989.63,0.986,0.994,0.0313999988138675,False,True,False,
+2026-01,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2026-02,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2026-03,duriangkang,2026-03-25,S2C_48NUG_20260325_0_L2A,0.9063,1735.9,1957.42,1636.33,1854.99,1794.17,2016.92,1678.8,1897.83,0.983,0.992,0.0631999969482421,False,True,False,
+2026-04,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2026-05,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2026-06,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2026-07,duriangkang,,,,,,,,,,,,,,,,False,True,tidak ada citra dengan >=80% piksel valid
+2026-08,duriangkang,2026-08-12,S2C_48NUG_20260812_0_L2A,0.9036,1768.61,1908.74,1725.38,1855.75,1826.37,1970.04,1775.87,1907.49,0.993,0.996,0.044999998062849,False,True,True,
+2026-09,duriangkang,2026-09-26,S2B_48NUG_20260926_0_L2A,0.9596,1747.36,1900.86,852.36,1004.15,1597.18,1752.04,413.38,566.19,0.996,0.881,0.0800999999046325,False,True,True,
+2026-10,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid
+2026-11,duriangkang,,,,,,,,,,,,,,,,False,False,tidak ada citra dengan >=80% piksel valid

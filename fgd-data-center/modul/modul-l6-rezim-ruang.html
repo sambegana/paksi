@@ -1,0 +1,339 @@
+<title>Rezim Ruang Data Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: Batam satu tuan tanah, Jawa rencana tua, peta celah dan titik masuk */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.flow .st{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0;font-size:.9rem}
+.flow .st b{font-family:var(--f-display);font-stretch:85%;font-size:1.02rem}
+.flow .st .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.flow .ar{align-self:center;font-family:var(--f-mono);color:var(--muted)}
+@media (max-width:640px){.flow .ar{display:none}}
+.pasal{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+q{font-style:italic}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul lanjutan L6 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Rezim Ruang Data Center</h1>
+  <p class="lead">Siapa yang memutuskan di mana data center boleh berdiri, di atas tanah siapa, dan pasal mana yang bisa dipakai untuk menahan atau mensyaratkannya. Modul ini membedah Batam dan koridor Jawa langsung dari teks peraturannya.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 27 November 2026</span><span>Teks primer: Perpres 87/2011, Perda Batam 3/2021, Perpres 60/2020, Perda DKI 7/2024</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Batam: satu tuan tanah</b><span>HPL, perizinan, rencana ruang, kampung tua</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Jawa: rencana tua, izin di kabupaten</b><span>Purwakarta, Karawang, Bekasi, Jakarta, Batang</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Peta celah dan titik masuk</b><span>Enam celah, alat advokasi, latihan</span></a>
+  </nav>
+  <p class="note-skip">Cara membaca label: <b>[teks]</b> artinya aku baca langsung di teks peraturan yang ada di repositori kerja. <b>[pers]</b> artinya dari berita atau ringkasan, belum dicek ke PDF resmi. Pasal berlabel [pers] dicek dulu sebelum dikutip di dokumen WALHI.</p>
+</header>
+
+<!-- ============ HARI 1 ============ -->
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">L6 · Hari 1 · Batam</span><h2>Satu tuan tanah, satu pemberi izin, satu wali kota</h2></div>
+  <p class="big">Di Batam, pemegang hak atas tanah, pemberi sebagian besar izin, dan wali kota adalah satu orang dan satu lembaga. Itu sebabnya pertanyaan "siapa yang mengawasi" lebih penting di Batam daripada di mana pun.</p>
+
+  <h3>Lima lapis hukum yang membuat BP Batam berkuasa atas ruang</h3>
+  <div class="layers">
+    <div class="layer a"><div class="lh"><b>Tanah</b><span>Hak Pengelolaan (HPL)</span></div><div class="chips">
+      <div class="chip"><b>Keppres 41/1973 Pasal 6(2)(a)</b><span>Seluruh tanah Pulau Batam diserahkan "dengan hak pengelolaan" kepada Otorita, kini BP Batam [pers, dikutip kajian akademik]</span></div>
+      <div class="chip"><b>PP 18/2021 Pasal 7(1)</b><span>Pemegang HPL merencanakan peruntukan dan penggunaan tanah sesuai rencana tata ruang; di atas HPL bisa terbit HGB atau Hak Pakai [pers]</span></div>
+      <div class="chip"><b>PP 47/2025</b><span>Kawasan bebas Batam berlaku 70 tahun dan meluas ke 22 pulau (termasuk Tanjung Sauh, Ngenang, Nirup). HPL pihak lain di wilayah baru wajib dilepas ke BP Batam [pers]</span></div>
+    </div></div>
+    <div class="layer b"><div class="lh"><b>Kepemimpinan</b><span>Wali kota merangkap</span></div><div class="chips">
+      <div class="chip"><b>PP 62/2019 Pasal 2A</b><span>Wali Kota Batam ex officio Kepala BP Batam, untuk mengakhiri "dualisme" [pers]</span></div>
+      <div class="chip"><b>PP 4/2025</b><span>Wali kota dan wakilnya ex officio kepala dan wakil kepala; prasarana direncanakan "bersama" Pemkot [pers]</span></div>
+    </div></div>
+    <div class="layer c"><div class="lh"><b>Izin</b><span>Delegasi perizinan</span></div><div class="chips">
+      <div class="chip"><b>PP 25/2025</b><span>Mengubah PP 41/2021: sebagian besar perizinan pusat didelegasikan ke BP Batam. Ombudsman Kepri menyebut sekitar 95% kewenangan [pers]</span></div>
+      <div class="chip"><b>PP 23/2026</b><span>Lampiran menambah persyaratan kehutanan, termasuk persetujuan pelepasan kawasan hutan [pers]</span></div>
+      <div class="chip"><b>Perka BP Batam 5/2025</b><span>Layanan persyaratan dasar dan perizinan berusaha di kawasan bebas Batam [pers]</span></div>
+    </div></div>
+    <div class="layer d"><div class="lh"><b>Hutan</b><span>Penyediaan lahan</span></div><div class="chips">
+      <div class="chip"><b>Perpres 21/2025</b><span>BP Batam dapat mengusulkan perubahan fungsi kawasan hutan; lahan yang dilepas menjadi HPL BP Batam dengan uang wajib tahunan (UWT) [pers, ringkasan Mongabay dan Auriga]</span></div>
+      <div class="chip"><b>Tarif UWT</b><span>PMK 195/PMK.05/2022 dan Perka BP Batam 9/2017; alokasi 30 tahun, perpanjangan 20 tahun [pers]</span></div>
+    </div></div>
+  </div>
+
+  <h3>Urutan izin di Batam, menurut Kepala BP Batam sendiri</h3>
+  <div class="flow">
+    <div class="st"><span class="n">Langkah 1</span><b>Alokasi lahan</b><span>BP Batam sebagai pemegang HPL</span></div><span class="ar">→</span>
+    <div class="st"><span class="n">Langkah 2</span><b>PKKPR</b><span>Kesesuaian ruang; penerbitnya tidak disebut</span></div><span class="ar">→</span>
+    <div class="st"><span class="n">Langkah 3</span><b>Hak atas tanah</b><span>HGB/Hak Pakai di atas HPL</span></div><span class="ar">→</span>
+    <div class="st"><span class="n">Langkah 4</span><b>PBG</b><span>Persetujuan bangunan</span></div>
+  </div>
+  <p class="assume">Sumber: pernyataan Kepala BP Batam, CNBC Indonesia, 6 Agustus 2026 [pers]. Pasal yang menyebut siapa penerbit PKKPR di dalam kawasan bebas belum ditemukan; dugaan kuat lewat PTSP BP Batam di OSS. Dicek di teks PP 25/2025.</p>
+  <div class="callout warn">Implikasinya: alokasi lahan, kesesuaian ruang, hak atas tanah, dan persetujuan bangunan semuanya berputar di satu lembaga yang dipimpin wali kota. Pengecekan antarlembaga yang biasa ada di daerah lain (pemkab memberi izin, BPN memberi hak, provinsi mengawasi) di Batam nyaris hilang.</div>
+
+  <h3>Yang sudah tertulis di rencana ruang Batam</h3>
+  <p>Ini temuan terpenting hari ini. Perlindungan air sebenarnya sudah ada di Perpres RTR Batam–Bintan–Karimun (Perpres 87/2011). Perpres ini masih berlaku dan belum pernah diubah. Masalahnya ada di penegakan dan di RTRW kota yang lebih longgar.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Pasal</th><th>Bunyi pokok</th><th>Artinya untuk data center</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Perpres 87/2011 Pasal 7 huruf f <span class="pasal">[teks]</span></td><td>Pengendalian kegiatan budi daya agar sesuai fungsi dan <q>tidak melampaui daya dukung dan daya tampung lingkungan</q>.</td><td>Daya dukung sudah menjadi kebijakan ruang Batam, bukan usulan baru WALHI.</td></tr>
+      <tr><td class="u">Pasal 13 huruf d <span class="pasal">[teks]</span></td><td><q>Membatasi perkembangan kawasan terbangun di kawasan tangkapan air dan pulau-pulau kecil untuk mempertahankan ketersediaan sumber air.</q></td><td>Dasar paling kuat untuk mempersoalkan kampus data center di sekitar tangkapan air waduk.</td></tr>
+      <tr><td class="u">Pasal 14 huruf b <span class="pasal">[teks]</span></td><td>Kawasan berfungsi lindung minimal 30% dari luas Pulau Bintan, Pulau Karimun, dan Pulau Karimun Anak.</td><td><b>Pulau Batam tidak disebut.</b> Pulau yang paling padat dan paling tertekan airnya justru tanpa ambang minimal kawasan lindung.</td></tr>
+      <tr><td class="u">Pasal 41 ayat (7) <span class="pasal">[teks]</span></td><td>Air baku Batam dipasok dari Waduk Sei Harapan, Sei Ladi, Nongsa, Muka Kuning, Duriangkang, Sei Tembesi, dan waduk lain.</td><td>Waduk Nongsa dan Duriangkang resmi berstatus sumber air minum, bukan sumber air industri.</td></tr>
+      <tr><td class="u">Pasal 51 ayat (2) dan (4) <span class="pasal">[teks]</span></td><td>Hutan lindung di sebagian Kecamatan Nongsa; Sei Nongsa ditetapkan kawasan resapan air.</td><td>Kawasan Nongsa memuat zona lindung. Letak tapak data center terhadap zona ini perlu dicek dengan peta.</td></tr>
+      <tr><td class="u">Pasal 56 <span class="pasal">[teks]</span></td><td>Kawasan sekitar waduk: 50–100 meter dari titik pasang tertinggi, termasuk sekitar Waduk Nongsa dan Duriangkang.</td><td>Sabuk perlindungan waduk yang bisa diukur di lapangan.</td></tr>
+      <tr><td class="u">Pasal 94 ayat (3) <span class="pasal">[teks]</span></td><td>Di kawasan resapan air dilarang kegiatan yang mengurangi daya serap tanah; kegiatan terbangun yang diizinkan wajib menerapkan prinsip <i>zero delta Q</i>.</td><td>Syarat teknis yang bisa ditagih untuk setiap izin baru di zona resapan.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>RTRW Kota Batam 2021–2041 (Perda 3/2021) lebih longgar</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Pasal</th><th>Isi</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Pasal 25 <span class="pasal">[teks]</span></td><td>Hutan lindung ±19.395 ha, antara lain di Kecamatan Nongsa.</td><td>—</td></tr>
+      <tr><td class="u">Pasal 26 ayat (3) <span class="pasal">[teks]</span></td><td>Kawasan sekitar waduk hanya ±75 ha, di Lubuk Baja, Sekupang, Bulang, Belakang Padang, dan Galang.</td><td><b>Nongsa dan Sei Beduk (lokasi Duriangkang) tidak tercantum</b>, berbeda dengan Perpres 87/2011 Pasal 56. Teks yang kubaca hasil OCR; cocokkan dengan peta lampiran sebelum dikutip.</td></tr>
+      <tr><td class="u">Pasal 35 ayat (1) <span class="pasal">[teks]</span></td><td>Kawasan peruntukan industri ±11.603 ha, termasuk Kecamatan Nongsa.</td><td>—</td></tr>
+      <tr><td class="u">Pasal 35 ayat (2) <span class="pasal">[teks]</span></td><td>±663 ha <q>hutan lindung/kawasan peruntukan industri</q> di Batu Aji, Bulang, Galang, Sagulung, dan Sungai Beduk.</td><td>Hutan lindung yang sudah dicadangkan untuk industri, termasuk di kecamatan tempat Waduk Duriangkang. Contoh nyata <i>siklus rente ruang</i>: garis di peta mendahului pelepasan hutan.</td></tr>
+      <tr><td class="u">Pasal 35 ayat (4) <span class="pasal">[teks]</span></td><td>±3.628 ha perairan dicadangkan sebagai reklamasi untuk industri.</td><td>—</td></tr>
+      <tr><td class="u">Seluruh teks <span class="pasal">[teks]</span></td><td>Kata "pusat data" dan "data center" tidak muncul sama sekali.</td><td>Sama dengan RTRW Jakarta dan RTR Jabodetabekpunjur.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>KEK di Batam</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>KEK</th><th>Dasar dan luas</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">KEK Nongsa (Nongsa Digital Park)</td><td>PP 68/2021, 166,45 ha. Kegiatan: riset, ekonomi digital, pengembangan teknologi, pariwisata, pendidikan, industri kreatif [pers]</td><td>PP tidak menyebut "data center". Pengusul dan pengelola: PT Taman Resor Internet (grup Citramas). Perluasan 22,43 ha untuk data center disetujui Dewan Nasional KEK (Sep 2024), tetapi <b>PP perubahannya tidak ditemukan</b>. KLHS atau AMDAL kawasan juga tidak ditemukan.</td></tr>
+      <tr><td class="u">KEK Tanjung Sauh</td><td>PP 24/2024, 840,67 ha di Kecamatan Nongsa; produksi, logistik, energi [pers]</td><td>Lokasi PLTU Tanjung Sauh yang disebut cadangan listrik data center. Dilaporkan beralih menjadi kawasan bebas lewat PP 47/2025.</td></tr>
+      <tr><td class="u">KEK Batam Aero Technic; KEK Pariwisata &amp; Kesehatan Internasional</td><td>PP 67/2021 (30 ha); PP 39/2024 (47,17 ha) [pers]</td><td>Tidak terkait data center.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="assume">UU 39/2009 tentang KEK Pasal 4 mensyaratkan lokasi KEK sesuai RTRW dan tidak berpotensi mengganggu kawasan lindung. Dengan Nongsa memuat zona lindung dan resapan (Perpres 87/2011), pertanyaan "apakah penetapan KEK Nongsa dan perluasannya menilai kawasan lindung" sah diajukan.</p>
+
+  <h3>Kampung tua dan Rempang: pelajaran tentang HPL tunggal</h3>
+  <ul>
+    <li><b>Kampung tua</b> ditetapkan lewat SK Wali Kota Batam No. 105/HK/III/2004. Pada 2019 Kementerian ATR/BPN melepas 11,03 juta m² dari HPL BP Batam untuk 37 titik kampung tua. Juni 2025, Wali Kota sekaligus Kepala BP Batam mengakui sebagian besar belum bersertifikat [pers].</li>
+    <li><b>Rempang:</b> bentrokan 7 September 2023 terkait proyek Rempang Eco City; sekitar 7.500 warga dari 16 kampung tua terdampak. Status proyek strategis nasionalnya diperdebatkan. Pada Juli 2026 BP Batam memasang plang HPL di Pantai Melayu dan terjadi bentrokan lagi [pers, Mongabay 18 Jul 2026].</li>
+    <li><b>Pelajarannya:</b> ketika satu lembaga memegang tanah sekaligus izin, warga yang tinggal sebelum HPL ada berada di posisi paling lemah. Data center di Batam beroperasi di dalam rezim yang sama.</li>
+  </ul>
+  <div class="callout warn">Jangan menyebut Rempang terkait data center. Riset tidak menemukan kaitan langsung. Rempang dipakai sebagai bukti cara kerja rezim HPL, bukan sebagai kasus data center.</div>
+</section>
+
+<!-- ============ HARI 2 ============ -->
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">L6 · Hari 2 · Jawa</span><h2>Rencana tua, izin di kabupaten</h2></div>
+  <p class="big">Koridor data center Jawa diatur oleh RTRW yang disusun tahun 2011–2013, sebelum ledakan data center. Revisinya tertunda bertahun-tahun. Revisi yang akan datang adalah momen advokasi paling penting.</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Wilayah</th><th>Rencana yang berlaku</th><th>Status revisi</th><th>Yang relevan untuk data center</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Kab. Purwakarta</td><td>Perda 11/2012, RTRW 2011–2031</td><td>Revisi tidak ditemukan</td><td>BDx "AI Campus 2" di Jl. Ir. H. Juanda, Jatiluhur, ±5 km dari bendungan; dihentikan 28–30 Sep 2026 karena AMDAL dan PBG belum terbit, yang menurut Gubernur kewenangan kabupaten. Status KKPR dan zonasi tapaknya tidak ditemukan [pers].</td></tr>
+      <tr><td class="u">Kab. Karawang</td><td>Perda 2/2013, RTRW 2011–2031; LP2B Perda 1/2018</td><td>Masuk prioritas Propemperda 2025 setelah lima tahun tertunda; belum disahkan</td><td>Usulan LP2B baru 86.170 ha (2026). Anggota DPRD Jabar memperingatkan peninjauan bisa "melegalkan" alih fungsi sawah ke zona industri. Lahan Suryacipta tersisa &lt;10 ha, investor data center diarahkan ke Subang [pers].</td></tr>
+      <tr><td class="u">Kab. Bekasi</td><td>Perda 12/2011, RTRW 2011–2031</td><td>Materi teknis dan konsultasi selesai Apr 2023; tertahan di provinsi dan validasi KLHS</td><td>Kluster GIIC Deltamas, MM2100 Cibitung. Ada RDTR Cikarang–Bekasi Laut 2024–2044. Tidak ditemukan larangan air tanah untuk industri; penurunan tanah hingga ±5,8 cm/tahun di Cibitung–Cikarang (skripsi UGM).</td></tr>
+      <tr><td class="u">DKI Jakarta</td><td>Perda 7/2024 (RTRW 2024–2044); Pergub 31/2022 (RDTR)</td><td>Baru</td><td>RTRW tidak menyebut data center; Pasal 104 membatasi air tanah di daerah krisis [teks]. RDTR Pasal 103 huruf h justru mengecualikan ruang penyimpanan data center dari KLB.</td></tr>
+      <tr><td class="u">KSN Jabodetabekpunjur</td><td>Perpres 60/2020</td><td>Revisi tidak ditemukan</td><td>Pasal 116 huruf c: di Zona B3 dilarang <q>pengambilan air tanah untuk kegiatan industri yang mengakibatkan intrusi air laut bawah tanah</q> [teks]. Karawang dan Purwakarta tidak termasuk kawasan ini.</td></tr>
+      <tr><td class="u">Provinsi Jawa Barat</td><td>Perda 9/2022, RTRW 2022–2042</td><td>Berlaku</td><td>Payung untuk tiga kabupaten di atas.</td></tr>
+      <tr><td class="u">Kab. Batang (Jateng)</td><td>KEK Industropolis Batang, PP 12/2025, 2.886,87 ha</td><td>Raperda RTRW Batang 2027–2047 disetujui bersama 9 Nov 2026</td><td>PLN UID Jateng menyiapkan 1.000 MVA untuk data center Nextier (Agu 2026). Angka "240 MW" dan "AMDAL bertahap" tidak ditemukan sumbernya [pers].</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Aturan nasional yang baru berubah</h3>
+  <div class="concepts">
+    <div><b>PP 34/2026</b><span class="who">Penyelenggaraan Penataan Ruang · 28 Juli 2026 [pers]</span><span>Mencabut PP 21/2021 (Pasal 290). Membentuk <b>Forum Penataan Ruang</b> di daerah, ditetapkan kepala daerah (Pasal 268). Menurut Menteri ATR, rencana kini bisa diubah sebagian di luar peninjauan lima tahunan.</span><span class="assume">Teks resmi belum kubaca. Jangan kutip nomor pasal sebagai final.</span></div>
+    <div><b>KBLI 2025 kode 63102</b><span class="who">Peraturan BPS 7/2025 [pers]</span><span>Infrastruktur komputasi, hosting, dan kolokasi data center; menggantikan 63112. Dipakai OSS untuk pendaftaran baru sejak 16 Juni 2026. Perlakuan kode ini di matriks zonasi RDTR belum ditemukan.</span></div>
+    <div><b>Rancangan Perpres Pusat Data</b><span class="who">Komdigi · menurut Bisnis 18 Nov 2026</span><span>Kelas A (beban server ≥3 MW) yang dibangun setelah Perpres terbit wajib di KEK atau kawasan industri. Kelas B (50 kW sampai &lt;3 MW) boleh di gedung di luar kawasan permukiman.</span></div>
+    <div><b>UU 41/2009 Pasal 44</b><span class="who">Perlindungan Lahan Pertanian Pangan Berkelanjutan</span><span>Alih fungsi LP2B hanya untuk kepentingan umum. Menteri ATR (Des 2025) menyebut hanya untuk proyek strategis nasional atau kepentingan umum [pers].</span></div>
+  </div>
+
+  <div class="callout">Dua hal yang perlu dicermati bersamaan. <b>Pertama</b>, rancangan Perpres akan mendorong data center besar masuk KEK dan kawasan industri. <b>Kedua</b>, PP 34/2026 memudahkan perubahan rencana sebagian. Gabungan keduanya bisa membuat garis kawasan industri digeser kasus per kasus untuk mengikuti investor, tanpa pernah menghitung daya dukung air secara utuh.</div>
+</section>
+
+<!-- ============ HARI 3 ============ -->
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">L6 · Hari 3 · Celah dan titik masuk</span><h2>Enam celah, dan di mana WALHI bisa masuk</h2></div>
+  <p>Hari ini merangkai temuan Hari 1 dan 2 menjadi peta kerja. Setiap celah dipasangkan dengan bukti pasal dan titik masuk yang bisa dipakai sekarang.</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Celah</th><th>Bukti</th><th>Akibat</th><th>Titik masuk</th></tr></thead>
+    <tbody>
+      <tr><td class="u">1. Rencana ruang tidak mengenal data center</td><td>RTRW Batam, RTRW Jakarta, RTR Jabodetabekpunjur tidak menyebutnya; RTRW Purwakarta, Karawang, Bekasi disusun 2011–2013</td><td>Data center diperlakukan seperti gedung atau pabrik biasa; tidak ada batas kumulatif air dan listrik</td><td>Revisi RTRW Karawang dan Bekasi; Forum Penataan Ruang daerah (PP 34/2026); KLHS revisi RTRW</td></tr>
+      <tr><td class="u">2. Lokasi menurut jenis kawasan, bukan daya dukung</td><td>Rancangan Perpres Pusat Data; PP KEK Nongsa tanpa KLHS kawasan yang ditemukan</td><td>KEK Nongsa "lolos" syarat lokasi walau air pulau menipis</td><td>Masukan tertulis ke Komdigi; tuntut KLHS untuk KEK dan perluasannya (UU 32/2009 Pasal 15)</td></tr>
+      <tr><td class="u">3. Satu tuan tanah di Batam</td><td>Keppres 41/1973; PP 62/2019; PP 25/2025; PP 47/2025</td><td>Alokasi, kesesuaian ruang, hak, bangunan, dan air di satu lembaga</td><td>Permohonan informasi dokumen alokasi lahan dan PKKPR; laporan ke Ombudsman Kepri soal pengawasan dan dualisme</td></tr>
+      <tr><td class="u">4. Perlindungan air tertulis tapi tidak ditegakkan</td><td>Perpres 87/2011 Pasal 13d, 51, 56, 94</td><td>Waduk sumber air minum dikelilingi kawasan industri dan data center</td><td>Tumpang susun peta (L7); jadikan dasar keberatan setiap izin baru di tangkapan air</td></tr>
+      <tr><td class="u">5. Industri di atas hutan lindung</td><td>RTRW Batam Pasal 35(2) (±663 ha); Perpres 21/2025</td><td>Hutan tangkapan air dilepas lewat peta lebih dulu</td><td>Pantau usulan pelepasan kawasan hutan ke KLHK; gunakan kerangka siklus rente ruang</td></tr>
+      <tr><td class="u">6. Izin kunci di kabupaten</td><td>Penghentian BDx karena AMDAL dan PBG, kewenangan kabupaten</td><td>Perlindungan bergantung pada satu pejabat</td><td>Masuk penilaian AMDAL (ingat pembatasan UU Cipta Kerja); keberatan PBG; minta status KKPR tapak</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Kuis cepat</h3>
+  <div class="quiz">
+    <div class="qz"><span class="n">Soal 1</span><p class="qt">Pasal mana yang paling kuat untuk mempersoalkan kampus data center di sekitar tangkapan air waduk Batam?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Perpres 87/2011 Pasal 13 huruf d: membatasi perkembangan kawasan terbangun di kawasan tangkapan air dan pulau-pulau kecil untuk mempertahankan ketersediaan sumber air. Didukung Pasal 56 (sekitar waduk) dan Pasal 94 ayat (3) (larangan mengurangi daya serap di kawasan resapan).</p></div></details></div>
+    <div class="qz"><span class="n">Soal 2</span><p class="qt">Mengapa Pasal 14 huruf b Perpres 87/2011 menarik untuk diangkat?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Ambang kawasan lindung minimal 30% hanya berlaku untuk Pulau Bintan dan Karimun. Pulau Batam, yang paling padat dan paling tertekan airnya, tidak punya ambang itu. Ini argumen untuk revisi RTR BBK.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 3</span><p class="qt">BDx Jatiluhur dihentikan. Apakah itu berarti lokasinya melanggar RTRW?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Belum tentu. Penghentian didasarkan pada AMDAL dan PBG yang belum terbit, bukan putusan zonasi. Status KKPR dan zonasi tapaknya belum ditemukan. Kalimat yang benar: "konstruksi dimulai sebelum izin lingkungan dan bangunan terbit."</p></div></details></div>
+    <div class="qz"><span class="n">Soal 4</span><p class="qt">Apa risiko gabungan rancangan Perpres Pusat Data dan PP 34/2026?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Perpres mendorong data center besar masuk KEK dan kawasan industri, sementara PP 34/2026 memudahkan perubahan rencana sebagian. Garis kawasan industri bisa digeser mengikuti investor tanpa neraca daya dukung yang utuh.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 5</span><p class="qt">Apa yang harus dicek sebelum mengutip "kawasan sekitar waduk di RTRW Batam tidak mencakup Nongsa"?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Teks yang dibaca hasil OCR. Cocokkan dengan PDF resmi dan peta lampiran Perda 3/2021. Bisa jadi sekitar Waduk Nongsa tercakup dalam hutan lindung, bukan kategori "sekitar waduk".</p></div></details></div>
+  </div>
+
+  <div class="task">
+    <h3>Tugas: tiga langkah menuju L7</h3>
+    <ol>
+      <li><b>Tumpang susun peta.</b> Unduh peta pola ruang RTRW Batam dan Perpres 87/2011, lalu tandai lokasi Nongsa Digital Park, Kabil, Waduk Nongsa, dan Duriangkang. Pertanyaannya: apakah tapak data center ada di zona resapan, sekitar waduk, atau hutan lindung?</li>
+      <li><b>Draf permohonan informasi ke BP Batam.</b> Minta dokumen alokasi lahan, PKKPR, dan persetujuan lingkungan data center di Nongsa dan Kabil, serta alokasi air per pelanggan data center. Sertakan dasar UU 14/2008 dan Perpres 87/2011 Pasal 13 huruf d.</li>
+      <li><b>Kalender revisi.</b> Catat kapan revisi RTRW Karawang dan Bekasi dibahas di DPRD, dan apakah Forum Penataan Ruang sudah dibentuk di tiga kabupaten. Itu jadwal advokasimu.</li>
+    </ol>
+  </div>
+
+  <h3>Rambu klaim</h3>
+  <ul>
+    <li>Jangan menyebut PP 21/2021 masih berlaku; sudah diganti PP 34/2026. Tapi pasal PP 34/2026 belum dicek ke teks resmi.</li>
+    <li>Jangan menyebut PP 68/2021 menetapkan data center; isinya "ekonomi digital". Perluasan KEK Nongsa untuk data center belum ditemukan PP-nya.</li>
+    <li>Jangan menyebut data center Nongsa atau Kabil berdiri di hutan lindung atau tangkapan Duriangkang. Belum ada bukti. Pembukaan hutan lindung Tanjung Kasam (Kabil) dikaitkan dengan galangan kapal, bukan data center.</li>
+    <li>Angka alokasi air 160 dari 500 L/detik untuk Nongsa Digital Park (Mongabay) pernah dibantah; sebut bersama bantahannya atau jangan dipakai.</li>
+    <li>Jangan menyebut BDx Jatiluhur "melanggar RTRW"; dasar penghentiannya AMDAL dan PBG.</li>
+    <li>Jangan memastikan status proyek strategis nasional Rempang; masih diperdebatkan.</li>
+  </ul>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Perpres 87/2011 tentang RTR Kawasan Batam, Bintan, dan Karimun (teks di repositori kerja)</li>
+    <li>Perda Kota Batam 3/2021 tentang RTRW Kota Batam 2021–2041 (teks OCR di repositori kerja)</li>
+    <li>Perpres 60/2020 tentang RTR Kawasan Jabodetabekpunjur (teks di repositori kerja)</li>
+    <li>Perda DKI 7/2024; Pergub DKI 31/2022 (teks di repositori kerja)</li>
+    <li>Keppres 41/1973; PP 46/2007 jo PP 62/2019, PP 4/2025, PP 47/2025: peraturan.bpk.go.id; datacenter.ortax.org</li>
+    <li>PP 41/2021 jo PP 25/2025, PP 23/2026; Perka BP Batam 5/2025; Perpres 21/2025</li>
+    <li>PP 18/2021 tentang Hak Pengelolaan; PMK 195/PMK.05/2022; Perka BP Batam 9/2017</li>
+    <li>PP 68/2021 (KEK Nongsa); PP 24/2024 (KEK Tanjung Sauh); PP 12/2025 (KEK Industropolis Batang); setkab.go.id</li>
+    <li>Ombudsman Kepri (22 Okt 2025): kewenangan BP Batam bertambah</li>
+    <li>CNBC Indonesia (6 Agu 2026): Kepala BP Batam soal urutan izin</li>
+    <li>Mongabay Indonesia: hutan Batam dan Perpres 21/2025 (19 Mei 2025); hutan lindung Tanjung Kasam (19 Jan 2026); data center Batam dan sumber air (4 Okt 2026); Rempang (18 Jul 2026); data center Jatiluhur (19 Okt 2026)</li>
+    <li>Katadata: penghentian BDx Jatiluhur (Sep 2026)</li>
+    <li>Perda Purwakarta 11/2012; Perda Karawang 2/2013 dan 1/2018; Perda Bekasi 12/2011; Perda Jabar 9/2022</li>
+    <li>Antara: revisi RTRW Bekasi (15 Apr 2023); LP2B Karawang (26 Mei 2026)</li>
+    <li>Bisnis (18 Nov 2026): rancangan Perpres Pusat Data</li>
+    <li>PP 34/2026: sumber sekunder (komunitasbelajar.id; spiritkita.com); belum dicek ke PDF resmi</li>
+  </ul>
+</section>
+
+<footer>L6 dari kurikulum lanjutan. Berikutnya: L7 · Investigasi dan kolaborasi daerah, yang memakai tiga tugas di atas sebagai bahan awal.</footer>
+</div>

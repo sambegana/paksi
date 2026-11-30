@@ -1,0 +1,288 @@
+<title>Jejak Material Data Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: limbah di dalam pagar, limbah elektronik dan brine, hulu tambang yang menyambung ke kampanye WALHI */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.chain .st{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0;font-size:.88rem}
+.chain .st b{font-family:var(--f-display);font-stretch:85%;font-size:1.02rem}
+.chain .st .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.chain .ar{align-self:center;font-family:var(--f-mono);color:var(--muted)}
+@media (max-width:640px){.chain .ar{display:none}}
+.tag{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);white-space:nowrap}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul pendalaman L3 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Jejak Material Data Center</h1>
+  <p class="lead">Data center tidak hanya menyedot air dan listrik. Ia juga menghasilkan limbah B3, limbah elektronik, dan <i>brine</i>, dan bergantung pada timah, nikel, tembaga, dan aluminium yang ditambang dan dilebur di Indonesia. Modul ini menyambungkan hilir ke hulu, dan ke kampanye tambang yang sudah dijalankan WALHI.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 27 November 2026</span><span>Label: [teks] peraturan, [pers] berita, [ilmiah] jurnal, [hitungan] olahan kami</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Limbah di dalam pagar</b><span>Baterai, oli genset, refrigeran, bahan kimia pendingin</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Limbah elektronik dan brine</b><span>Server yang tak terlihat, Permendag 23/2026, laut Batam</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Hulu: dari Bangka sampai Halmahera</b><span>Timah, nikel, aluminium, tembaga, karbon bangunan</span></a>
+  </nav>
+</header>
+
+<!-- ============ HARI 1 ============ -->
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">L3 · Hari 1 · Limbah operasional</span><h2>Apa yang keluar dari sebuah data center</h2></div>
+  <p class="big">Indonesia belum punya aturan lingkungan khusus data center. Limbahnya diatur oleh rezim limbah B3 dan air limbah yang umum, dan tidak satu pun operator membuka angkanya.</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Sumber</th><th>Apa dan berapa lama</th><th>Status hukum</th><th>Pertanyaan untuk izin</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Baterai UPS</td><td>Asam timbal (VRLA) umur 3–6 tahun, bisa separuhnya bila panas; litium-ion diklaim lebih dari 10 tahun (uji dipercepat, bukan data lapangan) [industri]. Dalam umur fasilitas 15 tahun, armada asam timbal diganti 2–4 kali [hitungan].</td><td>Limbah B3 (kode baterai bekas di Lampiran IX PP 22/2021; cek kode pasti) [teks]. Daur ulang baterai litium punya baku mutu emisi sendiri (Permen LHK 12/2021) [teks].</td><td>Berapa ton baterai per tahun, ke pengolah berizin mana, dengan e-manifest?</td></tr>
+      <tr><td class="u">Genset diesel</td><td>Cadangan listrik; oli bekas dan tangki solar.</td><td>Oli bekas limbah B3 [teks, cek kode]. Emisi genset, termasuk genset cadangan, wajib punya data pengukuran (Permen LHK 11/2021) [teks].</td><td>Berapa unit, berapa jam uji per bulan, di mana data emisinya?</td></tr>
+      <tr><td class="u">Refrigeran (HFC)</td><td>Gas pendingin dengan potensi pemanasan global tinggi.</td><td>Indonesia meratifikasi Amandemen Kigali (Perpres 129/2022); jadwal pengurangan HFC: dibekukan 2024, −10% 2029, −30% 2035, −50% 2040, −80% 2045. Rekomendasi impor HFC kini diatur Permen LH 25/2025 [teks].</td><td>Jenis dan volume refrigeran; rencana beralih ke pendingin rendah GWP.</td></tr>
+      <tr><td class="u">Bahan kimia menara pendingin</td><td>Penghambat korosi, penghambat kerak, biosida; terbuang bersama air <i>blowdown</i>. Menaikkan siklus konsentrasi dari 3 ke 6 memangkas blowdown 50% [teks, US DOE].</td><td>Pembuangan air limbah, termasuk ke laut, perlu Persetujuan Teknis dan SLO (Permen LHK 5/2021) [teks].</td><td>Berapa volume blowdown, dibuang ke mana, dengan baku mutu apa?</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Rantai pengawasan limbah B3</h3>
+  <div class="chain">
+    <div class="st"><span class="n">1</span><b>Penghasil</b><span>Identifikasi dan simpan di TPS limbah B3</span></div><span class="ar">→</span>
+    <div class="st"><span class="n">2</span><b>Pengangkut</b><span>Berizin; dicatat lewat e-manifest SPEED</span></div><span class="ar">→</span>
+    <div class="st"><span class="n">3</span><b>Pengolah</b><span>Punya Persetujuan Teknis dan SLO</span></div><span class="ar">→</span>
+    <div class="st"><span class="n">4</span><b>Laporan</b><span>Ke KLH; data agregat bisa diminta lewat permohonan informasi</span></div>
+  </div>
+  <p class="assume">Dasar: Permen LHK 6/2021 tentang pengelolaan limbah B3 [teks]; paparan KLH Desember 2025 [teks]. Pada 2023 lebih dari separuh perusahaan di Batam dilaporkan belum memakai e-manifest untuk pengangkutan limbah B3 (Jawa Pos, Des 2023) [pers].</p>
+</section>
+
+<!-- ============ HARI 2 ============ -->
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">L3 · Hari 2 · Limbah elektronik dan brine</span><h2>Server yang tak terlihat, laut yang tak dihitung</h2></div>
+  <p class="big">Batam ingin menjadi pusat data center sekaligus baru saja membuka pintu impor barang elektronik bekas. Di saat yang sama, ratusan kontainer limbah elektronik ilegal dari AS dimusnahkan di dalam negeri tanpa satu pun pelaku dipidana.</p>
+
+  <h3>Skala yang perlu dipegang</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Angka</th><th>Apa</th><th>Sumber</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1,2–5,0 juta ton</td><td>Limbah elektronik kumulatif dari AI generatif di seluruh dunia, 2020–2030. Ini kumulatif dan global, bukan per tahun dan bukan Indonesia</td><td>Wang dkk., <i>Nature Computational Science</i>, 28 Okt 2024 [ilmiah]</td></tr>
+      <tr><td class="n">5–6 tahun</td><td>Masa susut server menurut pembukuan Microsoft dan Google (6), Meta (5,5), sebagian server Amazon (5). Estimasi akuntansi, bukan umur fisik</td><td>SiliconANGLE, Nov 2025 [pers]</td></tr>
+      <tr><td class="n">±1,89 juta ton</td><td>Limbah elektronik Indonesia 2022, terbesar di Asia Tenggara; tingkat pengumpulan resmi tidak tersedia; tidak ada skema tanggung jawab produsen</td><td>Global E-waste Monitor 2024 (ITU/UNITAR) [teks]</td></tr>
+      <tr><td class="n">±5.000 ton</td><td>Limbah elektronik B3 (kode B107d) yang dilaporkan resmi pada 2024 (6.345 ton pada 2023). Kepulauan Riau penyumbang laporan terbesar kedua pada Jul–Des 2024 (178 ton), setelah Jawa Barat</td><td>KLH, Des 2025 [teks]</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">Artinya: limbah elektronik yang dilaporkan resmi hanya sekitar 0,3% dari perkiraan total nasional (cakupan keduanya berbeda) [hitungan]. Server, GPU, dan baterai bekas data center hampir tidak terlihat dalam data publik. Tidak satu pun operator yang dicek (DCI, PDG, NTT, AWS) membuka praktik pembuangan perangkat kerasnya.</div>
+
+  <h3>Batam: dari kasus impor ilegal ke pintu impor legal</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Waktu</th><th>Peristiwa</th><th>Sumber</th></tr></thead>
+    <tbody>
+      <tr><td class="n">Sep–Okt 2025</td><td>Upaya Menteri menyegel PT Esun gagal; KLH memerintahkan 73 kontainer direekspor</td><td>Mongabay; KLH [pers, teks]</td></tr>
+      <tr><td class="n">Nov–Des 2025</td><td>Bea Cukai menghitung 316 kontainer; BAN melaporkan 822 kontainer tertahan</td><td>Mongabay; BAN [pers]</td></tr>
+      <tr><td class="n">18 Mar 2026</td><td>844 kontainer; rencana reekspor dibatalkan; tidak ada pemidanaan dilaporkan</td><td>Mongabay [pers]</td></tr>
+      <tr><td class="n">29 Apr–4 Mei 2026</td><td>Diputuskan dimusnahkan di dalam negeri. WALHI menuntut reekspor dan menyebut pemusnahan sebagai "memindahkan beban pencemaran"</td><td>Jakarta Post [pers]</td></tr>
+      <tr><td class="n">26 Jun 2026</td><td>BP Batam mengusulkan impor barang elektronik bekas untuk industri (53 pos tarif)</td><td>Dokumen rancangan Kemendag [teks]</td></tr>
+      <tr><td class="n">9 Okt 2026</td><td><b>Permendag 23/2026 berlaku:</b> "barang elektronik tidak baru untuk kebutuhan industri" boleh diimpor, <b>hanya ke kawasan bebas Batam</b> dan tidak boleh keluar kawasan (Pasal 7A)</td><td>Basis data hukum DDTC [teks]</td></tr>
+    </tbody>
+  </table></div>
+  <p class="assume">Belum diketahui: isi kontainer (apakah ada server), dan apakah pemusnahan sudah selesai. Jangan menyebut limbah itu berasal dari data center.</p>
+
+  <h3>Brine: titik buta di laut</h3>
+  <ul>
+    <li><b>Rencana:</b> BP Batam mewajibkan pengembang data center membangun SWRO sendiri di Nongsa Digital Park dan Kabil, lalu diserahkan ke BP Batam. Kapasitas tahap awal ±750 L/detik, naik ke ±1.000 L/detik (Katadata, Sep–Okt 2026) [pers]. Pengelola NDP menyebut SWRO 1.000 L/detik butuh minimal Rp1 triliun (Mongabay, 4 Okt 2026) [pers].</li>
+    <li><b>Sifat brine:</b> sangat asin, mengandung antiscalant dan koagulan, tenggelam dan merayap di dasar laut. Dampak terdokumentasi pada lamun, karang, cacing laut, dan mikroba sedimen (Sirota dkk., <i>Environ. Sci. Technol.</i> 2024) [ilmiah]. Pada pemulihan 40–50%, kadar garamnya sekitar 1,7–2 kali air laut [hitungan].</li>
+    <li><b>Kait hukum:</b> baku mutu air laut untuk biota (Lampiran VIII PP 22/2021) membatasi perubahan salinitas di habitat karang dan lamun hingga ≤5% dari rata-rata musiman dan suhu ≤2°C [teks, cek ulang]. Pembuangan ke laut perlu Persetujuan Teknis (Permen LHK 5/2021); pipa di laut perlu KKPRL [teks].</li>
+    <li><b>Belum ditemukan:</b> lokasi pembuangan brine, AMDAL, Persetujuan Teknis, atau KKPRL untuk SWRO data center mana pun di Batam. Ini masuk daftar permohonan informasi L7.</li>
+  </ul>
+</section>
+
+<!-- ============ HARI 3 ============ -->
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">L3 · Hari 3 · Hulu</span><h2>Dari Bangka sampai Halmahera</h2></div>
+  <p class="big">Kampanye data center bisa menyambung ke kampanye tambang WALHI lewat dua jalur: timah untuk solder, dan nikel serta aluminium yang dilebur dengan PLTU captive.</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Mineral</th><th>Kaitan dengan data center</th><th>Kaitan dengan Indonesia</th><th>Kekuatan klaim</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Timah</td><td>Solder ±52% pemakaian timah dunia. Fastmarkets memproyeksikan timah solder untuk AI naik dari 10,2 ribu ton (2026) ke 23,6 ribu ton (2030), dari 4,8% ke 10,6% kebutuhan solder [pers, analis]</td><td>Indonesia ±19% produksi tambang timah dunia (USGS 2026). Bangka Belitung: ±12.607 kolong seluas ±15.580 ha (inventarisasi 2018). Kasus PT Timah: kerugian negara dikoreksi MA menjadi Rp28,93 triliun (Agu 2026); kerusakan lingkungan Rp271 triliun diarahkan ke jalur hukum lingkungan [pers]</td><td>Kuat sebagai kaitan rantai pasok; jangan menyebut porsi timah Bangka di server tertentu</td></tr>
+      <tr><td class="u">Nikel</td><td>Baja tahan karat untuk rak dan pendingin; baterai litium-ion untuk UPS</td><td>Pusat hilirisasi di Sulawesi Tengah dan Maluku Utara; PLTU captive 19,3 GW beroperasi, menuju lebih dari 31 GW (CREA/GEM, Jan 2026). Halmahera: ±5.331 ha hutan dibuka di konsesi nikel (CRI 2024). Obi: dugaan kromium-6 di mata air Kawasi, dibantah Harita (Gecko Project 2025) [pers, LSM]</td><td>Kaitan tidak langsung; belum ada studi yang menghitung permintaan AI atas nikel Indonesia</td></tr>
+      <tr><td class="u">Aluminium</td><td>Rangka, rak, pendingin, kabel</td><td>9,8 GW PLTU captive terkait hilirisasi aluminium; kapasitas alumina dari 7 juta ton (2025) ke 32,5 juta ton (2030), <b>termasuk KEK Galang Batang di Bintan, tetangga Batam</b> (CREA, Jul 2026) [LSM]</td><td>Kaitan wilayah yang menarik untuk Kepri</td></tr>
+      <tr><td class="u">Tembaga</td><td>Kabel, busbar, pendingin. Data center bisa memakai lebih dari 0,5 juta ton tembaga per tahun pada 2030, ±2% kebutuhan dunia (IMF mengutip IEA; belum dicek ke teks IEA) [pers]</td><td>Grasberg: longsor lumpur 8 Sep 2025 menewaskan 7 pekerja; Batu Hijau membuang tailing ke ngarai laut Senunu [pers, perusahaan]</td><td>Kaitan umum</td></tr>
+      <tr><td class="u">Galium</td><td>Semikonduktor; permintaan data center bisa setara hingga 10% pasokan saat ini pada 2030 (IEA, Apr 2025) [teks]</td><td>Tidak ditemukan kaitan dengan produksi Indonesia</td><td>Jangan dipakai untuk Indonesia</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Karbon yang tertanam di bangunan</h3>
+  <ul>
+    <li>Kampus 200 MW butuh sekitar 300.000 m³ beton (±123.000 ton CO₂e) dan 50–75 juta kg baja (ICEF, Okt 2025) [ilmiah].</li>
+    <li>Emisi barang modal Meta 2024: 5,52 dari 8,27 juta ton Scope 3, sekitar 67% [teks, hitungan]. Emisi Scope 3 Microsoft FY24 26% di atas baseline 2020 [teks].</li>
+    <li>Di jaringan listrik Indonesia yang dua pertiganya batu bara, emisi operasi tetap dominan. Tetapi baja dan aluminium dari smelter berbasis PLTU captive ikut menambah jejak karbon bangunannya [hitungan].</li>
+  </ul>
+
+  <h3>Panas</h3>
+  <p>Pengukuran di Phoenix, AS menemukan gumpalan udara panas dari empat data center menaikkan suhu udara di arah angin rata-rata 1,3–1,6°F, puncak sekitar 4°F atau ±2,2°C (ASU, Mei 2026) [ilmiah]. Belum ada studi di Indonesia, dan belum ada aturan panas buangan khusus data center.</p>
+
+  <h3>Lima sambungan ke kampanye WALHI</h3>
+  <ol>
+    <li><b>Batam membuka pintu elektronik bekas sambil mempromosikan data center.</b> BP Batam mengusulkan Permendag 23/2026 saat ratusan kontainer limbah elektronik ilegal dimusnahkan tanpa pemidanaan. Ini menyambung ke tuntutan reekspor WALHI (Mei 2026).</li>
+    <li><b>Server dan baterai bekas tidak tercatat.</b> Tuntutan: data center wajib melaporkan volume dan tujuan limbah perangkat kerasnya dalam register nasional (L8, tuntutan "Buka").</li>
+    <li><b>Timah:</b> AI menambah permintaan solder; Bangka menanggung kolong dan kerusakan yang belum dipulihkan.</li>
+    <li><b>PLTU captive:</b> nikel dan aluminium untuk perangkat data center dilebur dengan batu bara captive, persis yang dituntut WALHI untuk dimoratorium. Kaitkan dengan bahasan PLTU captive dan "bawa energi sendiri" di L2.</li>
+    <li><b>Brine:</b> SWRO diwajibkan di Batam tanpa lokasi buang, AMDAL, atau KKPRL yang terbuka. Baku mutu salinitas ≤5% adalah kait hukum yang konkret.</li>
+  </ol>
+
+  <div class="quiz">
+    <div class="qz"><span class="n">Soal 1</span><p class="qt">Mengapa limbah server data center bisa disebut "tak terlihat"?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Limbah elektronik industri masuk rezim B3, tetapi yang dilaporkan resmi hanya ±5.000 ton per tahun dibanding perkiraan ±1,89 juta ton limbah elektronik nasional. Tidak ada skema tanggung jawab produsen, dan tidak ada operator yang membuka praktik pembuangan perangkat kerasnya.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 2</span><p class="qt">Apa yang salah dari kalimat "AI akan menghasilkan 5 juta ton limbah elektronik per tahun"?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Angka Wang dkk. adalah 1,2–5,0 juta ton <b>kumulatif</b> 2020–2030 untuk seluruh dunia, bukan per tahun dan bukan Indonesia. Pada skenario tinggi, sekitar 2,5 juta ton per tahun pada 2030.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 3</span><p class="qt">Pasal apa yang bisa dipakai untuk mempersoalkan brine SWRO Batam?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Baku mutu air laut untuk biota di Lampiran VIII PP 22/2021 (perubahan salinitas ≤5% dan suhu ≤2°C di habitat karang dan lamun; cek ulang teks resmi), kewajiban Persetujuan Teknis pembuangan ke laut (Permen LHK 5/2021), dan KKPRL untuk pipa di ruang laut.</p></div></details></div>
+  </div>
+
+  <h3>Rambu klaim</h3>
+  <ul>
+    <li>Jangan menyebut AI mendorong tambang nikel Indonesia; belum ada studi yang menghitungnya.</li>
+    <li>Jangan menyebut limbah elektronik Batam berasal dari data center atau server AI; isi kontainer tidak diketahui.</li>
+    <li>Jangan menyebut brine data center sudah merusak karang Batam; SWRO-nya belum beroperasi.</li>
+    <li>Jangan menyebut "PT Timah merugikan negara Rp300 triliun" sebagai angka final; MA mengoreksinya menjadi Rp28,93 triliun (Agu 2026).</li>
+    <li>Jangan menyebut data center menaikkan suhu 4°C; studi Phoenix mengukur sekitar 4°F (±2,2°C), dan bukan di Indonesia.</li>
+  </ul>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>PP 22/2021 Lampiran VIII dan IX; Permen LHK 5/2021, 6/2021, 11/2021, 12/2021 (peraturan.bpk.go.id)</li>
+    <li>Perpres 129/2022 (Amandemen Kigali); Permen LH 25/2025 (rekomendasi impor HFC)</li>
+    <li>Permendag 24/2025; Permendag 23/2026 (DDTC; dokumen rancangan Kemendag 2026); Perpres 47/2005 (Amandemen Larangan Basel)</li>
+    <li>KLH, paparan pengelolaan limbah B3 dan limbah elektronik, Des 2025 (env.go.jp)</li>
+    <li>ITU/UNITAR, Global E-waste Monitor 2024 dan halaman negara Indonesia</li>
+    <li>Wang dkk. (2024), <i>Nature Computational Science</i>, doi:10.1038/s43588-024-00712-6</li>
+    <li>Sirota dkk. (2024), <i>Environ. Sci. Technol.</i> 58(13), doi:10.1021/acs.est.3c07748; Jones dkk. (2019), <i>Sci. Total Environ.</i> 657; Lattemann &amp; Höpner (2008), <i>Desalination</i> 220</li>
+    <li>Mongabay Indonesia (Sep 2025; Nov 2025; 18 Mar 2026; 4 Okt 2026); Jakarta Post (26 Jan; 29 Apr; 4 Mei; 18 Mei 2026); BAN (Des 2025; Sep 2026); Katadata (Sep–Okt 2026)</li>
+    <li>IEA, <i>Energy and AI</i> (Apr 2025); IMF Finance &amp; Development (Des 2025); Fastmarkets (25 Agu 2026); USGS Mineral Commodity Summaries 2026 (timah)</li>
+    <li>CREA/GEM (27 Jan 2026) PLTU captive; CREA (2 Jul 2026) hilirisasi aluminium; CRI (Jan 2024) Nickel Unearthed; The Gecko Project (2025); Katadata (11 Agu 2026) koreksi MA kasus timah</li>
+    <li>ICEF Roadmap (Okt 2025) karbon tertanam; laporan lingkungan Microsoft, Meta, Google; ASU (Mei 2026) panas data center Phoenix</li>
+  </ul>
+</section>
+
+<footer>Modul pendalaman L3. Kode limbah B3 dan nilai baku mutu air laut di modul ini sebagian dari salinan sekunder; cek ke teks resmi sebelum dikutip.</footer>
+</div>

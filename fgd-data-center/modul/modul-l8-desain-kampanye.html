@@ -1,0 +1,302 @@
+<title>Desain Kampanye Data Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: teori perubahan dan tuntutan bertingkat, peta kekuasaan, narasi dan desain dua policy brief */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.ladder{display:flex;flex-direction:column;gap:10px}
+.rung{display:grid;grid-template-columns:120px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.rung .lv{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;border-left:5px solid var(--z-hijau)}
+.rung.m .lv{border-left-color:var(--z-kuning)} .rung.x .lv{border-left-color:var(--warn)}
+.rung .lv b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.rung .lv span{font-size:.8rem;color:var(--muted)}
+.rung .bd{padding:12px 16px;display:flex;flex-direction:column;gap:6px;font-size:.93rem;min-width:0}
+.rung .bd ul{padding-left:18px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:620px){.rung{grid-template-columns:1fr}.rung .lv{border-right:0;border-bottom:1px solid var(--line)}}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quad{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;font-size:.9rem}
+.quad h3{font-size:1rem}
+.quad.q1{border-top:3px solid var(--warn)} .quad.q2{border-top:3px solid var(--z-hijau)} .quad.q3{border-top:3px solid var(--z-kuning)} .quad.q4{border-top:3px solid var(--z-biru)}
+.quad .who{font-size:.8rem;color:var(--muted)}
+.quad ul{padding-left:18px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:640px){.grid4{grid-template-columns:1fr}}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.toc div{background:var(--surface);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:.88rem;min-width:0}
+.toc .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.toc b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+@media (max-width:760px){.toc{grid-template-columns:1fr 1fr}} @media (max-width:440px){.toc{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul lanjutan L8 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Desain Kampanye Data Center</h1>
+  <p class="lead">Modul penutup kurikulum lanjutan. Semua temuan dari L1, L6, dan L7 diikat menjadi teori perubahan, tuntutan bertingkat, peta kekuasaan, dan narasi. Hasil akhirnya kerangka dua policy brief: satu untuk banyak kementerian, satu yang lebih tajam.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 27 November 2026</span><span>Prasyarat: L1, L6, L7</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Teori perubahan</b><span>Dari masalah ke perubahan, tuntutan bertingkat</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Peta kekuasaan</b><span>Pengambil keputusan, sekutu, penghambat, tuas</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Narasi dan dua policy brief</b><span>Bingkai, momentum, kerangka brief</span></a>
+  </nav>
+</header>
+
+<!-- ============ HARI 1 ============ -->
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">L8 · Hari 1 · Teori perubahan</span><h2>Perubahan apa, lewat jalan apa</h2></div>
+  <p class="big">Kampanye ini tidak menolak data center. Kampanye ini menuntut agar setiap izin data center tunduk pada sisa air, listrik, dan ruang wilayah, dibuka ke publik, dan tidak dibayar oleh warga.</p>
+
+  <h3>Rantai teori perubahan</h3>
+  <div class="toc">
+    <div><span class="n">Masalah</span><b>Izin buta sumber daya</b><span>Lokasi diputuskan menurut jenis kawasan; tidak ada neraca air dan listrik; izin tertutup (L6, L7)</span></div>
+    <div><span class="n">Kalau kita</span><b>Membuktikan dan menekan</b><span>Dokumen dan data (KIP, satelit, warga) + koalisi ahli + cerita warga di media + jalur hukum</span></div>
+    <div><span class="n">Maka</span><b>Aturan berubah</b><span>Perpres Pusat Data memuat daya dukung dan keterbukaan; revisi RTRW memuat arahan data center; BP Batam membuka izin dan neraca air</span></div>
+    <div><span class="n">Sehingga</span><b>Air warga terlindungi</b><span>Izin baru hanya bila sisa air dan listrik cukup pada kondisi kemarau; beban tidak dipindah ke warga dan pembayar pajak</span></div>
+  </div>
+  <div class="callout"><b>Asumsi yang harus diuji:</b> (1) pengambil keputusan merespons risiko hukum dan risiko investasi, bukan hanya moral; (2) perusahaan hyperscaler peka reputasi karena punya komitmen air publik; (3) ada pejabat di dalam pemerintah (KLH, ATR, Gubernur Jabar) yang mau memakai argumen daya dukung. Kalau asumsi 3 salah, jalur hukum dan media harus lebih berat.</div>
+
+  <h3>Tuntutan bertingkat</h3>
+  <p>Tuntutan disusun dari yang paling mudah diterima sampai yang paling tegas. Tingkat bawah membuka pintu; tingkat atas menjadi posisi tawar.</p>
+  <div class="ladder">
+    <div class="rung"><div class="lv"><b>Minimum</b><span>Buka</span></div><div class="bd">
+      <ul>
+        <li>Register nasional data center: kapasitas, sumber dan volume air, sumber listrik, pemilik manfaat per fasilitas (Komdigi, dalam Perpres Pusat Data).</li>
+        <li>BP Batam membuka nomor izin, alokasi air per pelanggan, dan neraca air per waduk (UU 14/2008).</li>
+        <li>Naskah rancangan Perpres dan naskah akademiknya dipublikasikan sebelum disahkan.</li>
+      </ul></div></div>
+    <div class="rung m"><div class="lv"><b>Menengah</b><span>Hitung sisa</span></div><div class="bd">
+      <ul>
+        <li>Neraca air per waduk dan per pulau, dihitung lewat KLHS, menjadi syarat sebelum izin lokasi (KKPR) terbit (ATR/BPN, KLH; PP 34/2026).</li>
+        <li>Standar air dan energi berlaku juga untuk fasilitas yang sudah beroperasi, dengan masa transisi; prioritas air daur ulang dan non-layak minum.</li>
+        <li>Revisi RTRW Karawang dan Bekasi memuat arahan data center dan batas kumulatif.</li>
+      </ul></div></div>
+    <div class="rung x"><div class="lv"><b>Tegas</b><span>Batasi dan bersihkan</span></div><div class="bd">
+      <ul>
+        <li>Moratorium bertenggat untuk izin baru di wilayah yang sisa airnya kritis (Batam) sampai neraca air selesai; ambangnya kapasitas, bukan label "AI".</li>
+        <li>"Bawa energi sendiri" wajib energi terbarukan baru, bukan PLTU atau gas captive (Danantara, ESDM).</li>
+        <li>Revisi Perpres 87/2011: ambang kawasan lindung minimal untuk Pulau Batam, perlindungan tangkapan air ditegakkan.</li>
+      </ul></div></div>
+  </div>
+</section>
+
+<!-- ============ HARI 2 ============ -->
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">L8 · Hari 2 · Peta kekuasaan</span><h2>Siapa memutuskan, siapa bisa digeser</h2></div>
+  <p>Kelompokkan aktor menurut dua hal: seberapa besar kuasanya atas keputusan, dan seberapa dekat posisinya dengan tuntutan kita. Strateginya berbeda untuk tiap kuadran.</p>
+  <div class="grid4">
+    <div class="quad q1"><h3>Kuasa besar, posisi berlawanan</h3><span class="who">Strategi: naikkan biaya politik dan reputasi; jangan dijadikan sasaran dialog utama</span><ul><li>Kemenko Perekonomian (penarik investasi)</li><li>Danantara dan INA (pemodal, termasuk mitra DayOne)</li><li>BP Batam (tuan tanah, pemberi izin, operator air)</li><li>IDPRO (asosiasi industri)</li></ul></div>
+    <div class="quad q2"><h3>Kuasa besar, bisa diajak</h3><span class="who">Strategi: suplai bukti dan pasal; beri mereka argumen untuk dipakai di dalam pemerintah</span><ul><li>Komdigi (penyusun Perpres; butuh legitimasi konsultasi)</li><li>KLH/BPLH (AMDAL, KLHS, Permen LHK 10/2024)</li><li>Kementerian ATR/BPN (PP 34/2026, revisi RTRW)</li><li>Kementerian PU (sumber daya air, BBWS Citarum)</li><li>Gubernur Jawa Barat (sudah menghentikan BDx)</li></ul></div>
+    <div class="quad q3"><h3>Kuasa sedang, perlu digerakkan</h3><span class="who">Strategi: briefing, pertanyaan di rapat, laporan resmi</span><ul><li>DPR Komisi VI (pernah meminta "SWRO dulu") dan komisi energi-lingkungan</li><li>Ombudsman (perwakilan Kepri sudah menyorot kewenangan BP Batam)</li><li>Komisi Informasi Pusat dan Jawa Barat</li><li>Pemkab Purwakarta, Karawang, Bekasi; DPRD</li><li>PLN dan PJT II</li></ul></div>
+    <div class="quad q4"><h3>Sekutu</h3><span class="who">Strategi: bagi kerja, satukan pesan</span><ul><li>Warga Batam dan hilir Jatiluhur; WALHI daerah</li><li>Trend Asia, IESR, CELIOS (energi); ICEL, LBH (hukum); FH UI, BRIN (ilmu)</li><li>Jurnalis: Mongabay Indonesia, Katadata, Tempo</li><li>Jaringan FoE dan kampanye Eropa terhadap hyperscaler yang sama</li></ul></div>
+  </div>
+
+  <h3>Tuas yang paling jarang dipakai: janji perusahaan sendiri</h3>
+  <p>AWS, Microsoft, dan Google sama-sama punya komitmen air publik untuk 2030: AWS dan Microsoft berjanji <i>water positive</i>, Google berjanji mengisi kembali air lebih banyak dari yang dipakai. Angka Jakarta mereka (L1, bacaan pendamping) bisa dihadapkan dengan janji itu dalam surat terbuka, rapat pemegang saham lewat sekutu, dan liputan media. Cek kembali bunyi persis setiap komitmen di laporan keberlanjutan terbaru sebelum dikutip.</p>
+
+  <h3>Penghambat yang harus diantisipasi</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Penghambat</th><th>Bentuknya</th><th>Jawaban</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Narasi kedaulatan dan investasi</td><td>"Indonesia jangan tertinggal dari Johor"; "AI berdaulat"</td><td>Johor sendiri menetapkan tarif air khusus dan wajib air daur ulang; kedaulatan juga berarti kedaulatan atas air.</td></tr>
+      <tr><td class="u">Serangan soal dana asing</td><td>Demo KOPAAS di kantor WALHI (Okt 2026)</td><td>Bukti dan suara warga di depan; dana lewat federasi dan urun dana publik; transparansi sumber dana.</td></tr>
+      <tr><td class="u">"Kemarau, bukan data center"</td><td>Sanggahan BP Batam dan operator air</td><td>Setuju soal kemarau. Justru karena itu alokasi harus dihitung pada kondisi kemarau. Catatan air warga dan citra satelit (L7).</td></tr>
+      <tr><td class="u">Izin diluruskan diam-diam</td><td>AMDAL dan PBG BDx terbit tanpa partisipasi</td><td>Permohonan informasi berkala ke Pemkab Purwakarta; masuk penilaian AMDAL.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ HARI 3 ============ -->
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">L8 · Hari 3 · Narasi dan policy brief</span><h2>Satu pesan, dua brief</h2></div>
+
+  <h3>Narasi inti: "Hitung sisanya, sebelum izinnya"</h3>
+  <div class="concepts">
+    <div><b>Nilai</b><span>Air untuk kebutuhan pokok warga dan sawah didahulukan (UU 17/2019; Putusan MK 85/PUU-XI/2013).</span></div>
+    <div><b>Masalahnya</b><span>Bukan teknologinya, tetapi izin yang diberikan tanpa menghitung sisa air, listrik, dan ruang.</span></div>
+    <div><b>Bukti</b><span>Batam: kebutuhan ±1.000 L/detik dibanding sisa ±80 L/detik (BP Batam). Jatiluhur: satu waduk, tiga pengguna. AWS dan Microsoft: Jakarta paling boros air per kWh di laporan mereka sendiri.</span></div>
+    <div><b>Solusi</b><span>Buka, hitung sisa, batasi, bersihkan. Syarat terukur yang sudah dipenuhi perusahaan yang sama di negara lain.</span></div>
+  </div>
+
+  <h3>Kalender momentum</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Waktu</th><th>Momen</th><th>Pakai untuk</th></tr></thead>
+    <tbody>
+      <tr><td class="n">3–4 Des 2026</td><td>New Asia Forum, Bali: Danantara dijadwalkan mengumumkan investasi data center</td><td>Pernyataan sikap soal "bawa energi sendiri" dan syarat air</td></tr>
+      <tr><td class="n">Des 2026–awal 2027</td><td>Finalisasi rancangan Perpres Pusat Data</td><td>Policy brief umum dan masukan pasal per pasal</td></tr>
+      <tr><td class="n">Des 2026–Mar 2027</td><td>Jawaban, keberatan, dan sengketa informasi BP Batam (L7)</td><td>Bukti ketertutupan; liputan bersama</td></tr>
+      <tr><td class="n">2027</td><td>Revisi RTRW Karawang dan Bekasi; Forum Penataan Ruang (PP 34/2026)</td><td>Masukan arahan data center dan batas kumulatif</td></tr>
+      <tr><td class="n">Jun–Okt 2027</td><td>Musim kemarau berikutnya</td><td>Catatan air warga dan citra waduk sebagai bukti berjalan</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Policy brief A: umum, multi-kementerian</h3>
+  <p>Tujuannya satu pesan yang sama sampai ke semua meja, dengan permintaan yang berbeda untuk tiap kementerian. Panjang 4–6 halaman.</p>
+  <ol>
+    <li><b>Ringkasan satu halaman:</b> masalah, tiga angka bukti, empat rekomendasi.</li>
+    <li><b>Mengapa sekarang:</b> pipeline gigawatt, Perpres hampir final, kemarau 2026.</li>
+    <li><b>Tiga temuan:</b> beban melampaui sisa (Batam, Jatiluhur); aturan belum menangkapnya (tata ruang, Perpres); perusahaannya mampu, kalau diwajibkan.</li>
+    <li><b>Rekomendasi per kementerian:</b> satu tabel. Komdigi (register, standar, keterbukaan dalam Perpres); ATR/BPN (neraca daya dukung sebelum KKPR, arahan data center di RTRW); KLH (KLHS dan AMDAL kumulatif); PU (alokasi air dan prioritas warga); ESDM dan Danantara (energi terbarukan baru); Kemenko Perekonomian dan Dewan Nasional KEK (syarat daya dukung untuk KEK data center).</li>
+    <li><b>Lampiran:</b> sumber dan metode, rambu klaim.</li>
+  </ol>
+
+  <h3>Policy brief B: pilihan yang lebih tajam</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Pilihan</th><th>Sasaran</th><th>Kelebihan</th><th>Kelemahan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">B1. Catatan pasal per pasal rancangan Perpres Pusat Data</td><td>Komdigi, Setneg, Kemenko</td><td>Paling tepat waktu; usulan konkret yang bisa langsung diadopsi</td><td>Perlu naskah resminya; bisa terlambat bila Perpres segera disahkan</td></tr>
+      <tr><td class="u">B2. Batam: neraca air pulau dan keterbukaan BP Batam</td><td>BP Batam, Dewan Kawasan, ATR/BPN, KLH, Ombudsman</td><td>Bukti terkuat; ada warga terdampak; jalur KIP berjalan</td><td>BP Batam sasaran yang keras; risiko serangan politik lokal</td></tr>
+      <tr><td class="u">B3. Jatiluhur dan Citarum: satu waduk, tiga pengguna</td><td>PU, BBWS Citarum, PJT II, Pemprov Jabar</td><td>Menyentuh air minum Jakarta; Gubernur sudah bergerak</td><td>Data alokasi terbaru belum di tangan</td></tr>
+      <tr><td class="u">B4. "Bawa energi sendiri" tanpa PLTU captive</td><td>Danantara, ESDM, PLN</td><td>Momen New Asia Forum; sekutu energi kuat</td><td>Lebih dekat ke keahlian Trend Asia dan IESR daripada WALHI urban</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout ok"><b>Saranku:</b> pilih <b>B1</b> bila naskah rancangan Perpres bisa didapat dalam dua minggu, karena waktunya paling mendesak. Bila tidak, pilih <b>B2 Batam</b>, karena buktinya paling kuat dan langsung bersambung dengan permohonan informasi di L7. B4 lebih baik dikerjakan bersama Trend Asia sebagai brief koalisi.</div>
+
+  <div class="task">
+    <h3>Tugas penutup kurikulum</h3>
+    <ol>
+      <li>Isi rantai teori perubahan dengan kata-katamu sendiri, lalu uji tiga asumsinya bersama atasan.</li>
+      <li>Pilih tingkat tuntutan untuk brief A (saranku: minimum dan menengah) dan simpan tingkat tegas untuk tekanan publik.</li>
+      <li>Putuskan brief B, lalu kita susun drafnya bersama sebagai dokumen.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Modul L1 (ekonomi politik), L6 (rezim ruang), L7 (investigasi); bacaan pendamping FGD</li>
+    <li>UU 17/2019 tentang Sumber Daya Air; Putusan MK 85/PUU-XI/2013; Putusan MK 91/PUU-XVIII/2020</li>
+    <li>PP 34/2026 (sumber sekunder); Perpres 87/2011; UU 14/2008</li>
+    <li>Bisnis (18–19 Nov 2026): rancangan Perpres Pusat Data</li>
+    <li>Kabarbursa dan CNN Indonesia (Okt 2026): Danantara dan "bawa energi sendiri"</li>
+    <li>Komitmen air perusahaan: laporan keberlanjutan AWS, Microsoft, Google (cek ulang bunyi terbaru)</li>
+    <li>Jakarta Post (12 Okt 2026): demo KOPAAS di kantor WALHI</li>
+  </ul>
+</section>
+
+<footer>L8 menutup kurikulum lanjutan. Modul yang tersisa sebagai pendalaman: L2 Energi lanjutan, L3 Material dan limbah, L4–L5 teori keadilan ekologis dan spasial.</footer>
+</div>

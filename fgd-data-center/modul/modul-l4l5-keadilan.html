@@ -1,0 +1,293 @@
+<title>Keadilan di Balik Awan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: silsilah keadilan ekologis, keadilan spasial dan urbanisasi planeter, dari teori ke argumen */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.line{display:flex;flex-direction:column;gap:0;border-left:3px solid var(--ink);margin-left:6px}
+.line .it{padding:10px 0 10px 18px;position:relative;display:flex;flex-direction:column;gap:3px;font-size:.93rem}
+.line .it::before{content:"";position:absolute;left:-8px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.line .yr{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.line b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.para{background:var(--surface);border:2px solid var(--ink);padding:18px 20px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul pendalaman L4–L5 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Keadilan di Balik Awan</h1>
+  <p class="lead">"Awan" komputasi selalu mendarat di suatu tempat: di tepi waduk, di pulau kecil, di kawasan industri yang menyedot air sawah. Modul ini menyediakan kerangka teori untuk menjelaskan mengapa itu persoalan keadilan, bukan sekadar efisiensi, dan bagaimana kerangka itu masuk ke argumen kampanye dan policy brief.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 30 November 2026</span><span>Prasyarat: Hari 6 sprint (keadilan ekologis)</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Silsilah keadilan ekologis</b><span>Bullard, Schlosberg, Baxter, Deklarasi Sumba</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Keadilan spasial</b><span>Lefebvre, Harvey, Soja, Fainstein, urbanisasi planeter</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Dari teori ke argumen</b><span>Pertukaran timpang, bingkai policy brief, kontra-argumen</span></a>
+  </nav>
+  <p class="note-skip">Teori di sini bukan untuk dikutip panjang di depan pejabat. Gunanya agar argumenmu runtut: setiap angka (air, listrik, izin) punya tempat dalam penjelasan tentang siapa menanggung, siapa diakui, siapa memutuskan.</p>
+</header>
+
+<!-- ============ HARI 1 ============ -->
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">L4–L5 · Hari 1 · Keadilan ekologis</span><h2>Dari tempat sampah beracun ke hak hidup alam</h2></div>
+
+  <h3>Silsilah singkat</h3>
+  <div class="line">
+    <div class="it"><span class="yr">1982 · Warren County, AS</span><b>Gerakan keadilan lingkungan lahir</b><span>Warga kulit hitam menolak tempat pembuangan limbah PCB. Pertanyaan baru muncul: mengapa beban lingkungan selalu jatuh ke komunitas yang paling lemah?</span></div>
+    <div class="it"><span class="yr">1990 · Robert Bullard, <i>Dumping in Dixie</i></span><b>Ketimpangan distribusi</b><span>Bukti bahwa limbah dan industri kotor sistematis ditempatkan di komunitas miskin dan kulit berwarna. 1991: 17 Prinsip Keadilan Lingkungan dirumuskan di First National People of Color Environmental Leadership Summit.</span></div>
+    <div class="it"><span class="yr">1998 · Low &amp; Gleeson, <i>Justice, Society and Nature</i></span><b>Lingkungan vs ekologis</b><span>Membedakan keadilan <i>lingkungan</i> (adil antarmanusia dalam membagi beban dan manfaat alam) dari keadilan <i>ekologis</i> (adil terhadap alam itu sendiri).</span></div>
+    <div class="it"><span class="yr">2005 · Brian Baxter, <i>A Theory of Ecological Justice</i></span><b>Alam punya klaim</b><span>Makhluk bukan manusia dan ekosistem berhak atas bagian sumber daya untuk tetap hidup. Waduk dan akuifer bukan sekadar "stok".</span></div>
+    <div class="it"><span class="yr">2007 · David Schlosberg, <i>Defining Environmental Justice</i></span><b>Empat dimensi</b><span>Keadilan tidak cukup dibaca sebagai pembagian. Ia juga soal pengakuan, partisipasi, dan kapabilitas. Dibangun di atas Nancy Fraser (redistribusi, pengakuan, representasi) dan pendekatan kapabilitas Amartya Sen dan Martha Nussbaum.</span></div>
+    <div class="it"><span class="yr">2010 · Steve Lerner, <i>Sacrifice Zones</i></span><b>Zona pengorbanan</b><span>Wilayah yang secara diam-diam "dikorbankan" demi kepentingan ekonomi yang lebih luas. Pertanyaannya: siapa yang memutuskan suatu tempat boleh dikorbankan?</span></div>
+    <div class="it"><span class="yr">2025 · WALHI, Deklarasi Sumba</span><b>Keadilan ekologis sebagai kompas moral</b><span><q>Keadilan ekologis adalah gagasan sekaligus kompas moral. Ia menempatkan manusia, alam, dan generasi mendatang dalam satu kesetaraan.</q> Krisis ekologis adalah hasil pilihan politik dan ekonomi, bukan bencana alam semata.</span></div>
+  </div>
+
+  <h3>Empat dimensi Schlosberg, dipakai untuk data center</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Dimensi</th><th>Pertanyaan</th><th>Bukti dari modul sebelumnya</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Distribusi</td><td>Siapa menerima manfaat, siapa menanggung beban?</td><td>Manfaat ke operator global dan pengguna jauh; beban air di Batam (proyeksi 9 data center KEK Nongsa ±336 L/detik pada 2032, menurut Kompas, dibanding surplus kota ±80 L/detik, menurut BP Batam) dan subsidi listrik sekitar Rp8 triliun menurut Dirut PLN (L2).</td></tr>
+      <tr><td class="u">Pengakuan</td><td>Siapa dianggap ada dalam keputusan?</td><td>Warga Sambau dan Teluk Mata Ikan berunjuk rasa karena krisis air (5 dan 14 Okt 2026), di kawasan yang sama dengan data center; kampung tua Batam berada di bawah HPL satu lembaga (L6). <i>Bukti pengakuan masih paling tipis: butuh kesaksian warga.</i></td></tr>
+      <tr><td class="u">Partisipasi</td><td>Siapa ikut memutuskan, dan apakah informasinya terbuka?</td><td>BP Batam menolak permintaan data (23 Nov 2026) dan memakai Keputusan Kepala BP Batam 307/2026 tentang informasi yang dikecualikan; naskah rancangan Perpres tidak dipublikasikan; UU Cipta Kerja mempersempit pelibatan AMDAL menjadi masyarakat terdampak langsung.</td></tr>
+      <tr><td class="u">Kapabilitas</td><td>Apakah komunitas tetap bisa berfungsi dan hidup layak?</td><td>Air mati berbulan-bulan dan biaya membeli air; nelayan pesisir menghadapi brine SWRO (L3); petani hilir Jatiluhur berbagi sistem air yang sama dengan kawasan data center Purwakarta–Karawang.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Keadilan ekologis: dimensi kelima yang sering lupa</h3>
+  <p>Dimensi Schlosberg masih berpusat pada manusia. Baxter dan Deklarasi Sumba menambahkan klaim alam itu sendiri: <q>Bumi dan seluruh ekosistemnya punya hak untuk hidup dan memulihkan diri</q> (penegasan 1). Untuk data center, ini berarti:</p>
+  <ul>
+    <li>Waduk Nongsa dan Duriangkang, serta hutan di tangkapan airnya, punya batas pulih. Dalam radius 3 km, 45% tutupan pohon tahun 2000 di sekitar Duriangkang dan 50% di sekitar Nongsa hilang pada 2001–2024 (analisis satelit kita, data Hansen/UMD). Ini kehilangan tutupan pohon, belum tentu semuanya hutan alam.</li>
+    <li>Laut di depan Kabil punya daya tampung terhadap brine yang tidak boleh dilampaui.</li>
+    <li>Generasi mendatang mewarisi akuifer Bekasi–Cikarang yang amblas dan rusak (penegasan 2: keadilan antargenerasi).</li>
+  </ul>
+
+  <h3>Ekologi politik: alat bantu membaca kekuasaan</h3>
+  <p>Ekologi politik (Paul Robbins, <i>Political Ecology</i>, edisi 2012) bertanya: siapa yang diuntungkan oleh perubahan lingkungan, dan bagaimana kekuasaan membentuk akses atas sumber daya. Rangkaiannya untuk data center: <b>modal global</b> mencari listrik dan air murah → <b>negara</b> menyediakan lahan, insentif, dan izin (KEK, HPL, Danantara) → <b>sumber daya bersama</b> (waduk, jaringan listrik, hutan tangkapan air) dialihkan → <b>warga</b> menanggung kelangkaan. Pola ini sama dengan yang kamu kenal dari kampanye tambang dan sawit.</p>
+</section>
+
+<!-- ============ HARI 2 ============ -->
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">L4–L5 · Hari 2 · Keadilan spasial</span><h2>Ruang bukan wadah netral</h2></div>
+  <p class="big">Lokasi data center bukan kebetulan geografis. Ia hasil keputusan ruang yang memproduksi ketimpangan, dan karena itu bisa dipersoalkan sebagai ketidakadilan spasial.</p>
+
+  <div class="concepts">
+    <div><b>Henri Lefebvre</b><span class="who"><i>Le droit à la ville</i> (1968); <i>La production de l'espace</i> (1974)</span><span>Ruang <b>diproduksi</b> oleh relasi sosial dan kekuasaan. KEK Nongsa dan kawasan industri GIIC adalah ruang yang diproduksi untuk akumulasi modal. "Hak atas kota" adalah hak warga untuk ikut membentuk ruang, bukan sekadar tinggal di dalamnya.</span></div>
+    <div><b>David Harvey</b><span class="who"><i>Social Justice and the City</i> (1973); <i>The New Imperialism</i> (2003)</span><span><b>Akumulasi dengan perampasan</b>: modal mengatasi krisisnya dengan mengambil alih milik bersama. Air waduk publik yang dialokasikan ke data center adalah contohnya. <b>Spatial fix</b>: modal berpindah tempat mencari syarat yang lebih longgar, seperti dari Singapura ke Johor lalu ke Batam.</span></div>
+    <div><b>Edward Soja</b><span class="who"><i>Seeking Spatial Justice</i> (2010)</span><span>Ketidakadilan punya dimensi geografis yang nyata: keputusan lokasi menghasilkan dan mereproduksi ketimpangan. Keadilan spasial menuntut distribusi manfaat dan beban yang adil <b>di dalam ruang</b>.</span></div>
+    <div><b>Susan Fainstein</b><span class="who"><i>The Just City</i> (2010)</span><span>Tiga ukuran kota adil: <b>kesetaraan</b>, <b>keberagaman</b>, <b>demokrasi</b>. Kesetaraan didahulukan bila bertentangan. Ukuran praktis untuk menilai rencana tata ruang: siapa yang paling diuntungkan oleh keputusan ini?</span></div>
+    <div><b>Neil Brenner &amp; Christian Schmid</b><span class="who"><i>Implosions/Explosions</i> (2014); <i>City</i> (2015)</span><span><b>Urbanisasi planeter</b>: kota tidak berhenti di batas administrasinya. Ia ditopang "lanskap operasional" jauh di luar kota: tambang, waduk, ladang energi. Data center adalah lanskap operasional bagi urbanisasi digital.</span></div>
+    <div><b>Mél Hogan</b><span class="who">"Data flows and water woes", <i>Big Data &amp; Society</i> (2015)</span><span>Kajian awal tentang air untuk data center (Utah, AS) yang menunjukkan bahwa infrastruktur "awan" bergantung pada air setempat yang langka. Rujukan akademik paling dekat dengan isu kita.</span></div>
+  </div>
+
+  <h3>Empat cincin dibaca ulang lewat teori</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Cincin</th><th>Bacaan teori</th></tr></thead>
+    <tbody>
+      <tr><td class="u">1. Gedung kota (Jakarta)</td><td>Hak atas kota: data center menumpang jaringan air dan listrik kota; RDTR Jakarta malah memberi kelonggaran KLB (L6).</td></tr>
+      <tr><td class="u">2. Kawasan industri (Bekasi–Karawang)</td><td>Ruang yang diproduksi untuk modal; sawah dan akuifer menjadi korban yang tak terlihat (urbanisasi planeter).</td></tr>
+      <tr><td class="u">3. KEK (Batam)</td><td>Spatial fix dan pengecualian: aturan dilonggarkan di kantong khusus, sementara pulau menanggung batas air dan listriknya.</td></tr>
+      <tr><td class="u">4. Tepi sumber daya (Jatiluhur)</td><td>Akumulasi dengan perampasan: air milik bersama langsung menjadi input produksi; zona pengorbanan dalam pembentukan.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ HARI 3 ============ -->
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">L4–L5 · Hari 3 · Dari teori ke argumen</span><h2>Mengapa Batam menanggung untuk ekonomi digital yang dibatasi di Singapura?</h2></div>
+
+  <h3>Pertukaran ekologis yang timpang</h3>
+  <p>Alf Hornborg (<i>Ecological Economics</i>, 1998) menjelaskan bahwa perdagangan yang tampak setara secara harga bisa sangat timpang secara ekologis: wilayah pinggiran mengekspor air, energi, dan lahan, lalu menerima kembali sebagian kecil nilainya. Untuk data center:</p>
+  <ul>
+    <li>Singapura membatasi data center sejak 2019 karena lahan, listrik, dan air. Permintaan berpindah ke Johor, lalu ke Batam.</li>
+    <li>Layanan komputasinya dipakai pengguna di mana saja; air, listrik, lahan, dan risiko ditanggung Batam.</li>
+    <li>Deklarasi Sumba menyebut ini <b>kolonialisme ekologis</b>. Pelajaran dari kampanye lain (Kate Crawford, <i>Atlas of AI</i>, 2021; Couldry &amp; Mejias, <i>The Costs of Connection</i>, 2019): ekonomi digital yang tampak "tanpa bobot" bersandar pada ekstraksi material di pinggiran.</li>
+  </ul>
+
+  <h3>Paragraf bingkai untuk policy brief</h3>
+  <div class="para">
+    <p>Pertumbuhan data center di Indonesia bukan sekadar persoalan teknologi atau investasi. Ia adalah keputusan tata ruang yang menentukan siapa mendapat air, listrik, dan lahan, dan siapa menanggung kelangkaannya. Di Batam, proyeksi kebutuhan air data center di satu kawasan saja sekitar empat kali sisa air kota. Di Jawa Barat, kawasan data center menarik air dari sistem Jatiluhur yang sama dengan sawah pantura dan air minum Jakarta. Biaya listriknya, menurut Direktur Utama PLN, ikut ditanggung negara. Selama izin diberikan menurut jenis kawasan, bukan menurut sisa daya dukung, beban akan terus berpindah ke warga yang paling tidak didengar. Keadilan ekologis menuntut agar daya dukung dihitung sebelum izin terbit, keputusan dibuka ke publik, dan kebutuhan pokok warga didahulukan.</p>
+    <p class="assume">Kalimat teori sengaja tidak menyebut nama tokoh. Di brief untuk kementerian, bahasa "daya dukung", "keterbukaan", dan "prioritas kebutuhan pokok" lebih efektif karena sudah ada di undang-undang (UU 32/2009, UU 17/2019, UU 14/2008). Nama tokoh dipakai di lampiran atau di tulisan opini.</p>
+  </div>
+
+  <h3>Menjawab tiga kontra-argumen dengan kerangka ini</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Kontra-argumen</th><th>Jawaban</th><th>Dimensi keadilan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">"Data center modern sudah efisien."</td><td>Efisiensi per kWh tidak sama dengan cukup. Sepuluh fasilitas efisien tetap bisa melampaui sisa air satu pulau. Yang diukur harus sisa, bukan intensitas.</td><td>Distribusi, ekologis</td></tr>
+      <tr><td class="u">"Ini demi kedaulatan digital dan lapangan kerja."</td><td>Kedaulatan juga atas air dan ruang hidup. Lapangan kerja tetap sedikit (sekitar 20–40 staf per 100 MW), sementara bebannya menetap.</td><td>Distribusi, pengakuan</td></tr>
+      <tr><td class="u">"Krisis air karena kemarau, bukan data center."</td><td>Justru karena iklim makin ekstrem, alokasi baru harus dihitung pada kondisi kemarau, dan warga didahulukan.</td><td>Kapabilitas, antargenerasi</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="quiz">
+    <div class="qz"><span class="n">Soal 1</span><p class="qt">Apa bedanya keadilan lingkungan dan keadilan ekologis menurut Low dan Gleeson?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Keadilan lingkungan menyangkut keadilan antarmanusia dalam membagi beban dan manfaat lingkungan. Keadilan ekologis menyangkut keadilan terhadap alam itu sendiri, termasuk hak ekosistem untuk hidup dan pulih.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 2</span><p class="qt">Konsep Harvey mana yang paling tepat untuk menjelaskan perpindahan data center dari Singapura ke Johor lalu ke Batam?</p><details><summary>Lihat jawaban</summary><div class="ans"><p><i>Spatial fix</i>: modal berpindah ke tempat dengan syarat lebih longgar untuk mengatasi batas di tempat asal. Dipadukan dengan <i>pertukaran ekologis yang timpang</i> (Hornborg) untuk menjelaskan siapa menanggung bebannya.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 3</span><p class="qt">Dimensi Schlosberg mana yang paling cocok untuk mempersoalkan penolakan BP Batam membuka izin data center?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Partisipasi (dan prosedural): warga tidak bisa ikut memutuskan tanpa informasi. Keadilan prosedural adalah syarat keadilan distributif.</p></div></details></div>
+  </div>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Tulis ulang paragraf bingkai di atas dengan kata-katamu sendiri, maksimal 120 kata, untuk pembuka policy brief A.</li>
+      <li>Pilih satu dimensi Schlosberg yang paling lemah buktinya saat ini, lalu tentukan bukti apa yang perlu dicari (biasanya pengakuan: butuh kesaksian warga).</li>
+      <li>Baca ulang enam penegasan Deklarasi Sumba dan tandai yang paling kuat untuk isu data center.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rambu">
+  <h2>Rambu</h2>
+  <p class="callout warn"><b>Jangan pakai teori sebagai pengganti bukti.</b> "Zona pengorbanan" dan "kolonialisme ekologis" adalah tuduhan berat. Pakai hanya setelah angka (sisa air, subsidi, izin) sudah tersaji. Tanpa angka, pejabat dan media akan membacanya sebagai retorika.</p>
+  <p class="callout warn"><b>Kutip Deklarasi Sumba dari naskah resmi.</b> Salinan di repo memuat salah ketik di halaman 2 ("78 tahun"); jangan kutip bagian itu.</p>
+  <p class="callout warn"><b>Batas data satelit.</b> Kehilangan tutupan pohon (Hansen) tidak sama dengan deforestasi hutan alam, dan belum membuktikan data center penyebabnya. Pakai sebagai bukti tekanan pada tangkapan air, bukan atribusi.</p>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Bullard, R. (1990). <i>Dumping in Dixie: Race, Class, and Environmental Quality</i>. Westview.</li>
+    <li>First National People of Color Environmental Leadership Summit (1991). <i>Principles of Environmental Justice</i>.</li>
+    <li>Low, N. &amp; Gleeson, B. (1998). <i>Justice, Society and Nature</i>. Routledge.</li>
+    <li>Baxter, B. (2005). <i>A Theory of Ecological Justice</i>. Routledge.</li>
+    <li>Schlosberg, D. (2007). <i>Defining Environmental Justice</i>. Oxford University Press.</li>
+    <li>Fraser, N. (2008). <i>Scales of Justice</i>. Columbia University Press.</li>
+    <li>Lerner, S. (2010). <i>Sacrifice Zones</i>. MIT Press.</li>
+    <li>Robbins, P. (2012). <i>Political Ecology: A Critical Introduction</i>, ed. ke-2. Wiley-Blackwell.</li>
+    <li>Lefebvre, H. (1968). <i>Le droit à la ville</i>; (1974). <i>La production de l'espace</i>.</li>
+    <li>Harvey, D. (1973). <i>Social Justice and the City</i>; (2003). <i>The New Imperialism</i>. Oxford University Press.</li>
+    <li>Soja, E. (2010). <i>Seeking Spatial Justice</i>. University of Minnesota Press.</li>
+    <li>Fainstein, S. (2010). <i>The Just City</i>. Cornell University Press.</li>
+    <li>Brenner, N. (ed.) (2014). <i>Implosions/Explosions</i>. Jovis; Brenner &amp; Schmid (2015), <i>City</i> 19(2–3).</li>
+    <li>Hogan, M. (2015). "Data flows and water woes: The Utah Data Center". <i>Big Data &amp; Society</i> 2(2).</li>
+    <li>Hornborg, A. (1998). "Towards an ecological theory of unequal exchange". <i>Ecological Economics</i> 25(1).</li>
+    <li>Crawford, K. (2021). <i>Atlas of AI</i>. Yale University Press; Couldry, N. &amp; Mejias, U. (2019). <i>The Costs of Connection</i>. Stanford University Press.</li>
+    <li>WALHI (2025). <i>Deklarasi Sumba tentang Keadilan Ekologis</i>, PNLH XIV, 20 September 2025.</li>
+  </ul>
+</section>
+
+<footer>Modul L4–L5 menutup seluruh kurikulum. Materi lanjutan yang disarankan: uang di balik data center, dan pengorganisasian serta suara warga.</footer>
+</div>
