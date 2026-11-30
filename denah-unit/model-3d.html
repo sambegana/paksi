@@ -78,7 +78,7 @@ h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-wrap:balan
   <header>
     <div>
       <h1>Unit Jasmine 2 Kamar</h1>
-      <p class="sub">Model 3D dari denah v5 · lantai ubin 60×60 · plafon ±260 cm</p>
+      <p class="sub">Model 3D dari denah v6 · lantai ubin 60×60 · plafon ±260 cm</p>
     </div>
     <span class="est" title="Dihitung dari video, belum diukur dengan meteran">Ukuran ruang masih estimasi ±20–30 cm · furnitur ukuran asli</span>
   </header>
@@ -135,7 +135,7 @@ h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-wrap:balan
   </section>
 
   <section id="view-denah" hidden>
-    <div class="plan"><img src="denah-v5.svg" alt="Denah 2D unit dengan tata letak furnitur v5, ukuran dalam sentimeter"></div>
+    <div class="plan"><img src="denah.svg" alt="Denah 2D unit dengan tata letak furnitur v6, ukuran dalam sentimeter"></div>
     <p class="note">Denah yang sama dengan model 3D. Garis hijau adalah ruang bebas, arsir merah adalah konflik kecil pintu Kamar 2, garis oranye bergelombang adalah dinding lembap di sisi kamar mandi.</p>
   </section>
 </div>
@@ -272,10 +272,11 @@ item({id:'ranjang-sorong',room:'Kamar 2 · Aku + abang',name:'Ranjang sorong 120
   note:'Kasur sorong ditarik saat bapak/abang menginap. Ujung ranjang menahan pintu ±15 cm.'},(g,M)=>bed(g,M,0,312,200,120,{frame:0x98785a,blanket:0xc98b6b,pillows:1}));
 const sorong=item({id:'sorong',room:'Kamar 2 · Aku + abang',name:'Kasur sorong (posisi ditarik)',size:'100 × 200 cm',phase:'Des',price:0,sw:'#b9a3d6',
   note:'Satu set dengan ranjang sorong. Saat ditarik, lemari 80 tertutup.'},(g,M)=>{box(g,0,434,200,100,0,12,M(0x98785a));box(g,3,437,194,94,12,16,M(0xeee8f6));box(g,60,437,137,94,28,3,M(0xb9a3d6));});
-item({id:'lemari-80',room:'Kamar 2 · Aku + abang',name:'Lemari sliding 80 (berdua)',size:'80 × 55 × ±200 cm',phase:'Des',price:1.0,sw:'#e7e0d3',
-  note:'Kanan 4 petak lipat (2 aku, 2 abang), kiri gantungan batik/jas. Pakai kotak kain per petak.'},(g,M)=>wardrobe(g,M,32,525,80,55,200,'N'));
+item({id:'lemari-80',room:'Kamar 2 · Aku + abang',name:'Lemari sliding 120 (berdua)',size:'120 × 55 × ±200 cm',phase:'Des',price:1.5,sw:'#e7e0d3',
+  note:'Sama dengan lemari adik. Bagi per sisi: aku dan abang masing-masing ±60 cm.'},(g,M)=>wardrobe(g,M,32,525,120,55,200,'N'));
+item({id:'keranjang',room:'Kamar 2 · Aku + abang',name:'Keranjang baju kotor',size:'Ø ±40 × 55 cm',phase:'Des',price:0.1,sw:'#d8cdb8',note:'Di sudut sisa samping laci.'},(g,M)=>cyl(g,231,557,20,0,55,M(0xd8cdb8,{r:1}),22));
 item({id:'laci',room:'Kamar 2 · Aku + abang',name:'Laci plastik 4 susun',size:'±50 × 45 × 100 cm',phase:'Des',price:0.3,sw:'#f0eef3',
-  note:'Untuk pakaian dalam dan kaus kaki.'},(g,M)=>{const w=M(0xf0eef3,{t:0.92});box(g,114,535,50,45,0,100,w);const l=M(0xb7b3bd);for(let i=1;i<4;i++)box(g,116,534.2,46,0.8,i*25,0.8,l);});
+  note:'Untuk pakaian dalam dan kaus kaki.'},(g,M)=>{const w=M(0xf0eef3,{t:0.92});box(g,154,535,50,45,0,100,w);const l=M(0xb7b3bd);for(let i=1;i<4;i++)box(g,156,534.2,46,0.8,i*25,0.8,l);});
 item({id:'kipas',room:'Kamar 2 · Aku + abang',name:'Kipas dinding',size:'Ø ±40 cm',phase:'Des',price:0.3,sw:'#dfe3e2',
   note:'Kamar 2 tidak ber-AC; kipas dinding tidak makan lantai.'},(g,M)=>{const s=cyl(g,252,337,19,200,7,M(0xdfe3e2,{t:0.85}));s.rotation.z=Math.PI/2;s.position.set(2.53,2.2,3.37);});
 
@@ -287,16 +288,13 @@ const sofa=item({id:'sofa',room:'Ruang tengah',name:'Sofa bed 180',size:'180 × 
   const f=M(0x6f9d88,{r:0.95}),c=M(0x86b29d,{r:0.95});box(g,505,395,85,180,0,40,f);box(g,572,395,18,180,40,48,f);
   box(g,505,395,85,14,40,22,f);box(g,505,561,85,14,40,22,f);box(g,510,410,62,151,40,9,c);
   const op=new THREE.Group();op.name='open';box(op,402,410,103,151,0,38,c);box(op,402,410,103,151,38,3,M(0xf4f1ea));op.visible=false;g.add(op);});
-const otto=item({id:'ottoman',room:'Ruang tengah',name:'Ottoman berpenyimpanan ×2',size:'40 × 40 × 42 cm',phase:'Feb',price:0.45,sw:'#e7c9a8',
-  note:'Jadi meja (pakai nampan), kursi tambahan, dan tempat simpan. Digeser saat sofa bed dibuka.'},(g,M)=>{const m=M(0xe2c29e,{r:0.95});box(g,395,410,40,40,0,42,m);box(g,395,465,40,40,0,42,m);});
 item({id:'lampu',room:'Ruang tengah',name:'Lampu lantai warm',size:'tinggi ±150 cm',phase:'Feb',price:0.35,sw:'#f3dc8a',
   note:'Lampu kedua untuk suasana malam (±3000K), selain lampu plafon.'},(g,M)=>{const b=M(0x2f3433,{m:0.5,r:0.4});cyl(g,497,566,12,0,3,b);cyl(g,497,566,1.3,3,135,b);
   cyl(g,497,566,18,135,24,M(0xfff1c4,{e:0xffd98a,ei:0.7,r:0.9}),11);});
-item({id:'rak-sepatu',room:'Ruang tengah',name:'Rak sepatu + gantungan',size:'110 × 35 × 90 cm',phase:'Des',price:0.3,sw:'#e4e1d9',
-  note:'Gantungan tas dan kunci di dinding atas rak.'},(g,M)=>{const m=M(0xe4e1d9);box(g,378,545,110,35,0,90,m);const k=M(0x55595a,{m:0.5});[395,420,445,470].forEach(x=>box(g,x,577,3,3,160,3,k));});
+item({id:'rak-sepatu',room:'Ruang tengah',name:'Rak sepatu + tatakan',size:'±85 × 35 × 85 cm',phase:'Des',price:0.6,sw:'#e4e1d9',
+  note:'Di dinding tonjolan (bekas posisi TV). Atasnya jadi tempat taruh kunci, tas, belanjaan; gantungan dan cermin di dinding atasnya.'},(g,M)=>{const m=M(0xe4e1d9);box(g,272,313,35,84,0,85,m);const l=M(0xb9b4a9);[28,56].forEach(z=>box(g,307,315,0.8,80,z,0.8,l));
+  box(g,272,313,35,84,85,2,M(0xcdbfa6));box(g,276,330,12,10,87,3,M(0x8a6d4b));const k=M(0x55595a,{m:0.5});[325,345,365,385].forEach(y=>box(g,271,y,3,3,165,3,k));box(g,271,338,1.5,40,120,40,M(0xcfe0e8,{r:0.1,m:0.6}));});
 item({id:'keset',room:'Ruang tengah',name:'Keset pintu masuk',size:'±70 × 40 cm',phase:'Des',price:0.05,sw:'#8d8f84',note:''},(g,M)=>{const s=box(g,290,548,70,30,0,1,M(0x8d8f84,{r:1}));s.castShadow=false;});
-item({id:'tv',room:'Ruang tengah',name:'TV 32–40"',size:'dinding ±85 cm',phase:'Ops',price:0,sw:'#1c1f22',
-  note:'Opsional. Dinding tonjolan cuma ±85 cm, TV lebih besar tidak muat.'},(g,M)=>box(g,271,320,4,74,100,46,M(0x1c1f22,{r:0.3})));
 
 // Pantry
 item({id:'meja-dapur',room:'Pantry',name:'Meja dapur + sink',size:'60 × 140 cm',phase:'ada',price:0,sw:'#f1f1ee',note:'Bawaan unit. Tong sampah di kolong sink.'},(g,M)=>{
@@ -377,7 +375,7 @@ const WALLMOUNT=['ac','rak-dinding','kipas','ac-out','rak-km','rak-sepatu'];
 function applyCut(){buildWalls(cut?115:H);for(const it of ITEMS)if(WALLMOUNT.includes(it.id))it.group.traverse(o=>{if(o.isMesh)o.visible=!cut||(o.userData.bottom||0)<115;});}
 tCut.addEventListener('change',()=>{cut=tCut.checked;applyCut();});
 tSor.addEventListener('change',()=>{sorong.visible=tSor.checked;});
-tSofa.addEventListener('change',()=>{sofa.getObjectByName('open').visible=tSofa.checked;otto.position.x=tSofa.checked?-1.0:0;});
+tSofa.addEventListener('change',()=>{sofa.getObjectByName('open').visible=tSofa.checked;});
 tLab.addEventListener('change',()=>labels.forEach(l=>l.visible=tLab.checked));
 sorong.visible=false;
 
