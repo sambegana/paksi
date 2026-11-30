@@ -1,0 +1,285 @@
+<title>Modul B6 Tur Tandingan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase B Identitas dan Format · Modul B6</span>
+  <h1>Tur tandingan dan bongkar dalih</h1>
+  <p class="prose" style="font-size:1.1rem">Apa yang sengaja dilewati penjelas industri yang tampak netral, dan bagaimana menamai dalih supaya penonton bisa mengenalinya sendiri di kasus berikutnya. Pegangannya: <mark>teruskan tangga lawan sampai ke "Tapi" yang tidak punya "Jadi"</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Prebunk & tur tandingan</b></div>
+    <div><span class="eyebrow">Pilar</span><b>Paham</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Menamai teknik retorika lawan, bukan hanya membantah kasusnya.</li>
+    <li>Menulis prebunk 15 detik: peringatan, contoh lemah, sanggahan.</li>
+    <li>Membuat tur tandingan atas penjelas industri dengan adil.</li>
+    <li>Membongkar pernyataan publik tanpa memotong konteks dan tanpa mengulang bingkai lawan.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Inokulasi: dasar buktinya</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Teori inokulasi (McGuire, 1960-an) bekerja seperti vaksin: penonton diperlihatkan bentuk lemah dari bujukan, lalu dibantah, sehingga lebih tahan saat bertemu bujukan yang sebenarnya. Meta-analisis menemukan efeknya nyata dan sedang, d ≈ 0,43, dan memudar setelah sekitar dua minggu (Banas & Rains 2010) <span class="ev k">KUAT</span>.</p>
+    <p>Dalam uji lapangan di iklan YouTube, video pendek yang mengajarkan <b>teknik</b> manipulasi (bahasa emosional, dikotomi palsu, kambing hitam) menaikkan kemampuan penonton mengenali teknik itu (Roozenbeek dkk. 2022, <i>Science Advances</i>) <span class="ev">SEDANG–KUAT</span>. Kuncinya: yang diajarkan adalah polanya, sehingga berlaku untuk kasus yang belum muncul.</p>
+    <p><b>Batasnya.</b> Efeknya kecil dan pudar, jadi diulang dalam seri. Versi game dikritik karena membuat orang curiga pada semua informasi, bukan lebih pandai membedakan (Modirrousta-Galian & Higham 2023) <span class="ev l">DIPERSOALKAN</span>. Meowlawan menamai teknik dengan contoh nyata, bukan menanamkan rasa curiga pada segalanya.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Lima teknik yang sering muncul di isu kita</h2><span class="t">±30 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Teknik</th><th>Bentuknya</th><th>Contoh</th><th>Cara membongkar</th></tr></thead>
+      <tbody>
+        <tr><td><b>Eufemisme</b></td><td>Kata lembut untuk hal yang merugikan</td><td>"Energi hijau" untuk pembakaran sampah; "demi keselamatan badak" untuk pemindahan demi tambang; "demi ruang digital yang sehat"</td><td>Tunjukkan benda nyata di balik kata: abu, cerobong, kontrak</td></tr>
+        <tr><td><b>Dikotomi palsu</b></td><td>Hanya dua pilihan, yang satu buruk</td><td>"Mau PSEL atau gunung sampah?"</td><td>Tunjukkan pilihan ketiga yang sudah dijalankan kota lain</td></tr>
+        <tr><td><b>Kambing hitam</b></td><td>Kesalahan dipindah ke kelompok lemah</td><td>"Masalahnya budaya warga buang sampah sembarangan" sementara layanan angkut tidak ada</td><td>Zoom out ke layanan dan keputusan di hulu</td></tr>
+        <tr><td><b>"Sudah sesuai aturan"</b></td><td>Kepatuhan prosedural sebagai pembenaran</td><td>"Sudah sesuai tata ruang" (jawaban pemkot soal data center di vault)</td><td>Persoalkan aturannya: siapa yang menyusun RDTR, kapan warga dilibatkan</td></tr>
+        <tr><td><b>Tur tanpa ujung</b></td><td>Setiap masalah "terselesaikan" satu komponen</td><td>Penjelas insinerator: asap beracun → kapur → filter → "mostly steam"</td><td>Teruskan tangganya ke "Tapi" yang dilewati</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Pola prebunk 15 detik:</b> (1) <b>Peringatan</b>: "Kalau ada yang bilang X…" (2) <b>Contoh lemah</b>: tampilkan dalihnya dalam bentuk paling jujur. (3) <b>Sanggahan</b>: satu fakta atau satu pertanyaan yang membuka benda nyata di balik kata.</p>
+  </div>
+  <div class="example">
+    <span class="eyebrow">Contoh prebunk · eufemisme "energi hijau"</span>
+    <dl>
+      <dt>Peringatan</dt><dd>"Di kota ini, setiap kali ada yang bilang 'energi hijau', Meowlawan langsung cek cerobongnya."</dd>
+      <dt>Contoh lemah</dt><dd>"Kata mereka: sampah dibakar, jadi listrik, bersih, hijau."</dd>
+      <dt>Sanggahan</dt><dd>"Tapi yang dibakar paling gampang itu plastik. Dan plastik itu dari minyak bumi. Hijaunya dari mana?"</dd>
+    </dl>
+  </div>
+  <p class="prose muted">Catatan akurasi: kesetaraan emisi listrik dari membakar plastik dengan PLTU batu bara di vault masih berstatus hitungan kasar, belum diverifikasi, jadi tidak dipakai sebagai angka. Fakta bahwa plastik berasal dari minyak bumi aman.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Tur tandingan</h2><span class="t">±35 menit</span></div>
+  <div class="prose">
+    <p>Video "Where does your trash go" memakai mesin Tapi–Jadi untuk membuat insinerator tampak sebagai rangkaian solusi yang beres. Tur tandingan memakai <b>visual tahap yang sama</b>, mengakui yang benar, lalu menanyakan "Tapi" yang dilewati.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Langkah di tur asli</th><th>Yang diakui benar</th><th>"Tapi" yang dilewati</th><th>Jangkar di vault</th></tr></thead>
+      <tbody>
+        <tr><td>Sampah dibakar di tungku tertutup</td><td>Lebih baik daripada bakar terbuka</td><td>Sampah kita basah; tungku butuh nilai kalor cukup</td><td>Ambang Bank Dunia 7 MJ/kg (terverifikasi)</td></tr>
+        <tr><td>Panas jadi listrik</td><td>Memang ada listrik yang dihasilkan</td><td>Siapa yang membayar listriknya, berapa lama?</td><td>Catatan Perpres PSEL: wajib beli PLN (status per butir di vault)</td></tr>
+        <tr><td>Kapur dan filter menangkap racun</td><td>Filter memang menangkap sebagian besar polutan</td><td>Ke mana bubuk kapur berisi racun dari filter pergi?</td><td>Aturan abu insinerator (abu terbang = limbah B3)</td></tr>
+        <tr><td>"What leaves the chimney is mostly steam"</td><td>Uap air memang dominan secara volume</td><td>CO₂-nya tidak disebut</td><td>Hitungan emisi plastik masih belum diverifikasi; pakai sebagai pertanyaan, bukan angka</td></tr>
+        <tr><td>Abu dasar jadi kerikil jalan</td><td>Pemanfaatan abu dasar memang dilakukan di beberapa negara</td><td>Bagaimana logam beratnya diuji di sini?</td><td>Pertanyaan terbuka; cari aturan uji pelindian</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Adil dulu, baru tajam</b>
+    <p>Tur tandingan yang menyangkal semua hal yang benar akan dibantah balik oleh siapa pun yang paham teknik. Mengakui bahwa filter menangkap racun justru membuat pertanyaan "lalu racunnya ke mana?" lebih tajam. Ini juga menjaga dari jebakan straw man, yaitu membantah versi yang dilemahkan dari argumen lawan.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Membongkar pernyataan publik</h2><span class="t">±20 menit</span></div>
+  <ol class="goals">
+    <li><b>Kutip utuh</b>, dengan tanggal, tempat, dan sumber rekaman; arsipkan. Memotong kutipan sampai artinya berubah adalah manipulasi, dan langsung menjadi bahan serangan balik.</li>
+    <li><b>Sasaran klaimnya, bukan orangnya.</b> "Pernyataan bahwa menambah sawit tidak perlu khawatir deforestasi" adalah sasaran; sifat atau tubuh orang yang mengucapkannya bukan. Ini level 2.</li>
+    <li><b>Jawab dengan data atau simulasi</b>, seperti video sawit @hfidz.dev: kutipan di judul, simulasi bertangga di isi, sumber di setiap anak tangga.</li>
+    <li><b>Jangan jadikan bingkai lawan judulmu.</b> Mengulang bingkai lawan, bahkan untuk menolaknya, ikut memperkuatnya (Lakoff; catatan <i>narasi pengganti</i> di vault).</li>
+  </ol>
+  <div class="compare">
+    <div class="bad"><b>Mengulang bingkai lawan</b><p>"PSEL bukan energi hijau!"</p></div>
+    <div class="good"><b>Bingkai pengganti</b><p>"Sampah yang dibakar nggak hilang. Ia pindah ke paru-paru."</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Menandingi konten populer</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Video "Kenapa orang kaya makin kaya" ditonton jutaan kali dengan kesimpulan: "bedanya bukan di ayamnya, tapi di apa yang dilakuin sama ayam itu". Kesimpulan ini menyalahkan kelompok yang lapar, padahal ceritanya sendiri menunjukkan kelompok ketiga mempekerjakan kelompok pertama dengan upah telur.</p>
+    <p>Tandingan yang adil tidak mengejek videonya. Ia memakai ceritanya dan menanyakan satu hal yang dilewati:</p>
+  </div>
+  <div class="example">
+    <span class="eyebrow">Contoh tandingan · "Cerita satu ayam, bagian yang dilewati"</span>
+    <dl>
+      <dt>Pembuka</dt><dd>"Di kota ini, setiap orang dikasih satu ayam. Kelompok pertama langsung memotongnya. Katanya: makanya mereka miskin."</dd>
+      <dt>Yang dilewati</dt><dd>"Tapi tunggu. Kelompok pertama sudah tiga hari nggak makan. Ayam yang bertelur butuh waktu berminggu-minggu. Kalau kamu lapar hari ini, telur bulan depan nggak bisa dimakan."</dd>
+      <dt>Zoom out</dt><dd>"Dan lihat lagi akhir ceritanya: kelompok ketiga mempekerjakan kelompok pertama, digaji telur. Telur dari ayam mereka sendiri dulu."</dd>
+      <dt>Kutipan</dt><dd>"Yang membedakan mereka bukan cara mengurus ayam. Tapi siapa yang mampu menunggu."</dd>
+    </dl>
+  </div>
+  <p class="prose muted">Catatan bukti: argumen "kelangkaan menyita kemampuan merencanakan" (Mullainathan & Shafir, <i>Scarcity</i>, 2013) populer, tapi sebagian eksperimen laboratoriumnya gagal direplikasi <span class="ev l">DIPERSOALKAN</span>. Tandingan di atas sengaja tidak bergantung padanya; argumennya struktural: tanpa cadangan, orang tidak bisa menunggu.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Prebunk dan tur tandingan</h2><span class="t">±45 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-d1">1. Satu dalih atau konten lawan</label><span class="hint">Kutip utuh dengan sumber dan tanggal (pernyataan pejabat, rilis perusahaan, atau video penjelas industri).</span><textarea id="f-d1"></textarea></div>
+    <div class="field"><label for="f-d2">2. Nama tekniknya</label><span class="hint">Eufemisme, dikotomi palsu, kambing hitam, "sudah sesuai aturan", tur tanpa ujung, atau yang lain. Kenapa?</span><textarea id="f-d2"></textarea></div>
+    <div class="field"><label for="f-d3">3. Prebunk 15 detik</label><span class="hint">Peringatan, contoh lemah, sanggahan; suara Meowlawan.</span><textarea id="f-d3"></textarea></div>
+    <div class="field"><label for="f-d4">4. Tur tandingan lima langkah</label><span class="hint">Untuk tiap langkah: yang diakui benar, "Tapi" yang dilewati, jangkar fakta. Akhiri dengan "Tapi" tanpa "Jadi".</span><textarea id="f-d4" style="min-height:140px"></textarea></div>
+    <div class="field"><label for="f-d5">5. Judul dengan bingkai pengganti</label><span class="hint">Tiga calon judul yang tidak mengulang bingkai lawan.</span><textarea id="f-d5"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Kutipan</td><td>Dipotong atau tanpa sumber</td><td>Utuh, tanpa arsip</td><td>Utuh, sumber, tanggal, arsip</td></tr>
+        <tr><td>Nama teknik</td><td>Hanya membantah kasus</td><td>Teknik disebut, kurang tepat</td><td>Teknik tepat dan bisa dikenali di kasus lain</td></tr>
+        <tr><td>Prebunk</td><td>Satu unsur</td><td>Dua unsur</td><td>Tiga unsur, ≤15 detik</td></tr>
+        <tr><td>Keadilan</td><td>Menyangkal semua hal yang benar</td><td>Mengakui sebagian</td><td>Mengakui yang benar, tajam di yang dilewati</td></tr>
+        <tr><td>Bingkai</td><td>Judul mengulang bingkai lawan</td><td>Sebagian</td><td>Bingkai pengganti yang kuat</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja B6</h2>
+  <ol class="goals">
+    <li>Bongkar teknik, bukan hanya kasus; sebut nama tekniknya dengan bahasa awam.</li>
+    <li>Prebunk: peringatan, contoh lemah, sanggahan, ≤15 detik; diulang dalam seri karena efeknya pudar.</li>
+    <li>Tur tandingan memakai tahap lawan, mengakui yang benar, dan berhenti di "Tapi" tanpa "Jadi".</li>
+    <li>Kutipan pernyataan publik utuh, bersumber, bertanggal, diarsipkan; sasaran klaim, bukan orang.</li>
+    <li>Judul memakai bingkai pengganti, tidak mengulang bingkai lawan.</li>
+    <li>Angka yang belum diverifikasi dipakai sebagai pertanyaan, tidak pernah sebagai klaim.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul B6 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: satire-sebagai-prebunking, narasi-pengganti, individualisasi-tanggung-jawab, simulasi-data-bertangga, nilai-kalor-sampah, lock-in-psel; rujukan video-rujukan-cara-kerja (tur insinerator) dan video-rujukan-fabel-dan-praktik (cerita satu ayam).</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/AUNtpRz2z1n9t9y5LSsg4U">B5 Cara kerja</a>. Berikutnya: B7 Praktik yang bisa ditiru.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-b6-latihan";
+  var ids = ["f-d1","f-d2","f-d3","f-d4","f-d5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL B6", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>
