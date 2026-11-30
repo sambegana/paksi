@@ -1,0 +1,278 @@
+<title>Modul B5 Cara Kerja</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase B Identitas dan Format · Modul B5</span>
+  <h1>Cara kerja dan sisi kritisnya</h1>
+  <p class="prose" style="font-size:1.1rem">Bagaimana menjelaskan mekanisme dengan satu analogi, lalu menariknya ke siapa yang memutuskan, tanpa berubah jadi kuliah. Ini pilar <b>Paham</b>: video yang dicari orang berbulan-bulan, dan fondasi kredibilitas bagi semua satire Meowlawan. Pegangannya: <mark>penonton paham sistem dengan merakitnya, bukan dengan menghafal bagiannya</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Satu penjelas utuh</b></div>
+    <div><span class="eyebrow">Pasangan</span><b>Satire B4</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Memilih bentuk penjelas yang cocok untuk mekanisme yang mau dijelaskan.</li>
+    <li>Menulis tangga fungsional: setiap masalah menjelaskan kenapa sebuah bagian ada.</li>
+    <li>Memilih analogi sehari-hari yang menerangi tanpa menyesatkan.</li>
+    <li>Menutup penjelas dengan sisi kritis yang menunjuk siapa yang memutuskan, tanpa menggurui.</li>
+    <li>Menjaga akurasi teknis lewat sumber dan pembaca teknis.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Kenapa pilar Paham penting</h2><span class="t">±15 menit</span></div>
+  <ul class="tight">
+    <li><b>Pemahaman mekanisme masih dangkal.</b> Satu survei kecil menemukan sebagian besar anak muda Jakarta memahami krisis iklim sebatas "cuaca ekstrem" (Climate Rangers 2025, 382 responden) <span class="ev l">LEMAH</span>. Ruang untuk penjelas masih lebar.</li>
+    <li><b>Penjelas hidup lama.</b> Menurut YouTube, 40% tayangan dan 30% klik terjadi lebih dari 30 hari setelah unggah <span class="ev l">DATA PLATFORM</span>. Video "cara kerja" dicari saat isu kembali muncul.</li>
+    <li><b>Penjelas menjadi jangkar satire.</b> Satire "tungku yang tidak boleh lapar" (B4) lebih kuat bila penonton bisa menekan tautan ke penjelas "kenapa sampah kita susah dibakar".</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Lima bentuk penjelas</h2><span class="t">±35 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Bentuk</th><th>Rujukan</th><th>Rumus</th><th>Cocok untuk</th></tr></thead>
+      <tbody>
+        <tr><td><b>"Kok…? Ternyata…"</b></td><td>Rumah tua Belanda</td><td>Pertanyaan pengalaman → kontras → tiga mekanisme berlabel → rangkuman → kail ke video berikutnya</td><td>Fenomena yang dirasakan sehari-hari: panas, banjir, air keran mati</td></tr>
+        <tr><td><b>Dibongkar</b> (penampang)</td><td>Gagasan dari Motion Format</td><td>Benda atau bangunan dipotong melintang, dijelaskan bagian demi bagian</td><td>Mesin dan infrastruktur: tungku PSEL, data center, saluran kota, kubah gambut</td></tr>
+        <tr><td><b>Tangga fungsional</b></td><td>Tambak udang, biogas, maggot</td><td>"Kalau kamu…" → Tapi (gagal) → Jadi (bagian baru) × 5–6; istilah diberi nama setelah fungsinya dipahami</td><td>Sistem yang tersusun dari banyak bagian</td></tr>
+        <tr><td><b>Simulasi data bertangga</b></td><td>"Kalau semua hutan diganti sawit?" (@hfidz.dev)</td><td>Pertanyaan skenario → skala naik dengan penghitung → satu akibat bersumber per anak tangga → kalimat inti → jajak pendapat A/B/C</td><td>Dampak yang menumpuk: emisi, air, lahan, anggaran</td></tr>
+        <tr><td><b>Kontrafaktual</b></td><td>Pak Darto dan semut; "semua pejabat jujur"</td><td>"Bagaimana kalau…" → dunia bayangan berjalan → fakta nyata sebagai pembanding → kembali</td><td>Peran yang tidak terlihat: rawa, mangrove, pemulung, resapan</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Fungsi dulu, nama belakangan.</b> Video tambak udang menunjukkan teknik yang patut ditiru: "Di tengah dasar kolam kamu pasang lubang pipa… lumpurnya keluar. <i>Ini namanya central drain.</i>" Penonton paham fungsinya dulu, baru diberi istilahnya. Pakai cara yang sama untuk KKPR, RDTR, AMDAL, kompensasi pasokan.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Satu analogi sehari-hari</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Riset gaya 20 video rujukan skill animasi menemukan pivot <i>"You see,"</i> di 14 dari 20 video: satu kalimat yang membuka mekanisme dengan analogi dari kehidupan sehari-hari. Dalam bahasa Indonesia, padanannya "Gini," atau "Jadi gini,". Contoh dari rujukan kita: "tanah pasirnya nyerap air kayak spons", "karbon dioksida itu ibarat selimut bumi".</p>
+  </div>
+  <div class="compare">
+    <div class="good"><b>Analogi yang menerangi</b><p>"Bakar sampah dapur itu kayak nyalain api unggun pakai kayu basah: apinya susah hidup, harus disiram minyak dulu." (untuk nilai kalor sampah basah)</p></div>
+    <div class="bad"><b>Analogi yang menyesatkan</b><p>"Data center itu kayak kulkas raksasa." (kulkas memindahkan panas lewat listrik; yang menghabiskan air adalah pendingin evaporatif, jadi analogi ini menyembunyikan masalah airnya)</p></div>
+  </div>
+  <div class="prose">
+    <p><b>Aturan analogi:</b> satu analogi per video; dari benda yang dikenal persona sasaran; uji dengan pertanyaan "bagian mana dari analogi ini yang salah?" dan tulis batasnya di catatan naskah. Kalau batasnya menyentuh inti masalah, ganti analoginya.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Sisi kritis tanpa kuliah</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Penjelas yang berhenti di "begitulah cara kerjanya" adalah video sains biasa. Penjelas Meowlawan memakai 15–20% terakhir durasi untuk <b>zoom out</b>: siapa yang memutuskan, di dokumen apa, dan siapa yang menanggung. Di pilar Paham, satu baris efikasi boleh lebih langsung daripada di pilar Lihat, asal tetap informatif, bukan perintah.</p>
+  </div>
+  <div class="compare">
+    <div class="bad"><b>Kuliah</b><p>"Makanya kita semua harus menolak PSEL dan mendukung zero waste sekarang juga!"</p></div>
+    <div class="good"><b>Zoom out</b><p>"Jadi pertanyaannya bukan bisa dibakar atau nggak. Tapi siapa yang tanda tangan kontrak pasokannya. Dokumennya ada di pemkot, dan warga boleh minta."</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Akurasi teknis</h2><span class="t">±15 menit</span></div>
+  <ul class="tight">
+    <li><b>Mekanisme dicek ke sumber teknis</b>, bukan hanya berita. Contoh: ambang nilai kalor untuk insinerasi tanpa bahan bakar tambahan, rata-rata 7 MJ/kg dan tidak pernah di bawah 6 (Bank Dunia, Rand dkk. 2000), berstatus terverifikasi di vault.</li>
+    <li><b>Angka model bukan fakta.</b> Perkiraan nilai kalor sampah Makassar 4,5–6,4 MJ/kg di vault adalah hasil model sesi dengan asumsi kadar air sendiri, berstatus belum diverifikasi. Angka seperti ini tidak tampil di layar.</li>
+    <li><b>Sederhanakan, jangan salahkan.</b> Penyederhanaan yang sah menghilangkan rincian; penyederhanaan yang salah mengubah arah sebab-akibat.</li>
+    <li><b>Pembaca teknis.</b> Sebelum unggah, minta satu orang yang paham bidangnya membaca naskah: jaringan di vault (peneliti energi, ahli hukum lingkungan, akademisi) adalah calonnya.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Contoh penjelas utuh</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Pasangan untuk satire B4. Bentuk: Dibongkar + tangga fungsional, ±80 detik, pilar Paham, persona Pak Darto (Facebook).</p>
+  </div>
+  <div class="example">
+    <span class="eyebrow">Naskah draf · "Tungku dibongkar: kenapa sampah kita susah dibakar"</span>
+    <dl>
+      <dt>Pembuka</dt><dd>"Pernah nyoba bakar sampah dapur yang basah? Asapnya banyak, apinya nggak mau hidup. Sekarang bayangin seribu ton sehari."</dd>
+      <dt>Dibongkar 1</dt><dd>"Ini tungku sampah, dipotong melintang. Sampah masuk ke bak penampung. Crane memindahkannya ke ruang bakar."</dd>
+      <dt>Tapi–Jadi</dt><dd>"Tapi tungku cuma bisa jalan kalau sampahnya cukup 'berenergi'. Gini, bakar sampah itu kayak api unggun: kayu basah susah nyala. Para ahli menyebut ukurannya nilai kalor. Bank Dunia memakai patokan rata-rata 7 megajoule per kilo." [kartu fakta]</dd>
+      <dt>Tapi–Jadi</dt><dd>"Tapi lebih dari separuh sampah kota kita sisa makanan dan organik basah." [kartu fakta, SIPSN] "Jadi supaya apinya hidup, tungku butuh yang kering dan berenergi: plastik, kertas, atau bahan bakar tambahan."</dd>
+      <dt>Tapi–Jadi</dt><dd>"Tapi plastik itulah yang biasanya diambil pemulung dan didaur ulang. Jadi tungku dan pemulung berebut sampah yang sama."</dd>
+      <dt>Dibongkar 2</dt><dd>"Panasnya mendidihkan air, uapnya memutar turbin. Asapnya disaring. Yang tersisa di filter: abu terbang. Ini namanya limbah B3." [kartu: aturan abu insinerator di vault]</dd>
+      <dt>Zoom out</dt><dd>"Jadi pertanyaannya bukan bisa dibakar atau nggak. Tapi siapa yang menjamin tungku selalu kenyang, dan siapa yang membayar kalau sampahnya kurang. Itu tertulis di perjanjian kerja sama kotamu."</dd>
+      <dt>Struk</dt><dd>UNTUNG: pemilik tungku. TANGGUNG: pemulung, kas kota, warga sekitar abu. BISA DICEK: perjanjian kerja sama PSEL di pemkot.</dd>
+    </dl>
+  </div>
+  <p class="prose muted">Yang harus dicek sebelum produksi: sumber pertama "lebih dari separuh sampah organik" (di vault: organik total 55,7% berbobot timbulan, olahan sesi dari SIPSN 2025, perlu disebut cara hitungnya); rujukan aturan abu insinerator; dan apakah analogi api unggun menyederhanakan tanpa menyesatkan.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Satu penjelas utuh</h2><span class="t">±45 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-c1">1. Mekanisme dan bentuk</label><span class="hint">Mekanisme apa (mis. RDTR → KKPR, air tanah → rob, pendingin data center, kubah gambut) dan bentuk penjelas mana. Kenapa?</span><textarea id="f-c1"></textarea></div>
+    <div class="field"><label for="f-c2">2. Tangga fungsional 5 langkah</label><span class="hint">Setiap "Tapi" menjelaskan kenapa bagian berikutnya ada. Tandai istilah yang diberi nama setelah fungsinya dipahami.</span><textarea id="f-c2" style="min-height:130px"></textarea></div>
+    <div class="field"><label for="f-c3">3. Satu analogi dan batasnya</label><span class="hint">Analogi dari benda yang dikenal persona sasaran, dan bagian mana dari analogi itu yang tidak tepat.</span><textarea id="f-c3"></textarea></div>
+    <div class="field"><label for="f-c4">4. Zoom out dan struk</label><span class="hint">10–15 detik terakhir: siapa memutuskan, di dokumen apa, siapa menanggung. Lalu struk.</span><textarea id="f-c4"></textarea></div>
+    <div class="field"><label for="f-c5">5. Fakta teknis dan pembaca teknis</label><span class="hint">Setiap fakta: sumber pertama dan status di vault. Siapa yang akan membaca naskah sebelum unggah?</span><textarea id="f-c5"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Bentuk</td><td>Tidak cocok dengan mekanismenya</td><td>Cocok, alasan lemah</td><td>Cocok, alasan jelas</td></tr>
+        <tr><td>Tangga fungsional</td><td>Daftar bagian</td><td>Ada Tapi–Jadi, sebagian tidak fungsional</td><td>Setiap bagian dijelaskan oleh kegagalan sebelumnya; istilah diberi nama setelah fungsi</td></tr>
+        <tr><td>Analogi</td><td>Tidak ada atau menyesatkan</td><td>Menerangi, batas tidak ditulis</td><td>Menerangi, dekat dengan persona, batas ditulis</td></tr>
+        <tr><td>Zoom out</td><td>Tidak ada atau berupa kuliah</td><td>Ada, kabur</td><td>Konkret: siapa, dokumen apa, siapa menanggung</td></tr>
+        <tr><td>Akurasi</td><td>Angka model atau tanpa sumber</td><td>Sumber ada, status belum dicek</td><td>Sumber pertama, status, pembaca teknis jelas</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja B5</h2>
+  <ol class="goals">
+    <li>Pilih satu dari lima bentuk penjelas sebelum menulis.</li>
+    <li>Tangga fungsional: setiap bagian dijelaskan oleh kegagalan sebelumnya; istilah diberi nama setelah fungsinya dipahami.</li>
+    <li>Satu analogi per video, dengan batas yang ditulis di catatan naskah.</li>
+    <li>15–20% terakhir durasi untuk zoom out: siapa memutuskan, dokumen apa, siapa menanggung; struk dengan baris "BISA DICEK".</li>
+    <li>Angka model tidak tampil di layar; mekanisme dicek ke sumber teknis; naskah dibaca satu pembaca teknis.</li>
+    <li>Setiap satire punya penjelas pasangan di bank, ditautkan di komentar tersemat.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul B5 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: simulasi-data-bertangga, kontrafaktual-harapan, mesin-tapi-jadi, satuan-pembanding, zoom-out-episodik-ke-tematik, nilai-kalor-sampah, lock-in-psel, hero-hub-help; rujukan video-rujukan-cara-kerja dan video-rujukan-di-kota-ini.</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/PHKnzFw1Pz71MMo7pPDtfK">B4 Satire dan fabel</a>. Berikutnya: B6 Tur tandingan dan bongkar dalih.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-b5-latihan";
+  var ids = ["f-c1","f-c2","f-c3","f-c4","f-c5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL B5", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>
