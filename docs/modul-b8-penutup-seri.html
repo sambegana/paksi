@@ -1,0 +1,330 @@
+<title>Modul B8 Penutup dan Seri</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase B Identitas dan Format · Modul B8</span>
+  <h1>Penutup, seri, dan jalan ke aksi</h1>
+  <p class="prose" style="font-size:1.1rem">Lima detik terakhir menentukan apa yang dilakukan penonton sesudahnya: menonton lagi, berkomentar, meneruskan, atau bertindak. Pegangannya: <mark>satu video, satu permintaan, dan permintaannya sesuai tahap corong</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>3 penutup + kalender</b></div>
+    <div><span class="eyebrow">Pilar</span><b>Semua</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Memilih penutup sesuai tahap corong, dan tahu apa yang diukur dari tiap penutup.</li>
+    <li>Menulis jajak pendapat A/B/C yang jujur dan menghasilkan data, bukan sekadar umpan komentar.</li>
+    <li>Merancang seri bernomor dengan tokoh tetap dan rasa penasaran antarepisode.</li>
+    <li>Menyusun tangga aksi dan kalender 6 minggu yang menyisakan ruang untuk jendela kebijakan.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Penutup di video rujukan</h2><span class="t">±20 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Penutup</th><th>Dari</th><th>Yang diminta dari penonton</th><th>Mekanisme</th></tr></thead>
+      <tbody>
+        <tr><td>"Selanjutnya kamu mau jadi apa?"</td><td>Dunia Ngonten (di 94–97% durasi)</td><td>Komentar, tunggu episode berikut</td><td>Pertanyaan identitas yang ringan; seri terasa tanpa ujung</td></tr>
+        <tr><td>"Selamat… Habis ini mau kita bikin apa lagi?"</td><td>Biogas Part 4, Maggot Part 7</td><td>Usul topik, ikuti seri</td><td>Rasa berhasil, lalu celah baru</td></tr>
+        <tr><td>"Kita bongkar di video sebelah!"</td><td>Rumah tua Belanda</td><td>Pindah ke video berikutnya</td><td>Celah terbuka yang dijawab di video lain</td></tr>
+        <tr><td>"Menurutmu, kita harus berhenti di mana? A / B / C. Tulis di komentar."</td><td>@hfidz.dev, sawit (T9)</td><td>Memilih sikap secara publik</td><td>Jajak pendapat; opsi lawan ikut ditampilkan</td></tr>
+        <tr><td>Kalimat kutipan</td><td>mindtrap.id</td><td>Simpan, kirim ke orang lain ("Kirim ke pasanganmu")</td><td>Kalimat yang enak diteruskan</td></tr>
+        <tr><td>Struk UNTUNG / TANGGUNG / CATATAN / BISA DICEK</td><td>Meowlawan</td><td>Mengenali akun; mengecek sumber</td><td>Aset khas; benang "siapa untung, siapa menanggung"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Sistem rekomendasi membaca interaksi dan tontonan sampai habis; jumlah pengikut bukan faktor langsung (penjelasan resmi TikTok dan YouTube) <span class="ev">DATA PLATFORM</span>. Penutup yang baik membuat orang bertahan sampai detik terakhir dan melakukan satu hal sesudahnya.</p>
+    <p><b>Batas umpan komentar.</b> Facebook menurunkan jangkauan unggahan yang memancing interaksi tanpa isi ("komen YA kalau setuju") sejak 2017 <span class="ev">DATA PLATFORM</span>. Pertanyaan harus punya isi yang memang ingin kita ketahui jawabannya.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Penutup per tahap corong</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tahap</th><th>Penutup</th><th>Contoh ≤5 detik</th><th>Diukur dari</th></tr></thead>
+      <tbody>
+        <tr><td><b>Lihat</b></td><td>Kalimat kutipan atau pertanyaan terbuka. Tanpa ajakan.</td><td>"Di kota ini, yang bayar bukan yang makan."</td><td>Tonton sampai habis, simpan, bagikan</td></tr>
+        <tr><td><b>Paham</b></td><td>Celah ke episode berikut, atau pertanyaan uji pemahaman</td><td>"Terus abunya ke mana? Kita bongkar di bagian dua."</td><td>Tonton episode berikut, komentar yang menjelaskan ulang</td></tr>
+        <tr><td><b>Yakin bisa</b></td><td>Ekor struktural (B7) + jajak hambatan</td><td>"Gang kamu bisa yang mana? A, B, atau C?"</td><td>Komentar yang menyebut hambatan nyata</td></tr>
+        <tr><td><b>Bertindak</b></td><td>Satu tindakan, kapan, dan di mana; tautan di komentar tersemat</td><td>"Templatnya di komentar. Kirim sebelum Jumat."</td><td>Klik, unduhan templat, laporan "sudah kirim"</td></tr>
+        <tr><td><b>Bergabung</b></td><td>Ajakan pribadi yang menegaskan nilai bersama</td><td>"Kalau kamu juga capek bayar yang nggak kamu makan, kita ngobrol di saluran."</td><td>Pengikut saluran, yang hadir</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Kenapa "kapan dan di mana" di tahap Bertindak.</b> Niat yang dilengkapi rencana "kalau situasi X, aku melakukan Y" jauh lebih sering dijalankan daripada niat umum (Gollwitzer & Sheeran 2006, meta-analisis, d ≈ 0,65) <span class="ev k">KUAT</span>. Bukti ini dari eksperimen yang membuat peserta menulis rencananya sendiri. Video hanya bisa memberi kerangkanya, jadi efeknya kemungkinan lebih kecil.</p>
+    <p><b>Kenapa "pribadi" di tahap Bergabung.</b> Dukungan simbolis yang terlihat publik bisa memuaskan kebutuhan citra dan menurunkan bantuan berikutnya; dukungan privat, atau ajakan yang menekankan kesamaan nilai, tidak (Kristofferson, White & Peloza 2014) <span class="ev">SEDANG</span>. Like dan komentar adalah anak tangga pertama, bukan tujuan.</p>
+    <p><b>Efikasi tetap di tingkat seri.</b> Video Lihat tidak ditutup dengan ajakan. Kira-kira 1 dari 3–4 video berasal dari tahap Yakin bisa atau Bertindak (aturan di A3).</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Jajak pendapat A/B/C yang jujur</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Jajak pendapat T9 ("A. Stop buka hutan. B. Boleh, asal di lahan rusak. C. Tambah terus.") berhasil karena opsi lawan ikut ditampilkan dengan wajar. Penonton yang setuju dengan C tetap merasa diajak bicara, sehingga reaktansi turun dan perdebatan di komentar naik.</p>
+    <p>Jajak pendapat Meowlawan punya tiga fungsi sekaligus:</p>
+  </div>
+  <ol class="goals">
+    <li><b>Interaksi</b>: sinyal ke sistem rekomendasi.</li>
+    <li><b>Data</b>: opsi "belum bisa, karena…" mengungkap hambatan kesempatan dalam COM-B. Ini bahan bank ide dan video Help berikutnya.</li>
+    <li><b>Pertanyaan yang memancing pikiran</b>: pertanyaan soal niat sedikit menaikkan perilaku sesudahnya (Wood dkk. 2016, meta-analisis efek pertanyaan-perilaku) <span class="ev">SEDANG</span>. Jangan dibesar-besarkan.</li>
+  </ol>
+  <div class="example">
+    <span class="eyebrow">Contoh · penutup "Bak maggot ujung gang" (B7)</span>
+    <dl>
+      <dt>Jajak</dt><dd>"Gang kamu bisa yang mana? A. Bak maggot bareng. B. Komposter bareng. C. Belum bisa, nggak ada tempat. Tulis di komentar."</dd>
+      <dt>Kenapa C ada</dt><dd>Jawaban C adalah data. Kalau C banyak, episode berikutnya membahas siapa yang seharusnya menyediakan tempat.</dd>
+    </dl>
+  </div>
+  <div class="callout">
+    <b>Dua risiko jajak pendapat</b>
+    <p><b>Norma bumerang.</b> Kalau buzzer membanjiri opsi lawan, komentar menunjukkan "kebanyakan orang mendukung tungku", dan pesan itu menormalkan posisi lawan. Jangan pernah melaporkan hasil jajak komentar sebagai pendapat publik. Dia bukan sampel.</p>
+    <p><b>Opsi orang-orangan sawah.</b> Opsi lawan yang dibuat konyol ("C. Bakar aja semua biar seru") melanggar aturan keadilan B6 dan membuat penonton yang tidak setuju pergi.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Seri bernomor dan tokoh tetap</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Efek cerita pada sikap kecil tetapi konsisten (Braddock & Dillard 2016, meta-analisis) <span class="ev k">KUAT</span>. Program hiburan-edukasi yang terbukti mengubah perilaku, misalnya MTV Shuga di Nigeria, berupa seri berbulan-bulan dengan tokoh yang membangun ikatan dengan penonton. Yang paling berubah adalah persepsi norma dan percakapan, bukan keyakinan pribadi <span class="ev">SEDANG–KUAT</span>. <b>Batasnya:</b> bukti ini berasal dari program panjang, bukan video pendek. Seri Meowlawan meminjam bentuknya; efeknya belum terbukti untuk format kita.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Jenis seri</th><th>Contoh</th><th>Kekuatan</th><th>Risiko</th></tr></thead>
+      <tbody>
+        <tr><td><b>Seri tokoh</b></td><td>"Kucing Gendut Kantor" #1–#5</td><td>Ikatan dengan tokoh; penonton menunggu kelanjutannya</td><td>Tokoh terasa seperti orang nyata (cek takaran keberanian)</td></tr>
+        <tr><td><b>Musim isu</b></td><td>"Di kota ini: musim sampah" (5–6 episode lintas pilar)</td><td>Corong lengkap dalam satu isu</td><td>Penonton bosan bila isunya sedang tidak ramai</td></tr>
+        <tr><td><b>Seri format</b></td><td>"Tungku dibongkar bagian 1–3"</td><td>Celah antarepisode alami</td><td>Episode 2 dan 3 sepi bila episode 1 tidak meledak; tiap episode harus bisa berdiri sendiri</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Aturan celah antarepisode.</b> Celah yang dibuka harus dijawab, dan cepat (paling lambat 3–4 hari). Janji "bagian dua" yang tidak pernah muncul merusak kepercayaan (<i>celah rasa ingin tahu</i>). Bila belum yakin bagian dua akan dibuat, tutup dengan kutipan, bukan celah.</p>
+    <p><b>Hub, Help, Hero.</b> Hub adalah seri rutin. Help adalah prosedur yang dicari orang ("cara cek RDTR di dekat rumahmu") dan langsung menyambung ke aksi. Hero adalah video besar yang disimpan untuk jendela kebijakan. Kerangka ini berasal dari panduan vendor (YouTube 2014) <span class="ev l">LEMAH</span>; dipakai sebagai alat bantu menyusun jadwal, bukan sebagai bukti.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Tangga aksi: ke mana orang diarahkan</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Video hanya menyentuh motivasi dan sebagian kemampuan. Kesempatan harus disiapkan di luar video (COM-B; Michie dkk. 2011). Pengambil keputusan membaca kapasitas, bukan jumlah tayangan (Tufekci 2017; Han 2014). Jadi sebelum seri tahap Bertindak dibuat, anak tangganya harus sudah ada.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Anak tangga</th><th>Bentuk</th><th>Disiapkan di luar video</th></tr></thead>
+      <tbody>
+        <tr><td>1. Tonton, simpan</td><td>Video Lihat atau Paham</td><td>—</td></tr>
+        <tr><td>2. Jawab jajak, kirim ke grup WhatsApp keluarga</td><td>Penutup jajak; versi ≤16 MB (B9)</td><td>—</td></tr>
+        <tr><td>3. Cek sendiri</td><td>Video Help: cek RDTR, cek TPS3R terdekat</td><td>Langkah bergambar di komentar tersemat</td></tr>
+        <tr><td>4. Kirim permohonan informasi atau keberatan</td><td>Video praktik warga (B7)</td><td>Templat siap isi; catatan tenggat jawaban menurut UU KIP</td></tr>
+        <tr><td>5. Hadir di konsultasi publik</td><td>Video Hero di jendela kebijakan</td><td>Tanggal, tempat, dan cara mendaftar</td></tr>
+        <tr><td>6. Bergabung</td><td>Ajakan pribadi</td><td>Wadah yang bisa menindaklanjuti dalam 48 jam</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Keputusan terbuka: anak tangga 6 ke mana?</b>
+    <p>Ada tiga pilihan. <b>(a) Kanal resmi</b>: konsultasi publik dan permohonan informasi. Tidak ada data pendukung yang kita pegang. <b>(b) Koalisi atau petisi yang sudah ada</b>: kapasitas tindak lanjutnya sudah tersedia, tapi kalau hanya satu lembaga yang dirujuk, tuduhan "akun lembaga terselubung" lebih mudah dibangun. <b>(c) Komunitas sendiri</b>: kita menjadi pemegang data pendukung (lihat C2).</p>
+    <p><b>Usulku:</b> mulai dengan (a), lalu rujuk beberapa koalisi sekaligus per isu untuk (b), dan tunda (c). Bila nanti perlu saluran sendiri, pakai saluran satu arah. Saluran WhatsApp, menurut keterangan WhatsApp, tidak menampilkan nomor pengikut ke admin atau pengikut lain; cek ulang sebelum dipakai. Grup diskusi lebih berisiko. Keputusannya tetap di tanganmu.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Kalender 6 minggu</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Contoh ini mengasumsikan 2 video per minggu, kecepatan yang realistis untuk satu orang ditambah Claude. Belum ada riset independen soal frekuensi unggah yang ideal; yang terpenting adalah konsistensi yang bisa dipertahankan. Kalender ini <b>ilustrasi</b>, bukan jadwal yang terkunci.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Minggu</th><th>Video 1</th><th>Video 2</th><th>Penutup</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Lihat · "Di kota ini" #1, satire tungku</td><td>Paham · "Tungku dibongkar" bagian 1</td><td>Kutipan · celah ke bagian 2</td></tr>
+        <tr><td>2</td><td>Paham · "Tungku dibongkar" bagian 2</td><td>Bongkar dalih · prebunk "energi hijau"</td><td>Kutipan · jajak A/B/C</td></tr>
+        <tr><td>3</td><td>Yakin bisa · "Bak maggot ujung gang"</td><td>Lihat · "Di kota ini" #2</td><td>Ekor + jajak hambatan · kutipan</td></tr>
+        <tr><td>4</td><td>Paham · simulasi data bertangga</td><td>Help · cara cek TPS3R terdekat</td><td>Jajak · langkah di komentar</td></tr>
+        <tr><td>5</td><td>Lihat · "Di kota ini" #3</td><td>Bertindak · permohonan informasi kontrak tungku</td><td>Kutipan · "kapan dan di mana"</td></tr>
+        <tr><td>6</td><td>Ada yang menang · kota atau kampung yang berhasil</td><td>Rekap musim + ajakan pribadi</td><td>Efikasi kolektif · Bergabung</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Slot Hero mengambang.</b> Desember–Januari adalah puncak musim hujan. Bila banjir, sidang, atau tenggat konsultasi publik datang, slot Lihat minggu itu diganti video Hero; seri Hub bergeser, tidak dibatalkan. Video Hero disiapkan setengah jadi dari awal (naskah dan aset), sehingga bisa terbit dalam 24–48 jam.</p>
+    <p><b>Rasio efikasi:</b> dari 12 video, 4 berasal dari tahap Yakin bisa, Bertindak, atau Ada yang menang. Itu sesuai aturan ±1 dari 3–4.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Tiga penutup dan kalender</h2><span class="t">±45 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-g1">1. Satu video dan tahap corongnya</label><span class="hint">Pakai naskah dari latihan B3–B7. Tahap apa, dan apa satu hal yang kamu minta dari penonton?</span><textarea id="f-g1"></textarea></div>
+    <div class="field"><label for="f-g2">2. Tiga penutup alternatif ≤5 detik</label><span class="hint">(a) tanpa ajakan atau kutipan; (b) jajak pendapat atau celah; (c) aksi dengan kapan dan di mana. Mana yang kamu pilih, dan kenapa?</span><textarea id="f-g2"></textarea></div>
+    <div class="field"><label for="f-g3">3. Jajak A/B/C yang jujur</label><span class="hint">Opsi lawan ditulis wajar; satu opsi mengungkap hambatan. Apa yang akan kamu lakukan dengan jawabannya?</span><textarea id="f-g3"></textarea></div>
+    <div class="field"><label for="f-g4">4. Tangga aksi seri ini</label><span class="hint">Anak tangga 1–6; apa yang harus disiapkan di luar video; ke mana anak tangga 6 diarahkan.</span><textarea id="f-g4"></textarea></div>
+    <div class="field"><label for="f-g5">5. Kalender 6 minggu</label><span class="hint">Isu musim, 2 video per minggu, pilar, penutup, slot Hero, jendela kebijakan yang diketahui tanggalnya.</span><textarea id="f-g5" style="min-height:160px"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Kecocokan tahap</td><td>Ajakan aksi di video Lihat</td><td>Cocok, tapi lebih dari satu permintaan</td><td>Satu permintaan sesuai tahap</td></tr>
+        <tr><td>Jajak</td><td>Umpan komentar tanpa isi</td><td>Ada isi, opsi lawan dibuat konyol</td><td>Opsi wajar, ada opsi hambatan, jawabannya dipakai</td></tr>
+        <tr><td>Celah</td><td>Janji bagian dua tanpa rencana</td><td>Bagian dua direncanakan, terbit &gt;1 minggu</td><td>Bagian dua siap, terbit ≤4 hari</td></tr>
+        <tr><td>Tangga aksi</td><td>Hanya like dan share</td><td>Ada aksi, tapi kesempatannya belum disiapkan</td><td>Anak tangga siap di luar video</td></tr>
+        <tr><td>Kalender</td><td>Semua satu pilar</td><td>Pilar campur, tanpa slot Hero</td><td>Rasio efikasi terjaga, slot Hero mengambang</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja B8</h2>
+  <ol class="goals">
+    <li><b>Tabel penutup per tahap</b> (Bagian 2) menjadi bawaan. Satu video, satu permintaan.</li>
+    <li>Struk tetap di semua video; penutup tahap datang sebelum struk.</li>
+    <li>Jajak A/B/C: opsi lawan ditulis wajar, satu opsi mengungkap hambatan, hasilnya tidak pernah dilaporkan sebagai pendapat publik.</li>
+    <li>Celah antarepisode hanya dibuka bila episode berikutnya sudah siap; terbit ≤4 hari.</li>
+    <li>Video tahap Bertindak hanya dibuat bila anak tangganya (templat, tanggal, tautan) sudah siap di komentar tersemat.</li>
+    <li>Kalender memakai rasio efikasi ±1 dari 3–4, slot Hero mengambang, dan naskah Hero setengah jadi.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul B8 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: tangga-keterlibatan, seri-dan-tokoh-berulang, hero-hub-help, celah-rasa-ingin-tahu, sinyal-kapasitas, com-b, jendela-kebijakan, norma-deskriptif-bumerang, aset-khas-akun, ancaman-dan-efikasi; rujukan video-rujukan-dunia-ngonten, video-rujukan-cara-kerja, video-rujukan-di-kota-ini (T9).</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/2Eof18iW4nNBxkbSbxAxTf">B7 Praktik yang bisa ditiru</a>. Berikutnya: B9 Distribusi per platform.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-b8-latihan";
+  var ids = ["f-g1","f-g2","f-g3","f-g4","f-g5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL B8", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>
