@@ -1,0 +1,332 @@
+<title>Suara dari Hilir</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: komunitas terdampak, bukti bersama warga, dan jalur dari suara ke kekuatan */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.ladder{display:flex;flex-direction:column;gap:4px}
+.ladder div{display:grid;grid-template-columns:2.2rem 1fr;gap:10px;align-items:baseline;padding:8px 12px;border:2px solid var(--ink);background:var(--surface);font-size:.92rem}
+.ladder div b{font-family:var(--f-mono);font-size:.8rem}
+.ladder .hi{background:var(--z-hijau)}
+.ladder .mid{background:var(--z-kuning)}
+.ladder .lo{background:var(--soft)}
+.sheet{overflow-x:auto}
+.sheet table{border-collapse:collapse;font-size:.85rem;min-width:560px;width:100%}
+.sheet th,.sheet td{border:1px solid var(--ink);padding:6px 8px;text-align:left}
+.sheet td{height:26px}
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Materi lanjutan M2 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Suara dari Hilir</h1>
+  <p class="lead">Sejauh ini kampanye kita kuat di angka: sisa air, beban puncak, pinjaman bank. Yang paling tipis adalah suara orang yang menanggungnya. Tanpa itu, data center tampak sebagai soal teknis antara pemerintah dan investor. Modul ini membahas siapa saja warga terdampak, cara mengumpulkan bukti bersama mereka tanpa mengambil cerita mereka, dan cara mengubah suara menjadi kekuatan yang diperhitungkan.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 30 November 2026</span><span>Prasyarat: L4–L5 (keadilan), L7 (investigasi)</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Siapa yang menanggung</b><span>Peta komunitas, gender, cara berpikir pengorganisasian</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Bukti bersama warga</b><span>Catatan air, kesaksian, pemantauan, etika</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Dari suara ke kekuatan</b><span>Hak, jalur pengaduan, aliansi, perlindungan</span></a>
+  </nav>
+  <p class="note-skip">Prinsip dasar modul ini: warga bukan "narasumber" untuk kampanye WALHI. Merekalah pemilik masalah dan pemilik ceritanya. Peran pengkampanye adalah menyambungkan, memperkuat, dan melindungi.</p>
+</header>
+
+<!-- ============ HARI 1 ============ -->
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">M2 · Hari 1 · Siapa yang menanggung</span><h2>Wajah di balik "sisa 80 liter per detik"</h2></div>
+
+  <h3>Peta komunitas terdampak, per cincin</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Lokasi</th><th>Komunitas</th><th>Beban yang dialami atau berisiko</th><th>Bukti yang sudah ada</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Batam, sekitar Nongsa dan Kabil</td><td>Warga Sambau dan Teluk Mata Ikan</td><td>Air mati bergilir, biaya membeli air</td><td>Unjuk rasa 5 dan 14 Okt 2026 (pemberitaan). Belum ada catatan sistematis.</td></tr>
+      <tr><td class="u">Batam, pesisir Kabil</td><td>Nelayan tradisional</td><td>Rencana pembuangan brine dari pengolahan air laut (L3)</td><td>Belum ada. Perlu peta wilayah tangkap.</td></tr>
+      <tr><td class="u">Batam, kampung tua</td><td>Warga kampung tua di atas HPL BP Batam</td><td>Kepastian ruang hidup; preseden Rempang (2023)</td><td>Dari L6. Data center tidak langsung di kampung tua; relevan sebagai pola tata kelola.</td></tr>
+      <tr><td class="u">Bekasi–Karawang</td><td>Warga sekitar kawasan industri pengguna air tanah</td><td>Sumur menurun, amblesan</td><td>Data umum amblesan; belum terhubung langsung ke data center.</td></tr>
+      <tr><td class="u">Jatiluhur–Purwakarta</td><td>Petani hilir pengguna irigasi; pembudidaya keramba jaring apung</td><td>Persaingan alokasi air Citarum saat kemarau</td><td>Luas waduk dari satelit; belum ada kesaksian petani.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="callout warn">Kolom terakhir menunjukkan kelemahan kita: hampir semua bukti dampak pada warga masih berupa pemberitaan atau dugaan. Itu harus diisi sebelum policy brief menyebut "warga terdampak".</p>
+
+  <h3>Perempuan menanggung beban air</h3>
+  <blockquote>"Women and girls are responsible for water collection in 8 out of 10 households with water off premises…"<cite>WHO/UNICEF JMP (2017), <i>Progress on Drinking Water, Sanitation and Hygiene</i>, hlm. 11 <span class="st k">terkonfirmasi</span></cite></blockquote>
+  <p>Angka ini global, bukan Batam. Tetapi polanya hampir pasti berulang: saat air mati, yang menampung air tengah malam, mengatur giliran mandi, dan mengatur uang membeli air biasanya perempuan. Ini dugaan yang harus dibuktikan dengan catatan warga (Hari 2), bukan diasumsikan. Bila terbukti, suara perempuan menjadi pusat narasi, bukan pelengkap.</p>
+
+  <h3>Cara berpikir pengorganisasian</h3>
+  <div class="concepts">
+    <div><b>Marshall Ganz</b><span class="who"><i>Why David Sometimes Wins</i> (2009); "Leading Change" (2010)</span><span>Pengorganisasian adalah membangun <b>hubungan</b>, menyusun <b>cerita bersama</b>, merancang <b>strategi</b>, membentuk <b>struktur</b>, lalu <b>aksi</b>. Kekuatan bukan datang dari data, tetapi dari orang yang terhubung dan berkomitmen.</span></div>
+    <div><b>Sherry Arnstein</b><span class="who">"A Ladder of Citizen Participation" (1969)</span><span>Delapan anak tangga partisipasi, dari manipulasi sampai kendali warga. Sangat berguna untuk menilai "konsultasi publik" RDTR dan AMDAL: apakah warga benar-benar ikut memutuskan, atau hanya diberi tahu?</span></div>
+    <div><b>Orlando Fals-Borda</b><span class="who"><i>Action and Knowledge</i> (1991, bersama Rahman)</span><span><b>Riset aksi partisipatif</b>: warga bukan objek riset, tetapi peneliti atas hidup mereka sendiri. Pengetahuan yang dihasilkan bersama menjadi milik dan alat warga.</span></div>
+    <div><b>Jason Corburn</b><span class="who"><i>Street Science</i> (2005)</span><span>Pengetahuan lokal warga (kapan air mati, sumur mana yang kering) adalah ilmu yang sah dan sering lebih akurat daripada data resmi. Gabungkan dengan data teknis, jangan diperlakukan sebagai "anekdot".</span></div>
+  </div>
+
+  <h3>Tangga Arnstein, dipakai untuk konsultasi tata ruang</h3>
+  <div class="ladder">
+    <div class="hi"><b>8–6</b><span><b>Kekuasaan warga</b>: kendali warga, pendelegasian, kemitraan. Contoh yang dituju: warga ikut menentukan apakah waduk boleh dialokasikan untuk data center.</span></div>
+    <div class="mid"><b>5–3</b><span><b>Tokenisme</b>: menenangkan, konsultasi, informasi. Ini kebanyakan "sosialisasi" RDTR dan AMDAL: warga diberi tahu dan didengar, tetapi keputusan sudah diambil.</span></div>
+    <div class="lo"><b>2–1</b><span><b>Non-partisipasi</b>: terapi dan manipulasi. Misalnya tanda tangan daftar hadir diklaim sebagai "persetujuan warga".</span></div>
+  </div>
+</section>
+
+<!-- ============ HARI 2 ============ -->
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">M2 · Hari 2 · Bukti bersama warga</span><h2>Mengubah keluhan menjadi catatan</h2></div>
+  <p class="big">Satu cerita air mati mudah dibantah. Seratus catatan bertanggal dari tiga kampung selama tiga bulan sulit dibantah, dan bisa disandingkan dengan klaim "surplus" BP Batam.</p>
+
+  <h3>Alat 1: Buku catatan air</h3>
+  <p>Diisi warga sendiri, satu lembar per rumah tangga per minggu. Sederhana, bisa di kertas atau formulir daring.</p>
+  <div class="sheet"><table>
+    <thead><tr><th>Tanggal</th><th>Air mati (jam mulai–selesai)</th><th>Beli air? (jenis, liter, Rp)</th><th>Siapa yang mengambil atau membeli</th><th>Catatan (warna, bau, tekanan)</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table></div>
+  <p class="assume">Kolom "siapa yang mengambil" sengaja ada untuk melihat beban gender. Kolom biaya mengubah krisis air menjadi angka rupiah yang bisa dibandingkan dengan subsidi listrik data center.</p>
+
+  <h3>Alat 2: Kesaksian terstruktur</h3>
+  <ol>
+    <li><b>Persetujuan dulu.</b> Jelaskan siapa kita, untuk apa ceritanya dipakai, siapa yang akan membacanya, dan bahwa mereka boleh menolak atau menarik diri kapan saja. Catat persetujuan, termasuk soal nama dan foto.</li>
+    <li><b>Pertanyaan terbuka dan konkret.</b> "Kapan terakhir air mati? Apa yang Ibu lakukan? Berapa yang dikeluarkan?" Hindari pertanyaan yang menggiring, seperti "Apakah ini gara-gara data center?"</li>
+    <li><b>Pisahkan pengalaman dan dugaan.</b> Air mati adalah fakta yang dialami. Penyebabnya adalah dugaan yang harus dibuktikan dengan data lain.</li>
+    <li><b>Kembalikan hasilnya.</b> Warga harus melihat dan menyetujui kutipan sebelum terbit.</li>
+  </ol>
+
+  <h3>Alat 3: Pemantauan warga</h3>
+  <ul>
+    <li><b>Foto bertanggal dan berlokasi</b> dari titik yang sama di tepi Waduk Nongsa dan Duriangkang, setiap dua minggu. Ini sekaligus cek lapangan atas temuan satelit (scene Sep–Okt 2026 yang janggal, dan "lengan" baru di tepi Nongsa).</li>
+    <li><b>Pemetaan partisipatif</b> wilayah tangkap nelayan Kabil sebelum ada pembuangan brine, sebagai data dasar.</li>
+    <li><b>Catatan muka air sumur</b> di Bekasi–Karawang. Ukur dengan tali berpemberat, bulanan, di sumur yang sama.</li>
+  </ul>
+
+  <h3>Etika: jangan mengambil cerita warga</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Risiko</th><th>Pencegahan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Warga diintimidasi setelah bersuara</td><td>Anonimkan bila perlu; nilai risiko sebelum menerbitkan nama; siapkan jalur bantuan hukum.</td></tr>
+      <tr><td class="u">Janji yang tidak bisa ditepati</td><td>Jangan menjanjikan air kembali mengalir atau data center batal. Janjikan yang bisa: mendampingi, menyampaikan, melindungi.</td></tr>
+      <tr><td class="u">Ekstraksi cerita</td><td>Data milik warga. Hasil dikembalikan dalam bentuk yang berguna bagi mereka, misalnya rekap catatan air untuk pengaduan.</td></tr>
+      <tr><td class="u">Data pribadi bocor</td><td>Simpan terpisah dari nama; batasi akses; jangan kirim lewat grup terbuka.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ HARI 3 ============ -->
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">M2 · Hari 3 · Dari suara ke kekuatan</span><h2>Hak atas air sebagai dasar tuntutan warga</h2></div>
+
+  <h3>Dasar hukum yang bisa dipegang warga</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Aturan</th><th>Bunyi kunci</th><th>Kegunaan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">UU 17/2019 Pasal 6</td><td>"Negara menjamin hak rakyat atas Air guna memenuhi kebutuhan pokok minimal sehari-hari… dengan jumlah yang cukup, kualitas yang baik, aman, terjaga keberlangsungannya, dan terjangkau."</td><td>Air mati berbulan-bulan dan biaya beli air adalah soal hak, bukan sekadar gangguan layanan.</td></tr>
+      <tr><td class="u">UU 17/2019 Pasal 8 (diubah UU 6/2023, urutan prioritas tetap)</td><td>Prioritas: (a) kebutuhan pokok sehari-hari; (b) pertanian rakyat; (c) usaha untuk air minum melalui SPAM. Ayat (3): bila air tidak cukup, kebutuhan pokok sehari-hari "lebih diprioritaskan dari yang lainnya". Usaha lain berada di urutan sesudahnya.</td><td>Data center adalah "kebutuhan usaha lainnya". Saat air Batam kurang, undang-undang menempatkannya di belakang kebutuhan warga.</td></tr>
+      <tr><td class="u">UU 17/2019 Pasal 63</td><td>"Masyarakat mempunyai kesempatan yang sama untuk berpartisipasi dalam Pengelolaan Sumber Daya Air", antara lain lewat konsultasi publik, musyawarah, penyampaian aspirasi, dan pengawasan.</td><td>Dasar menuntut keterlibatan warga dalam keputusan alokasi waduk.</td></tr>
+      <tr><td class="u">Putusan MK 85/PUU-XI/2013</td><td>Pembatasan pengusahaan air: tidak boleh meniadakan hak rakyat atas air; negara wajib memenuhi hak atas air; kelestarian lingkungan; pengawasan negara mutlak; prioritas BUMN/BUMD. Swasta baru boleh diberi izin bila semua itu terpenuhi dan air masih tersedia, "dengan syarat-syarat tertentu dan ketat".</td><td>Tafsir konstitusional bahwa alokasi untuk usaha datang setelah hak warga terpenuhi.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="assume">Semua kutipan di atas dicek ke teks resmi (salinan FAOLEX, Wikisource UU 6/2023, salinan putusan MK). Sebelum dikutip dalam dokumen resmi WALHI, cocokkan sekali lagi dengan JDIH.</p>
+
+  <h3>Jalur pengaduan</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Jalur</th><th>Dasar</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Ombudsman RI (perwakilan provinsi)</td><td>UU 25/2009 Pasal 40(1): masyarakat berhak mengadukan penyelenggaraan pelayanan publik kepada penyelenggara, ombudsman, dan/atau DPR/DPRD. UU 37/2008 Pasal 23(1): setiap warga berhak melapor.</td><td>Syarat: sudah mengadu dulu ke penyelenggara tanpa penyelesaian layak (Pasal 24(1)c), maksimal 2 tahun sejak kejadian. <b>Catatan air bertanggal menjadi bukti utama.</b> BP Batam jelas tercakup; operator swasta tergantung uji pendanaan negara (belum dicek).</td></tr>
+      <tr><td class="u">Pengaduan kolektif</td><td>Sama</td><td>Satu laporan bersama dari banyak rumah tangga, dengan rekap catatan air, lebih kuat daripada laporan perorangan.</td></tr>
+      <tr><td class="u">DPRD dan DPR</td><td>UU 25/2009 Pasal 40(1)</td><td>Rapat dengar pendapat; bawa rekap catatan air dan biaya.</td></tr>
+      <tr><td class="u">Permohonan informasi</td><td>UU 14/2008 (L7)</td><td>Jadwal pemadaman, alokasi air per pelanggan besar.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Perlindungan bagi warga yang bersuara</h3>
+  <blockquote>"Setiap orang yang memperjuangkan hak atas lingkungan hidup yang baik dan sehat tidak dapat dituntut secara pidana maupun digugat secara perdata."<cite>UU 32/2009 Pasal 66 <span class="st k">terkonfirmasi</span></cite></blockquote>
+  <ul>
+    <li><b>Permen LHK 10/2024</b> tentang Pelindungan Hukum terhadap Orang yang Memperjuangkan Hak atas Lingkungan Hidup yang Baik dan Sehat. Melindungi perseorangan, kelompok, organisasi lingkungan, akademisi, dan masyarakat hukum adat. Bentuk pembalasan yang diakui (Pasal 5): pelemahan partisipasi publik, somasi, proses pidana, gugatan perdata, ancaman tertulis atau lisan, kriminalisasi, dan kekerasan. Permohonan diajukan ke Menteri (Pasal 9).</li>
+    <li><b>Putusan MK 119/PUU-XXIII/2025</b> (28 Agu 2025) memperluas Penjelasan Pasal 66: perlindungan mencakup "setiap orang, termasuk korban, pelapor, saksi, ahli, dan aktivis lingkungan" terhadap pembalasan lewat pidana, gugatan perdata, dan upaya hukum lain. Sumber: anotasi resmi MK; baca amar putusannya sebelum dikutip.</li>
+    <li><b>Praktis:</b> dokumentasikan setiap intimidasi sejak awal; siapkan kontak LBH; pertimbangkan keamanan digital (grup tertutup, nomor terpisah untuk koordinator).</li>
+  </ul>
+
+  <h3>Peta sekutu</h3>
+  <p>Pakai "spektrum sekutu" (Training for Change): dari sekutu aktif, sekutu pasif, netral, lawan pasif, sampai lawan aktif. Kampanye jarang menang dengan mengubah lawan aktif menjadi kawan. Kampanye menang dengan menggeser kelompok netral dan sekutu pasif satu langkah ke arah kita.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Posisi</th><th>Contoh (perlu dicek di lapangan)</th><th>Langkah</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Sekutu aktif</td><td>Warga Sambau dan Teluk Mata Ikan yang sudah berunjuk rasa; jaringan hak atas air (misalnya KRuHA); LBH setempat</td><td>Bangun struktur bersama, bagi peran</td></tr>
+      <tr><td class="u">Sekutu pasif</td><td>Warga lain yang mengalami air mati tetapi belum bersuara; nelayan Kabil; petani hilir dan perkumpulan petani pemakai air</td><td>Catatan air dan pertemuan kampung</td></tr>
+      <tr><td class="u">Netral</td><td>Pelaku UMKM yang juga membeli air; akademisi; DPRD; media lokal</td><td>Data biaya air; pemaparan temuan</td></tr>
+      <tr><td class="u">Lawan pasif atau aktif</td><td>Pengelola kawasan; operator data center; pejabat promosi investasi</td><td>Tidak perlu diubah; buat mereka harus menjawab di depan publik</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Narasi publik: cerita diri, cerita kita, cerita sekarang</h3>
+  <p>Ganz menyusun narasi publik dalam tiga bagian: <b>cerita diri</b> (mengapa saya peduli), <b>cerita kita</b> (nilai dan pengalaman bersama), dan <b>cerita sekarang</b> (tantangan mendesak dan pilihan aksi). Contoh kerangka untuk Batam:</p>
+  <div class="callout ok"><b>Diri:</b> seorang ibu di Sambau bercerita tentang bangun jam tiga pagi menunggu air. <b>Kita:</b> satu pulau yang hidup dari waduk yang sama. <b>Sekarang:</b> sembilan data center direncanakan di kawasan yang sama, sementara sisa air kota tinggal ±80 L/detik. Pilihannya: hitung sisa air dulu, atau terus memberi izin.</div>
+  <p class="assume">Cerita diri harus datang dari warga yang setuju menceritakannya, bukan disusun oleh WALHI atas nama mereka.</p>
+
+  <div class="quiz">
+    <div class="qz"><span class="n">Soal 1</span><p class="qt">BP Batam mengadakan "sosialisasi" rencana kawasan data center: warga diundang, diberi paparan, lalu diminta menandatangani daftar hadir. Di anak tangga Arnstein mana ini?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Paling tinggi tokenisme (informasi, tangga 3). Jika daftar hadir kemudian diklaim sebagai persetujuan, itu manipulasi (tangga 1).</p></div></details></div>
+    <div class="qz"><span class="n">Soal 2</span><p class="qt">Seorang warga berkata, "Air mati terus sejak data center dibangun." Bagaimana mencatatnya dengan jujur?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Catat pengalamannya (frekuensi dan lama air mati, sejak kapan) sebagai fakta yang dialami. Catat hubungan dengan data center sebagai dugaan warga, lalu uji dengan data alokasi air, produksi IPA, dan jadwal pembangunan.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 3</span><p class="qt">Mengapa catatan biaya membeli air penting untuk kampanye kebijakan?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Karena mengubah krisis menjadi angka rupiah yang bisa disandingkan dengan subsidi listrik data center (sekitar Rp8 triliun menurut Dirut PLN). Pesannya: warga membayar mahal untuk air, sementara negara mensubsidi industri yang ikut bersaing atas sumber daya yang sama.</p></div></details></div>
+  </div>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Hubungi eksekutif daerah WALHI dan jaringan lokal di Batam dan Jawa Barat. Tanyakan siapa yang sudah bekerja dengan warga Sambau, Teluk Mata Ikan, nelayan Kabil, dan petani hilir Jatiluhur.</li>
+      <li>Uji coba buku catatan air dengan 10 rumah tangga selama 4 minggu. Evaluasi: kolom mana yang tidak terisi, dan mengapa.</li>
+      <li>Tulis cerita sekarang (maksimal 80 kata) untuk Jatiluhur dengan struktur yang sama seperti contoh Batam.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rambu">
+  <h2>Rambu</h2>
+  <p class="callout warn"><b>Jangan berbicara atas nama warga.</b> WALHI menyampaikan apa yang warga setujui untuk disampaikan, dengan kata-kata mereka.</p>
+  <p class="callout warn"><b>Nilai risiko sebelum menerbitkan nama.</b> Batam punya preseden kriminalisasi warga (Rempang 2023). Siapkan jalur bantuan hukum sebelum aksi, bukan sesudah.</p>
+  <p class="callout warn"><b>Jangan menyimpulkan sebab dari kesaksian saja.</b> Kesaksian membuktikan dampak yang dialami. Hubungan dengan data center dibuktikan dengan data alokasi, produksi, dan izin.</p>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Arnstein, S. (1969). "A Ladder of Citizen Participation". <i>Journal of the American Institute of Planners</i> 35(4).</li>
+    <li>Ganz, M. (2009). <i>Why David Sometimes Wins</i>. Oxford University Press; Ganz, M. (2010). "Leading Change: Leadership, Organization, and Social Movements", dalam Nohria &amp; Khurana (ed.), <i>Handbook of Leadership Theory and Practice</i>. Harvard Business Press.</li>
+    <li>Fals-Borda, O. &amp; Rahman, M.A. (ed.) (1991). <i>Action and Knowledge: Breaking the Monopoly with Participatory Action-Research</i>. Apex Press.</li>
+    <li>Corburn, J. (2005). <i>Street Science: Community Knowledge and Environmental Health Justice</i>. MIT Press.</li>
+    <li>Freire, P. (1970). <i>Pedagogy of the Oppressed</i>.</li>
+    <li>Training for Change. "Spectrum of Allies"; juga dalam Boyd, A. (ed.) (2012), <i>Beautiful Trouble</i>. OR Books.</li>
+    <li>UU 17/2019 tentang Sumber Daya Air, Pasal 6, 8, 63; UU 6/2023 (perubahan Pasal 8)</li>
+    <li>Putusan MK 85/PUU-XI/2013, paragraf [3.19]–[3.24]; Putusan MK 119/PUU-XXIII/2025</li>
+    <li>UU 32/2009 Pasal 66; Permen LHK 10/2024</li>
+    <li>UU 25/2009 tentang Pelayanan Publik, Pasal 18, 40; UU 37/2008 tentang Ombudsman RI, Pasal 23–24</li>
+    <li>WHO/UNICEF JMP (2017). <a href="https://washdata.org/sites/default/files/documents/reports/2018-01/JMP-2017-report-final.pdf" target="_blank" rel="noopener"><i>Progress on Drinking Water, Sanitation and Hygiene: 2017 Update and SDG Baselines</i></a></li>
+  </ul>
+</section>
+
+<footer>Materi lanjutan M2. Materi berikutnya yang tersedia: jalur hukum lanjutan, kedaulatan data dan sisi permintaan AI, atau langsung menyusun policy brief A.</footer>
+</div>

@@ -1,0 +1,311 @@
+<title>Ikuti Uangnya</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: aliran uang, label hijau, dan titik tekan pada pemberi dana data center */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--surface);border:2px solid var(--ink);padding:14px 16px;white-space:pre-wrap;overflow-x:auto;line-height:1.6}
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+.st.p{background:var(--soft)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Materi lanjutan M1 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Ikuti Uangnya</h1>
+  <p class="lead">Setiap data center besar dibangun dengan pinjaman. Bank yang meminjamkan punya standar sendiri, dan sebagian sudah mengakui secara tertulis bahwa data center di wilayah rawan air adalah proyek berisiko tinggi. Modul ini memetakan siapa membiayai data center di Batam dan Jawa Barat, mengapa label "hijau" tidak menjamin air warga aman, dan di titik mana kampanye bisa menekan.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 30 November 2026</span><span>Prasyarat: L1 (ekonomi politik), L7 (investigasi)</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Peta uang</b><span>Ekuitas, utang, bank, dana negara</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Label hijau dan celahnya</b><span>TKBI v3, kerangka hijau operator, rasio vs volume</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Titik tekan</b><span>Equator Principles, IFC PS3, POJK 51, taktik</span></a>
+  </nav>
+  <p class="note-skip">Label status di modul ini: <span class="st k">terkonfirmasi</span> berarti dibaca dari dokumen asli; <span class="st p">pers</span> berarti hanya dari media bereputasi. Klaim berlabel pers jangan dipakai sebagai satu-satunya dasar tuduhan.</p>
+</header>
+
+<!-- ============ HARI 1 ============ -->
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">M1 · Hari 1 · Peta uang</span><h2>Siapa yang membayar untuk membangun</h2></div>
+
+  <h3>Tiga lapis uang dalam satu kampus</h3>
+  <div class="layers">
+    <div class="layer"><b>Ekuitas (pemilik)</b><span>Dana infrastruktur dan modal ventura global, dana kekayaan negara. Contoh: Stonepeak di Digital Edge, I Squared Capital di BDx, Coatue dan Hillhouse di DayOne, INA di DayOne Batam. Sudah dibahas di L1.</span></div>
+    <div class="layer"><b>Utang (pemberi pinjaman)</b><span>Biasanya 50–70% biaya proyek. Bank lokal (BCA, Permata, BNI) dan bank regional (DBS, UOB, OCBC, SMBC, Mizuho). <b>Lapis ini paling jarang disorot dan paling punya aturan tertulis.</b></span></div>
+    <div class="layer"><b>Negara</b><span>INA dan Danantara sebagai pemodal; PLN dan BP Batam sebagai penyedia listrik, air, dan lahan; subsidi listrik sekitar Rp8 triliun menurut Dirut PLN (L2).</span></div>
+  </div>
+
+  <h3>Transaksi yang sudah terlacak</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Proyek</th><th>Pinjaman</th><th>Pemberi pinjaman</th><th>Label hijau?</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="u">DayOne + INA, Nongsa Digital Park, <b>Batam</b>, ±72 MW</td><td>Rp6,7 triliun, 5 Jun 2025</td><td>DBS, UOB</td><td><b>Tidak.</b> Rilis tidak menyebut "green", air, PUE, atau energi terbarukan.</td><td><span class="st k">terkonfirmasi</span> rilis UOB</td></tr>
+      <tr><td class="u">DayOne, <b>Johor</b> (pembanding)</td><td>setara RM15 miliar, 11 Jun 2025</td><td>OCBC, CIMB, CA-CIB, DBS, Maybank, StanChart, UOB</td><td>Ya (green loan, LEED Gold)</td><td><span class="st p">pers</span> The Star</td></tr>
+      <tr><td class="u">Digital Edge, kampus GAIA di GIIC <b>Bekasi</b> (rencana 500 MW)</td><td>US$665 juta, 16 Mar 2026</td><td>BNP Paribas, Clifford Capital, CA-CIB, DBS, Mizuho, OCBC, BCA, SMBC</td><td>Ya, kerangka hijau Digital Edge (lihat Hari 2)</td><td><span class="st k">terkonfirmasi</span> rilis perusahaan</td></tr>
+      <tr><td class="u">Digital Edge, GAIA fase 1, Bekasi</td><td>US$20 juta, 26 Okt 2026</td><td>IIF (pemegang saham: PT SMI, IFC, ADB, DEG, SMBC)</td><td>Tidak disebut</td><td><span class="st p">pers</span> DealStreetAsia</td></tr>
+      <tr><td class="u">BDx, CGK4 <b>Jatiluhur</b> dan CGK5 Suryacipta <b>Karawang</b>, naik ke 1,2 GVA</td><td>US$320 juta, 1 Apr 2026</td><td>Permata, BCA, KB Bank</td><td>Tidak disebut</td><td><span class="st p">pers</span> Technode, Bisnis</td></tr>
+      <tr><td class="u">DCI Indonesia, kampus Cibitung dan Karawang</td><td>Rp17 triliun, 30 Apr 2026</td><td>BCA</td><td>Tidak disebut</td><td><span class="st p">pers</span> keterbukaan IDX belum dibaca</td></tr>
+      <tr><td class="u">PDG JC2, Cibitung, 22 MW</td><td>Rp1,7 triliun dikonversi ke green loan, 13 Mar 2025</td><td>DBS Indonesia, UOB Indonesia</td><td>Ya, tanpa angka PUE atau WUE</td><td><span class="st k">terkonfirmasi</span> rilis PDG, DBS</td></tr>
+      <tr><td class="u">NexAI, Jababeka dan Batang</td><td>Rp10,75 triliun</td><td>BNI</td><td>Tidak. BNI menyebut penilaian dari prospek industri dan arus kas.</td><td><span class="st p">pers</span> Kontan</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Tiga pola yang terlihat</h3>
+  <ol>
+    <li><b>Bank yang sama, standar berbeda.</b> DBS dan UOB memberi DayOne pinjaman berlabel hijau di Johor, tetapi pinjaman Batam tanpa label dan tanpa angka air, padahal Batam sedang krisis air. Bukan bukti pelanggaran, tapi pertanyaan yang sah: standar apa yang dipakai untuk Batam?</li>
+    <li><b>BCA adalah pemberi pinjaman domestik terbesar</b>: Digital Edge (2 kali), DCI, dan BDx (2 kali). BCA tidak ditemukan sebagai penanda tangan Equator Principles dan tidak punya kebijakan sektor data center yang terbuka.</li>
+    <li><b>Negara ada di dua sisi.</b> INA ikut memiliki proyek Batam (sejak Okt 2023) dan ikut putaran ekuitas DayOne US$4,5 miliar (Jun 2026), sementara negara juga mengatur air, listrik, dan izinnya. Ini pertanyaan konflik kepentingan untuk DPR.</li>
+  </ol>
+
+  <h3>Yang belum ditemukan</h3>
+  <p class="callout warn">Pembiayaan NeutraDC Batam, lahan Gaw Capital/Sinar Primera, kampus PDG Batam, Panbil, dan Citramas (pemilik Nongsa Digital Park) belum ditemukan. Persentase saham INA di proyek Batam juga belum ditemukan. Tidak ditemukan obligasi hijau untuk data center di Indonesia: semua instrumen hijau yang terlacak berbentuk pinjaman. Ini daftar riset dan permintaan informasi, bukan tempat menduga.</p>
+</section>
+
+<!-- ============ HARI 2 ============ -->
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">M1 · Hari 2 · Label hijau</span><h2>Hijau menurut rasio, kering menurut volume</h2></div>
+  <p class="big">Semua standar hijau untuk data center mengukur air per kWh (WUE). Tidak satu pun membatasi volume total, apalagi menghitung sisa air di waduk tempat data center berdiri.</p>
+
+  <h3>TKBI v3 (OJK, Januari 2026) sudah punya kriteria data center</h3>
+  <p>Taksonomi untuk Keuangan Berkelanjutan Indonesia versi 3 kini memasukkan data center (KBLI 63111/63112). Kriterianya: PUE menurut ukuran fasilitas, verifikasi pihak ketiga, refrigeran, dan air.</p>
+  <blockquote>"The WUE of the data centers should be no more than 2.0 m3/MWh/year." (kelas Hijau) · "…no more than 2.3 m3/MWh/year." (kelas Transisi, berlaku sampai 31 Des 2040)<cite>TKBI v3, kriteria teknis data center, butir 7 <span class="st k">terkonfirmasi</span></cite></blockquote>
+  <p>Rasional OJK sendiri menyebut ambang 2,0 ditetapkan "for data centers <b>in water-stressed areas</b>", dan mengakui bahwa teknologi dengan PUE rendah "often increase water use in areas with already high water stress". Tetapi teks kriteria teknisnya tidak membedakan wilayah. Di luar air, TKBI v3 juga menyatakan prinsip <i>do no significant harm</i> "Relevant" untuk data center dan mensyaratkan FPIC pada aspek sosial.</p>
+
+  <h3>Hitungan: mengapa rasio tidak cukup</h3>
+  <div class="calc">Kampus DayOne Nongsa ±72 MW TI, beban 80% (asumsi)
+  72.000 kW × 0,8 × 24 jam        = 1.382 MWh per hari
+  × WUE 2,0 m³/MWh (batas "Hijau") = 2.765 m³ per hari ≈ 32 L/detik
+  × WUE 1,0 m³/MWh                 = 1.382 m³ per hari ≈ 16 L/detik
+
+Surplus air Batam (BP Batam, via pemberitaan)   ±80 L/detik
+→ Satu kampus yang lolos label "Hijau" TKBI bisa memakai ±40% surplus air satu kota.</div>
+  <p class="assume">Asumsi: beban 80%, WUE dihitung atas energi TI. WUE aktual DayOne Batam tidak dipublikasikan, dan itulah yang perlu diminta. Hitungan ini menunjukkan batas atas yang masih diizinkan label hijau, bukan pemakaian terukur.</p>
+
+  <h3>Kerangka hijau operator: Moody's sudah mengingatkan</h3>
+  <p>Digital Edge memakai kerangka pembiayaan hijau yang mencakup Indonesia untuk pinjaman US$665 juta di Bekasi. Batas airnya WUE ≤2,0 L/kWh pada beban penuh. Penilai independennya, Moody's, menulis:</p>
+  <blockquote>"…the upper bound 2.0 WUE threshold at 100% load may not fully address water consumption for data centres located in high water stress areas." Moody's juga mencatat bahwa Digital Edge sendiri mengidentifikasi data centernya di Beijing dan <b>Jakarta</b> sebagai wilayah "high or extremely high water stress".<cite>Moody's, Second Party Opinion Digital Edge Green Finance Framework, 28 Okt 2024, hlm. 6 <span class="st k">terkonfirmasi</span></cite></blockquote>
+  <p>Artinya: pinjaman hijau terbesar untuk data center di Indonesia berdiri di atas kerangka yang penilainya sendiri anggap belum cukup untuk wilayah rawan air, dan perusahaannya sendiri mengakui Jakarta rawan air.</p>
+
+  <h3>Pembanding: angka absolut bisa dipublikasikan</h3>
+  <p>Untuk AirTrunk Johor, IFC mempublikasikan ringkasan dampak lingkungan dan sosial (Kategori B, 13 Jul 2026). Di dalamnya ada angka air <b>±910 juta liter per tahun</b> pada utilisasi penuh (±29 L/detik), sumber pasokannya, dan akses pengaduan ke CAO. <span class="st k">terkonfirmasi</span> Jadi tuntutan "umumkan volume air absolut dan sumbernya" bukan permintaan yang mustahil. Lembaga keuangan pembangunan sudah melakukannya di negara tetangga.</p>
+
+  <h3>Taksonomi lain, ringkas</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Taksonomi</th><th>Kriteria air untuk data center</th></tr></thead>
+    <tbody>
+      <tr><td class="u">TKBI v3 (Indonesia)</td><td>WUE ≤2,0 (Hijau) / ≤2,3 (Transisi); tanpa batas volume atau lokasi</td></tr>
+      <tr><td class="u">ASEAN v4</td><td>Tidak membedakan wilayah rawan air</td></tr>
+      <tr><td class="u">Singapore-Asia edisi 2 (Nov 2026)</td><td>Melonggarkan PUE bagi fasilitas yang hemat air (menukar energi dengan air)</td></tr>
+      <tr><td class="u">EU 8.1</td><td>DNSH air bersifat kualitatif</td></tr>
+      <tr><td class="u">Climate Bonds Initiative</td><td>Belum punya kriteria data center</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ HARI 3 ============ -->
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">M1 · Hari 3 · Titik tekan</span><h2>Bank sudah menulis aturannya. Tugas kita menagihnya.</h2></div>
+
+  <h3>1. Panduan Equator Principles untuk data center (Mei 2026)</h3>
+  <p>Equator Principles (EP) adalah standar risiko lingkungan dan sosial yang ditandatangani sekitar 126 bank, termasuk DBS, UOB, OCBC, SMBC, Mizuho, MUFG, StanChart, dan HSBC. Pada Mei 2026 terbit panduan khusus data center. Tabel 2 (hlm. 29) menyebut ciri proyek <b>Kategori A</b> (risiko tinggi, bisa tak terpulihkan):</p>
+  <blockquote>"Employing water intensive cooling technologies in regions experiencing water scarcity or seasonal water stress conditions." · "Requiring extensive associated facilities, such as substations, transmission lines, water supply or on site treatment systems – to meet energy and water demand." · "Relying on grid electricity with high carbon intensity…"<cite>Guidance to Support Effective Application of the Equator Principles for Data Centre Projects, Mei 2026, Tabel 2 <span class="st k">terkonfirmasi</span></cite></blockquote>
+  <p>Batam memenuhi ketiganya: krisis air dengan IPA Nongsa berhenti total, kebutuhan pipa dan gardu baru, serta listrik dari pembangkit gas. Panduan yang sama (§3.5) menyarankan bank untuk "assess local water availability" sebelum lokasi diputuskan.</p>
+  <p class="callout warn"><b>Batas EP:</b> EP hanya berlaku untuk <i>project finance</i> (≥US$10 juta) dan pinjaman korporat terkait proyek (≥US$50 juta per bank, tenor ≥2 tahun). Fasilitas korporat umum bisa lolos. Jadi pertanyaan pertama ke bank: <b>apakah EP diterapkan pada pinjaman ini, dan kategori apa yang ditetapkan?</b></p>
+
+  <h3>2. IFC Performance Standards: berlaku karena Indonesia bukan "Designated Country"</h3>
+  <p>Untuk proyek di negara seperti Indonesia, EP4 mewajibkan bank memakai IFC Performance Standards, tidak cukup hanya patuh hukum nasional.</p>
+  <ul>
+    <li><b>PS3 ¶9:</b> konsumsi air proyek harus "does not have significant adverse impacts on others", termasuk menekan permintaan "to within the available supply" dan "evaluation of alternative project locations". <span class="st k">terkonfirmasi</span></li>
+    <li><b>PS1, catatan kaki 16:</b> contoh dampak kumulatif adalah "reduction of water flows in a watershed due to multiple withdrawals". Inilah klaster Citarum–Jatiluhur dan sembilan data center KEK Nongsa. <span class="st k">terkonfirmasi</span></li>
+  </ul>
+
+  <h3>3. POJK 51/2017: yang wajib dilaporkan</h3>
+  <p>Lampiran II POJK 51/2017 mewajibkan bank dan emiten (termasuk BCA, DCI Indonesia, Telkom) melaporkan pemakaian energi dan air serta pengaduan masyarakat dalam laporan keberlanjutan. <span class="st k">terkonfirmasi</span> Sanksinya lemah (teguran tertulis), tetapi revisi POJK yang sedang disusun dilaporkan akan mewajibkan TKBI dan <i>assurance</i> independen. <span class="st p">pers</span> Ini kesempatan memberi masukan sebelum aturan final.</p>
+
+  <h3>4. Patokan praktik baik: ADB ESS3 ¶13 (berlaku 1 Jan 2026)</h3>
+  <p>Standar air paling ketat yang ditemukan: wajib studi neraca air, laporan pemakaian air tahunan, <i>benchmarking</i>, dan <i>offset</i> hanya "as a last resort". Jalur pengaduan CAO (IFC) dan Accountability Mechanism (ADB) hanya terbuka jika IFC/ADB membiayai langsung; untuk data center di Indonesia itu belum ditemukan. Jalur tidak langsung lewat IIF perlu dicek.</p>
+
+  <h3>Tangga taktik</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Langkah</th><th>Sasaran</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td class="u">1. Surat pertanyaan</td><td>DBS, UOB (Batam); bank sindikasi Digital Edge (Bekasi)</td><td>Apakah EP diterapkan? Kategori apa? Apakah ada kajian ketersediaan air di DAS atau pulau? Apakah pipa air dan gardu dihitung sebagai fasilitas penunjang?</td></tr>
+      <tr><td class="u">2. Uji klaim hijau</td><td>Bank dan operator yang memakai label hijau</td><td>Minta WUE terverifikasi, volume air absolut, sumber air, dan dokumen FPIC sesuai TKBI v3.</td></tr>
+      <tr><td class="u">3. Masukan regulasi</td><td>OJK</td><td>Revisi POJK 51 dan TKBI: tambahkan batas volume absolut dan uji ketersediaan air di DAS atau pulau untuk data center di wilayah rawan air.</td></tr>
+      <tr><td class="u">4. Pertanyaan publik</td><td>RUPS BCA, DCI Indonesia; DPR untuk INA</td><td>Eksposur ke data center di wilayah krisis air; konflik kepentingan INA sebagai pemodal sekaligus negara pengatur.</td></tr>
+      <tr><td class="u">5. Laporan "ikuti uangnya"</td><td>Publik, media, jaringan FoEI</td><td>Belum ada laporan semacam ini untuk pembiayaan data center, baik dari BankTrack, Profundo, Market Forces, TuK, maupun ResponsiBank. Ruang kosong yang bisa diisi WALHI bersama mitra.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="quiz">
+    <div class="qz"><span class="n">Soal 1</span><p class="qt">Sebuah data center di Batam lolos kriteria "Hijau" TKBI v3. Apakah itu berarti air warga aman?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Tidak. TKBI mengukur WUE (liter per kWh), bukan volume total atau sisa air. Kampus 72 MW dengan WUE 2,0 bisa memakai ±32 L/detik, atau sekitar 40% surplus air Batam, dan tetap lolos label hijau.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 2</span><p class="qt">Mengapa pertanyaan pertama ke bank adalah "apakah EP diterapkan?", bukan langsung "Anda melanggar EP"?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Karena EP hanya berlaku untuk jenis pinjaman tertentu (project finance ≥US$10 juta, pinjaman korporat terkait proyek ≥US$50 juta per bank). Kalau pinjaman dibuat sebagai fasilitas korporat umum, EP bisa tidak berlaku. Menuduh pelanggaran tanpa memastikan cakupan akan mudah dibantah.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 3</span><p class="qt">Kutipan mana yang paling kuat untuk menekan kreditur Digital Edge di Bekasi, dan mengapa?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Pernyataan Moody's (hlm. 6) bahwa batas WUE 2,0 "may not fully address water consumption" di wilayah rawan air, ditambah pengakuan Digital Edge sendiri bahwa Jakarta rawan air. Kuat karena berasal dari penilai yang dipilih perusahaan dan dari perusahaan sendiri, bukan dari WALHI.</p></div></details></div>
+  </div>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Susun draf surat satu halaman ke DBS dan UOB tentang pinjaman Rp6,7 triliun untuk Batam, berisi empat pertanyaan dari tangga taktik langkah 1.</li>
+      <li>Unduh laporan keberlanjutan 2025 BCA dan DCI Indonesia. Cari angka pemakaian air dan apakah data center disebut. Catat halamannya.</li>
+      <li>Tentukan satu mitra untuk laporan "ikuti uangnya" (misalnya TuK Indonesia atau ResponsiBank) dan tulis tiga alasan.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rambu">
+  <h2>Rambu</h2>
+  <p class="callout warn"><b>Jangan menuduh pelanggaran sebelum cakupan dipastikan.</b> Pinjaman tanpa label hijau tidak otomatis melanggar apa pun. Yang bisa dikatakan: standar yang bank terapkan di Johor tidak tampak diterapkan di Batam, dan bank perlu menjelaskan.</p>
+  <p class="callout warn"><b>Bedakan terkonfirmasi dan pers.</b> Pinjaman BDx, DCI, NexAI, dan IIF baru bersumber media. Sebelum dikutip di rilis resmi, cari keterbukaan informasi IDX atau rilis perusahaan.</p>
+  <p class="callout warn"><b>Konflik kepentingan WALHI sendiri.</b> Jangan menerima dana atau sponsor dari bank yang sedang ditekan. Statuta WALHI 2025 Pasal 41(2) juga melarang sumber dana dari lembaga keuangan internasional pemberi utang.</p>
+  <p class="callout warn"><b>Hitungan 32 L/detik adalah batas atas yang diizinkan label, bukan pemakaian terukur.</b> Selalu sebut asumsinya.</p>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>UOB (5 Jun 2025). <a href="https://www.uob.com.sg/uobgroup/newsroom/news-releases/2025/dbs-uob-arrange-loan-for-data-centre-development-project-by-dayone.page" target="_blank" rel="noopener">DBS and UOB arrange record IDR 6.7 trillion loan… DayOne and INA</a></li>
+    <li>Digital Edge (16 Mar 2026). <a href="https://www.prnewswire.com/apac/news-releases/digital-edge-secures-indonesias-largest-data-center-green-loan-of-us665-million-to-advance-ai-ready-hyperscale-campus-302713998.html" target="_blank" rel="noopener">Indonesia's largest data center green loan of US$665 million</a></li>
+    <li>Moody's (28 Okt 2024). <a href="https://www.digitaledgedc.com/wp-content/uploads/2024/11/Moodys-Digital-Edge-Singapore-Pte.-Ltd.-Second-Party-Opinion.pdf" target="_blank" rel="noopener">Second Party Opinion, Digital Edge Green Finance Framework</a></li>
+    <li>Princeton Digital Group (13 Mar 2025). <a href="https://princetondg.com/newsroom/princeton-digital-group-converts-usd-105-million-loan-into-green-financing-for-indonesia-data-center/" target="_blank" rel="noopener">Konversi pinjaman JC2 menjadi green loan</a></li>
+    <li>The Star (11 Jun 2025). <a href="https://www.thestar.com.my/business/business-news/2025/06/11/dayone-secures-rm15bil-landmark-deal-for-sustainable-data-centres" target="_blank" rel="noopener">DayOne RM15 miliar, Johor</a></li>
+    <li>Technode (1 Apr 2026) dan Bisnis.com (2 Apr 2026): pinjaman BDx US$320 juta</li>
+    <li>DealStreetAsia: pinjaman DCI Indonesia dari BCA (Mei 2026); IIF ke Digital Edge (26 Okt 2026)</li>
+    <li>Kontan (Okt 2026): kredit BNI ke NexAI</li>
+    <li>OJK (Januari 2026). <i>Taksonomi untuk Keuangan Berkelanjutan Indonesia Versi 3</i>, kriteria data center dan rasionalnya</li>
+    <li>Equator Principles Ltd / Arup (Mei 2026). <i>Guidance to Support Effective Application of the Equator Principles for Data Centre Projects</i>; Equator Principles EP4 (2020)</li>
+    <li>IFC (2012). <i>Performance Standards</i> PS1 dan PS3; <a href="https://disclosures.ifc.org/project-detail/ESRS/52336/AirTrunk%20Johor" target="_blank" rel="noopener">ESRS AirTrunk Johor (52336)</a></li>
+    <li>ADB (2024, berlaku 1 Jan 2026). <i>Environmental and Social Framework</i>, ESS3</li>
+    <li>OJK. POJK 51/POJK.03/2017 tentang Penerapan Keuangan Berkelanjutan, Lampiran II</li>
+  </ul>
+</section>
+
+<footer>Materi lanjutan M1. Berikutnya yang disarankan: M2, pengorganisasian dan suara warga, untuk mengisi bukti dimensi pengakuan yang masih paling tipis.</footer>
+</div>
