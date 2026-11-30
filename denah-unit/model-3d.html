@@ -1,0 +1,400 @@
+<title>Unit Jasmine 2 Kamar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: header + tab bar; workspace = 3D stage (wide) beside a side panel of controls and the furniture list; stacks to one column on phones. The Denah tab swaps the stage for the 2D drawing. */
+:root{
+  --bg:#edf1f0; --surface:#ffffff; --fg:#16201e; --muted-fg:#566663;
+  --line:#d2dbd9; --accent:#2a7870; --accent-weak:#d6eae7; --warn:#9a4f17; --warn-weak:#f6e6d8;
+  --scene:#e3e9e7; --label-bg:rgba(255,255,255,.9); --label-fg:#16201e;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1514; --surface:#171f1e; --fg:#e2eae8; --muted-fg:#93a39f; --line:#2a3634;
+  --accent:#62b8ad; --accent-weak:#1c3330; --warn:#e3a16b; --warn-weak:#33261b; --scene:#1a2321;
+  --label-bg:rgba(255,255,255,.9); --label-fg:#16201e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1514; --surface:#171f1e; --fg:#e2eae8; --muted-fg:#93a39f; --line:#2a3634;
+  --accent:#62b8ad; --accent-weak:#1c3330; --warn:#e3a16b; --warn-weak:#33261b; --scene:#1a2321;
+  --label-bg:rgba(255,255,255,.9); --label-fg:#16201e; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:14px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 36px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:2px 0 0;color:var(--muted-fg);font-size:13px}
+.est{display:inline-flex;gap:6px;align-items:center;font-size:12px;background:var(--warn-weak);color:var(--warn);
+  padding:4px 10px;border-radius:999px;font-weight:500}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs a{padding:8px 14px;color:var(--muted-fg);text-decoration:none;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current="page"]{color:var(--fg);border-color:var(--accent)}
+.tabs a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+@media (max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:min(74vh,760px);min-height:400px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--scene)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.labels{position:absolute;inset:0;pointer-events:none}
+.lbl{font:600 11px/1 var(--sans);color:var(--label-fg);background:var(--label-bg);padding:4px 7px;border-radius:4px;white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.views{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 20px)}
+.views button,.chip,.tog{font:500 12px var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 10px;border-radius:6px;cursor:pointer}
+.views button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.hint{position:absolute;right:10px;bottom:10px;max-width:calc(100% - 20px);font-size:11px;color:var(--muted-fg);background:var(--surface);padding:4px 8px;border-radius:6px;border:1px solid var(--line)}
+.panel{display:grid;gap:12px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px;min-width:0}
+.card h2{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:grid;gap:8px}
+.toggles label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.toggles input{accent-color:var(--accent);width:16px;height:16px}
+.info{min-height:64px}
+.info .nm{font-weight:600;font-size:15px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 0;font-size:13px}
+.info dt{color:var(--muted-fg)} .info dd{margin:0;font-family:var(--mono);font-size:12.5px}
+.empty{color:var(--muted-fg);font-size:13px}
+.list{display:grid;gap:10px;max-height:46vh;overflow:auto;padding-right:4px}
+@media (max-width:900px){.list{max-height:none}}
+.grp{display:grid;gap:2px}
+.grp h3{margin:4px 0 2px;font-size:12px;font-weight:600;color:var(--muted-fg)}
+.it{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;color:var(--fg);
+  background:none;border:0;border-radius:6px;padding:5px 6px;cursor:pointer}
+.it:hover{background:var(--accent-weak)} .it[aria-selected="true"]{background:var(--accent-weak);outline:1px solid var(--accent)}
+.sw{width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}
+.it .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ph{font:500 11px var(--mono);padding:1px 6px;border-radius:4px;background:var(--bg);color:var(--muted-fg);font-variant-numeric:tabular-nums}
+.ph.ada{opacity:.75}
+.tot{display:flex;justify-content:space-between;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.tot b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.plan img{display:block;width:100%;min-width:640px;max-width:none;background:#fff;border-radius:6px}
+.note{color:var(--muted-fg);font-size:13px;max-width:70ch;margin:0}
+.err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted-fg)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Unit Jasmine 2 Kamar</h1>
+      <p class="sub">Model 3D dari denah v5 · lantai ubin 60×60 · plafon ±260 cm</p>
+    </div>
+    <span class="est" title="Dihitung dari video, belum diukur dengan meteran">Ukuran ruang masih estimasi ±20–30 cm · furnitur ukuran asli</span>
+  </header>
+
+  <nav class="tabs" aria-label="Tampilan">
+    <a href="#model" id="tab-model">Model 3D</a>
+    <a href="#denah" id="tab-denah">Denah 2D</a>
+  </nav>
+
+  <section id="view-model" class="work">
+    <div class="stage" id="stage">
+      <div class="views" role="group" aria-label="Sudut pandang">
+        <button type="button" data-view="iso" aria-pressed="true">Isometrik</button>
+        <button type="button" data-view="top" aria-pressed="false">Dari atas</button>
+        <button type="button" data-view="door" aria-pressed="false">Dari pintu masuk</button>
+        <button type="button" data-view="k1" aria-pressed="false">Kamar adik</button>
+        <button type="button" data-view="k2" aria-pressed="false">Kamar 2</button>
+      </div>
+      <div class="hint">Seret untuk memutar · cubit/scroll untuk zoom · klik furnitur · matikan “Potong dinding” untuk melihat AC, rak dinding, kipas</div>
+    </div>
+
+    <aside class="panel">
+      <div class="card">
+        <h2>Isi unit sampai bulan</h2>
+        <div class="row" role="group" aria-label="Fase belanja">
+          <button type="button" class="chip" data-phase="1" aria-pressed="false">Desember</button>
+          <button type="button" class="chip" data-phase="2" aria-pressed="false">Januari</button>
+          <button type="button" class="chip" data-phase="3" aria-pressed="true">Februari</button>
+          <button type="button" class="chip" data-phase="4" aria-pressed="false">+ Opsional</button>
+        </div>
+        <div class="tot"><span id="tot-label">Belanja s.d. Februari</span><b id="tot-val">–</b></div>
+      </div>
+
+      <div class="card">
+        <h2>Tampilan</h2>
+        <div class="toggles">
+          <label><input type="checkbox" id="t-cut" checked> Potong dinding (lihat ke dalam)</label>
+          <label><input type="checkbox" id="t-sorong"> Tarik kasur sorong (tamu/abang)</label>
+          <label><input type="checkbox" id="t-sofa"> Buka sofa bed</label>
+          <label><input type="checkbox" id="t-labels" checked> Nama ruang</label>
+        </div>
+      </div>
+
+      <div class="card info" id="info" aria-live="polite">
+        <h2>Furnitur terpilih</h2>
+        <p class="empty">Klik furnitur di model atau di daftar untuk melihat ukuran, bulan beli, dan perkiraan harga.</p>
+      </div>
+
+      <div class="card">
+        <h2>Daftar furnitur</h2>
+        <div class="list" id="list"></div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="view-denah" hidden>
+    <div class="plan"><img src="denah-v5.svg" alt="Denah 2D unit dengan tata letak furnitur v5, ukuran dalam sentimeter"></div>
+    <p class="note">Denah yang sama dengan model 3D. Garis hijau adalah ruang bebas, arsir merah adalah konflik kecil pintu Kamar 2, garis oranye bergelombang adalah dinding lembap di sisi kamar mandi.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script>
+(function(){
+/* ---------- tabs (hash routing) ---------- */
+const tabs={model:document.getElementById('tab-model'),denah:document.getElementById('tab-denah')};
+const views={model:document.getElementById('view-model'),denah:document.getElementById('view-denah')};
+function route(){const k=location.hash==='#denah'?'denah':'model';
+  for(const n in views){views[n].hidden=n!==k; if(n===k)tabs[n].setAttribute('aria-current','page'); else tabs[n].removeAttribute('aria-current');}
+  if(k==='model'&&window.__resize)window.__resize();}
+addEventListener('hashchange',route); route();
+
+const stage=document.getElementById('stage');
+if(!window.THREE||!THREE.OrbitControls||!THREE.CSS2DRenderer){
+  const d=document.createElement('div');d.className='err';d.textContent='Model 3D tidak bisa dimuat di peramban ini. Denah 2D tetap bisa dibuka di tab sebelah.';stage.appendChild(d);return;}
+
+const C=0.01, H=260;                       // 1 unit plan = 1 cm; tinggi plafon
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- renderer, camera ---------- */
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+stage.prepend(renderer.domElement);
+const labelR=new THREE.CSS2DRenderer(); labelR.domElement.className='labels'; stage.appendChild(labelR.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,1,0.05,120);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2-0.03; controls.minDistance=0.6; controls.maxDistance=22;
+
+function sceneBg(){const v=getComputedStyle(document.documentElement).getPropertyValue('--scene').trim()||'#e3e9e7'; scene.background=new THREE.Color(v);}
+sceneBg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sceneBg);
+new MutationObserver(sceneBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x80877f,0.8));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);
+sun.position.set(-2,9,5); sun.target.position.set(3,0,3); scene.add(sun,sun.target);
+sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25}); sun.shadow.bias=-0.0005;
+
+/* ---------- helpers ---------- */
+function mat(color,o){o=o||{};const m=new THREE.MeshStandardMaterial({color:color,roughness:o.r!==undefined?o.r:0.8,metalness:o.m||0});
+  if(o.t!==undefined){m.transparent=true;m.opacity=o.t;} if(o.e){m.emissive=new THREE.Color(o.e);m.emissiveIntensity=o.ei||0.6;}
+  m.userData.baseOpacity=m.opacity; m.userData.baseTransparent=m.transparent; m.userData.baseEmissive=m.emissive.clone(); m.userData.baseEI=m.emissiveIntensity; return m;}
+function box(g,x,y,w,d,e,h,m){const s=new THREE.Mesh(new THREE.BoxGeometry(w*C,h*C,d*C),m);
+  s.position.set((x+w/2)*C,(e+h/2)*C,(y+d/2)*C); s.castShadow=true; s.receiveShadow=true; s.userData.bottom=e; g.add(s); return s;}
+function cyl(g,cx,cy,r1,e,h,m,r2){const s=new THREE.Mesh(new THREE.CylinderGeometry((r2!==undefined?r2:r1)*C,r1*C,h*C,28),m);
+  s.position.set(cx*C,(e+h/2)*C,cy*C); s.castShadow=true; s.receiveShadow=true; s.userData.bottom=e; g.add(s); return s;}
+
+/* ---------- floors (ubin 60×60) ---------- */
+function tileTex(base,line){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+  x.fillStyle=base;x.fillRect(0,0,128,128);x.strokeStyle=line;x.lineWidth=2;x.strokeRect(1,1,126,126);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
+function floor(x,y,w,d,base,line,tile,lift){const t=tileTex(base,line);t.repeat.set(w/tile,d/tile);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w*C,d*C),new THREE.MeshStandardMaterial({map:t,roughness:0.85}));
+  m.rotation.x=-Math.PI/2;m.position.set((x+w/2)*C,lift,(y+d/2)*C);m.receiveShadow=true;scene.add(m);}
+floor(-13,-13,616,606,'#efece5','#d6d1c6',60,0);
+floor(305,0,140,165,'#8f9693','#7b8280',30,0.002);   // KM
+floor(445,0,151,165,'#e2d6c3','#cdbfa9',30,0.002);   // balkon
+const ground=new THREE.Mesh(new THREE.CircleGeometry(14,48),new THREE.MeshStandardMaterial({color:0x000000,transparent:true,opacity:0.0}));
+ground.rotation.x=-Math.PI/2;ground.position.set(2.95,-0.002,2.9);scene.add(ground);
+
+/* ---------- walls (dari denah, cm) ---------- */
+const W=[];
+function seg(x1,y1,x2,y2,w){ if(y1===y2) W.push({x0:Math.min(x1,x2)-w/2,x1:Math.max(x1,x2)+w/2,y0:y1-w/2,y1:y1+w/2,z0:0,z1:H,m:'wall'});
+  else W.push({x0:x1-w/2,x1:x1+w/2,y0:Math.min(y1,y2)-w/2,y1:Math.max(y1,y2)+w/2,z0:0,z1:H,m:'wall'}); }
+function P(x0,x1,y0,y1,z0,z1,m){W.push({x0,x1,y0,y1,z0,z1,m:m||'wall'});}
+// fasad barat + 2 jendela (ambang 95, atas 210)
+[[-13,110],[190,400],[470,593]].forEach(([a,b])=>P(-13,1,a,b,0,H));
+[[110,190],[400,470]].forEach(([a,b])=>{P(-13,1,a,b,0,95);P(-13,1,a,b,210,H);P(-7,-5,a,b,95,210,'glass');P(-13,1,a,b,94,96,'frame');});
+// utara: dinding penuh, balkon pakai tembok pembatas + railing
+P(-13,451,-13,1,0,H); P(451,589,-13,1,0,105); P(451,589,-12,0,105,108,'frame'); P(589,603,-13,1,0,H);
+seg(596,-6,596,586,14);                                   // timur
+seg(-6,586,280,586,14); seg(370,586,596,586,14);           // selatan + pintu masuk
+seg(0,305,300,305,10); seg(305,0,305,180,12); seg(305,260,305,305,12);
+seg(265,305,265,400,12); seg(265,480,265,586,12); seg(300,305,265,305,10);
+seg(445,0,445,160,12); seg(305,165,330,165,12); seg(400,165,460,165,12); seg(550,165,596,165,12);
+// ambang atas pintu
+P(280,370,579,593,210,H); P(299,311,180,260,210,H); P(259,271,400,480,210,H); P(330,400,159,171,210,H); P(460,550,159,171,210,H);
+// daun pintu (posisi terbuka sesuai denah)
+P(276,280,492,580,0,205,'door'); P(225,305,256,260,0,205,'door'); P(185,265,476,480,0,205,'door');
+P(398,402,95,165,0,200,'door'); P(548,552,80,165,0,210,'glassdoor');
+
+const M_WALL=mat(0xcfe4de,{r:0.95}), M_CAP=mat(0x2c3836,{r:1}), M_GLASS=mat(0xa8d0e6,{r:0.1,t:0.35}),
+      M_FRAME=mat(0xb8bdbf,{r:0.4,m:0.4}), M_DOOR=mat(0xeee8dc,{r:0.7}), M_GD=mat(0xbcdcec,{r:0.1,t:0.4});
+const wallGroup=new THREE.Group(); scene.add(wallGroup);
+function buildWalls(cut){
+  while(wallGroup.children.length){const o=wallGroup.children.pop();o.geometry.dispose();}
+  for(const p of W){const top=Math.min(p.z1,cut); if(top<=p.z0) continue;
+    const m={wall:M_WALL,glass:M_GLASS,frame:M_FRAME,door:M_DOOR,glassdoor:M_GD}[p.m];
+    const s=box(wallGroup,p.x0,p.y0,p.x1-p.x0,p.y1-p.y0,p.z0,top-p.z0,m);
+    if(p.m==='glass'||p.m==='glassdoor'){s.castShadow=false;}
+    if(p.m==='wall'&&top<p.z1){const c=box(wallGroup,p.x0-0.05,p.y0-0.05,p.x1-p.x0+0.1,p.y1-p.y0+0.1,top,0.6,M_CAP);c.castShadow=false;}
+  }}
+
+/* ---------- furniture ---------- */
+const PH={ada:0,Des:1,Jan:2,Feb:3,Ops:4};
+const PHN={ada:'Sudah ada',Des:'Desember',Jan:'Januari',Feb:'Februari',Ops:'Opsional'};
+const ITEMS=[];
+function item(def,build){const g=new THREE.Group();const mats=[];const M=(c,o)=>{const m=mat(c,o);mats.push(m);return m;};
+  build(g,M); g.traverse(o=>{if(o.isMesh)o.userData.id=def.id;}); def.group=g; def.mats=mats; scene.add(g); ITEMS.push(def); return g;}
+function bed(g,M,x,y,L,Wd,o){const fr=M(o.frame);box(g,x,y,L,Wd,0,28,fr);box(g,x,y,6,Wd,0,95,fr);
+  box(g,x+6,y+3,L-9,Wd-6,28,22,M(0xf4f1ea));box(g,x+78,y+2,L-80,Wd-4,49,4,M(o.blanket));
+  const pm=M(0xffffff),n=o.pillows,pw=(Wd-18-(n-1)*6)/n;for(let i=0;i<n;i++)box(g,x+12,y+9+i*(pw+6),42,pw,50,11,pm);}
+function wardrobe(g,M,x,y,w,d,h,front){const b=M(0xe7e0d3);box(g,x,y,w,d,0,h,b);const ln=M(0x55595a);
+  const fy=front==='S'?y+d:y-0.8;box(g,x+w/2-0.5,fy,1,0.8,4,h-8,ln);box(g,x+w/2-7,fy,1.6,0.8,90,32,ln);box(g,x+w/2+5.4,fy,1.6,0.8,90,32,ln);}
+
+// Kamar 1 · adik
+item({id:'kasur-adik',room:'Kamar 1 · Adik',name:'Kasur 160×200 + ranjang',size:'160 × 200 cm',phase:'Jan',price:3.5,sw:'#7fa7c9',
+  note:'Kepala kasur di dinding jendela, menempel di pojok. Satu sisi akses.'},(g,M)=>bed(g,M,0,140,200,160,{frame:0xb48a60,blanket:0x7fa7c9,pillows:2}));
+item({id:'lemari-adik',room:'Kamar 1 · Adik',name:'Lemari sliding 120',size:'120 × 55 × ±200 cm',phase:'Jan',price:1.5,sw:'#e7e0d3',
+  note:'Di pojok dekat jendela, bukan di dinding lembap. Cek kedalaman dalam ≥55 cm.'},(g,M)=>wardrobe(g,M,30,0,120,55,200,'S'));
+item({id:'meja',room:'Kamar 1 · Adik',name:'Meja kerja + monitor arm',size:'±135 × 60 × 75 cm',phase:'Jan',price:1.7,sw:'#e9e1cf',
+  note:'Jendela di sisi kiri saat duduk. Beri jarak 5 cm dari dinding lembap di kanan.'},(g,M)=>{
+  const top=M(0xe9e1cf),leg=M(0x2f3433,{m:0.3,r:0.5});box(g,160,0,135,60,72,3,top);
+  [[162,2],[289,2],[162,54],[289,54]].forEach(([a,b])=>box(g,a,b,4,4,0,72,leg));
+  box(g,224,2,3,3,75,45,leg);box(g,198,9,58,3,96,34,M(0x1c1f22,{r:0.3}));box(g,205,28,34,23,75,1.5,M(0x9aa1a6,{m:0.5,r:0.4}));});
+item({id:'kursi',room:'Kamar 1 · Adik',name:'Kursi kerja',size:'Ø kaki ±70 cm',phase:'Jan',price:1.7,sw:'#3b4644',
+  note:'Pilih yang sandaran tangannya bisa naik-turun, piston class 4, bahan mesh/kain.'},(g,M)=>{
+  const dk=M(0x3b4644,{r:0.6}),bl=M(0x2a2f2e,{m:0.4,r:0.4});const cx=226,cy=102;
+  cyl(g,cx,cy,32,1,3,bl);cyl(g,cx,cy,3,4,38,bl);box(g,cx-26,cy-24,52,50,42,9,dk);box(g,cx-24,cy+21,48,7,51,64,dk);
+  box(g,cx-29,cy-12,4,28,64,3,bl);box(g,cx+25,cy-12,4,28,64,3,bl);});
+item({id:'ac',room:'Kamar 1 · Adik',name:'AC (sudah terpasang)',size:'±62 × 20 cm',phase:'ada',price:0,sw:'#f2f2f0',
+  note:'Posisi diperkirakan dari video. Arahkan sirip agar tidak langsung ke kepala saat kerja.'},(g,M)=>box(g,230,1,62,20,218,28,M(0xf6f6f4)));
+
+// Kamar 2 · aku
+item({id:'ranjang-sorong',room:'Kamar 2 · Aku + abang',name:'Ranjang sorong 120 + kasur sorong 100',size:'120 × 200 + 100 × 200 cm',phase:'Des',price:3.5,sw:'#c98b6b',
+  note:'Kasur sorong ditarik saat bapak/abang menginap. Ujung ranjang menahan pintu ±15 cm.'},(g,M)=>bed(g,M,0,312,200,120,{frame:0x98785a,blanket:0xc98b6b,pillows:1}));
+const sorong=item({id:'sorong',room:'Kamar 2 · Aku + abang',name:'Kasur sorong (posisi ditarik)',size:'100 × 200 cm',phase:'Des',price:0,sw:'#b9a3d6',
+  note:'Satu set dengan ranjang sorong. Saat ditarik, lemari 80 tertutup.'},(g,M)=>{box(g,0,434,200,100,0,12,M(0x98785a));box(g,3,437,194,94,12,16,M(0xeee8f6));box(g,60,437,137,94,28,3,M(0xb9a3d6));});
+item({id:'lemari-80',room:'Kamar 2 · Aku + abang',name:'Lemari sliding 80 (berdua)',size:'80 × 55 × ±200 cm',phase:'Des',price:1.0,sw:'#e7e0d3',
+  note:'Kanan 4 petak lipat (2 aku, 2 abang), kiri gantungan batik/jas. Pakai kotak kain per petak.'},(g,M)=>wardrobe(g,M,32,525,80,55,200,'N'));
+item({id:'laci',room:'Kamar 2 · Aku + abang',name:'Laci plastik 4 susun',size:'±50 × 45 × 100 cm',phase:'Des',price:0.3,sw:'#f0eef3',
+  note:'Untuk pakaian dalam dan kaus kaki.'},(g,M)=>{const w=M(0xf0eef3,{t:0.92});box(g,114,535,50,45,0,100,w);const l=M(0xb7b3bd);for(let i=1;i<4;i++)box(g,116,534.2,46,0.8,i*25,0.8,l);});
+item({id:'kipas',room:'Kamar 2 · Aku + abang',name:'Kipas dinding',size:'Ø ±40 cm',phase:'Des',price:0.3,sw:'#dfe3e2',
+  note:'Kamar 2 tidak ber-AC; kipas dinding tidak makan lantai.'},(g,M)=>{const s=cyl(g,252,337,19,200,7,M(0xdfe3e2,{t:0.85}));s.rotation.z=Math.PI/2;s.position.set(2.53,2.2,3.37);});
+
+// Ruang tengah
+item({id:'karpet',room:'Ruang tengah',name:'Karpet bulu pendek',size:'140 × 200 cm',phase:'Feb',price:0.5,sw:'#e8c9a6',
+  note:'Kaki depan sofa di atas karpet. Di luar ayunan pintu masuk. Pilih yang bisa dicuci.'},(g,M)=>{const a=box(g,380,345,140,200,0,0.8,M(0xc28a57));a.castShadow=false;const b=box(g,387,352,126,186,0.8,0.4,M(0xf0dcc3));b.castShadow=false;});
+const sofa=item({id:'sofa',room:'Ruang tengah',name:'Sofa bed 180',size:'180 × 85 cm · terbuka ±180 × 195',phase:'Feb',price:3.0,sw:'#6f9d88',
+  note:'Tempat duduk sehari-hari dan tempat tidur tamu. Saat dibuka, jalur ke pintu menyempit.'},(g,M)=>{
+  const f=M(0x6f9d88,{r:0.95}),c=M(0x86b29d,{r:0.95});box(g,505,395,85,180,0,40,f);box(g,572,395,18,180,40,48,f);
+  box(g,505,395,85,14,40,22,f);box(g,505,561,85,14,40,22,f);box(g,510,410,62,151,40,9,c);
+  const op=new THREE.Group();op.name='open';box(op,402,410,103,151,0,38,c);box(op,402,410,103,151,38,3,M(0xf4f1ea));op.visible=false;g.add(op);});
+const otto=item({id:'ottoman',room:'Ruang tengah',name:'Ottoman berpenyimpanan ×2',size:'40 × 40 × 42 cm',phase:'Feb',price:0.45,sw:'#e7c9a8',
+  note:'Jadi meja (pakai nampan), kursi tambahan, dan tempat simpan. Digeser saat sofa bed dibuka.'},(g,M)=>{const m=M(0xe2c29e,{r:0.95});box(g,395,410,40,40,0,42,m);box(g,395,465,40,40,0,42,m);});
+item({id:'lampu',room:'Ruang tengah',name:'Lampu lantai warm',size:'tinggi ±150 cm',phase:'Feb',price:0.35,sw:'#f3dc8a',
+  note:'Lampu kedua untuk suasana malam (±3000K), selain lampu plafon.'},(g,M)=>{const b=M(0x2f3433,{m:0.5,r:0.4});cyl(g,497,566,12,0,3,b);cyl(g,497,566,1.3,3,135,b);
+  cyl(g,497,566,18,135,24,M(0xfff1c4,{e:0xffd98a,ei:0.7,r:0.9}),11);});
+item({id:'rak-sepatu',room:'Ruang tengah',name:'Rak sepatu + gantungan',size:'110 × 35 × 90 cm',phase:'Des',price:0.3,sw:'#e4e1d9',
+  note:'Gantungan tas dan kunci di dinding atas rak.'},(g,M)=>{const m=M(0xe4e1d9);box(g,378,545,110,35,0,90,m);const k=M(0x55595a,{m:0.5});[395,420,445,470].forEach(x=>box(g,x,577,3,3,160,3,k));});
+item({id:'keset',room:'Ruang tengah',name:'Keset pintu masuk',size:'±70 × 40 cm',phase:'Des',price:0.05,sw:'#8d8f84',note:''},(g,M)=>{const s=box(g,290,548,70,30,0,1,M(0x8d8f84,{r:1}));s.castShadow=false;});
+item({id:'tv',room:'Ruang tengah',name:'TV 32–40"',size:'dinding ±85 cm',phase:'Ops',price:0,sw:'#1c1f22',
+  note:'Opsional. Dinding tonjolan cuma ±85 cm, TV lebih besar tidak muat.'},(g,M)=>box(g,271,320,4,74,100,46,M(0x1c1f22,{r:0.3})));
+
+// Pantry
+item({id:'meja-dapur',room:'Pantry',name:'Meja dapur + sink',size:'60 × 140 cm',phase:'ada',price:0,sw:'#f1f1ee',note:'Bawaan unit. Tong sampah di kolong sink.'},(g,M)=>{
+  box(g,530,175,60,140,0,82,M(0xf1f1ee));box(g,528,173,62,144,82,4,M(0xd9d6cf));const s=box(g,545,215,34,44,85.6,0.6,M(0x9aa5ab,{m:0.6,r:0.3}));s.castShadow=false;cyl(g,583,237,1.5,86,22,M(0xb8bdbf,{m:0.8,r:0.3}));});
+item({id:'kompor',room:'Pantry',name:'Kompor portable',size:'±40 × 34 cm',phase:'Des',price:0.3,sw:'#2b2b2b',note:'Cek aturan pengelola soal kompor gas kaleng.'},(g,M)=>{box(g,538,272,40,34,86,9,M(0x2b2b2b,{r:0.5}));});
+item({id:'galon',room:'Pantry',name:'Galon + pompa',size:'Ø ±27 cm',phase:'Des',price:0.1,sw:'#9fd3f0',note:''},(g,M)=>{cyl(g,556,195,13,86,42,M(0x9fd3f0,{t:0.65,r:0.2}));cyl(g,556,195,4,128,8,M(0xffffff));});
+item({id:'rak-dinding',room:'Pantry',name:'Rak dinding di atas sink',size:'±25 × 110 cm, 2 susun',phase:'Des',price:0.15,sw:'#d5c6ad',note:'Untuk piring dan bumbu.'},(g,M)=>{const m=M(0xd5c6ad);box(g,565,190,25,110,150,2.5,m);box(g,565,190,25,110,185,2.5,m);});
+item({id:'kulkas',room:'Pantry',name:'Kulkas 1 pintu + rak atas kulkas',size:'60 × 65 × ±125 cm',phase:'Des',price:2.8,sw:'#f4f4f2',note:'Rak di atas kulkas menampung air fryer oven dan rice cooker. Beri jarak ventilasi.'},(g,M)=>{
+  box(g,525,320,65,65,0,125,M(0xf4f4f2,{r:0.4}));box(g,523.5,332,1.5,4,62,42,M(0xb8bdbf,{m:0.6}));const p=M(0x2f3433,{m:0.5,r:0.4});
+  [[519,316],[587,316],[519,386],[587,386]].forEach(([a,b])=>box(g,a,b,3,3,0,182,p));box(g,519,316,71,73,135,2,p);box(g,519,316,71,73,178,2,p);});
+item({id:'airfryer',room:'Pantry',name:'Oven air fryer',size:'±36 × 38 × 38 cm',phase:'Feb',price:1.2,sw:'#1f1f1f',note:'Di rak atas kulkas. Cek daya listrik unit (1300 VA tidak kuat dinyalakan bersamaan AC).'},(g,M)=>box(g,525,326,36,38,137,38,M(0x1f1f1f,{r:0.4})));
+item({id:'ricecooker',room:'Pantry',name:'Rice cooker',size:'Ø ±26 cm',phase:'Des',price:0.4,sw:'#ffffff',note:''},(g,M)=>cyl(g,572,352,13,137,25,M(0xffffff,{r:0.4})));
+
+// Balkon & KM
+item({id:'jemuran',room:'Balkon',name:'Jemuran lipat',size:'±60 × 50 × 100 cm',phase:'Des',price:0.2,sw:'#b8bdbf',note:'Di sisi yang jauh dari ayunan pintu kaca.'},(g,M)=>{const m=M(0xb8bdbf,{m:0.6,r:0.3});
+  box(g,458,10,2,50,0,100,m);box(g,516,10,2,50,0,100,m);for(let i=0;i<5;i++)box(g,458,11+i*11,60,1.2,99,1.2,m);});
+item({id:'mesin-cuci',room:'Balkon',name:'Mesin cuci',size:'±58 × 58 × 85 cm',phase:'Ops',price:0,sw:'#eef2f4',note:'Hanya kalau ada keran dan saluran buang di balkon. Kalau tidak, laundry kiloan.'},(g,M)=>{
+  box(g,527,8,58,58,0,85,M(0xeef2f4,{r:0.4}));const d=cyl(g,556,66,15,40,1,M(0x9fb3bf,{t:0.7,r:0.2}));d.rotation.x=Math.PI/2;d.position.set(5.56,0.55,0.665);});
+item({id:'ac-out',room:'Balkon',name:'AC outdoor (sudah ada)',size:'±75 × 28 cm',phase:'ada',price:0,sw:'#c9cdcf',note:''},(g,M)=>box(g,561,70,28,75,175,55,M(0xc9cdcf)));
+item({id:'kloset',room:'KM',name:'Kloset (sudah ada)',size:'',phase:'ada',price:0,sw:'#ffffff',note:'Pastikan ada exhaust/ventilasi: uap KM kemungkinan penyebab dinding lembap di Kamar 1.'},(g,M)=>{
+  const w=M(0xffffff,{r:0.3});box(g,366,3,28,16,38,36,w);cyl(g,380,40,18,0,40,w,20);});
+item({id:'rak-km',room:'KM',name:'Rak sudut + gantungan handuk',size:'±26 × 36 cm',phase:'Des',price:0.15,sw:'#e8e8e6',note:''},(g,M)=>{const m=M(0xe8e8e6,{t:0.9});[110,135,160].forEach(z=>box(g,312,6,26,36,z,2,m));});
+
+/* ---------- labels ---------- */
+const labels=[];
+[['Kamar 1 · Adik',252,282],['Kamar 2 · Aku',215,505],['Ruang tengah',430,250],['KM',380,120],['Balkon',505,120],['Pintu masuk',325,612]].forEach(([t,x,y])=>{
+  const d=document.createElement('div');d.className='lbl';d.textContent=t;const o=new THREE.CSS2DObject(d);o.position.set(x*C,0.08,y*C);scene.add(o);labels.push(o);});
+
+/* ---------- state ---------- */
+let phase=3, selected=null, cut=true;
+const ACC=new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2a7870');
+function applyPhase(){for(const it of ITEMS){const ghost=PH[it.phase]>phase;
+  for(const m of it.mats){if(ghost){m.transparent=true;m.opacity=Math.min(m.userData.baseOpacity,0.13);m.depthWrite=false;}
+    else{m.transparent=m.userData.baseTransparent;m.opacity=m.userData.baseOpacity;m.depthWrite=true;} m.needsUpdate=true;}
+  it.group.traverse(o=>{if(o.isMesh)o.castShadow=!ghost;});}
+  let sum=0;for(const it of ITEMS)if(PH[it.phase]>=1&&PH[it.phase]<=Math.min(phase,3))sum+=it.price;
+  const nm={1:'Desember',2:'Januari',3:'Februari',4:'Februari'}[phase];
+  document.getElementById('tot-label').textContent='Furnitur & alat di model s.d. '+nm;
+  document.getElementById('tot-val').textContent='± '+sum.toFixed(1).replace('.',',')+' jt';
+  renderList();}
+function highlight(){for(const it of ITEMS)for(const m of it.mats){const on=selected===it.id;
+  m.emissive.copy(on?ACC:m.userData.baseEmissive);m.emissiveIntensity=on?0.45:m.userData.baseEI;}}
+function fmt(p){return p?('± '+p.toFixed(2).replace(/0$/,'').replace('.',',')+' jt'):'–';}
+function select(id,focus){selected=id;highlight();const it=ITEMS.find(i=>i.id===id);const box=document.getElementById('info');
+  if(!it){box.innerHTML='<h2>Furnitur terpilih</h2><p class="empty">Klik furnitur di model atau di daftar untuk melihat ukuran, bulan beli, dan perkiraan harga.</p>';renderList();return;}
+  if(id==='sorong'&&!tSor.checked){tSor.checked=true;tSor.dispatchEvent(new Event('change'));}
+  box.innerHTML='<h2>Furnitur terpilih</h2><div class="nm"></div><dl><dt>Ruang</dt><dd data-k="room"></dd><dt>Ukuran</dt><dd data-k="size"></dd><dt>Beli</dt><dd data-k="ph"></dd><dt>Perkiraan</dt><dd data-k="pr"></dd></dl><p class="empty" data-k="note"></p>';
+  box.querySelector('.nm').textContent=it.name;box.querySelector('[data-k=room]').textContent=it.room;box.querySelector('[data-k=size]').textContent=it.size||'–';
+  box.querySelector('[data-k=ph]').textContent=PHN[it.phase];box.querySelector('[data-k=pr]').textContent=it.id==='sorong'?'termasuk set ranjang':fmt(it.price);
+  const n=box.querySelector('[data-k=note]');n.textContent=it.note||'';n.hidden=!it.note;
+  if(focus){const b=new THREE.Box3().setFromObject(it.group);const c=b.getCenter(new THREE.Vector3());flyTo(null,c);}
+  renderList();}
+function renderList(){const el=document.getElementById('list');el.innerHTML='';const rooms=[];ITEMS.forEach(i=>{if(!rooms.includes(i.room))rooms.push(i.room);});
+  for(const r of rooms){const g=document.createElement('div');g.className='grp';const h=document.createElement('h3');h.textContent=r;g.appendChild(h);
+    for(const it of ITEMS.filter(i=>i.room===r)){const b=document.createElement('button');b.type='button';b.className='it';b.setAttribute('aria-selected',selected===it.id?'true':'false');
+      if(PH[it.phase]>phase)b.style.opacity='.5';
+      b.innerHTML='<span class="sw"></span><span class="n"></span><span class="ph"></span>';b.querySelector('.sw').style.background=it.sw;
+      b.querySelector('.n').textContent=it.name;const p=b.querySelector('.ph');p.textContent=it.phase==='ada'?'ada':it.phase;if(it.phase==='ada')p.classList.add('ada');
+      b.addEventListener('click',()=>select(selected===it.id?null:it.id,selected!==it.id));g.appendChild(b);}
+    el.appendChild(g);}}
+
+/* ---------- camera views ---------- */
+const VIEWS={iso:{p:[-2.4,7.4,9.6],t:[2.95,0.3,2.9]},top:{p:[2.95,10.8,2.92],t:[2.95,0,2.9]},
+  door:{p:[3.25,1.6,5.55],t:[4.3,1.0,1.6]},k1:{p:[2.75,1.75,2.75],t:[0.9,0.7,0.7]},k2:{p:[2.45,1.7,3.35],t:[0.7,0.5,5.0]}};
+let anim=null;
+function flyTo(pos,tgt){const p0=camera.position.clone(),t0=controls.target.clone();
+  const t1=tgt.clone?tgt.clone():new THREE.Vector3(...tgt);const p1=pos?(pos.clone?pos.clone():new THREE.Vector3(...pos)):p0.clone().add(t1.clone().sub(t0));
+  if(reduce){camera.position.copy(p1);controls.target.copy(t1);return;}anim={p0,t0,p1,t1,s:performance.now(),d:650};}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));const v=VIEWS[b.dataset.view];flyTo(v.p,v.t);}));
+camera.position.set(...VIEWS.iso.p);controls.target.set(...VIEWS.iso.t);
+
+/* ---------- controls ---------- */
+document.querySelectorAll('[data-phase]').forEach(b=>b.addEventListener('click',()=>{phase=+b.dataset.phase;
+  document.querySelectorAll('[data-phase]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));applyPhase();}));
+const tCut=document.getElementById('t-cut'),tSor=document.getElementById('t-sorong'),tSofa=document.getElementById('t-sofa'),tLab=document.getElementById('t-labels');
+const WALLMOUNT=['ac','rak-dinding','kipas','ac-out','rak-km','rak-sepatu'];
+function applyCut(){buildWalls(cut?115:H);for(const it of ITEMS)if(WALLMOUNT.includes(it.id))it.group.traverse(o=>{if(o.isMesh)o.visible=!cut||(o.userData.bottom||0)<115;});}
+tCut.addEventListener('change',()=>{cut=tCut.checked;applyCut();});
+tSor.addEventListener('change',()=>{sorong.visible=tSor.checked;});
+tSofa.addEventListener('change',()=>{sofa.getObjectByName('open').visible=tSofa.checked;otto.position.x=tSofa.checked?-1.0:0;});
+tLab.addEventListener('change',()=>labels.forEach(l=>l.visible=tLab.checked));
+sorong.visible=false;
+
+/* ---------- picking ---------- */
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6)return;
+  const r=renderer.domElement.getBoundingClientRect();ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ptr,camera);
+  const hits=ray.intersectObjects(ITEMS.map(i=>i.group).filter(g=>g.visible),true).filter(h=>{const it=ITEMS.find(i=>i.id===h.object.userData.id);return it&&PH[it.phase]<=phase&&h.object.visible&&(h.object.parent.visible);});
+  select(hits.length?hits[0].object.userData.id:null,false);});
+
+/* ---------- loop ---------- */
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);labelR.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.__resize=resize;new ResizeObserver(resize).observe(stage);
+function tick(now){requestAnimationFrame(tick);
+  if(anim){let k=Math.min(1,(now-anim.s)/anim.d);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;camera.position.lerpVectors(anim.p0,anim.p1,k);controls.target.lerpVectors(anim.t0,anim.t1,k);if(k>=1)anim=null;}
+  controls.update();renderer.render(scene,camera);labelR.render(scene,camera);}
+applyCut();applyPhase();resize();requestAnimationFrame(tick);
+})();
+</script>
