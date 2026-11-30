@@ -169,7 +169,7 @@ satu unit ±2–3 jam, dengan latihan dan keluaran.
 ### Fase E — Pilot & ukur (≈ Sekolah Ngonten 8)
 - **E1 Pilot pasangan.** Satire PSEL + "Cara kerja PSEL". Lolos daftar periksa §7.
 - **E2 Ukur & distribusi.** [[metrik-empat-lapis]], [[distribusi-whatsapp]], [[kreator-sebagai-pintu-berita]].
-  Kodekan 100 komentar (paham / salah paham / menyebut aksi); versi ≤16 MB untuk WhatsApp.
+  Kodekan 100 komentar (paham / salah paham / menyebut aksi); versi WhatsApp hemat kuota ±10–16 MB (batas teknis 16 MB sudah usang; lihat [[distribusi-whatsapp]]).
 - **E3 Iterasi & klaim dampak jujur.** [[analisis-kontribusi]].
 
 ## 6. Contoh draf satire: "Server Haus" (data center & air waduk)

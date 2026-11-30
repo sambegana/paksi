@@ -1,0 +1,310 @@
+<title>Modul B9 Distribusi Platform</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase B Identitas dan Format · Modul B9</span>
+  <h1>Distribusi per platform, judul, dan pencarian</h1>
+  <p class="prose" style="font-size:1.1rem">Video yang sama diperlakukan berbeda di TikTok, Reels, Facebook, Shorts, dan grup WhatsApp, karena tiap tempat membaca sinyal yang berbeda dan ditonton orang yang berbeda. Pegangannya: <mark>satu berkas induk, beberapa versi, dan setiap versi membawa konteksnya sendiri</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Paket distribusi</b></div>
+    <div><span class="eyebrow">Pilar</span><b>Semua</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Memilih kanal utama dan kanal pendukung berdasarkan data audiens Indonesia.</li>
+    <li>Menyiapkan versi per platform dari satu berkas induk tanpa melanggar aturan orisinalitas.</li>
+    <li>Menulis judul, teks layar, dan deskripsi yang ramah pencarian memakai kata yang dipakai orang.</li>
+    <li>Menyiapkan versi WhatsApp yang tetap terbaca sebagai satire saat diteruskan tanpa konteks.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Siapa di mana</h2><span class="t">±15 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Data</th><th>Angka</th><th>Sumber</th><th>Bukti</th></tr></thead>
+      <tbody>
+        <tr><td>Media sosial paling sering diakses</td><td>TikTok 31,8% · Facebook 29,4% · Instagram 27,7%</td><td>APJII 2026</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td>Platform video utama</td><td>YouTube 49,3%</td><td>APJII 2026</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td>WhatsApp untuk berita</td><td>56% (+13 poin)</td><td>Reuters DNR 2026</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td>Rutin memperhatikan kreator berita vs merek berita</td><td>44% vs 25%</td><td>Reuters 2025</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td>Belanja kuota per bulan</td><td>55,3% Rp50–100 ribu · 32,5% &lt;Rp50 ribu</td><td>APJII 2026</td><td><span class="ev">SEDANG</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Kesimpulan kerja:</b> TikTok sebagai kanal utama. Reels di Instagram dan Facebook sebagai kanal kedua; Facebook menjangkau penonton 35+ dan daerah, termasuk bapak-bapak yang dikhawatirkan di awal. Shorts sebagai kanal ketiga sekaligus arsip yang bisa dicari. WhatsApp adalah mesin penyebaran kedua yang tidak terlihat di analitik. X kecil dan menyusut.</p>
+    <p><b>Belum ada data Indonesia</b> soal persentase penonton tanpa suara, jam ramai per platform, dan preferensi bahasa. Angka global seperti "85% menonton tanpa suara" tidak dipakai. Jam unggah ditentukan dari analitik akun sendiri setelah 4–6 minggu.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Apa yang dibaca tiap platform</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kanal</th><th>Durasi yang dipakai</th><th>Sinyal yang dibaca (resmi)</th><th>Catatan untuk Meowlawan</th></tr></thead>
+      <tbody>
+        <tr><td><b>TikTok</b></td><td>45–90 dtk</td><td>Interaksi, info video (teks, suara, tagar), tonton sampai habis; jumlah pengikut bukan faktor langsung</td><td>Kanal utama. Pencarian TikTok kuat untuk anak muda; kata kunci diucapkan dan ditulis di layar di detik awal</td></tr>
+        <tr><td><b>Instagram Reels</b></td><td>45–90 dtk; ≤3 menit bila ingin direkomendasikan ke non-pengikut</td><td>Orisinalitas dinilai per akun; berkas dengan tanda air platform lain atau unggahan ulang tanpa perubahan berarti tidak direkomendasikan</td><td>Unggah berkas bersih, bukan unduhan TikTok. Trial Reels bisa dipakai untuk menguji ke non-pengikut dulu</td></tr>
+        <tr><td><b>Facebook</b></td><td>60–120 dtk</td><td>Penonton lebih tua; berbagi ke grup dan Messenger</td><td>Bahasa sedikit lebih baku, struk dan kartu fakta lebih lama di layar. Umpan komentar tanpa isi diturunkan jangkauannya</td></tr>
+        <tr><td><b>YouTube Shorts</b></td><td>≤3 menit</td><td>Riwayat tonton, suka, "Tidak tertarik", survei kepuasan. Sejak Mar 2025, tayangan dihitung setiap kali video diputar atau diulang</td><td>Arsip yang bisa dicari Google. Angka tayangannya menggelembung, jadi jangan dibandingkan langsung dengan platform lain</td></tr>
+        <tr><td><b>WhatsApp</b></td><td>30–60 dtk</td><td>Tidak ada analitik. Video dikirim sebagai media dikompres otomatis</td><td>Versi hemat kuota (Bagian 4)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">Sumber: penjelasan rekomendasi resmi TikTok dan YouTube; pedoman orisinalitas Instagram (diperluas April 2026 ke foto dan carousel); kebijakan engagement bait Facebook <span class="ev">DATA PLATFORM</span>. Durasi yang dipakai adalah pilihan kerja kita, bukan batas platform. Kebijakan platform berubah cepat: cek ulang tiap 3–6 bulan.</p>
+  <div class="callout">
+    <b>Aturan orisinalitas berlaku juga untuk kita</b>
+    <p>Meowlawan membuat videonya sendiri, jadi aman, asalkan berkas yang diunggah ke Instagram bukan unduhan TikTok bertanda air. Yang berisiko adalah potongan video orang lain, misalnya potongan pernyataan pejabat dari kanal berita. Potongan itu harus diolah dengan berarti (dijawab, disimulasikan, dibongkar) dan diberi atribusi, bukan sekadar ditempeli teks.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Judul, teks layar, dan pencarian</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Video Lihat ditemukan lewat rekomendasi. Video Help ditemukan lewat <b>pencarian</b>: orang mengetik pertanyaan. Untuk keduanya, pakai kata yang dipakai orang, bukan istilah kebijakan.</p>
+  </div>
+  <div class="compare">
+    <div class="bad"><b>Istilah kita</b><p>"PSEL dan risiko lock-in kontrak take-or-pay"</p></div>
+    <div class="good"><b>Kata orang</b><p>"Sampah dibakar jadi listrik, siapa yang bayar?"</p></div>
+  </div>
+  <ol class="goals">
+    <li><b>Cari kata orang:</b> ketik topik di kolom cari TikTok dan YouTube, catat saran pelengkap otomatisnya, dan baca judul video teratas.</li>
+    <li><b>Ucapkan dan tulis kata kuncinya di detik awal.</b> Banyak praktisi melaporkan bahwa pencarian TikTok membaca teks layar dan transkrip suara. Mekanisme rinciannya tidak dipublikasikan TikTok <span class="ev l">PRAKTISI</span>.</li>
+    <li><b>Judul dengan kekonkretan yang pas.</b> Hubungan kekonkretan judul dengan klik berbentuk lengkung: terlalu kabur tidak diklik, terlalu lengkap tidak perlu diklik (Aubin Le Quéré & Matias 2025, meta-analisis judul Upworthy) <span class="ev k">KUAT</span>.</li>
+    <li><b>Deskripsi tiga baris:</b> satu kalimat isi, satu baris sumber ("Data: [lembaga], [tahun]"), satu baris pengungkapan ("Kota dan tokoh fiktif. Narasi: suara sintetis.").</li>
+    <li><b>Tagar sedikit dan relevan.</b> Satu tagar seri (#DiKotaIni), satu tagar isu, satu tagar lokasi bila ada. Tagar tren yang tidak berhubungan merusak sinyal "info video".</li>
+  </ol>
+  <div class="example">
+    <span class="eyebrow">Contoh · satu video, tiga judul</span>
+    <dl>
+      <dt>TikTok (teks layar detik 0–2)</dt><dd>"Di kota ini, sampah dibakar jadi listrik. Yang bayar?"</dd>
+      <dt>Shorts (judul untuk dicari)</dt><dd>"Sampah dibakar jadi listrik: siapa yang bayar? | Di Kota Ini #4"</dd>
+      <dt>Facebook (keterangan)</dt><dd>"Katanya sampah dibakar jadi listrik itu hemat. Coba hitung siapa yang bayar listriknya. Kota dan tokohnya fiktif, angkanya ada sumbernya."</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Versi WhatsApp</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p><b>Koreksi:</b> batas 16 MB yang tercatat di peta belajar dan vault sudah usang. Video yang dikirim sebagai media sekarang dibatasi sekitar 64–100 MB, tergantung koneksi, dan dikompres otomatis; sebagai dokumen bisa sampai 2 GB (laporan sekunder; cek halaman bantuan WhatsApp) <span class="ev">DATA PLATFORM</span>. Alasan membuat versi kecil sekarang adalah <b>kuota penerima</b>, bukan batas teknis: hampir sepertiga pengguna belanja kuota di bawah Rp50 ribu per bulan.</p>
+    <p><b>Target kerja:</b> 30–60 detik, 720p, ±10–16 MB. Berkas sekecil itu cepat diunduh, dan kompresi WhatsApp tidak merusak teks layar.</p>
+    <p><b>Risiko utamanya bukan ukuran, tapi konteks.</b> Literasi digital turun (pilar Literasi Digital IMDI 49,28, turun 8,97 poin) dan video diteruskan tanpa keterangan. Satire yang dibaca harfiah bisa berubah menjadi hoaks dengan nama kita di atasnya. Satire yang ambigu juga cenderung dibaca sesuai keyakinan penonton.</p>
+  </div>
+  <ol class="goals">
+    <li>Kartu detik 0 di dalam video, bukan hanya di keterangan: "Cerita ini fiktif. Angka bertanda bukan."</li>
+    <li>Sumber data di layar setiap angka muncul.</li>
+    <li>Nama akun dibakar ke video, sehingga orang bisa mencari aslinya.</li>
+    <li>Lolos <b>uji potong 15 detik</b>: potongan 15 detik mana pun tetap terbaca sebagai fiksi atau satire.</li>
+    <li>Uji ke 5 penerima di luar lingkaran aktivis sebelum dilepas ke grup: apakah mereka menangkapnya sebagai satire?</li>
+  </ol>
+  <p class="prose muted">Status WhatsApp memotong video per 30 detik menurut laporan sekunder; versi untuk Status dibuat ≤30 detik atau dipotong di jeda yang wajar.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Urutan unggah dan yang tidak boleh</h2><span class="t">±15 menit</span></div>
+  <div class="prose">
+    <p><b>Urutan kerja (praktisi, belum ada riset):</b> TikTok dulu. Reels dan Shorts dalam 24 jam setelah 2–3 jam pertama menunjukkan apakah video ditangkap dengan benar. WhatsApp terakhir, setelah komentar menunjukkan tidak ada salah baca. Video Hero di jendela kebijakan diunggah ke semua kanal sekaligus.</p>
+  </div>
+  <div class="callout">
+    <b>Yang tidak boleh</b>
+    <p><b>Akun tambahan untuk mendongkrak</b> (menyukai, berkomentar, atau membagikan dari akun lain milik sendiri). Ini perilaku tidak autentik terkoordinasi menurut aturan platform, dan perilaku yang sama dengan buzzer yang kita kritik. Satu bukti cukup untuk menghancurkan kredibilitas akun.</p>
+    <p><b>Iklan berbayar soal isu politik</b> tanpa memeriksa aturan platform. Iklan politik berbayar dilarang di TikTok, dan Meta mewajibkan otorisasi serta label.</p>
+    <p><b>Mengkloning suara tokoh nyata</b>, termasuk untuk satire.</p>
+  </div>
+  <div class="prose">
+    <p><b>Kolaborasi dengan kreator lain</b> menjangkau lebih jauh daripada siaran pers, karena 44% orang rutin memperhatikan kreator berita. Bentuknya duet atau stitch yang menjawab video mereka, atau kolaborasi resmi. Kolaborasi berbayar wajib diberi label sponsor.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Mengukur per kanal</h2><span class="t">±15 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Lapis</th><th>TikTok / Reels / Shorts</th><th>WhatsApp</th></tr></thead>
+      <tbody>
+        <tr><td>Keluaran</td><td>Retensi detik 3 dan akhir, simpan, bagikan (bukan tayangan mentah)</td><td>Tidak terukur; perkirakan dari komentar "dapat dari grup" dan lonjakan pencarian nama akun</td></tr>
+        <tr><td>Serapan</td><td>Kodekan 100 komentar: paham / salah paham / menyebut aksi</td><td>Jawaban 5 penerima uji</td></tr>
+        <tr><td>Hasil</td><td>Klik tautan, unduhan templat, laporan "sudah kirim"</td><td>Pesan masuk ke saluran resmi</td></tr>
+        <tr><td>Dampak</td><td colspan="2">Perubahan dokumen atau keputusan, dengan cerita kontribusi; tidak pernah diklaim dari satu video</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">Kerangka lapisan: AMEC Integrated Evaluation Framework <span class="ev">KONSENSUS PROFESI</span>. Hubungan metrik platform dengan perubahan sikap belum teruji.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Paket distribusi satu video</h2><span class="t">±40 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-h1">1. Video dan kata kunci</label><span class="hint">Video mana (dari latihan sebelumnya). Lima kata atau frasa yang dipakai orang, dari pelengkap otomatis kolom cari.</span><textarea id="f-h1"></textarea></div>
+    <div class="field"><label for="f-h2">2. Judul dan teks layar per kanal</label><span class="hint">TikTok (teks detik 0–2), Reels, Facebook, Shorts. Kekonkretannya pas?</span><textarea id="f-h2" style="min-height:140px"></textarea></div>
+    <div class="field"><label for="f-h3">3. Deskripsi tiga baris + tagar</label><span class="hint">Isi, sumber, pengungkapan; maksimal tiga tagar.</span><textarea id="f-h3"></textarea></div>
+    <div class="field"><label for="f-h4">4. Versi WhatsApp</label><span class="hint">Durasi, kartu detik 0, sumber di layar, nama akun, uji potong 15 detik, siapa 5 penerima uji.</span><textarea id="f-h4"></textarea></div>
+    <div class="field"><label for="f-h5">5. Urutan unggah dan ukuran 48 jam</label><span class="hint">Kapan tiap kanal; apa yang dicek sebelum lanjut ke kanal berikutnya; tiga angka yang dicatat.</span><textarea id="f-h5"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Kata kunci</td><td>Istilah kebijakan</td><td>Campur</td><td>Kata orang, dicek di kolom cari</td></tr>
+        <tr><td>Versi per kanal</td><td>Satu berkas diunggah ulang bertanda air</td><td>Berkas bersih, judul sama</td><td>Berkas bersih, judul dan durasi per kanal</td></tr>
+        <tr><td>WhatsApp</td><td>Tanpa kartu atau sumber</td><td>Kartu ada, belum diuji</td><td>Lolos uji potong dan uji 5 penerima</td></tr>
+        <tr><td>Pengungkapan</td><td>Tidak ada</td><td>Fiksi saja</td><td>Fiksi, sumber, suara sintetis</td></tr>
+        <tr><td>Ukuran</td><td>Tayangan saja</td><td>Retensi dan simpan</td><td>Retensi, serapan komentar, hasil</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf daftar periksa distribusi</h2>
+  <ol class="goals">
+    <li>Satu berkas induk tanpa tanda air; versi per kanal diekspor dari induk, bukan diunduh dari platform.</li>
+    <li>Kata kunci dari kolom cari, diucapkan dan ditulis di detik awal.</li>
+    <li>Deskripsi tiga baris: isi, sumber, pengungkapan ("Kota dan tokoh fiktif. Narasi: suara sintetis."); maksimal tiga tagar.</li>
+    <li>Versi WhatsApp 30–60 detik, 720p, ±10–16 MB demi kuota penerima; kartu detik 0, sumber di layar, nama akun dibakar; lolos uji potong 15 detik dan uji 5 penerima.</li>
+    <li>Urutan: TikTok → Reels/Shorts ≤24 jam → WhatsApp setelah komentar aman; Hero serentak.</li>
+    <li>Tidak ada akun pendongkrak, iklan politik berbayar tanpa cek aturan, atau kloning suara tokoh nyata.</li>
+    <li>Cek ulang kebijakan platform tiap 3–6 bulan; catat tanggal pengecekan di vault.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul B9 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: distribusi-whatsapp, kebijakan-platform-konten-sintetis, kreator-sebagai-pintu-berita, metrik-empat-lapis, caption-sebagai-penanda, celah-rasa-ingin-tahu, satire-ambigu-dibaca-sesuai-ideologi, hero-hub-help.</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/7xCvvoyB6Aipk4KKuS45Nd">B8 Penutup dan seri</a>. Berikutnya: Fase C, dimulai dengan C1 Peta pasal.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-b9-latihan";
+  var ids = ["f-h1","f-h2","f-h3","f-h4","f-h5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL B9", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>
