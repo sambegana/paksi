@@ -1,0 +1,255 @@
+<title>Klinik Brief Kita</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: diagnosis brief data center, rancang ulang bertingkat, dan rencana penyampaian */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul penulisan P3 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Klinik Brief Kita</h1>
+  <p class="lead">Brief data center kita sudah kuat di bukti, tetapi gagal di tiga hal yang menurut riset paling menentukan: terlalu panjang, terlalu banyak tuntutan, dan belum punya rencana siapa membawanya kepada siapa. Modul ini membedah brief itu dengan alat dari P1 dan P2, lalu merancang ulang menjadi tiga lapis dokumen dan satu rencana penyampaian.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 30 November 2026</span><span>Prasyarat: P1, P2</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Diagnosis</b><span>Brief kita diukur dengan standar riset dan LAN</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Rancang ulang</b><span>Format 1:4:25 dan anggaran kata</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Penyampaian</b><span>Pembawa pesan, waktu, tindak lanjut</span></a>
+  </nav>
+</header>
+
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">P3 · Hari 1 · Diagnosis</span><h2>Kuat di bukti, lemah di bentuk</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Ukuran</th><th>Standar</th><th>Brief kita sekarang</th><th>Nilai</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Panjang</td><td>±1.500 kata, maksimal 4 halaman (LAN 2017; SKALA 2025)</td><td>Perkiraan 3.500–4.000 kata, tiga tabel</td><td>Gagal</td></tr>
+      <tr><td class="u">Satu pesan, satu tuntutan</td><td>Inti bukti dalam satu kalimat (IDRC; ODI)</td><td>Lima seruan utama dan sepuluh rekomendasi</td><td>Gagal</td></tr>
+      <tr><td class="u">Jawaban di depan</td><td>Rekomendasi di halaman pertama (Minto; FAO)</td><td>Ada di ringkasan eksekutif</td><td>Lulus</td></tr>
+      <tr><td class="u">Paragraf pertama</td><td>Dikaitkan dengan kinerja atau janji pejabat (SKALA)</td><td>Dibuka dengan konteks umum</td><td>Perlu diperbaiki</td></tr>
+      <tr><td class="u">Judul</td><td>Singkat dan jelas mewakili substansi (LAN)</td><td>"Hitung Sisa Sebelum Izin": tanpa objek</td><td>Perlu diperbaiki</td></tr>
+      <tr><td class="u">Data lokal dan sumber</td><td>Data lokal lebih disukai (ODI)</td><td>Kuat: Batam, Citarum, sumber per tabel</td><td>Lulus</td></tr>
+      <tr><td class="u">Kejujuran soal bukti</td><td>Bukti dan opini dipisahkan (Oliver &amp; Cairney 2019)</td><td>Ada catatan metode dan bagian data yang belum terbuka</td><td>Lulus</td></tr>
+      <tr><td class="u">Rencana penyampaian</td><td>Diantar personal, tepat waktu (Oliver 2014; Langer 2016)</td><td>Belum ada</td><td>Gagal</td></tr>
+    </tbody>
+  </table></div>
+  <p class="callout warn"><b>Kesimpulan:</b> isi brief tidak perlu dibuang. Yang salah adalah bentuknya: satu dokumen panjang yang mencoba melayani menteri, staf, dan analis sekaligus.</p>
+</section>
+
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">P3 · Hari 2 · Rancang ulang</span><h2>Tiga lapis dokumen</h2></div>
+  <div class="flow">
+    <div class="core"><b>1 halaman</b><span>Pesan kunci untuk menteri dan pejabat eselon I. Dibawa ke pertemuan.</span></div>
+    <div><b>4 halaman</b><span>Policy brief untuk staf ahli dan direktur. Sekitar 1.500 kata.</span></div>
+    <div><b>Laporan latar</b><span>Dokumen yang sekarang, dengan semua tabel dan rujukan. Untuk analis dan wartawan.</span></div>
+  </div>
+
+  <h3>Satu pesan inti</h3>
+  <div class="para"><p><b>Izin data center hanya boleh terbit setelah sisa air dihitung dan dibuka, karena kebutuhan pokok warga harus didahulukan.</b></p><p class="assume">Semua bagian brief empat halaman harus mendukung kalimat ini. Tuntutan lain, seperti energi terbarukan dan taksonomi hijau, dipindah ke laporan latar atau brief lanjutan.</p></div>
+
+  <h3>Anggaran kata brief empat halaman</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Bagian</th><th>Isi</th><th>Kata</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Judul dan subjudul</td><td>"Air Warga Dulu" + subjudul literal</td><td>20</td></tr>
+      <tr><td class="u">Lead</td><td>Adegan Bakau Serip, angka 80 L/detik, kutipan Menkomdigi</td><td>70</td></tr>
+      <tr><td class="u">Ringkasan dan tuntutan inti</td><td>SCQ dan satu kalimat pesan</td><td>150</td></tr>
+      <tr><td class="u">Bukti: Batam</td><td>Margin 80 vs kebutuhan 336–1.000; Duriangkang; SWRO belum jalan</td><td>250</td></tr>
+      <tr><td class="u">Bukti: Citarum</td><td>Pernyataan Dirjen SDA; Jatiluhur 2,48 m; defisit 2030</td><td>200</td></tr>
+      <tr><td class="u">Mengapa aturan gagal</td><td>Lokasi menurut kawasan; rancangan Perpres tertutup</td><td>220</td></tr>
+      <tr><td class="u">Negara lain sudah melakukannya</td><td>Malaysia dan Singapura saja</td><td>130</td></tr>
+      <tr><td class="u">Rekomendasi</td><td>Maksimal lima, satu kalimat per lembaga, dengan dasar hukum</td><td>330</td></tr>
+      <tr><td class="u">Penutup</td><td>Satu paragraf</td><td>80</td></tr>
+      <tr><td class="u">Jumlah</td><td></td><td>±1.450</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Lima rekomendasi yang tersisa</h3>
+  <ol>
+    <li><b>ATR/BPN dan KLH:</b> neraca air per waduk atau pulau, saat kemarau, sebagai syarat KKPR data center (UU 26/2007 Pasal 34).</li>
+    <li><b>Komdigi:</b> rancangan Perpres dibuka untuk uji publik, memuat uji sisa daya dukung dan register terbuka (UU 13/2022 Pasal 96).</li>
+    <li><b>Kementerian PU dan BP Batam:</b> urutan prioritas UU 17/2019 Pasal 8 diterapkan dalam setiap alokasi air.</li>
+    <li><b>BP Batam:</b> neraca air dan alokasi per pelanggan besar dibuka; izin baru ditunda sampai neraca tersedia dan SWRO beroperasi.</li>
+    <li><b>Seluruh lembaga:</b> data air data center dipublikasikan per fasilitas setiap tahun, seperti di Uni Eropa dan Malaysia.</li>
+  </ol>
+</section>
+
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">P3 · Hari 3 · Penyampaian</span><h2>Siapa membawa, kepada siapa, kapan</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Sasaran</th><th>Momen keputusan</th><th>Pembawa pesan</th><th>Dokumen</th><th>Tindak lanjut</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Komdigi (Ditjen Infrastruktur Digital)</td><td>Penyusunan rancangan Perpres, sebelum harmonisasi</td><td>WALHI bersama mitra riset atau akademisi hidrologi</td><td>1 halaman + brief 4 halaman</td><td>Surat permohonan audiensi; permohonan naskah lewat PPID</td></tr>
+      <tr><td class="u">Kementerian PU (Ditjen SDA)</td><td>Keputusan izin air untuk data center Jatiluhur</td><td>WALHI Jawa Barat dan jaringan petani</td><td>Brief 4 halaman</td><td>Mengutip ulang pernyataan Dirjen sebagai komitmen</td></tr>
+      <tr><td class="u">ATR/BPN dan pemerintah kabupaten</td><td>Revisi RTRW Karawang dan Bekasi</td><td>WALHI dan forum penataan ruang daerah</td><td>Brief 4 halaman + laporan latar</td><td>Masukan tertulis dalam konsultasi publik RTRW</td></tr>
+      <tr><td class="u">DPR (Komisi I, V, VI, XII)</td><td>Rapat dengar pendapat terkait data center dan air</td><td>WALHI dan koalisi</td><td>1 halaman</td><td>Permintaan RDPU</td></tr>
+      <tr><td class="u">Publik dan media</td><td>Setiap kali ada pengumuman investasi data center</td><td>Juru bicara WALHI</td><td>Opini "Awan yang Haus"</td><td>Siaran pers dan wawancara</td></tr>
+    </tbody>
+  </table></div>
+  <p class="assume">Tabel ini rancangan untuk dibahas bersama atasan. Siapa pembawa pesan dan jaringan mana yang dilibatkan adalah keputusan organisasi.</p>
+
+  <div class="quiz">
+    <div class="qz"><span class="n">Soal 1</span><p class="qt">Mengapa tuntutan energi terbarukan dikeluarkan dari brief empat halaman, padahal penting?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Karena brief empat halaman hanya membawa satu pesan inti tentang air. Tuntutan energi tetap ada di laporan latar dan lebih kuat bila dibawa dalam brief atau pernyataan tersendiri, misalnya bersama mitra energi.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 2</span><p class="qt">Apa beda peran dokumen satu halaman dan laporan latar?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Satu halaman dibawa ke pertemuan dan dibaca menteri dalam dua menit. Laporan latar menjadi bukti lengkap untuk staf, analis, dan wartawan yang ingin memeriksa angka.</p></div></details></div>
+  </div>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Pilih judul final dari opsi yang ada, atau buat sendiri, lalu tulis subjudul literalnya.</li>
+      <li>Tulis versi satu halaman: judul, lead, pesan inti, tiga angka, lima rekomendasi.</li>
+      <li>Bahas tabel penyampaian bersama atasan, dan tentukan satu sasaran pertama.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Modul P1 (Brief yang Didengar) dan P2 (Menulis ala Tempo), dan rujukan di dalamnya.</li>
+    <li>Bennett, G. &amp; Jessani, N. (ed.) (2011). <i>The Knowledge Translation Toolkit</i>. IDRC dan SAGE.</li>
+    <li>Peraturan LAN No. 28 Tahun 2017; Panduan SKALA, BSKDN Kemendagri dan LAN (2025).</li>
+    <li>Policy Brief A WALHI, draf 30 November 2026, dan catatan riset pendukungnya.</li>
+  </ul>
+</section>
+<footer>Modul P3 menutup seri penulisan brief. Langkah berikutnya: menulis ulang brief data center dalam tiga lapis.</footer>
+</div>

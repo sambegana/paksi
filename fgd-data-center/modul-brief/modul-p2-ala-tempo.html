@@ -1,0 +1,285 @@
+<title>Menulis ala Tempo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: angle, judul, lead, kalimat, dan angka dalam gaya Tempo untuk brief advokasi */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul penulisan P2 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Menulis ala Tempo</h1>
+  <p class="lead">Tempo dikenal karena dua hal yang jarang berjalan bersama: tulisan yang enak dibaca dan fakta yang sulit dibantah. Modul ini meminjam alat kerja Tempo, yaitu angle, judul, lead, kalimat pendek, dan kecurigaan pada angka, lalu menyesuaikannya untuk brief yang dibaca pejabat, bukan pembaca majalah.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 30 November 2026</span><span>Prasyarat: P1 Brief yang Didengar</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Angle</b><span>Satu fokus, skala kerugian, satu pertanyaan</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Judul dan lead</b><span>Pola judul Tempo, sembilan jenis lead</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Kalimat dan angka</b><span>Empat senjata, akurasi sebagai mahkota</span></a>
+  </nav>
+  <p class="note-skip">Situs Tempo menolak akses otomatis, sehingga contoh teras berita di modul ini diambil dari republikasi resmi dan diparafrasekan. Prinsip dari <i>Seandainya Saya Wartawan Tempo</i> berasal dari ringkasan Andreas Harsono dan pembaca lain, bukan dari teks buku langsung.</p>
+</header>
+
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">P2 · Hari 1 · Angle</span><h2>Satu tulisan, satu fokus</h2></div>
+  <p class="big">Kesalahan paling umum dalam brief advokasi adalah ingin mengatakan semuanya. Tempo mengajarkan sebaliknya: pilih satu angle, dan semua bahan lain melayani angle itu.</p>
+
+  <h3>Yang diajarkan Tempo</h3>
+  <ul>
+    <li><b>Satu fokus per tulisan.</b> Masuk lewat sudut yang segar dan ringan, bukan lewat ringkasan semua hal (<i>Seandainya Saya Wartawan Tempo</i>, 1996).</li>
+    <li><b>Angle tajam berarti skala kerugian.</b> Dalam metode investigasi Tempo, angle harus menyatakan seberapa besar persoalannya bagi publik, lewat aktor utama atau nilai kerugian. Kerusakan lingkungan dihitung sebagai kerugian, bagian dari "korupsi kebijakan" (<i>Long Trace</i>, Tempo Institute, 2020). <span class="st k">terkonfirmasi</span></li>
+    <li><b>Hipotesis dalam satu pertanyaan sederhana.</b> Sebelum turun lapangan, reporter menulis TOR berisi angle, latar (sekitar 30% bahan sudah terkumpul), daftar narasumber, dan outline (<i>Long Trace</i>). <span class="st k">terkonfirmasi</span></li>
+  </ul>
+
+  <h3>Latihan angle untuk brief data center</h3>
+  <div class="cmp">
+    <div class="bad"><b class="l">Angle lemah</b><span>"Dampak data center terhadap lingkungan di Indonesia." Terlalu luas; tidak ada aktor, tidak ada angka, tidak ada keputusan.</span></div>
+    <div><b class="l">Angle tajam</b><span>"Izin data center di Batam terbit untuk kebutuhan air yang empat hingga dua belas kali sisa air kota, tanpa hitungan." Ada tempat, angka, dan kegagalan keputusan.</span></div>
+  </div>
+  <p>Pertanyaan hipotesisnya: <b>"Apakah negara memberi izin data center tanpa tahu berapa air yang tersisa?"</b> Semua bagian brief harus menjawab pertanyaan ini. Bagian yang tidak menjawabnya dipindah ke lampiran.</p>
+</section>
+
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">P2 · Hari 2 · Judul dan lead</span><h2>Menyergap pembaca dalam beberapa kata pertama</h2></div>
+
+  <h3>Pola judul Tempo</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Pola</th><th>Contoh Tempo</th><th>Cara kerjanya</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Kata ulang yang menyindir</td><td>"Main-Main Izin Sawit"; "Akal-akalan Izin Sawit"; "Bayang-bayang Pemilu Curang"</td><td>Nada mengejek membuat pembaca merasa ada yang tidak beres</td></tr>
+      <tr><td class="u">Metafora moral</td><td>"Pemutihan Dosa Perusak Hutan"</td><td>Istilah kebijakan dipasangkan dengan bahasa moral</td></tr>
+      <tr><td class="u">Kata kerja konflik dan tempat</td><td>"Berebut Hutan Boven Digoel"</td><td>Pendek, ada aktor tersirat, ada lokasi</td></tr>
+      <tr><td class="u">Plesetan nama lembaga</td><td>"Skandal Mahkamah Keluarga"</td><td>Membalik citra lembaga dalam dua kata</td></tr>
+      <tr><td class="u">Kutipan sebagai judul</td><td>"Tanpa Uang, Enggak Akan Kuat"</td><td>Ucapan narasumber membuka motif</td></tr>
+    </tbody>
+  </table></div>
+  <p>Studi atas 500 judul Tempo.co menemukan pergeseran: pada 2000, 72% judul berupa frasa pendek rata-rata 4,8 kata dan sebagian besar metaforis; pada 2025, 84% berupa kalimat lengkap rata-rata 11,2 kata yang literal, yang dikaitkan penulisnya dengan optimasi mesin pencari (Sakinah dkk., 2026). <span class="st k">terkonfirmasi</span> Untuk brief, gaya lama lebih cocok di judul, dan gaya baru di subjudul.</p>
+
+  <h3>Jalan tengah untuk brief: judul Tempo, subjudul LAN</h3>
+  <p>Peraturan LAN No. 28/2017 mensyaratkan judul yang "singkat dan jelas mewakili substansi". Solusinya: judul pendek bergaya Tempo, lalu subjudul literal yang memuat masalah, tempat, dan tuntutan.</p>
+  <div class="para">
+    <p><b>Air Warga Dulu</b><br><i>Data center, krisis air Batam dan Citarum, dan mengapa sisa air harus dihitung sebelum izin terbit</i></p>
+  </div>
+
+  <h3>Sembilan jenis lead</h3>
+  <p>Tempo mengenal sembilan jenis lead: ringkasan, bercerita, deskriptif, kutipan, pertanyaan, menuding langsung ("Anda"), menggoda, nyentrik, dan kombinasi. Aturannya: kait pembaca dalam beberapa kata pertama, pakai kata aktif, dan jangan lebih dari empat baris.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Contoh Tempo</th><th>Jenis lead</th><th>Cara membuka</th></tr></thead>
+    <tbody>
+      <tr><td class="u">"Main-Main Izin Sawit" (24 Nov 2018)</td><td>Bercerita, lalu tesis</td><td>Wartawan mendatangi kamar kontrakan sederhana di Manggarai milik seorang petugas kebersihan yang tercatat memegang 10% saham perusahaan sawit</td></tr>
+      <tr><td class="u">"Berebut Hutan Boven Digoel"</td><td>Bercerita dengan tokoh</td><td>Warga kampung bernama mengenang perusahaan membagi-bagikan uang</td></tr>
+      <tr><td class="u">Laporan food estate Kalimantan Tengah (Okt 2021)</td><td>Deskriptif, lalu angka</td><td>Seorang warga di bekas hutan; paragraf berikutnya memuat Rp1,2 triliun dan 2,3 juta hektare</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Dari lead majalah ke lead brief</h3>
+  <p>Panduan SKALA (2025) mengingatkan bahwa paragraf pertama menentukan apakah brief dibaca, dan menyarankan mengaitkannya dengan indikator kinerja atau janji pejabat. Gabungkan keduanya: <b>adegan satu kalimat, lalu angka, lalu janji pejabat sendiri.</b></p>
+  <div class="para">
+    <p>Di Kavling Bakau Serip, Batam, dua drum air seharga Rp125.000 habis dalam sehari. Dua kilometer dari situ, kawasan data center terus dibangun, sementara BP Batam mencatat sisa air kota hanya 80 liter per detik. Menteri Komunikasi dan Digital sendiri telah menegaskan, "Tidak boleh juga kebutuhan air terganggu." Brief ini menunjukkan bagaimana janji itu bisa ditepati.</p>
+    <p class="assume">Contoh latihan. Jarak "dua kilometer" belum diverifikasi; jangan dipakai sebelum dicek di peta.</p>
+  </div>
+</section>
+
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">P2 · Hari 3 · Kalimat dan angka</span><h2>Akurasi adalah mahkota</h2></div>
+
+  <h3>Empat senjata Tempo</h3>
+  <div class="flow">
+    <div><b>Fokus</b><span>Setiap paragraf melayani angle.</span></div>
+    <div><b>Deskripsi</b><span>Tunjukkan, jangan katakan: waduk yang retak, drum air di depan rumah.</span></div>
+    <div><b>Anekdot</b><span>Satu kejadian kecil yang menjelaskan masalah besar.</span></div>
+    <div><b>Kutipan</b><span>Ucapan yang tidak bisa ditulis lebih baik oleh penulis, terutama ucapan pejabat sendiri.</span></div>
+  </div>
+
+  <h3>Kalimat</h3>
+  <ul>
+    <li>Kalimat dan paragraf pendek. Satu gagasan per kalimat.</li>
+    <li>Kata aktif dengan pelaku yang jelas: "BP Batam menerbitkan izin", bukan "izin diterbitkan".</li>
+    <li>Istilah teknis disederhanakan untuk pembaca awam: WUE ditulis "liter air per kWh".</li>
+  </ul>
+
+  <h3>Angka</h3>
+  <p>Tempo menyebut akurasi "mahkota profesionalisme", dan mengajarkan reporter untuk mencurigai statistik. Untuk brief, itu berarti:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Aturan</th><th>Lemah</th><th>Kuat</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Satu angka utama per kalimat</td><td>"Produksi 4.500 L/detik, kebutuhan 3.700, kehilangan 16%, margin 80, proyeksi 336 hingga 1.000."</td><td>"Sisa air Batam hanya 80 liter per detik. Data center yang direncanakan butuh empat hingga dua belas kali lipatnya."</td></tr>
+      <tr><td class="u">Bandingkan dengan yang dikenal</td><td>"Kebutuhan 876 GWh per tahun."</td><td>"Setara listrik ratusan ribu rumah."</td></tr>
+      <tr><td class="u">Sebut siapa yang berkata</td><td>"Surplus air hanya 80 L/detik."</td><td>"BP Batam sendiri mencatat margin 80 L/detik."</td></tr>
+      <tr><td class="u">Jangan melebihkan</td><td>"Data center menyedot air warga."</td><td>"Data center mendapat pipa dari waduk utama; warga bergantung pada waduk yang mengering."</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Di mana brief berbeda dari majalah</h3>
+  <ul>
+    <li><b>Rekomendasi harus ada di depan</b>, bukan di ekor tulisan (P1, prinsip piramida).</li>
+    <li><b>Sumber harus terlihat</b>; pembaca brief akan mengeceknya.</li>
+    <li><b>Nada menyindir dibatasi di judul.</b> Di badan brief, ketegasan datang dari angka dan kutipan pejabat, bukan dari ejekan.</li>
+  </ul>
+
+  <div class="quiz">
+    <div class="qz"><span class="n">Soal 1</span><p class="qt">Mengapa judul "Hitung Sisa Sebelum Izin" terasa mengambang menurut kaidah Tempo dan LAN?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Tidak ada objek dan tidak ada pihak yang dirugikan: sisa apa, izin apa, untuk siapa. Kaidah Tempo menuntut angle dengan skala kerugian; LAN menuntut judul yang jelas mewakili substansi.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 2</span><p class="qt">Kutipan mana yang paling kuat dipakai di lead brief, dan mengapa?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Kutipan pejabat yang berwenang, seperti Menkomdigi ("Tidak boleh juga kebutuhan air terganggu") atau Dirjen SDA ("menurut saya tidak boleh"). Pejabat sulit membantah ucapan pemerintahnya sendiri, dan itu menautkan brief ke janji politik, sesuai saran SKALA.</p></div></details></div>
+  </div>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Tulis tiga judul untuk brief data center dengan tiga pola Tempo yang berbeda, masing-masing dengan subjudul literal.</li>
+      <li>Tulis lead maksimal empat baris dengan pola adegan, angka, dan janji pejabat.</li>
+      <li>Pilih satu paragraf dari brief yang ada, lalu tulis ulang dengan kalimat aktif dan satu angka utama.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Mohamad, G. (1996). <i>Seandainya Saya Wartawan Tempo</i>. Disunting Bambang Bujono dan Toriq Hadad. ISAI dan Yayasan Alumni Tempo; edisi revisi Institut Tempo dan Tempo Publishing (2014).</li>
+    <li>Tajudin, Q., Parera, P., Hidayat, B. &amp; Chamim, M. (2020). <i>Long Trace: The Impacts of Tempo Joint Investigative Coverages (2016–2020)</i>. Tempo Institute dan Free Press Unlimited.</li>
+    <li>Bujono, B. &amp; Chudori, L.S. (ed.) (2008). <i>Bahasa!</i> (kumpulan kolom bahasa Tempo). Pusat Data dan Analisa Tempo.</li>
+    <li>Sakinah dkk. (2026). Evolusi struktur sintaksis judul berita Tempo tahun 2000 dan 2025. <i>LINGUISTIK: Jurnal Bahasa &amp; Sastra</i> 11(1): 39–49.</li>
+    <li>Tempo (2018). "Main-Main Izin Sawit", 24 November 2018; "Tanpa Uang, Enggak Akan Kuat", 2 Desember 2018.</li>
+    <li>Peraturan LAN No. 28 Tahun 2017; Panduan SKALA, BSKDN Kemendagri dan LAN (2025).</li>
+  </ul>
+</section>
+<footer>Modul P2 dari tiga modul penulisan brief. Berikutnya: P3 Klinik brief kita.</footer>
+</div>

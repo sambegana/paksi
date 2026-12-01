@@ -1,0 +1,286 @@
+<title>Perpustakaan Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: korpus 52 policy brief Indonesia dan internasional: pola, trik, dan pelajaran untuk pakem WALHI */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filters button{font:inherit;font-size:.85rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);padding:5px 10px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.filters input{font:inherit;font-size:.9rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);padding:5px 10px;min-width:0;flex:1 1 180px}
+.count{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.card{border:2px solid var(--ink);background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.card h4{margin:0;font-family:var(--f-display);font-stretch:88%;font-size:1.02rem;line-height:1.25}
+.card h4 a{color:inherit}
+.card .m{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.card .tags{display:flex;flex-wrap:wrap;gap:4px}
+.card .tags span{font-family:var(--f-mono);font-size:.7rem;border:1px solid var(--line);padding:0 5px}
+.card .s{font-size:.8rem}
+.card .s b{font-family:var(--f-mono);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.stats div{border:2px solid var(--ink);padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:2px}
+.stats b{font-family:var(--f-display);font-size:1.6rem;font-stretch:85%}
+.stats span{font-size:.82rem;color:var(--muted)}
+</style>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul penulisan P6 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Perpustakaan Brief</h1>
+  <p class="lead">Lima puluh dua policy brief dari Indonesia, NGO internasional, think tank, serta Asia Tenggara dan Global Selatan, dibaca dan dibedah dengan format yang sama. Halaman ini merangkum polanya, trik yang layak ditiru, kelemahan yang perlu dihindari, dan apa artinya bagi pakem brief WALHI.</p>
+  <div class="meta"><span>52 brief, semuanya dibuka dan dibaca</span><span>Diperbarui 30 November 2026</span><span>Dasar untuk pembaruan P5 dan skill brief-kebijakan-walhi</span></div>
+  <nav class="days" aria-label="Bagian">
+    <a href="#temuan"><span class="n">Bagian 1</span><b>Temuan utama</b><span>Pola lintas 52 brief</span></a>
+    <a href="#trik"><span class="n">Bagian 2</span><b>Trik dan kelemahan</b><span>Yang ditiru, yang dihindari</span></a>
+    <a href="#katalog"><span class="n">Bagian 3</span><b>Katalog</b><span>Saring per kelompok dan topik</span></a>
+  </nav>
+  <p class="note-skip">Catatan metode: korpus dikumpulkan oleh empat penelusuran terpisah. Brief WALHI sendiri tidak masuk karena situs walhi.or.id menolak unduhan otomatis; dua brief WALHI yang kamu kirim dibahas di P1. Situs WRI Indonesia, IESR (sebagian), Chatham House, dan Stimson juga tidak bisa diakses. Ember muncul di dua kelompok dan dihitung sekali.</p>
+</header>
+
+<section id="temuan">
+  <div class="dayhead"><span class="eyebrow">Bagian 1</span><h2>Apa yang dilakukan brief terbaik</h2></div>
+  <div class="stats">
+    <div><b>12 dari 52</b><span>yang punya satu tuntutan yang jelas</span></div>
+    <div><b>±4.100 kata</b><span>median brief Indonesia (14 halaman)</span></div>
+    <div><b>±2.800 kata</b><span>median brief 4–6 halaman think tank</span></div>
+    <div><b>0</b><span>brief yang memberi tanggal tindakan pada setiap rekomendasi</span></div>
+  </div>
+
+  <h3>Delapan pola</h3>
+  <ol>
+    <li><b>Pesan kunci di depan hampir selalu ada.</b> 12 dari 13 brief think tank menaruh kesimpulan di halaman pertama: kotak pesan kunci, angka dalam kotak, atau judul bagian berupa kalimat temuan.</li>
+    <li><b>Satu tuntutan yang jelas justru langka.</b> Hanya 12 dari 52 brief punya satu tuntutan yang tidak bisa disalahpahami. Lembaga multilateral sering memberi 9–13 rekomendasi tanpa prioritas. Brief yang punya satu pesan inti menonjol karena jarang.</li>
+    <li><b>Brief terkuat menambatkan tuntutan pada instrumen yang sedang disusun.</b> ICEL, Madani, IESR, ECOS: RUU, Perpres, NDC, atau direktif yang sedang dibahas, sering sampai tingkat pasal.</li>
+    <li><b>Rekomendasi yang kuat menyebut siapa yang bertindak.</b> Yang lemah hanya menulis "Pemerintah perlu".</li>
+    <li><b>Tenggat waktu adalah celah bersama.</b> Hanya tiga brief Indonesia yang memberi jadwal, dan tidak satu pun dari 52 brief mengaitkan setiap rekomendasi dengan tanggal dan instrumen hukum.</li>
+    <li><b>Di lingkungan politik yang sensitif, brief menagih kata-kata pemerintahnya sendiri</b>, membingkai tuntutan secara bertahap (keterbukaan, lalu kajian, lalu jeda), dan menyatakan sejak awal bahwa mereka tidak anti-investasi.</li>
+    <li><b>Judul metafora dengan subjudul literal</b> dipakai 10 dari 13 brief NGO internasional: <i>Chipping Point</i>, <i>System Overload</i>, <i>Data Crunch</i>.</li>
+    <li><b>Kesalahan produksi merusak kredibilitas</b>: sisa templat di kaki halaman, paragraf berulang, tahun yang salah, tanpa daftar rujukan, perbandingan angka yang keliru.</li>
+  </ol>
+
+  <h3>Celah yang bisa diisi WALHI</h3>
+  <p class="callout ok"><b>Air adalah titik terlemah brief data center di seluruh dunia.</b> Dari 19 brief tentang data center dalam korpus ini, sebagian besar fokus pada energi, tidak ada yang punya data air lokal orisinal, dan hampir tidak ada brief Asia Tenggara yang memuat suara warga. Brief ISAS Singapura bahkan menganggap limpahan data center ke Johor dan Batam tidak bermasalah. Brief WALHI dengan data air Batam dan Citarum mengisi celah yang nyata.</p>
+</section>
+
+<section id="trik">
+  <div class="dayhead"><span class="eyebrow">Bagian 2</span><h2>Dua belas trik dan enam kelemahan</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Trik</th><th>Contoh</th><th>Untuk brief data center</th></tr></thead>
+    <tbody>
+      <tr><td class="u">1</td><td>Tuntutan sebagai isi minimum instrumen</td><td>ICEL: "Perpres … sekurang-kurangnya mengatur …"</td><td>"Perpres pusat data sekurang-kurangnya mengatur uji sisa air, register terbuka, dan …"</td></tr>
+      <tr><td class="u">2</td><td>Tuntutan besar dipasangkan langkah pertama yang murah</td><td>ICEL; koalisi 20 juta hektar ("umumkan 18 keputusan")</td><td>"Langkah pertama: BP Batam umumkan neraca air per waduk"</td></tr>
+      <tr><td class="u">3</td><td>Tagih dokumen pemerintah sendiri</td><td>ISEAS menebalkan kata "should" di pedoman pemerintah; Madani menganalisis ulang data kementerian</td><td>Kutip Menkomdigi, Dirjen SDA, dan siaran pers BP Batam</td></tr>
+      <tr><td class="u">4</td><td>Satu angka mengejutkan</td><td>ISEAS: kontrak beban 43% vs aktual 3%</td><td>Kontrak listrik data center ±1.130 MW vs <50 MW yang mengalir</td></tr>
+      <tr><td class="u">5</td><td>Tabel Mitos vs Bukti</td><td>Data &amp; Society</td><td>"SWRO menyelesaikan masalah", "Citarum surplus"</td></tr>
+      <tr><td class="u">6</td><td>Dijanjikan vs terjadi</td><td>Food &amp; Water Watch; Oxfam México</td><td>Janji BP Batam soal pasokan air vs krisis Nongsa</td></tr>
+      <tr><td class="u">7</td><td>Tabel celah atau pasal sebelum-sesudah</td><td>IISD; KIARA</td><td>Standar Malaysia/Singapura vs aturan Indonesia vs celah</td></tr>
+      <tr><td class="u">8</td><td>Uji kepentingan publik untuk izin</td><td>Center for Biological Diversity (tiga langkah)</td><td>Dasar rumusan syarat izin lokasi</td></tr>
+      <tr><td class="u">9</td><td>Lampiran daftar periksa untuk pejabat</td><td>E3G</td><td>Daftar periksa izin data center yang bisa dicentang</td></tr>
+      <tr><td class="u">10</td><td>Hak jawab dilampirkan</td><td>Climate Rights International (surat ke kementerian dan sembilan perusahaan)</td><td>Surat permintaan tanggapan ke BP Batam dan operator</td></tr>
+      <tr><td class="u">11</td><td>Judul bagian berupa kalimat temuan, dengan "takeaway"</td><td>IEA; Pacific Institute</td><td>"Batam: kebutuhan melampaui sisa"</td></tr>
+      <tr><td class="u">12</td><td>Halaman 1: kasus lokal, empat tuntutan, "tidak menentang investasi"</td><td>Submisi koalisi Afrika Selatan ke Komisi HAM</td><td>Model untuk satu halaman kita</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Kelemahan yang sering muncul</h3>
+  <ul>
+    <li>Terlalu panjang untuk disebut brief: median NGO internasional sekitar 7.000 kata.</li>
+    <li>Rekomendasi tanpa prioritas dan tanpa lembaga ("Pemerintah perlu …").</li>
+    <li>Tidak ada tanggal tindakan.</li>
+    <li>Klaim dampak yang tidak bisa dibuktikan, misalnya terbit setelah keputusan diambil.</li>
+    <li>Kesalahan produksi dan angka yang keliru.</li>
+    <li>Kerangka yang dipakai untuk membenarkan, bukan menguji (contoh: evaluasi reklamasi Penang dengan SDGs).</li>
+  </ul>
+</section>
+
+<section id="katalog">
+  <div class="dayhead"><span class="eyebrow">Bagian 3</span><h2>Katalog 52 brief</h2></div>
+  <div class="filters" role="group" aria-label="Saring">
+    <button data-k="all" aria-pressed="true">Semua</button>
+    <button data-k="ID" aria-pressed="false">Indonesia</button>
+    <button data-k="NGO" aria-pressed="false">NGO internasional</button>
+    <button data-k="TT" aria-pressed="false">Think tank</button>
+    <button data-k="AS" aria-pressed="false">Asia &amp; Global Selatan</button>
+    <button data-dc="1" aria-pressed="false">Hanya data center</button>
+    <button data-one="1" aria-pressed="false">Hanya satu tuntutan</button>
+    <input type="search" id="q" placeholder="Cari judul, penerbit, trik…" aria-label="Cari">
+  </div>
+  <p class="count" id="cnt"></p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section id="pakem">
+  <h2>Apa artinya bagi pakem WALHI</h2>
+  <p>Korpus ini menguatkan struktur P5. Ada lima pembaruan yang dimasukkan ke P5 dan skill:</p>
+  <ol>
+    <li><b>Panjang brief</b>: target 1.500–2.000 kata. LAN meminta sekitar 1.500; aturan IIED sekitar 2.000 untuk empat halaman.</li>
+    <li><b>Rekomendasi untuk regulasi</b> ditulis sebagai isi minimum ("sekurang-kurangnya mengatur …") dan dipasangkan dengan satu langkah pertama yang murah.</li>
+    <li><b>Tanggal tindakan</b> pada setiap rekomendasi. Ini celah di seluruh korpus, sehingga menjadi pembeda.</li>
+    <li><b>Hak jawab</b>: kirim permintaan tanggapan kepada lembaga atau perusahaan yang disebut sebelum terbit, dan cantumkan jawabannya.</li>
+    <li><b>Pemeriksaan produksi</b>: tahun, nomor pasal, paragraf berulang, sisa templat, dan daftar rujukan sebelum kirim.</li>
+  </ol>
+</section>
+<footer>Perpustakaan Brief · 52 brief · Data per brief ada di catatan korpus (Indonesia, NGO internasional, think tank, Asia dan Global Selatan).</footer>
+</div>
+<script>
+const D=[{"k": "ID", "j": "Rekomendasi IESR untuk Second NDC Indonesia", "p": "IESR", "t": 2024, "l": "5 hlm · ±1.900 kata", "tp": ["energi", "iklim"], "s": "Sebagian", "tr": "Rekomendasi dikelompokkan per pilar dan ditambatkan ke dokumen NDC yang sedang disusun", "u": "https://iesr.or.id/wp-content/uploads/2024/09/Rekomendasi-IESR-untuk-Second-NDC-Indonesia.pdf"}, {"k": "ID", "j": "Mewujudkan Subsidi Energi yang Berkeadilan", "p": "CSIS Indonesia", "t": 2024, "l": "14 hlm · ±3.450 kata", "tp": ["energi", "keuangan"], "s": "Tidak", "tr": "Bantahan dijawab dengan biaya: menghitung bantuan sosial yang dibutuhkan bila subsidi direformasi", "u": "https://s3-csis-web.s3.ap-southeast-1.amazonaws.com/doc/CSIS_Policy_Brief_Mewujudkan_Subsidi_Energi_yang_Berkeadilan.pdf"}, {"k": "ID", "j": "Mendorong Prinsip Keberlanjutan dan Diversifikasi Bahan Baku BBN dalam RUU EBT", "p": "Madani Berkelanjutan", "t": 2022, "l": "10 hlm · ±3.950 kata", "tp": ["energi", "lahan", "regulasi"], "s": "Ya", "tr": "Dua tuntutan, satu wahana: RUU yang sedang dibahas, dengan sasaran DPR yang disebut", "u": "https://framerusercontent.com/assets/zk4by4SvQQSp0LKmJDgXFdij7aY.pdf"}, {"k": "ID", "j": "Ekspansi Tanpa Refleksi: Kritik atas Kebijakan Pembukaan Lahan 20 Juta Hektar", "p": "Madani Berkelanjutan", "t": 2025, "l": "19 hlm · ±6.000 kata", "tp": ["lahan", "hutan"], "s": "Sebagian", "tr": "Menganalisis ulang data kementerian sendiri dan menaruh temuannya (±43% masih hutan alam) di sampul", "u": "https://framerusercontent.com/assets/0Naej0hNV5OQo3r1ntFU8Ah6pqM.pdf"}, {"k": "ID", "j": "Infobrief: Hak atas Karbon dan FPIC (Permenhut 6/2026)", "p": "Madani Berkelanjutan", "t": 2026, "l": "11 hlm · ±2.650 kata", "tp": ["hutan", "regulasi"], "s": "Sebagian", "tr": "Definisi dalam peraturan disandingkan dengan standar internasional", "u": "https://framerusercontent.com/assets/L5GBIXLimvpgDtQygOyPne3w2U.pdf"}, {"k": "ID", "j": "Dari Restorasi Menuju Pengelolaan: Memastikan BPGMN Mendorong Pembenahan Tata Kelola Gambut dan Mangrove", "p": "ICEL", "t": 2026, "l": "14 hlm · ±3.650 kata", "tp": ["hutan", "tata kelola", "regulasi"], "s": "Ya", "tr": "Tuntutan ditulis sebagai isi minimum instrumen: \"Perpres … sekurang-kurangnya mengatur …\"", "u": "https://icel.or.id/media/pdf/ICEL-DARI-RESTORASI-MENUJU-PENGELOLAAN_-MEMASTIKAN-BPGMN-MENDORONG-PEMBENAHAN-TATA-KELOLA-GAMBUT-DAN-MANGROVE-2_.pdf"}, {"k": "ID", "j": "Rekomendasi Kebijakan: Mendorong Transparansi Perjanjian Jual Beli Listrik", "p": "ICEL", "t": 2024, "l": "29 hlm · ±6.150 kata", "tp": ["energi", "keterbukaan"], "s": "Ya", "tr": "Rekomendasi per lembaga (DPR+Pemerintah / Pemerintah / PLN) dengan pasal yang harus diubah; langkah pertama murah berupa daftar minimum yang dibuka", "u": "https://icel.or.id/media/pdf/ICEL-Policy-Recommendation-Mendorong-Transparansi-PJBLcmprs_.pdf"}, {"k": "ID", "j": "Briefing Paper: Bencana Iklim Kian Masif …, Mengapa Pemerintah Terus Menggenjot Energi Fosil?", "p": "Trend Asia", "t": 2026, "l": "6 hlm · ±1.500 kata", "tp": ["energi", "iklim"], "s": "Tidak", "tr": "Pendek dan berbasis angka kejadian; dikaitkan dengan gugatan yang sedang berjalan", "u": "https://trendasia.org/wp-content/uploads/2026/03/Briefing-Paper-Bencana-Iklim-Kian-Masif-dan-Mengorbankan-Masyarakat-Mengapa-Pemerintah-Terus-Menggenjot-Investasi-Energi-Fosil_-1.pdf"}, {"k": "ID", "j": "Catatan Kritis PP KEN: penuh solusi palsu", "p": "Trend Asia", "t": 2025, "l": "31 slide · ±6.000 kata", "tp": ["energi", "regulasi"], "s": "Tidak", "tr": "Format slide dengan foto lapangan; contoh bahwa sembilan rekomendasi tanpa prioritas melemahkan pesan", "u": "https://trendasia.org/wp-content/uploads/2025/06/Catatan-Kritis-Trend-Asia-PP-KEN-compressed.pdf"}, {"k": "ID", "j": "Brief Paper Masyarakat Sipil: Bahaya Rencana Pembukaan 20 Juta Hektar Hutan untuk Pangan dan Energi", "p": "Koalisi masyarakat sipil (Trend Asia, WALHI, dkk.)", "t": 2025, "l": "22 hlm · ±4.150 kata", "tp": ["lahan", "hutan"], "s": "Sebagian", "tr": "Tuntutan besar dipasangkan dengan langkah pertama murah: umumkan 18 keputusan pencabutan izin", "u": "https://trendasia.org/wp-content/uploads/2025/02/Brief-Paper-Masyarakat-Sipil-20-Juta-Hektar-Hutan.pdf"}, {"k": "ID", "j": "Konstitusionalitas Hak Masyarakat Bahari dalam UU KSDAHE: Proteksi atau Marginalisasi?", "p": "KIARA", "t": 2025, "l": "38 hlm A6 · ±7.350 kata", "tp": ["pesisir", "regulasi", "hak"], "s": "Ya", "tr": "Tabel pasal sebelum dan sesudah, sehingga perubahan hukum terlihat, bukan diceritakan", "u": "https://www.kiara.or.id/wp-content/uploads/2026/02/Rev-Policy-Brief-KIARA.pdf"}, {"k": "ID", "j": "Memahami Akar Masalah dan Aktor Aksi Agustus 2025", "p": "KEMITRAAN", "t": 2026, "l": "19 hlm · ±6.100 kata", "tp": ["tata kelola"], "s": "Tidak", "tr": "Satu target terukur di antara tujuh rekomendasi; contoh rekomendasi yang perlu diprioritaskan", "u": "https://kemitraan.or.id/wp-content/uploads/2026/03/Policy-Brief-November-2025_260331_compressed.pdf"}, {"k": "ID", "j": "Pemulihan Ekonomi Nasional: Business as Usual atau Pro-Lingkungan?", "p": "Greenpeace Indonesia & INDEF", "t": 2020, "l": "13 hlm · ±4.300 kata", "tp": ["keuangan", "iklim"], "s": "Tidak", "tr": "Judul pilihan \"A atau B\" yang memaksa pembaca memilih; kemitraan dengan lembaga ekonomi menambah kredibilitas", "u": "https://www.greenpeace.org/static/planet4-indonesia-stateless/2020/09/1c781e50-briefing-paper-pemulihan-ekonomi-nasional-business-as-usual-atau-pro-lingkungan.pdf"}, {"k": "NGO", "j": "Chipping Point", "p": "Greenpeace East Asia", "t": 2025, "l": "27 hlm · ±7.000 kata", "tp": ["data center", "energi"], "s": "Sebagian", "tr": "Mengaitkan permintaan AI dengan pembangkit LNG tertentu: abstrak menjadi konkret", "u": "https://www.greenpeace.org/static/planet4-eastasia-stateless/2025/04/5011514f-greenpeace_chipping_point.pdf"}, {"k": "NGO", "j": "Supply Change", "p": "Greenpeace East Asia", "t": 2025, "l": "58 hlm · ±20.900 kata", "tp": ["data center", "energi"], "s": "Sebagian", "tr": "Peringkat perusahaan; terlalu panjang untuk pejabat", "u": "https://www.greenpeace.org/static/planet4-eastasia-stateless/2025/10/128afb32-supply-change-2025.pdf"}, {"k": "NGO", "j": "SYSTEM OVERLOAD: How new data centres could throw Europe's energy transition off course", "p": "Beyond Fossil Fuels", "t": 2025, "l": "30 hlm · ±9.600 kata", "tp": ["data center", "energi"], "s": "Ya", "tr": "Ambang angka yang jelas: 90% energi terbarukan tambahan sejak awal, 24/7 pada 2030", "u": "https://beyondfossilfuels.org/2025/02/10/system-overload-how-new-data-centres-could-throw-europes-energy-transition-off-course/"}, {"k": "NGO", "j": "Grids for data centres: ambitious grid planning can win Europe's AI race", "p": "Ember", "t": 2025, "l": "30 hlm · ±5.400 kata", "tp": ["data center", "energi"], "s": "Sebagian", "tr": "Pembanding: membingkai data center sebagai peluang; tiga angka dalam kotak dan tiga temuan bernomor di depan", "u": "https://ember-energy.org/app/uploads/2025/06/Grids-for-data-centres-in-Europe.pdf"}, {"k": "NGO", "j": "Myths of AI: Data Centers Aren't the Future of American Prosperity", "p": "Data & Society", "t": 2025, "l": "8 hlm · ±2.800 kata", "tp": ["data center", "ekonomi"], "s": "Ya", "tr": "Tabel Mitos vs Bukti dan paragraf \"bottom line\" di tiap bagian; format pendek terbaik", "u": "https://datasociety.net/wp-content/uploads/2026/06/Myths-of-AI-Data-Centers-Arent-the-Future-of-American-Prosperity.pdf"}, {"k": "NGO", "j": "Data Crunch", "p": "Center for Biological Diversity", "t": 2025, "l": "20 hlm · ±6.300 kata", "tp": ["data center", "energi", "regulasi"], "s": "Ya", "tr": "Uji kepentingan publik tiga langkah untuk izin; satu kalimat kontrafaktual yang memindahkan beban", "u": "https://biologicaldiversity.org/programs/climate_law_institute/pdfs/DataCrunch_report.pdf"}, {"k": "NGO", "j": "A No Brainer: How AI's Energy and Water Footprints Threaten Climate Progress", "p": "Food & Water Watch", "t": 2025, "l": "7 hlm · ±2.500 kata", "tp": ["data center", "air", "energi"], "s": "Ya", "tr": "Setara rumah tangga dan \"dijanjikan vs terjadi\": data center di Belanda memakai air 4 kali dari yang dijanjikan", "u": "https://www.foodandwaterwatch.org/wp-content/uploads/2025/03/FSW_0325_AI_Water_Energy.pdf"}, {"k": "NGO", "j": "Within Bounds: Limiting AI's environmental impact", "p": "Green Screen Coalition dkk.", "t": 2025, "l": "web · ±3.000 kata", "tp": ["data center", "energi"], "s": "Sebagian", "tr": "Pernyataan bersama untuk perundingan; daftar tuntutan yang bisa ditandatangani organisasi lain", "u": "https://greenscreen.network/en/blog/within-bounds-limiting-ai-environmental-impact/"}, {"k": "NGO", "j": "From innovation to overshoot", "p": "ECOS & Open Future", "t": 2025, "l": "27 hlm · ±10.400 kata", "tp": ["data center", "energi", "regulasi"], "s": "Sebagian", "tr": "Menambatkan tuntutan pada direktif Uni Eropa yang sedang direvisi", "u": "https://ecostandard.org/wp-content/uploads/2025/09/Data-centres-report.pdf"}, {"k": "NGO", "j": "Unjust Transition: Reclaiming the energy future from climate colonialism", "p": "Oxfam", "t": 2025, "l": "73 hlm · ±27.500 kata", "tp": ["energi", "keadilan"], "s": "Tidak", "tr": "Bingkai kolonialisme iklim dengan data distribusi; terlalu panjang untuk disebut brief", "u": "https://webassets.oxfamamerica.org/media/documents/Briefing_Paper_-_Unjust_Transition._Reclaiming_the_Energy_Future_from_Climate__n1znk9K.pdf"}, {"k": "NGO", "j": "Ongoing Harms, Limited Accountability (nikel Indonesia)", "p": "Climate Rights International", "t": 2025, "l": "55 hlm · ±14.600 kata", "tp": ["tambang", "hak", "air"], "s": "Sebagian", "tr": "Hak jawab: surat ke kementerian dan sembilan perusahaan beserta jawabannya dilampirkan", "u": "https://cri.org/wp-content/uploads/2025/06/Final-PDF_Ongoing-Harms-Limited-Accountability.pdf"}, {"k": "NGO", "j": "\"Amazon Lautan\" Indonesia terancam oleh demam nikel", "p": "Global Witness", "t": 2025, "l": "web · ±5.500 kata", "tp": ["tambang", "pesisir"], "s": "Sebagian", "tr": "Bukti citra satelit; terbit dua hari setelah izin dicabut, jadi tidak bisa mengklaim dampak", "u": "https://globalwitness.org/id/campaigns/transition-minerals/amazon-lautan-indonesia-terancam-oleh-demam-nikel-untuk-kendaraan-listrik/"}, {"k": "NGO", "j": "Mining and Money: Financial Fault Lines in the Energy Transition", "p": "Forests & Finance (BankTrack, TuK Indonesia, Profundo)", "t": 2025, "l": "±50 hlm · ±12.800 kata", "tp": ["keuangan", "tambang"], "s": "Sebagian", "tr": "Pemetaan pemberi dana per bank, dengan angka per lembaga", "u": "https://www.banktrack.org/download/mining_and_money"}, {"k": "TT", "j": "Towards just energy access in LDCs", "p": "IIED Briefing", "t": 2026, "l": "4 hlm · ±2.800 kata", "tp": ["energi", "keadilan"], "s": "Sebagian", "tr": "Format IIED: kotak \"Key points\" di samping, empat arahan kebijakan", "u": "https://www.iied.org/22765iied"}, {"k": "TT", "j": "Building sustainable critical raw materials supply chains: joint ventures", "p": "ODI Europe", "t": 2025, "l": "26 hlm · ±8.700 kata", "tp": ["tambang", "keuangan"], "s": "Tidak", "tr": "Lima pesan kunci di depan; contoh Indonesia; rekomendasi terlalu berhati-hati", "u": "https://media.odi.org/documents/2._Briefing_Paper_CRM-related_joint_ventures_FINAL.pdf"}, {"k": "TT", "j": "Bringing Democracy to Governance of Mining for a Just Energy Transition", "p": "IDS Policy Briefing 213", "t": 2023, "l": "6 hlm · ±2.750 kata", "tp": ["tambang", "tata kelola"], "s": "Ya", "tr": "Pesan kunci ditulis sebagai rantai sebab-akibat; biaya kelambanan dalam uang (US$13 miliar investasi tertunda)", "u": "https://www.ids.ac.uk/publications/bringing-democracy-to-governance-of-mining-for-a-just-energy-transition/"}, {"k": "TT", "j": "Reducing energy and water use through information and social comparisons", "p": "J-PAL Policy Insight", "t": 2018, "l": "web · ±1.650 kata", "tp": ["air", "energi"], "s": "Tidak", "tr": "Satu baris kesimpulan bukti di atas; diperbarui saat bukti bertambah", "u": "https://www.povertyactionlab.org/policy-insight/reducing-energy-and-water-use-through-information-and-social-comparisons"}, {"k": "TT", "j": "Climate Change and Water", "p": "UN-Water Policy Brief", "t": 2019, "l": "28 hlm · ±9.800 kata", "tp": ["air", "iklim"], "s": "Tidak", "tr": "Pesan kunci dan lima imperatif; contoh bahwa 13 rekomendasi tanpa prioritas melemahkan", "u": "https://www.unwater.org/sites/default/files/app/uploads/2019/10/UN_Water_PolicyBrief_ClimateChange_Water.pdf"}, {"k": "TT", "j": "Key Questions on Energy and AI (ringkasan eksekutif)", "p": "IEA", "t": 2026, "l": "6 hlm ringkasan · ±3.000 kata", "tp": ["data center", "energi"], "s": "Tidak", "tr": "Judul bagian berupa kalimat temuan", "u": "https://www.iea.org/reports/key-questions-on-energy-and-ai"}, {"k": "TT", "j": "How Much Water Do Data Centers Use? And Why Does It Matter?", "p": "Pacific Institute", "t": 2026, "l": "18 hlm · ±5.000 kata", "tp": ["data center", "air"], "s": "Sebagian", "tr": "Format tanya-jawab dengan \"Takeaway\" tiap pertanyaan; istilah didefinisikan di depan; air dalam keputusan lokasi", "u": "https://pacinst.org/wp-content/uploads/2026/09/Issue-Brief_AI-Data-Centers-2026_Final.pdf"}, {"k": "TT", "j": "Explainer: How China is managing the rising energy demand from data centres", "p": "Carbon Brief (pembanding jurnalistik)", "t": 2025, "l": "web · ±1.200 kata", "tp": ["data center", "energi"], "s": "Tidak", "tr": "Pembanding: tulisan jurnalistik tanpa pesan kunci di depan", "u": "https://www.carbonbrief.org/explainer-how-china-is-managing-the-rising-energy-demand-from-data-centres"}, {"k": "TT", "j": "Toward a More Responsible Critical Minerals Supply Chain Supporting Indonesia's Energy Transition", "p": "IISD Policy Brief", "t": 2025, "l": "18 hlm · ±5.300 kata", "tp": ["tambang", "regulasi"], "s": "Sebagian", "tr": "Tabel celah: standar internasional, aturan Indonesia, celahnya", "u": "https://www.iisd.org/publications/brief/critical-minerals-energy-transition-indonesia"}, {"k": "TT", "j": "Optimising Climate Finance", "p": "E3G Briefing", "t": 2025, "l": "12 hlm · ±3.900 kata", "tp": ["keuangan", "iklim"], "s": "Ya", "tr": "Satu tuntutan yang tak bisa disalahpahami; lampiran daftar periksa yang bisa dicentang pejabat", "u": "https://www.e3g.org/wp-content/uploads/E3G-Briefing-Optimising-Climate-Finance.pdf"}, {"k": "TT", "j": "Strengthening the Disaster Resilience of Indonesian Cities – A Policy Note", "p": "World Bank", "t": 2019, "l": "24 hlm · ±9.000 kata", "tp": ["urban", "tata kelola"], "s": "Tidak", "tr": "Tuntutan ditambatkan ke RPJMN, target pemerintah sendiri", "u": "https://documents1.worldbank.org/curated/en/748581569515561529/pdf/Strengthening-the-Disaster-Resilience-of-Indonesian-Cities-A-Policy-Note.pdf"}, {"k": "TT", "j": "Calling for business unusual: reforming climate finance", "p": "IIED Briefing", "t": 2019, "l": "4 hlm · ±2.900 kata", "tp": ["keuangan", "iklim"], "s": "Sebagian", "tr": "Format klasik IIED: empat \"policy pointers\"; target versus kenyataan (25% vs 2,7%)", "u": "https://www.iied.org/17736iied"}, {"k": "AS", "j": "Extracting green premium from data centres", "p": "ISIS Malaysia", "t": 2026, "l": "24 hlm", "tp": ["data center", "air", "energi"], "s": "Sebagian", "tr": "Satu angka setara: 69,1 juta liter per hari, lebih dari 500.000 pelanggan; kotak air Johor", "u": "https://www.isis.org.my/wp-content/uploads/2026/06/Data-centres-Web_zayana41.pdf"}, {"k": "AS", "j": "Data Centres, Energy Demand and Sustainability: Can Malaysia Strike the Right Balance?", "p": "ISEAS Perspective 2025/43", "t": 2025, "l": "13 hlm", "tp": ["data center", "energi"], "s": "Sebagian", "tr": "Pedoman pemerintah dicetak ulang dengan kata \"should\" ditebalkan; kontrak beban 43% vs aktual 3%", "u": "https://www.iseas.edu.sg/wp-content/uploads/2025/05/ISEAS_Perspective_2025_43.pdf"}, {"k": "AS", "j": "Pluvial Flood Management", "p": "Penang Institute", "t": 2022, "l": "9 hlm", "tp": ["urban", "air"], "s": "Sebagian", "tr": "Menyalahkan regulasi yang terfragmentasi, bukan orang, dengan tabel jumlah lembaga", "u": "https://penanginstitute.org/wp-content/uploads/2022/03/Pluvial-Flood-Management.pdf"}, {"k": "AS", "j": "Evaluating the Penang South Reclamation Project According to the SDGs", "p": "Penang Institute", "t": 2020, "l": "12 hlm", "tp": ["pesisir", "urban"], "s": "Tidak", "tr": "Contoh peringatan: kerangka SDGs dipakai untuk membenarkan proyek yang dipersoalkan", "u": "https://penanginstitute.org/wp-content/uploads/2020/05/Evaluating-the-Penang-South-Reclamation-Project.pdf"}, {"k": "AS", "j": "Repurposing Rights to Expand Public Access to Water", "p": "PIDS Policy Note 2025-01", "t": 2025, "l": "8 hlm", "tp": ["air", "regulasi"], "s": "Ya", "tr": "Hak air diubah peruntukannya untuk publik; usulan konkret pada lembaga yang disebut", "u": "https://pidswebs.pids.gov.ph/CDN/document/pidspn2501.pdf"}, {"k": "AS", "j": "Leveraging the Data Centers Opportunity", "p": "ICSC Filipina", "t": 2026, "l": "4 hlm", "tp": ["data center", "energi"], "s": "Sebagian", "tr": "Pembanding: membingkai data center sebagai peluang; air tidak disebut sama sekali", "u": "https://icsc.ngo/wp-content/uploads/2026/02/ICSC_Position-Paper_Leveraging-the-Data-Centers-Opportunity-16Feb.pdf"}, {"k": "AS", "j": "Financing a Fossil Future in the Philippines", "p": "CEED", "t": 2023, "l": "26 slide", "tp": ["energi", "keuangan"], "s": "Sebagian", "tr": "Kelayakan tuntutan dibuktikan dengan perilaku pihak lawan sendiri", "u": "https://foejapan.org/wpcms/wp-content/uploads/20230203_ceed_en.pdf"}, {"k": "AS", "j": "History of Water Resource and Flood Management in Thailand", "p": "TDRI", "t": 2013, "l": "4 hlm", "tp": ["air", "tata kelola"], "s": "Sebagian", "tr": "Sejarah kelembagaan sebagai argumen mengapa reformasi gagal", "u": "https://tdri.or.th/wp-content/uploads/2016/01/Policy-brief-History-of-Water-Resource-and-Flood-Management-in-Thailand.pdf"}, {"k": "AS", "j": "Engineering the Mekong", "p": "Stimson Center & IUCN", "t": 2026, "l": "24 hlm", "tp": ["air", "energi"], "s": "Sebagian", "tr": "Data pihak lawan dipakai untuk membuktikan tuntutan layak", "u": "https://iucn.org/sites/default/files/2026-06/Engineering%20the%20Mekong%20PDF.pdf"}, {"k": "AS", "j": "Powering Artificial Intelligence: India–Singapore Cooperation on Sustainable Digital Infrastructure", "p": "ISAS Brief 1397", "t": 2026, "l": "3 hlm", "tp": ["data center", "energi"], "s": "Tidak", "tr": "Menganggap limpahan data center Singapura ke Johor dan Batam tidak bermasalah; argumen yang perlu dijawab", "u": "https://www.isas.nus.edu.sg/wp-content/uploads/2026/07/ISAS-Brief-1397hk-HS.pdf"}, {"k": "AS", "j": "La huella que dejan las nubes: Los centros de datos y las desigualdades", "p": "Oxfam México & Intermón", "t": 2025, "l": "28 hlm", "tp": ["data center", "air", "lahan"], "s": "Sebagian", "tr": "Menguji janji perusahaan satu per satu dengan kenyataan; menuntut register wajib (Querétaro)", "u": "https://www.oxfamintermon.org/hubfs/Oxfam-Website/oi-informes/huella-dejan-nubes.pdf"}, {"k": "AS", "j": "Balance Ambiental 2025: Ambientalmente fuera de servicio", "p": "Fundación Terram", "t": 2025, "l": "62 hlm", "tp": ["data center", "tata kelola"], "s": "Tidak", "tr": "Mengurai celah: ambang diesel yang membuat data center lolos kajian lingkungan; anti-penghargaan bernama", "u": "https://cl.boell.org/sites/default/files/2025-12/balance-ambiental-2025-ambientalmente-fuera-de-servicio.pdf"}, {"k": "AS", "j": "Data Centres and Human Rights in South Africa (submisi ke SAHRC)", "p": "Koalisi NGO Afrika Selatan", "t": 2026, "l": "23 hlm", "tp": ["data center", "air", "energi", "hak"], "s": "Ya", "tr": "Halaman 1: kasus lokal, empat tuntutan bernomor, dan kalimat \"tidak menentang investasi\"; template brief berbasis hak terbaik", "u": "https://www.foxglove.org.uk/wp-content/uploads/2026/08/2026_08_-20-PUB-Foxglove-SAHRC-Data-Centre-Submission-V265.pdf"}, {"k": "AS", "j": "Centring Justice in the Just Energy Transition", "p": "Natural Justice", "t": 2023, "l": "16 hlm", "tp": ["energi", "hak"], "s": "Sebagian", "tr": "Kumpulan studi kasus; contoh kesalahan produksi (tanggal salah) yang merusak kredibilitas", "u": "https://naturaljustice.org/wp-content/uploads/2023/12/Centring-Justice-in-the-Just-Energy-Transition-3.pdf"}];
+const L={ID:"Indonesia",NGO:"NGO internasional",TT:"Think tank",AS:"Asia & Global Selatan"};
+let k="all",dc=false,one=false,q="";
+const box=document.getElementById("cards"),cnt=document.getElementById("cnt");
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function render(){
+  const ql=q.toLowerCase();
+  const r=D.filter(d=>(k==="all"||d.k===k)&&(!dc||d.tp.includes("data center"))&&(!one||d.s==="Ya")&&(!ql||(d.j+" "+d.p+" "+d.tr).toLowerCase().includes(ql)));
+  cnt.textContent=r.length+" dari "+D.length+" brief";
+  box.innerHTML=r.map(d=>`<article class="card"><h4><a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.j)}</a></h4><span class="m">${esc(d.p)} · ${d.t} · ${esc(d.l)} · ${L[d.k]}</span><div class="tags">${d.tp.map(t=>`<span>${esc(t)}</span>`).join("")}</div><span class="s"><b>Satu tuntutan:</b> ${esc(d.s)}</span><span>${esc(d.tr)}</span></article>`).join("");
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.k){k=b.dataset.k;document.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",x===b));}
+  if(b.dataset.dc){dc=!dc;b.setAttribute("aria-pressed",dc);}
+  if(b.dataset.one){one=!one;b.setAttribute("aria-pressed",one);}
+  render();
+}));
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value;render();});
+render();
+</script>

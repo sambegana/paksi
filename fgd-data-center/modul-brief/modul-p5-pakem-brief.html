@@ -1,0 +1,305 @@
+<title>Pakem Brief WALHI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: pakem struktur brief kebijakan WALHI: tiga lapis, anggaran kata, aturan bukti, dan daftar periksa */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul penulisan P5 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Pakem Brief WALHI</h1>
+  <p class="lead">Pakem ini merangkum P1–P4 menjadi satu cara kerja yang bisa diulang: struktur tetap, anggaran kata, aturan bukti, dan daftar periksa sebelum kirim. Pakem yang sama dipakai sebagai skill, sehingga setiap brief baru, siapa pun penulisnya, berangkat dari standar yang sama.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Versi 1 · 30 November 2026</span><span>Dasar: P1–P4, dua brief WALHI 2026, LAN 2017, SKALA 2025</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Struktur</b><span>Tiga lapis dan sembilan bagian brief</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Bahasa dan bukti</b><span>Aturan kalimat, angka, sumber, klaim</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Alur kerja dan periksa</b><span>Dari riset ke penyampaian</span></a>
+  </nav>
+  <p class="note-skip">Pakem ini versi pertama. Ubah setelah dipakai dan dikritik oleh atasan dan tim; catat perubahannya di bagian akhir.</p>
+</header>
+
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">P5 · Hari 1 · Struktur</span><h2>Tiga lapis, sembilan bagian</h2></div>
+
+  <h3>Tiga lapis dokumen</h3>
+  <div class="flow">
+    <div class="core"><b>Lapis 1 · Satu halaman</b><span>Untuk menteri dan pejabat eselon I. Judul, pesan inti, tiga angka, maksimal lima rekomendasi, kontak.</span></div>
+    <div><b>Lapis 2 · Brief empat halaman</b><span>Untuk staf ahli dan direktur. 1.500–2.000 kata, sembilan bagian di bawah.</span></div>
+    <div><b>Lapis 3 · Laporan latar</b><span>Untuk analis dan wartawan. Semua data, tabel, metode, dan rujukan lengkap.</span></div>
+  </div>
+  <p>Dasar: format bertingkat IDRC (1:3:25), dengan lapis kedua disesuaikan ke standar pemerintah (LAN 2017: sekitar 1.500 kata; SKALA 2025: maksimal empat halaman).</p>
+
+  <h3>Sembilan bagian brief empat halaman</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Bagian</th><th>Isi dan fungsi</th><th>Kata</th></tr></thead>
+    <tbody>
+      <tr><td class="u">0</td><td>Kepala</td><td>"Brief Kebijakan WALHI · bulan tahun"; <b>judul</b> 2–5 kata bergaya Tempo; <b>subjudul literal</b> berisi masalah, tempat, dan tuntutan; baris "Seruan kepada [sasaran]: …"</td><td>40</td></tr>
+      <tr><td class="u">1</td><td>Lead</td><td>Maksimal empat baris: adegan atau tokoh, satu angka, lalu ucapan atau janji pejabat yang relevan.</td><td>70</td></tr>
+      <tr><td class="u">2</td><td>Ringkasan eksekutif</td><td>Situasi, komplikasi, pertanyaan, jawaban (SCQ). Satu kalimat <b>pesan inti</b> dicetak tebal. Maksimal tiga seruan utama.</td><td>150</td></tr>
+      <tr><td class="u">3</td><td>Bukti</td><td>Dua bukti lokal paling kuat. Tiap bukti dibuka kalimat tebal yang menyatakan temuannya. Satu tabel indikator (Indikator | Kondisi | Keterkaitan) dengan baris "Sumber:".</td><td>450</td></tr>
+      <tr><td class="u">4</td><td>Mengapa kebijakan sekarang gagal</td><td>Akar masalah pada aturan atau tata kelola, bukan pada niat pejabat. Sebut aturan dan pasalnya.</td><td>250</td></tr>
+      <tr><td class="u">5</td><td>Pilihan kebijakan</td><td>Dua atau tiga opsi, dinilai dengan kriteria yang sama, termasuk opsi "tidak berubah". Opsi yang dipilih dan alasannya. Jawab satu bantahan utama.</td><td>200</td></tr>
+      <tr><td class="u">6</td><td>Rekomendasi</td><td>Maksimal lima. Pola: <b>Lembaga</b> + kata kerja + apa + kapan + dasar hukum.</td><td>250</td></tr>
+      <tr><td class="u">7</td><td>Penutup</td><td>Satu paragraf "Menuju … yang adil" yang mengulang pesan inti dengan bahasa nilai.</td><td>70</td></tr>
+      <tr><td class="u">8</td><td>Lampiran pendek</td><td>Catatan metode dan batas data (maksimal 80 kata), rujukan, "Tentang WALHI".</td><td>di luar hitungan</td></tr>
+      <tr><td class="u"></td><td>Jumlah</td><td></td><td>±1.480</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Pola yang dipinjam dari dua brief WALHI</h3>
+  <ul>
+    <li>Judul seruan pendek dan subjudul deskriptif (keduanya).</li>
+    <li>Seruan utama di halaman pertama, bagian solusi, baris sumber di bawah tabel, "Tentang WALHI" ("Jangan Bakar Masa Depan").</li>
+    <li>Kritik struktural dan rekomendasi per sasaran ("Adaptasi Tak Bisa Ditunda").</li>
+    <li>Yang ditambahkan pakem ini: dasar hukum per rekomendasi, bagian pilihan kebijakan, catatan batas data, dan rencana penyampaian.</li>
+  </ul>
+</section>
+
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">P5 · Hari 2 · Bahasa dan bukti</span><h2>Tegas karena akurat</h2></div>
+
+  <h3>Aturan bahasa</h3>
+  <ol>
+    <li>Kalimat di bawah 25 kata, paragraf maksimal tiga kalimat, satu gagasan per kalimat.</li>
+    <li>Kata aktif dengan pelaku yang jelas: "BP Batam menerbitkan izin", bukan "izin diterbitkan".</li>
+    <li>Istilah teknis diterjemahkan untuk awam pada penyebutan pertama: "efisiensi air (liter per kWh)".</li>
+    <li>Nada menyindir hanya di judul. Di badan brief, ketegasan datang dari angka dan kutipan pejabat.</li>
+    <li>Kosakata nilai WALHI dipakai di ringkasan dan penutup: keadilan ekologis, hak atas air, ruang hidup, "bukan sekadar", "alih-alih".</li>
+  </ol>
+
+  <h3>Aturan bukti</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Aturan</th><th>Alasan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Setiap angka punya sumber, tanggal, dan siapa yang berkata</td><td>Pejabat akan menyerang angka tanpa sumber lebih dulu daripada argumennya.</td></tr>
+      <tr><td class="u">Prioritaskan sumber resmi; tandai bila hanya dari media</td><td>Angka pemerintah sendiri paling sulit dibantah.</td></tr>
+      <tr><td class="u">Satu angka utama per kalimat; bandingkan dengan yang dikenal</td><td>Pembaca mengingat perbandingan, bukan deret angka.</td></tr>
+      <tr><td class="u">Jangan menyatakan sebab yang belum terbukti</td><td>Satu klaim berlebihan merusak kepercayaan pada semua klaim lain.</td></tr>
+      <tr><td class="u">Data yang tidak tersedia ditulis sebagai temuan</td><td>Ketertutupan adalah bukti; ia menjadi dasar tuntutan keterbukaan.</td></tr>
+      <tr><td class="u">Simpan log sumber dengan status terkonfirmasi, pers, atau belum terverifikasi</td><td>Status tidak dicetak di brief, tetapi dipakai saat ditanya dan saat revisi.</td></tr>
+      <tr><td class="u">Nama perusahaan dan orang diperiksa tim hukum</td><td>Melindungi WALHI dan warga dari serangan balik.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Suara manusia, bukan suara mesin</h3>
+  <p>Draf yang dibantu AI cenderung punya pola yang membuat tulisan terasa datar dan generik. Pola ini dihapus karena melemahkan brief, bukan untuk menyembunyikan bahwa AI dipakai.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Pola yang dihindari</th><th>Ganti dengan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Pembuka klise: "Di era digital yang semakin berkembang", "Dalam konteks ini", "Penting untuk dicatat bahwa"</td><td>Langsung ke adegan, angka, atau klaim</td></tr>
+      <tr><td class="u">Kata sifat kosong: krusial, signifikan, komprehensif, holistik, sinergi, strategis</td><td>Angka atau fakta yang membuat sesuatu penting</td></tr>
+      <tr><td class="u">Penghubung di awal setiap paragraf: "Selain itu", "Lebih lanjut", "Oleh karena itu"</td><td>Kalimat pertama yang sudah membawa gagasan baru</td></tr>
+      <tr><td class="u">Tiga kata berderet yang berulang, dan "bukan hanya X, tetapi juga Y" di banyak tempat</td><td>Satu kata yang paling tepat</td></tr>
+      <tr><td class="u">Kalimat penutup yang merangkum ulang setiap paragraf</td><td>Akhiri paragraf di fakta terakhir yang paling kuat</td></tr>
+      <tr><td class="u">Semua bagian sama panjang, semua isi dijadikan butir</td><td>Panjang mengikuti bobot isi; butir hanya untuk hal yang setara</td></tr>
+      <tr><td class="u">Klaim umum tanpa pelaku dan tempat</td><td>Nama lembaga, nama tempat, tanggal, dan suara warga</td></tr>
+    </tbody>
+  </table></div>
+  <p class="assume">Ujian terakhir: baca keras-keras. Kalimat yang tidak akan diucapkan seorang pengkampanye di depan pejabat, tulis ulang. Penulis manusia tetap menyunting dan bertanggung jawab atas setiap kalimat, dan kebijakan WALHI soal penggunaan AI diikuti.</p>
+
+  <h3>Lensa yang wajib dicek</h3>
+  <ul>
+    <li><b>Warga terdampak:</b> siapa yang paling menanggung, dengan suara yang sudah terdokumentasi dan persetujuan bila dari lapangan.</li>
+    <li><b>Gender dan kelompok rentan:</b> minimal satu kalimat berbasis data.</li>
+    <li><b>Hukum:</b> pasal yang dijalankan atau dilanggar, dikutip dari teks resmi.</li>
+    <li><b>Pembanding:</b> satu contoh daerah atau negara lain yang sudah melakukannya.</li>
+  </ul>
+</section>
+
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">P5 · Hari 3 · Alur kerja dan periksa</span><h2>Dari riset ke meja pejabat</h2></div>
+
+  <h3>Alur kerja</h3>
+  <ol>
+    <li><b>TOR satu halaman:</b> sasaran, momen keputusan (P4), angle, pertanyaan hipotesis, pesan inti sementara.</li>
+    <li><b>Riset dan log sumber</b> dengan status verifikasi.</li>
+    <li><b>Laporan latar</b> (lapis 3): semua bukti, tanpa batas kata.</li>
+    <li><b>Brief empat halaman</b> (lapis 2) mengikuti sembilan bagian dan anggaran kata.</li>
+    <li><b>Satu halaman</b> (lapis 1).</li>
+    <li><b>Telaah internal dan hukum</b>, termasuk siapa yang menyetujui.</li>
+    <li><b>Penyampaian:</b> pembawa pesan, waktu, pertemuan, tindak lanjut, dan catatan dampak (kontribusi, bukan atribusi).</li>
+  </ol>
+
+  <h3>Daftar periksa sebelum kirim</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Bagian</th><th>Pertanyaan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Judul</td><td>Apakah objek dan pihak yang dirugikan jelas dari judul dan subjudul?</td></tr>
+      <tr><td class="u">Lead</td><td>Apakah ada adegan, satu angka, dan janji pejabat dalam empat baris?</td></tr>
+      <tr><td class="u">Pesan inti</td><td>Bisakah diucapkan dalam satu tarikan napas, di bawah 25 kata?</td></tr>
+      <tr><td class="u">Panjang</td><td>Apakah brief di bawah 2.000 kata dan empat halaman?</td></tr>
+      <tr><td class="u">Bukti</td><td>Apakah setiap angka punya sumber dan tanggal, dan tidak ada klaim sebab yang berlebihan?</td></tr>
+      <tr><td class="u">Pilihan</td><td>Apakah ada opsi pembanding dan jawaban atas bantahan utama?</td></tr>
+      <tr><td class="u">Rekomendasi</td><td>Apakah maksimal lima, masing-masing menyebut lembaga, tindakan, tanggal atau momen keputusan, dan dasar hukum? Apakah tuntutan regulasi ditulis sebagai isi minimum ("sekurang-kurangnya mengatur") dan dipasangkan dengan satu langkah pertama yang murah?</td></tr>
+      <tr><td class="u">Keadilan</td><td>Apakah warga terdampak dan kelompok rentan disebut dengan data?</td></tr>
+      <tr><td class="u">Penyampaian</td><td>Apakah sudah jelas siapa membawa, kepada siapa, kapan, dan apa tindak lanjutnya?</td></tr>
+      <tr><td class="u">Produksi</td><td>Apakah tahun, nomor pasal, angka, dan nama lembaga sudah dicek ulang, tanpa paragraf berulang, sisa templat, atau rujukan yang hilang?</td></tr>
+      <tr><td class="u">Hak jawab</td><td>Apakah lembaga atau perusahaan yang disebut sudah dimintai tanggapan sebelum terbit?</td></tr>
+      <tr><td class="u">Persetujuan</td><td>Apakah sudah ditelaah atasan dan tim hukum?</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Pakem sebagai skill</h3>
+  <p>Pakem ini disimpan sebagai skill bernama <code>brief-kebijakan-walhi</code>. Ketika diminta menulis atau merevisi policy brief WALHI, Claude akan mengikuti struktur, anggaran kata, aturan bukti, dan daftar periksa di atas, lalu melaporkan bagian mana yang belum memenuhi pakem.</p>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Bawa pakem ini ke atasan dan seniormu. Catat apa yang mereka setujui, ubah, atau tolak.</li>
+      <li>Uji pakem pada brief data center: isi daftar periksa dan tandai yang gagal.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Modul P1 (Brief yang Didengar), P2 (Menulis ala Tempo), P3 (Klinik Brief Kita), P4 (Momen dan Pilihan Kebijakan).</li>
+    <li>WALHI (2026). <i>Adaptasi Tak Bisa Ditunda</i>; <i>Jangan Bakar Masa Depan</i>.</li>
+    <li>Peraturan LAN No. 28 Tahun 2017; Panduan SKALA, BSKDN Kemendagri dan LAN (2025).</li>
+    <li>Bennett, G. &amp; Jessani, N. (ed.) (2011). <i>The Knowledge Translation Toolkit</i>. IDRC dan SAGE.</li>
+    <li>Minto, B. <i>The Pyramid Principle</i>; Bardach, E. &amp; Patashnik, E.M. <i>A Practical Guide for Policy Analysis</i>.</li>
+  </ul>
+</section>
+<footer>Catatan perubahan: versi 1 (30 Nov 2026) disusun dari P1–P4 dan dua brief WALHI. Versi 1.1 (30 Nov 2026): diperbarui dari korpus 52 brief (P6): panjang 1.500–2.000 kata, tuntutan sebagai isi minimum, tanggal tindakan, hak jawab, dan pemeriksaan produksi.</footer>
+</div>

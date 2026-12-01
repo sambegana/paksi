@@ -1,0 +1,266 @@
+<title>Momen dan Pilihan Kebijakan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: membaca jendela kebijakan, alur penyusunan Perpres, dan merumuskan pilihan kebijakan */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul penulisan P4 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Momen dan Pilihan Kebijakan</h1>
+  <p class="lead">Brief yang bagus bisa tidak berguna bila tiba setelah keputusan dibuat, atau bila hanya berisi tuntutan tanpa pilihan yang bisa dijalankan pejabat. Modul ini mengajarkan dua hal: membaca kapan jendela kebijakan terbuka dan di titik mana masukan masih bisa mengubah pasal, serta merumuskan rekomendasi sebagai pilihan kebijakan yang sudah ditimbang untung-ruginya.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 30 November 2026</span><span>Prasyarat: P1–P3</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Jendela kebijakan</b><span>Tiga arus Kingdon untuk data center</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Alur Perpres</b><span>Delapan tahap dan titik masuk WALHI</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Pilihan kebijakan</b><span>Opsi, kriteria, dan bantahan</span></a>
+  </nav>
+</header>
+
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">P4 · Hari 1 · Jendela kebijakan</span><h2>Tiga arus yang sedang bertemu</h2></div>
+  <p>John Kingdon, dalam <i>Agendas, Alternatives, and Public Policies</i> (1984), menjelaskan bahwa kebijakan berubah ketika tiga arus yang biasanya berjalan sendiri-sendiri bertemu. Pertemuan itu membuka <b>jendela kebijakan</b>, yang biasanya singkat. Orang yang siap mendorong solusinya saat jendela terbuka disebutnya <i>policy entrepreneur</i>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Arus</th><th>Pengertian</th><th>Data center hari ini</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Masalah</td><td>Kondisi yang diakui sebagai masalah, sering dipicu peristiwa yang menyita perhatian</td><td>Krisis air Nongsa dan unjuk rasa warga (Okt 2026); muka air Jatiluhur tinggal 2,48 m di atas batas operasi</td></tr>
+      <tr><td class="u">Kebijakan</td><td>Solusi yang sudah tersedia dan dianggap layak</td><td>Rancangan Perpres pusat data; contoh Malaysia dan Singapura; kewajiban SWRO di Batam</td></tr>
+      <tr><td class="u">Politik</td><td>Suasana politik, pergantian pejabat, sikap pemimpin</td><td>Menkomdigi: "Tidak boleh juga kebutuhan air terganggu"; Dirjen SDA: "menurut saya tidak boleh"; Gubernur Jabar menghentikan proyek Jatiluhur; Danantara mendorong investasi</td></tr>
+    </tbody>
+  </table></div>
+  <p class="callout ok"><b>Bacaan:</b> ketiga arus sedang bertemu. Masalahnya diakui, solusinya sedang dirumuskan, dan pejabat kunci sudah bicara soal air. Jendela ini akan tertutup begitu Perpres disahkan atau perhatian publik berpindah. Karena itu, waktu penyampaian brief lebih penting daripada kesempurnaannya.</p>
+  <p class="assume">Kerangka Kingdon dikembangkan dari kebijakan federal Amerika Serikat. Ia berguna untuk membaca waktu, bukan untuk meramal hasil.</p>
+</section>
+
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">P4 · Hari 2 · Alur Perpres</span><h2>Di mana masukan masih bisa mengubah pasal</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Tahap</th><th>Dasar hukum</th><th>Titik masuk WALHI</th></tr></thead>
+    <tbody>
+      <tr><td class="u">1</td><td>Program Penyusunan (Progsun) Perpres tahunan, ditetapkan dengan Keppres</td><td>UU 12/2011 Pasal 30–31; Perpres 87/2014 Pasal 27–31; Keppres 38/2025</td><td>Rancangan pusat data tidak tercantum di Progsun 2026</td></tr>
+      <tr><td class="u">2</td><td>Di luar Progsun: izin prakarsa dari Presiden</td><td>Perpres 87/2014 Pasal 30–32; Permenkum 7/2026 Pasal 8 huruf d</td><td>Minta salinan izin prakarsa lewat PPID</td></tr>
+      <tr><td class="u">3</td><td>Penyusunan oleh pemrakarsa dengan panitia antarkementerian</td><td>UU 12/2011 Pasal 55 ayat (1); Perpres 87/2014 Pasal 45–50, 64–65</td><td>Audiensi dengan pemrakarsa (Ditjen Infrastruktur Digital)</td></tr>
+      <tr><td class="u">4</td><td><b>Penyebarluasan dan uji publik oleh pemrakarsa</b></td><td>Perpres 87/2014 Pasal 170–175, 180; UU 13/2022 Pasal 96</td><td><b>Titik paling penting sekarang:</b> masukan tertulis dan permintaan tanggapan tertulis</td></tr>
+      <tr><td class="u">5</td><td>Harmonisasi oleh Menteri Hukum melalui Ditjen Peraturan Perundang-undangan (aplikasi E-Harmonisasi)</td><td>UU 12/2011 Pasal 55 ayat (2); Permenkum 7/2026</td><td>Masukan kepada Ditjen PP sebelum berkas diajukan; argumen pertentangan dengan undang-undang yang lebih tinggi</td></tr>
+      <tr><td class="u">6</td><td>Penyampaian kepada Presiden; tembusan kepada Mensesneg</td><td>Perpres 87/2014 Pasal 53–54; Permenkum 7/2026 Pasal 22</td><td>Ruang sudah sempit</td></tr>
+      <tr><td class="u">7</td><td>Penetapan dan penomoran</td><td>Perpres 87/2014 Pasal 114</td><td>Tidak ada</td></tr>
+      <tr><td class="u">8</td><td>Pengundangan</td><td>UU 13/2022 Pasal 85 ayat (1)</td><td>Setelah ini, jalurnya uji materiil</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Partisipasi bermakna</h3>
+  <ul>
+    <li><b>UU 13/2022 Pasal 96</b> menjamin hak masyarakat memberi masukan pada setiap tahapan pembentukan peraturan, termasuk Perpres, dan mewajibkan naskah akademik serta rancangan mudah diakses.</li>
+    <li>Tiga hak dalam partisipasi bermakna, yaitu <b>hak didengar, hak dipertimbangkan, dan hak mendapat penjelasan</b>, tidak tertulis di batang tubuh Pasal 96. Ketiganya ada di Penjelasan Umum UU 13/2022 dan Putusan MK 91/PUU-XVIII/2020 paragraf [3.17.8].</li>
+    <li>Catatan: Penjelasan Pasal 96 ayat (3) menyebut "LSM yang terdaftar di kementerian yang berwenang". Pastikan status pendaftaran WALHI sebelum memakai pasal ini sebagai dasar.</li>
+  </ul>
+
+  <h3>Empat titik masuk, berurutan</h3>
+  <ol>
+    <li><b>Sekarang (uji publik):</b> masukan tertulis kepada Komdigi, dengan permintaan tanggapan tertulis.</li>
+    <li><b>Bersamaan:</b> permohonan informasi ke PPID Komdigi untuk naskah rancangan, notulen penyusunan, dan dasar perencanaannya. Peraturan Komisi Informasi No. 1/2021 Pasal 21 ayat (3) huruf c–d memasukkan rancangan peraturan dan risalah penyusunannya ke dalam informasi yang wajib tersedia setiap saat. Bila ditolak dengan alasan UU 14/2008 Pasal 17 huruf i, minta uji konsekuensi sesuai Pasal 19.</li>
+    <li><b>Sebelum harmonisasi:</b> masukan kepada Ditjen Peraturan Perundang-undangan, dengan argumen pertentangan terhadap UU 17/2019 dan UU 26/2007. Pertentangan dengan peraturan yang lebih tinggi menjadi alasan rancangan dikembalikan (Permenkum 7/2026 Pasal 17).</li>
+    <li><b>Pengawasan:</b> DPR tidak punya peran formal dalam Perpres, tetapi dapat memanggil kementerian. Ombudsman dapat menangani penundaan PPID atau tidak disebarluaskannya rancangan.</li>
+  </ol>
+  <p class="assume">Yang belum pasti: judul resmi dan tahap terkini rancangan pusat data, jalur izin prakarsanya, dan apakah sudah ada aturan pelaksana Pasal 96 ayat (9).</p>
+</section>
+
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">P4 · Hari 3 · Pilihan kebijakan</span><h2>Dari tuntutan menjadi pilihan</h2></div>
+  <p>Eugene Bardach dan Eric Patashnik, dalam <i>A Practical Guide for Policy Analysis</i>, merumuskan delapan langkah: definisikan masalah, kumpulkan bukti, susun alternatif, pilih kriteria, proyeksikan hasil, hadapi untung-rugi, putuskan, dan ceritakan. Brief kita sudah kuat di langkah satu, dua, dan delapan. Yang belum ada adalah langkah tiga sampai enam.</p>
+
+  <h3>Matriks opsi lokasi data center</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Opsi</th><th>Melindungi air warga</th><th>Kepastian investasi</th><th>Kelayakan hukum</th><th>Beban administrasi</th></tr></thead>
+    <tbody>
+      <tr><td class="u">A. Tidak berubah: lokasi menurut jenis kawasan</td><td>Rendah</td><td>Tinggi dalam jangka pendek; rendah saat krisis air terjadi</td><td>Sudah berjalan</td><td>Rendah</td></tr>
+      <tr><td class="u">B. Batas efisiensi air (WUE) saja, seperti draf yang dikutip media</td><td>Rendah–sedang: rasio, bukan volume</td><td>Tinggi</td><td>Tinggi</td><td>Rendah</td></tr>
+      <tr><td class="u">C. Uji sisa daya dukung sebelum izin + register terbuka (usulan WALHI)</td><td>Tinggi</td><td>Sedang–tinggi: aturan jelas sejak awal</td><td>Tinggi: menjalankan UU 26/2007 Pasal 34 dan UU 17/2019 Pasal 8</td><td>Sedang: butuh neraca air per waduk</td></tr>
+      <tr><td class="u">D. Moratorium nasional</td><td>Tinggi</td><td>Rendah</td><td>Sedang</td><td>Rendah</td></tr>
+    </tbody>
+  </table></div>
+  <p class="assume">Penilaian ini kualitatif dan merupakan usulan untuk dibahas. Dalam brief, matriks ini cukup diringkas menjadi satu paragraf yang menjelaskan mengapa opsi C dipilih, dan mengapa moratorium hanya untuk wilayah yang sisa airnya kritis seperti Batam.</p>
+
+  <h3>Bantahan yang hampir pasti muncul</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Bantahan</th><th>Jawaban dengan bukti</th></tr></thead>
+    <tbody>
+      <tr><td class="u">"Data center wajib membangun SWRO, jadi tidak mengambil air warga."</td><td>SWRO belum beroperasi; sampai saat itu data center di Nongsa memakai air Waduk Duriangkang. SWRO juga menambah beban listrik pada jaringan yang sisanya sekitar 143 MW, dan membuang air garam pekat ke laut.</td></tr>
+      <tr><td class="u">"Aturan ini menghambat investasi."</td><td>Singapura membuka kembali kapasitas dengan syarat ketat dan menerima lebih dari 20 proposal. Malaysia melarang data center di lokasi yang air cadangannya kritis, dan tetap menjadi tujuan investasi utama. Aturan yang jelas memberi kepastian.</td></tr>
+      <tr><td class="u">"Neraca air Citarum masih surplus."</td><td>Surplus itu rata-rata tahunan dari rencana 2016. Rencana yang sama mengakui aliran pemeliharaan sungai belum dapat dilaksanakan dan memproyeksikan defisit air minum 2030. Kementerian PU sendiri menyebut air untuk data center baru baru tersedia sekitar 2030.</td></tr>
+      <tr><td class="u">"Data center modern sudah efisien."</td><td>Efisiensi adalah rasio. Kampus 72 MW yang lolos label hijau tetap bisa memakai sekitar 40% sisa air Batam.</td></tr>
+      <tr><td class="u">"Ini soal kedaulatan data."</td><td>Kedaulatan juga mencakup air dan ruang hidup warga. UU 17/2019 menempatkan kebutuhan pokok warga di depan kebutuhan usaha.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="quiz">
+    <div class="qz"><span class="n">Soal 1</span><p class="qt">Mengapa tahap uji publik lebih strategis daripada menunggu Perpres terbit lalu mengajukan uji materiil?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Karena di tahap uji publik pasal masih bisa diubah dengan biaya rendah, dan pemrakarsa wajib mempertimbangkan masukan. Uji materiil lama, mahal, dan hanya bisa membatalkan, bukan menambah pasal yang hilang.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 2</span><p class="qt">Mengapa brief perlu memuat opsi "tidak berubah"?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Karena itulah pembanding sebenarnya di kepala pejabat. Menunjukkan biaya dari tidak berbuat apa-apa, seperti krisis air, protes warga, dan risiko investasi saat air habis, membuat usulan WALHI terlihat sebagai pilihan yang rasional, bukan sekadar tuntutan.</p></div></details></div>
+  </div>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Tanyakan ke atasan: apakah WALHI terdaftar sebagai LSM di kementerian yang berwenang, dan siapa yang biasa membawa masukan ke kementerian.</li>
+      <li>Pilih satu bantahan dari tabel, lalu tulis jawabannya dalam dua kalimat untuk brief.</li>
+      <li>Susun garis waktu: kapan masukan tertulis ke Komdigi paling lambat harus dikirim.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Kingdon, J.W. (1984; edisi ke-2 1995). <i>Agendas, Alternatives, and Public Policies</i>.</li>
+    <li>Bardach, E. &amp; Patashnik, E.M. <i>A Practical Guide for Policy Analysis: The Eightfold Path to More Effective Problem Solving</i>. CQ Press/SAGE.</li>
+    <li>UU 12/2011 sebagaimana diubah UU 15/2019 dan UU 13/2022 (Pasal 30–31, 55, 85, 96; Penjelasan Umum).</li>
+    <li>Putusan MK 91/PUU-XVIII/2020, paragraf [3.17.8].</li>
+    <li>Perpres 87/2014 sebagaimana diubah Perpres 76/2021 (Pasal 27–32, 45–54, 64–65, 114, 170–180).</li>
+    <li>Peraturan Menteri Hukum No. 7 Tahun 2026 tentang tata cara pengharmonisasian (Pasal 8–13, 17, 22).</li>
+    <li>Keppres 38/2025 tentang Program Penyusunan Peraturan Presiden 2026.</li>
+    <li>UU 14/2008 Pasal 17, 19; Peraturan Komisi Informasi No. 1/2021 Pasal 21.</li>
+    <li>UU 37/2008 tentang Ombudsman RI.</li>
+  </ul>
+</section>
+<footer>Modul P4. Setelah P4 dan P5, langkah berikutnya: menulis ulang brief data center dengan skill brief-kebijakan-walhi.</footer>
+</div>

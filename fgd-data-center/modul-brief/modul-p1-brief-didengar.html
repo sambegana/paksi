@@ -1,0 +1,291 @@
+<title>Brief yang Didengar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: apa kata riset tentang brief yang berhasil, struktur yang terbukti, dan studi kasus dampak */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul penulisan P1 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Brief yang Didengar</h1>
+  <p class="lead">Riset paling ketat tentang policy brief memberi kabar yang tidak enak: brief yang hanya dikirim jarang mengubah pikiran pejabat. Brief bekerja ketika ia menjadi bagian dari kampanye, dengan waktu yang tepat, pembawa pesan yang dipercaya, satu tuntutan yang jelas, dan tindak lanjut langsung. Modul ini membangun cara menulis brief dari bukti itu, bukan dari kebiasaan.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Diperbarui 30 November 2026</span><span>Berikutnya: P2 Menulis ala Tempo, P3 Klinik brief kita</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Apa kata riset</b><span>Eksperimen, tinjauan sistematis, dan apa artinya</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Struktur yang terbukti</b><span>Jawaban dulu, satu pesan, standar LAN</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Kasus berdampak</b><span>Kontribusi, bukan atribusi</span></a>
+  </nav>
+  <p class="note-skip">Label: <span class="st k">terkonfirmasi</span> berarti sumber asli dibaca. Yang lain disebut terang bila hanya dari sumber sekunder.</p>
+</header>
+
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">P1 · Hari 1 · Apa kata riset</span><h2>Brief saja tidak cukup</h2></div>
+
+  <h3>Eksperimen yang paling sering dikutip</h3>
+  <p>Beynon dan kawan-kawan (2012) menguji brief dengan cara yang jarang dilakukan: eksperimen acak. Sebanyak 807 pembaca dari kalangan kebijakan dan riset dibagi ke empat kelompok: brief plasebo, brief biasa, brief ditambah opini yang diatribusikan ke pakar ternama, dan brief ditambah opini dari penulis tanpa nama. <span class="st k">terkonfirmasi</span></p>
+  <ul>
+    <li>Brief <b>hampir tidak mengubah keyakinan</b> pembaca yang sudah punya pendapat. Pengaruhnya terutama pada pembaca yang belum punya pendapat.</li>
+    <li>Opini dan nama besar <b>tidak menambah perubahan keyakinan</b>, tetapi <b>meningkatkan niat untuk meneruskan</b> brief kepada orang lain.</li>
+    <li>Pembaca membawa pulang pesan yang campur aduk, bahkan keliru, lalu tetap menyebarkannya.</li>
+    <li>Keterbatasan: hanya 29% peserta bertahan sampai survei tiga bulan.</li>
+  </ul>
+
+  <h3>Yang ditemukan tinjauan-tinjauan lain</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Studi</th><th>Temuan</th><th>Artinya untuk kita</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Oliver dkk. (2014), tinjauan sistematis 145 studi</td><td>Penghambat dan pendorong utama pemakaian bukti: waktu yang tepat, akses, hubungan dengan pembuat kebijakan, dan pembawa pesan yang dikenal dan dipercaya.</td><td>Brief harus tiba saat keputusan sedang dibuat, dibawa oleh orang yang dikenal.</td></tr>
+      <tr><td class="u">Langer dkk. (2016), <i>The Science of Using Science</i></td><td>Sekadar menyebarkan bukti tidak meningkatkan pemakaiannya. Yang berhasil: penyebaran yang disertai alasan dan kesempatan bagi pejabat untuk bertindak, misalnya pesan yang disampaikan secara personal.</td><td>Jangan berhenti di unggah dan kirim surel.</td></tr>
+      <tr><td class="u">Petkovic dkk. (2018), tinjauan sistematis Campbell</td><td>Ringkasan bukti lebih mudah dipahami, tetapi apakah meningkatkan pemakaian bukti oleh pembuat kebijakan "unclear".</td><td>Kejelasan perlu, tapi belum cukup.</td></tr>
+      <tr><td class="u">Brownson dkk. (2011), eksperimen acak, 291 responden</td><td>Legislator lebih menyukai brief berbasis data; staf mereka lebih menyukai brief berbasis cerita.</td><td>Kenali pembaca: pejabat dan stafnya butuh pintu masuk berbeda.</td></tr>
+      <tr><td class="u">Jones &amp; Walsh (2008), ODI</td><td>Pembuat kebijakan menghabiskan 30–60 menit untuk membaca satu isu; lebih dari separuh di negara berkembang lebih menyukai data lokal; 80% ingin tahu pendapat peneliti.</td><td>Data lokal dan sikap yang jelas bukan kelemahan.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Brief sebagai bagian dari kampanye</h3>
+  <div class="flow">
+    <div><b>Waktu</b><span>Tiba saat keputusan dibuat: rancangan Perpres, RTRW, izin.</span></div>
+    <div><b>Pembawa pesan</b><span>Orang atau lembaga yang dikenal pejabat; mitra riset menambah kredibilitas.</span></div>
+    <div class="core"><b>Brief</b><span>Satu pesan, satu tuntutan, data lokal.</span></div>
+    <div><b>Tindak lanjut</b><span>Diantar langsung, dibahas dalam pertemuan, dikawal.</span></div>
+    <div><b>Tekanan publik</b><span>Media dan warga membuat pejabat punya alasan untuk bertindak.</span></div>
+  </div>
+  <p class="callout warn"><b>Pelajaran utama:</b> pertanyaan "bagaimana menulis brief yang bagus" hanya separuh masalah. Separuh lainnya adalah "siapa membawanya, kepada siapa, kapan, dan apa yang terjadi setelahnya".</p>
+</section>
+
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">P1 · Hari 2 · Struktur yang terbukti</span><h2>Jawaban dulu, bukti kemudian</h2></div>
+
+  <h3>Prinsip piramida (Minto)</h3>
+  <p>Barbara Minto, dalam <i>The Pyramid Principle</i>, menyusun tulisan untuk pembaca sibuk dengan urutan terbalik dari tulisan akademik: <b>kesimpulan di atas</b>, alasan di bawahnya, bukti paling bawah. Pembukaannya mengikuti pola SCQ:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Unsur</th><th>Isi</th><th>Contoh untuk brief data center</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Situasi</td><td>Hal yang sudah disepakati pembaca</td><td>Pemerintah ingin Indonesia menjadi pusat data center di Asia Tenggara.</td></tr>
+      <tr><td class="u">Komplikasi</td><td>Apa yang mengganggu situasi itu</td><td>Di Batam dan Citarum, air yang dibutuhkan sudah melebihi yang tersisa, dan izin tidak menghitungnya.</td></tr>
+      <tr><td class="u">Pertanyaan</td><td>Pertanyaan yang muncul di kepala pembaca</td><td>Bagaimana memastikan data center tidak mengambil air warga?</td></tr>
+      <tr><td class="u">Jawaban</td><td>Tuntutan utama</td><td>Hitung sisa air dan listrik sebelum izin lokasi terbit, dan buka angkanya.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Satu pesan, satu tuntutan</h3>
+  <ul>
+    <li>IDRC (Bennett &amp; Jessani, 2011): ringkas inti bukti menjadi satu kalimat.</li>
+    <li>ODI (Start &amp; Hovland, 2004): "concentrate on just one message".</li>
+    <li>FAO (2011): tanyakan apa yang harus dibawa pulang pembaca "even if they read nothing else".</li>
+    <li>Beynon (2012): pembaca menyebarkan pesan yang campur aduk. Semakin banyak pesan, semakin besar peluang salah tangkap.</li>
+  </ul>
+
+  <h3>Format bertingkat 1:3:25</h3>
+  <p>IDRC menyarankan tiga lapis: <b>1 halaman</b> pesan kunci, <b>3–4 halaman</b> ringkasan, dan <b>25 halaman</b> laporan lengkap. Pejabat membaca yang pertama, staf membaca yang kedua, analis membaca yang ketiga. Satu dokumen panjang yang mencoba melayani semuanya biasanya tidak dibaca siapa pun sampai habis.</p>
+
+  <h3>Standar pemerintah Indonesia sendiri</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Pedoman</th><th>Ketentuan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Peraturan LAN No. 28/2017</td><td>Sekitar <b>1.500 kata, 2–4 halaman</b> (maksimal 8). Bagian: judul, ringkasan eksekutif, pendahuluan, deskripsi masalah, rekomendasi. Judul harus "singkat dan jelas mewakili substansi". <span class="st k">terkonfirmasi</span></td></tr>
+      <tr><td class="u">Panduan SKALA, BSKDN Kemendagri dan LAN (Agustus 2025)</td><td><b>Maksimal 4 halaman</b>, tujuh bagian. Prinsip SAMAN: Sederhana, Akurat, Menarik, Aspiratif, Netral. Paragraf pertama menentukan apakah brief dibaca; kaitkan isu dengan <b>indikator kinerja atau janji politik</b> pejabat. Sebutkan lembaga yang harus bertindak. <span class="st k">terkonfirmasi</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="assume">Prinsip "Netral" ditulis untuk analis ASN. Brief WALHI boleh berpihak; yang tidak boleh adalah tidak akurat. Oliver &amp; Cairney (2019) menyebut peran ini <i>issue advocate</i>: terbuka soal posisi, ketat soal bukti.</p>
+
+  <h3>Dua brief WALHI dibandingkan</h3>
+  <div class="cmp">
+    <div><b class="l">Adaptasi Tak Bisa Ditunda</b><span>Judul seruan, ringkasan berupa butir, kritik struktural yang kuat. Kelemahan: rekomendasi tanpa dasar hukum dan tanpa lembaga, tidak ada daftar rujukan, ada paragraf berulang.</span></div>
+    <div><b class="l">Jangan Bakar Masa Depan</b><span>Pendek (sekitar 2.500 kata), seruan utama di halaman pertama, bagian solusi, sumber di bawah tabel, rekomendasi per sasaran. Kelemahan: beberapa kalimat belum rapi.</span></div>
+  </div>
+</section>
+
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">P1 · Hari 3 · Kasus berdampak</span><h2>Kontribusi, bukan atribusi</h2></div>
+  <p>Hampir tidak ada pejabat yang mengakui bahwa satu brief mengubah keputusannya. Karena itu, kasus dampak dibaca sebagai <b>kontribusi</b>: apa yang dilakukan organisasi, apa yang berubah, dan seberapa masuk akal hubungannya.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Kasus</th><th>Yang dilakukan</th><th>Yang berubah</th><th>Kekuatan hubungan</th></tr></thead>
+    <tbody>
+      <tr><td class="u">IFC dan pembiayaan batu bara lewat bank perantara</td><td>Inclusive Development International, Bank Information Center, dan mitra menerbitkan seri "Outsourcing Development" sejak 2016, menelusuri eksposur batu bara bank-bank yang dimodali IFC.</td><td>Oktober 2018 IFC mengumumkan "green equity approach"; versi September 2020 menargetkan eksposur batu bara "zero or near zero by 2030".</td><td>Paling kuat: IFC mengakui kritik masyarakat sipil (sumber sekunder). Tekanan media dan mekanisme pengaduan ikut berperan.</td></tr>
+      <tr><td class="u">Gugatan warga polusi udara Jakarta</td><td>Koalisi warga menggugat dengan tuntutan yang spesifik dan terukur.</td><td>16 September 2021 pengadilan menyatakan tujuh pejabat lalai, termasuk Presiden; kasasi pemerintah ditolak 13 November 2023 (No. 2560 K/Pdt/2023).</td><td>Bukan brief, melainkan gugatan. Pelajarannya: tuntutan spesifik bisa menjadi perintah pengadilan. Per September 2026 koalisi menyatakan perintah itu belum dijalankan penuh.</td></tr>
+      <tr><td class="u">Global Witness, "Rubber Barons" (2013)</td><td>Laporan investigasi dan seruan divestasi dari perusahaan karet Vietnam, 14 November 2013.</td><td>Deutsche Bank mengonfirmasi telah menjual kepemilikannya, 27 November 2013.</td><td>Kuat dari sisi waktu, tetapi bank tidak menyebut alasannya.</td></tr>
+      <tr><td class="u">PLTU Indramayu (2022)</td><td>Kampanye panjang masyarakat sipil dan warga terhadap pendanaan Jepang.</td><td>Juni 2022 Jepang menarik diri dari pendanaan perluasan PLTU.</td><td>Lemah: alasan resminya Indonesia membatalkan proyek. Contoh baik untuk berlatih jujur soal atribusi.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="callout ok"><b>Pola yang sama:</b> tuntutan yang spesifik, sasaran yang punya kuasa memutuskan, bukti yang sulit dibantah, dan tekanan berlapis dari laporan, media, mekanisme formal, dan warga. Brief adalah satu alat di dalamnya.</p>
+
+  <div class="quiz">
+    <div class="qz"><span class="n">Soal 1</span><p class="qt">Eksperimen Beynon menunjukkan nama pakar ternama tidak menambah perubahan keyakinan. Apa yang tetap berubah, dan mengapa itu penting bagi WALHI?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Niat pembaca untuk meneruskan brief. Bagi kampanye, brief yang diteruskan dari staf ke atasan, atau dari satu kementerian ke kementerian lain, memperluas jangkauan. Mitra yang kredibel membantu brief berpindah tangan.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 2</span><p class="qt">Brief kita sekitar 3.500–4.000 kata dengan lima seruan utama dan sepuluh rekomendasi. Apa diagnosis berdasarkan modul ini?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Terlalu panjang untuk standar LAN dan SKALA (sekitar 1.500 kata, maksimal 4 halaman), dan terlalu banyak tuntutan untuk satu pesan yang mudah diulang. Solusinya format bertingkat: dokumen sekarang menjadi laporan latar, lalu ditulis brief 4 halaman dan satu halaman pesan kunci.</p></div></details></div>
+    <div class="qz"><span class="n">Soal 3</span><p class="qt">Mengapa kasus Indramayu tetap berguna walaupun atribusinya lemah?</p><details><summary>Lihat jawaban</summary><div class="ans"><p>Karena melatih kejujuran: kampanye bisa berkontribusi tanpa bisa membuktikan sebab tunggal. Klaim berlebihan tentang dampak merusak kredibilitas di depan donor dan pejabat.</p></div></details></div>
+  </div>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Tulis satu kalimat pesan inti brief data center, maksimal 25 kata.</li>
+      <li>Tulis SCQ untuk brief itu dengan kata-katamu sendiri.</li>
+      <li>Untuk satu sasaran (misalnya Komdigi), jawab: siapa yang membawa brief, kapan, dan apa tindak lanjutnya.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Beynon, P., Chapoy, C., Gaarder, M. &amp; Masset, E. (2012). <i>What Difference Does a Policy Brief Make?</i> 3ie Working Paper 70. IDS, 3ie, Norad.</li>
+    <li>Oliver, K., Innvar, S., Lorenc, T., Woodman, J. &amp; Thomas, J. (2014). A systematic review of barriers to and facilitators of the use of evidence by policymakers. <i>BMC Health Services Research</i> 14:2.</li>
+    <li>Langer, L., Tripney, J. &amp; Gough, D. (2016). <i>The Science of Using Science</i>. EPPI-Centre, UCL.</li>
+    <li>Petkovic, J. dkk. (2018). Do evidence summaries increase health policy-makers' use of evidence from systematic reviews? <i>Campbell Systematic Reviews</i>.</li>
+    <li>Brownson, R.C. dkk. (2011). Communicating evidence-based information on cancer prevention to state-level policy makers. <i>JNCI</i> 103(4).</li>
+    <li>Jones, N. &amp; Walsh, C. (2008). <i>Policy Briefs as a Communication Tool for Development Research</i>. ODI Background Note.</li>
+    <li>Bennett, G. &amp; Jessani, N. (ed.) (2011). <i>The Knowledge Translation Toolkit</i>. IDRC dan SAGE.</li>
+    <li>Start, D. &amp; Hovland, I. (2004). <i>Tools for Policy Impact</i>. ODI.</li>
+    <li>FAO (2011). <i>Writing Effective Reports: Policy Briefs</i>, pelajaran 4.</li>
+    <li>Minto, B. (1987/2009). <i>The Pyramid Principle</i>. Pearson.</li>
+    <li>Oliver, K. &amp; Cairney, P. (2019). The dos and don'ts of influencing policy. <i>Palgrave Communications</i> 5:21.</li>
+    <li>Peraturan LAN No. 28 Tahun 2017 tentang Pedoman Penulisan Karya Tulis Ilmiah bagi Analis Kebijakan.</li>
+    <li>BSKDN Kemendagri, LAN, dan SKALA (2025). Panduan penulisan policy brief.</li>
+    <li>IFC (2020). Green equity approach; Inclusive Development International dan Bank Information Center, seri <i>Outsourcing Development</i> (2016–).</li>
+    <li>Putusan MA No. 2560 K/Pdt/2023 (gugatan warga polusi udara Jakarta).</li>
+    <li>Global Witness (2013). <i>Rubber Barons</i>.</li>
+  </ul>
+</section>
+<footer>Modul P1 dari tiga modul penulisan brief. Berikutnya: P2 Menulis ala Tempo.</footer>
+</div>
