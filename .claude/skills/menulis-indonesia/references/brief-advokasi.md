@@ -1,11 +1,12 @@
-# Brief advokasi: policy brief dan tulisan advokasi WALHI
+# Brief Advokasi: *Policy Brief* dan Tulisan Advokasi WALHI
 
-Rujukan untuk skill `menulis-indonesia`. Pakai saat menulis, merevisi, atau menilai *policy brief*,
+Rujukan untuk *skill* `menulis-indonesia`. Pakai saat menulis, merevisi, atau menilai *policy brief*,
 kertas posisi, dan tulisan advokasi WALHI. Aturan bahasa, judul, teras, angka, dan kutipan ada di
 `gaya-tempo.md` dan tidak diulang di sini.
 
 **Inti:** brief didengar bila tiba saat keputusan dibuat, dibawa orang yang dipercaya, membawa satu
-tuntutan yang jelas, dan ditindaklanjuti. Tulisannya pendek, jawabannya di depan, buktinya sulit dibantah.
+tuntutan yang jelas, dan ditindaklanjuti. Tulisannya pendek, jawabannya di depan, buktinya sulit
+dibantah.
 
 **Kode bahan** sama dengan `gaya-tempo.md`: P1 = Brief yang Didengar · P2 = Menulis ala Tempo ·
 P3 = Klinik Brief Kita · P5 = Pakem Brief WALHI · P6 = Perpustakaan Brief (korpus 52 brief) ·
@@ -23,12 +24,13 @@ M = catatan riset `metode_policy_brief.md`. Kode ganda menandai bahan tumpang ti
    pemakaian bukti belum jelas (Petkovic dkk. 2018). [P1]
 4. Legislator cenderung memilih brief berbasis data, sedangkan stafnya memilih brief berbasis cerita
    (Brownson dkk. 2011). Sediakan pintu masuk untuk keduanya. [P1]
-5. Pembuat kebijakan rata-rata membaca 30–60 menit per isu. Lebih dari separuh pembuat kebijakan di
+5. Pembuat kebijakan rata-rata membaca 30—60 menit per isu. Lebih dari separuh pembuat kebijakan di
    negara berkembang lebih menyukai data lokal, dan 80% ingin tahu pendapat peneliti (Jones & Walsh
    2008). Data lokal dan sikap yang jelas adalah kekuatan. [P1, M]
-6. Boleh berpihak, tidak boleh tidak akurat. WALHI berperan sebagai *issue advocate*: terbuka soal
-   posisi, ketat soal bukti (Oliver & Cairney 2019). Prinsip "Netral" dalam SAMAN (Sederhana, Akurat,
-   Menarik, Aspiratif, Netral) di Panduan SKALA berlaku bagi analis pemerintah. Tandai opini. [P1, P3, M]
+6. Boleh berpihak, tidak boleh tidak akurat. WALHI berperan sebagai *issue advocate*: terbuka
+   tentang posisi, ketat terhadap bukti (Oliver & Cairney 2019). Prinsip "Netral" dalam SAMAN
+   (Sederhana, Akurat, Menarik, Aspiratif, Netral) di Panduan SKALA berlaku bagi analis pemerintah.
+   Tandai opini. [P1, P3, M]
 7. Nama besar tidak menambah perubahan keyakinan, tetapi menambah niat pembaca untuk meneruskan brief
    (Beynon dkk. 2012). Gandeng mitra yang kredibel, misalnya akademisi. [P1, P3]
 8. Tentukan sasaran secara spesifik: lembaga atau jabatan, tahap kebijakan yang disasar (agenda,
@@ -51,27 +53,28 @@ M = catatan riset `metode_policy_brief.md`. Kode ganda menandai bahan tumpang ti
 3. Tuntutan lain yang tetap penting dipindah ke laporan latar atau brief tersendiri. [P3]
 4. Satu tuntutan yang jelas adalah pembeda: hanya 12 dari 52 brief di korpus P6 memilikinya. [P6]
 5. Tentukan jenis brief: advokasi (mendorong satu opsi) atau objektif (opsi berimbang). Brief WALHI
-   biasanya advokasi, tetapi tetap menimbang dua sampai tiga opsi (FAO 2011; Young & Quinn 2002). [M, P5]
+   biasanya advokasi, tetapi tetap menimbang dua sampai tiga opsi (FAO 2011; Young & Quinn 2002).
+   [M, P5]
 
 ## 3. Tiga lapis dokumen
 
 | Lapis | Pembaca | Isi | Panjang |
 |---|---|---|---|
-| 1. Satu halaman | Menteri, pejabat eselon I | Judul, pesan inti, tiga angka, paling banyak lima rekomendasi, kontak; dibawa ke pertemuan | 1 halaman, terbaca dalam dua menit |
-| 2. Brief | Staf ahli, direktur | Sembilan bagian (bagian 4) | 4 halaman, 1.500–2.000 kata |
+| 1. Satu halaman | Menteri, pejabat eselon I | Judul, pesan inti, tiga angka, paling banyak lima rekomendasi, kontak; dibawa ke pertemuan | 1 halaman, terbaca dalam 2 menit |
+| 2. Brief | Staf ahli, direktur | Sembilan bagian (bagian 4) | 4 halaman, 1.500—2.000 kata |
 | 3. Laporan latar | Analis, wartawan | Semua data, tabel, metode, dan rujukan | Tanpa batas |
 
-1. Dasarnya format 1:3:25 dari Canadian Health Services Research Foundation, yang dimuat dalam toolkit
-   IDRC (Bennett & Jessani 2011), disesuaikan dengan Peraturan Lembaga
-   Administrasi Negara (LAN) No. 28/2017 (sekitar 1.500 kata, 2–4 halaman, maksimal 8), Panduan SKALA
-   2025 (maksimal 4 halaman), dan IIED (sekitar 2.000 kata untuk 4 halaman). [P1, P3, P5, P6, M]
+1. Dasarnya format 1:3:25 dari Canadian Health Services Research Foundation, yang dimuat dalam
+   *toolkit* IDRC (Bennett & Jessani 2011), disesuaikan dengan Peraturan Lembaga Administrasi Negara
+   (LAN) No. 28/2017 (sekitar 1.500 kata, 2—4 halaman, maksimal 8), Panduan SKALA 2025 (maksimal 4
+   halaman), dan IIED (sekitar 2.000 kata untuk 4 halaman). [P1, P3, P5, P6, M]
 2. Satu dokumen yang mencoba melayani menteri, staf, dan analis sekaligus biasanya tidak dibaca sampai
    habis. Median brief di korpus P6: Indonesia sekitar 4.100 kata, LSM internasional 7.000. [P1, P3, P6]
 3. Tulis brief baru dari nol; jangan memangkas laporan. Dokumen panjang yang sudah ada dijadikan laporan
    latar. Menulis bisa dimulai dari rekomendasi (IDRC; FAO 2011). [P1, P3, M]
-4. Halaman pertama harus bisa berdiri sendiri: judul, pesan inti, dan rekomendasi utama. Dua belas dari
-   tiga belas brief lembaga kajian (*think tank*) di korpus menaruh kesimpulan di halaman pertama, dalam
-   kotak pesan kunci, angka dalam kotak, atau judul bagian berupa kalimat temuan. [M, P5, P6]
+4. Halaman pertama harus bisa berdiri sendiri: judul, pesan inti, dan rekomendasi utama. Sebanyak 12
+   dari 13 brief lembaga kajian (*think tank*) di korpus menaruh kesimpulan di halaman pertama dalam
+   bentuk kotak pesan kunci, angka dalam kotak, atau judul bagian berupa kalimat temuan. [M, P5, P6]
 
 ## 4. Struktur brief empat halaman
 
@@ -86,7 +89,7 @@ Kerangka pakem WALHI, sekitar 1.480 kata; P3 memakai anggaran kata serupa. [P3, 
 | 4 | Mengapa kebijakan sekarang gagal | Masalahnya ada di aturan atau tata kelola, bukan di niat pejabat; sebut aturan dan pasalnya | 250 |
 | 5 | Pilihan kebijakan | Dua atau tiga opsi dengan kriteria yang sama, termasuk opsi "tidak berubah"; opsi terpilih beserta alasannya; jawaban atas satu bantahan utama | 200 |
 | 6 | Rekomendasi | Paling banyak lima (bagian 5) | 250 |
-| 7 | Penutup | Satu paragraf "Menuju … yang adil" yang mengulang pesan inti dengan bahasa nilai | 70 |
+| 7 | Penutup | Satu paragraf "Menuju … yang adil" yang membingkai pesan inti dengan bahasa nilai, tanpa merangkum ulang | 70 |
 | 8 | Lampiran pendek | Catatan metode dan batas data (paling banyak 80 kata), rujukan, "Tentang WALHI" | di luar hitungan |
 
 1. Jawaban dulu, bukti kemudian (Minto, *The Pyramid Principle*). Brief "*is not a detective story
@@ -95,35 +98,37 @@ Kerangka pakem WALHI, sekitar 1.480 kata; P3 memakai anggaran kata serupa. [P3, 
    mengganggunya, Pertanyaan yang lalu muncul, dan Jawaban berupa tuntutan utama; tulis paling akhir
    (IDRC). Contoh rekaan: Kota A menargetkan tempat pemrosesan akhir (TPA) berhenti menerima sampah
    organik pada 2028 (S), tetapi belum ada rumah kompos kelurahan (K). Bagaimana target tercapai tanpa
-   menambah beban TPA (P)? Dinas membangun rumah kompos di tiap kecamatan mulai 2027 (J). [P1, P5, M]
+   menambah beban TPA (P)? Dinas membangun rumah kompos di tiap kelurahan mulai 2027 (J). [P1, P5, M]
 3. Bukti: fokus pada makna, bukan metode; metode cukup satu kalimat atau ditaruh di lampiran. Pakai
-   bukti dari beberapa sumber, dan nyatakan apakah ia berasal dari satu studi atau sintesis (FAO 2011;
-   IDRC; Jones & Walsh 2008). [M, P5]
+   bukti dari beberapa sumber, dan nyatakan apakah bukti itu berasal dari satu studi atau dari
+   sintesis (FAO 2011; IDRC; Jones & Walsh 2008). [M, P5]
 4. Kritik kebijakan: salahkan aturan dan tata kelola, bukan orang (Young & Quinn 2002). Alat bantunya:
    tabel pasal sebelum dan sesudah (KIARA); tabel standar lain, aturan Indonesia, dan celahnya (IISD);
    atau tabel jumlah lembaga yang terlibat (Penang Institute). [P5, P6, M]
 5. Nilai opsi dengan kriteria efektivitas, efisiensi, keadilan, kelayakan (politik, administratif,
-   hukum, anggaran), dan fleksibilitas (Young & Quinn 2002). Bantahan bisa dijawab dengan biaya, seperti
-   brief CSIS yang menghitung bantuan sosial yang dibutuhkan bila subsidi energi direformasi. [P5, P6, M]
+   hukum, anggaran), dan fleksibilitas (Young & Quinn 2002). Bantahan bisa dijawab dengan biaya,
+   seperti brief CSIS yang menghitung bantuan sosial yang dibutuhkan bila subsidi energi
+   direformasi. [P5, P6, M]
 6. Visual: satu atau dua grafik atau tabel yang mendukung argumen, berjudul kalimat temuan, dengan baris
    "Sumber:". Lebih dari 80% pembuat kebijakan merasa terbantu grafik (Jones & Walsh 2008). Beri banyak
    subjudul; brief empat halaman sedikitnya punya enam (FAO 2011). [P5, M]
 
 ## 5. Rekomendasi
 
-1. Paling banyak lima (FAO: lima sampai enam). Sembilan sampai tiga belas rekomendasi tanpa prioritas,
-   seperti di banyak brief lembaga multilateral, melemahkan pesan. [P3, P5, P6, M]
-2. Pola: **Lembaga** + kata kerja + apa + kapan + dasar hukum, dimulai dengan kata kerja aksi dan kata
-   kunci ditebalkan (FAO 2011). Rekomendasi memenuhi SMART: spesifik, terukur, bisa dicapai, relevan,
-   dan berbatas waktu (silabus Tempo Institute). [P5, M]
+1. Paling banyak lima (FAO: lima sampai enam). Brief lembaga multilateral sering memuat
+   9—13 rekomendasi tanpa prioritas, dan itu melemahkan pesan. [P3, P5, P6, M]
+2. Pola: **Lembaga** + kata kerja aksi + apa + kapan + dasar hukum, dengan kata kunci ditebalkan
+   (FAO 2011). Rekomendasi memenuhi SMART: spesifik, terukur, bisa dicapai, relevan, dan berbatas
+   waktu (silabus Tempo Institute). [P5, M]
 3. Sebut lembaga yang harus bertindak, jangan "Pemerintah perlu …", dan susun rekomendasi per sasaran.
    [P5, P6, M]
 4. Beri setiap rekomendasi tanggal tindakan atau momen keputusan. Tidak satu pun dari 52 brief di
    korpus melakukannya, jadi ini pembeda. [P5, P6, M]
 5. Tambatkan tuntutan pada keputusan yang sedang dibuat, bila perlu sampai tingkat pasal: rancangan
-   undang-undang, peraturan presiden (Perpres), revisi rencana tata ruang wilayah, izin, komitmen iklim
-   nasional (NDC), siklus anggaran, atau target pemerintah dalam rencana pembangunan jangka menengah
-   (Jones & Walsh 2008; brief ICEL, Madani, IESR, ECOS, dan Bank Dunia). [P1, P3, P5, P6, M]
+   undang-undang, peraturan presiden (perpres), revisi rencana tata ruang wilayah, izin, kontribusi
+   yang ditetapkan secara nasional (*nationally determined contribution*/NDC), siklus anggaran, atau
+   target pemerintah dalam rencana pembangunan jangka menengah (Jones & Walsh 2008; brief ICEL,
+   Madani, IESR, ECOS, dan Bank Dunia). [P1, P3, P5, P6, M]
 6. Tulis tuntutan regulasi sebagai isi minimum: "Perpres sekurang-kurangnya mengatur …" (ICEL). [P5, P6]
 7. Pasangkan tuntutan besar dengan satu langkah pertama yang murah, misalnya mengumumkan keputusan atau
    data yang sudah ada (ICEL; brief koalisi masyarakat sipil tentang rencana pembukaan 20 juta hektare
@@ -139,7 +144,7 @@ Contoh rekaan:
 - Isi minimum: "Perda pengelolaan sampah sekurang-kurangnya mengatur target pengurangan tahunan,
   kewajiban lapor produsen, dan register data yang terbuka."
 - Langkah pertama: "Dinas mengumumkan daftar izin yang sudah terbit beserta lokasinya, paling lambat
-  tiga bulan setelah brief diterima."
+  3 bulan setelah brief diterima."
 
 ## 6. Pakem rumah WALHI
 
@@ -162,8 +167,9 @@ bertanggung jawab atas setiap kalimat, dan kebijakan WALHI tentang penggunaan AI
    terverifikasi, cuplikan, tidak ditemukan, inferensi. [P1, P5, M]
 3. Nama perusahaan dan orang diperiksa tim hukum sebelum terbit, untuk melindungi WALHI dan warga dari
    serangan balik. [P5]
-4. Minta hak jawab sebelum terbit kepada lembaga atau perusahaan yang disebut, lalu cantumkan jawabannya,
-   seperti Climate Rights International yang melampirkan surat dan jawaban mereka. [P5, P6]
+4. Minta hak jawab sebelum terbit kepada lembaga atau perusahaan yang disebut, lalu cantumkan
+   jawabannya, seperti Climate Rights International yang melampirkan surat dan jawaban mereka. [P5,
+   P6]
 5. Catatan metode dan batas data ditulis jujur, paling banyak 80 kata, di lampiran. [P3, P5]
 
 **Lensa wajib.** Warga terdampak (siapa yang paling menanggung akibatnya); gender dan kelompok rentan
@@ -172,9 +178,10 @@ bertanggung jawab atas setiap kalimat, dan kebijakan WALHI tentang penggunaan AI
 
 ## 7. Alur kerja dan penyampaian
 
-1. Kerangka acuan (TOR) satu halaman seperti di `gaya-tempo.md` bagian 1, ditambah sasaran, momen
-   keputusan, dan pesan inti sementara. Periksa dengan pertanyaan Hovland (2005): tahap kebijakan mana
-   yang disasar, siapa pemangku kepentingannya, cukupkah buktinya, sudahkah opsi dinilai. [P2, P5, M]
+1. Kerangka acuan (*terms of reference*/TOR) satu halaman seperti di `gaya-tempo.md` bagian 1,
+   ditambah sasaran, momen keputusan, dan pesan inti sementara. Periksa dengan pertanyaan Hovland
+   (2005): tahap kebijakan mana yang disasar, siapa pemangku kepentingannya, cukupkah buktinya,
+   sudahkah opsi dinilai. [P2, P5, M]
 2. Riset dan log sumber, lalu laporan latar (lapis 3), brief empat halaman (lapis 2), dan versi satu
    halaman (lapis 1). [P3, P5]
 3. Telaah internal dan hukum; catat siapa yang menyetujui. [P5]
@@ -185,7 +192,7 @@ bertanggung jawab atas setiap kalimat, dan kebijakan WALHI tentang penggunaan AI
 
 - Tindak lanjut yang lazim: surat permohonan audiensi, permohonan dokumen lewat Pejabat Pengelola
   Informasi dan Dokumentasi (PPID), masukan tertulis dalam konsultasi publik, permintaan rapat dengar
-  pendapat umum ke komisi DPR, siaran pers, dan mengutip ulang pernyataan pejabat sebagai komitmen.
+  pendapat umum ke komisi DPR, siaran pers, dan pengutipan ulang pernyataan pejabat sebagai komitmen.
 - Versi satu halaman dibawa ke pertemuan; laporan latar untuk staf, analis, dan wartawan yang ingin
   memeriksa angka.
 - Pembawa pesan dan jaringan yang dilibatkan adalah keputusan organisasi; bahas tabelnya dengan atasan.
@@ -193,7 +200,7 @@ bertanggung jawab atas setiap kalimat, dan kebijakan WALHI tentang penggunaan AI
 ## 8. Klinik brief: daftar periksa
 
 Nilai setiap butir **lulus**, **perlu diperbaiki**, atau **gagal**, lalu laporkan bagian yang belum
-memenuhi pakem. Bila isinya kuat tetapi bentuknya gagal, jangan buang isinya: pecah menjadi tiga lapis
+memenuhi pakem. Bila isinya kuat, tetapi bentuknya gagal, jangan buang isinya: pecah menjadi tiga lapis
 dan pindahkan tuntutan tambahan ke laporan latar. [P3, P5]
 
 | Bagian | Pertanyaan | Kode |
@@ -250,17 +257,17 @@ Memakai korpus untuk brief baru: [P6]
 - Pakai kerangka analisis untuk menguji, bukan untuk membenarkan. Contoh yang perlu dihindari: evaluasi
   proyek reklamasi dengan kerangka SDGs yang justru membenarkan proyek itu (Penang Institute 2020).
 
-## 10. Brief, kertas posisi, atau policy paper
+## 10. Brief, kertas posisi, atau *policy paper*
 
-| | Policy brief | Kertas posisi | Policy paper |
+| | *Policy brief* | Kertas posisi | *Policy paper* |
 |---|---|---|---|
 | Tujuan | Membantu satu keputusan spesifik dengan cepat | Menyatakan dan membela sikap lembaga | Argumen lengkap dengan analisis opsi |
-| Panjang | 1–4 halaman (sekitar 700–2.000 kata) | Sekitar 5–6 halaman (CIPE) | Sampai 5.000 kata (*policy analysis*) atau 20.000 kata (*policy study*) |
+| Panjang | 1—4 halaman (sekitar 700—2.000 kata) | Sekitar 5—6 halaman (CIPE) | Sampai 5.000 kata (*policy analysis*) atau 20.000 kata (*policy study*) |
 | Opsi | Dibandingkan, atau satu opsi didukung bukti | Sering langsung ke posisi | Dinilai secara sistematis dengan kriteria |
 
 Tabel disusun dari M (Young & Quinn 2002; CIPE; FAO 2011). Dalam praktik LSM Indonesia, kertas posisi
 sering berupa tuntutan normatif; brief yang baik tetap menimbang opsi dan kelayakan walaupun bertipe
-advokasi. Brief juga bukan buletin (modul policy brief KKI/PKMK UGM). [M]
+advokasi. Brief juga bukan buletin (modul *policy brief* KKI/PKMK UGM). [M]
 
 ## Rujukan
 
@@ -275,7 +282,7 @@ advokasi. Brief juga bukan buletin (modul policy brief KKI/PKMK UGM). [M]
   Communication: A Toolkit for Researchers and Civil Society Organisations*. ODI RAPID.
 - Bennett, G. & Jessani, N. (ed.) (2011). *The Knowledge Translation Toolkit*. International
   Development Research Centre (IDRC) dan SAGE. IDRC, *How to write a policy brief* (halaman web).
-- FAO (2011). *Food Security Communications Toolkit*, pelajaran 4.1 tentang policy brief.
+- FAO (2011). *Food Security Communications Toolkit*, pelajaran 4.1 tentang *policy brief*.
 - Young, E. & Quinn, L. (2002). *Writing Effective Public Policy Papers*. LGI/OSI, Budapest.
 - Minto, B. *The Pyramid Principle*. Bardach, E. & Patashnik, E.M. *A Practical Guide for Policy
   Analysis*. Oliver, K. & Cairney, P. (2019). The dos and don'ts of influencing policy. *Palgrave
@@ -283,19 +290,19 @@ advokasi. Brief juga bukan buletin (modul policy brief KKI/PKMK UGM). [M]
 - Peraturan LAN No. 28 Tahun 2017 tentang Pedoman Penulisan Karya Tulis Ilmiah bagi Analis Kebijakan;
   Panduan SKALA, BSKDN Kemendagri dan LAN (2025).
 - Tempo Institute, silabus kelas Menulis Policy Brief; CIPE, perbandingan *issue brief* dan *position
-  paper*; KKI/PKMK UGM, modul penyusunan policy brief.
+  paper*; KKI/PKMK UGM, modul penyusunan *policy brief*.
 - Brief dari korpus P6 disebut dengan nama penerbitnya di dalam teks.
 
 ## Catatan bahan
 
-- Semua bahan berhasil dibaca pada 1 Desember 2026: lima artefak dan berkas `metode_policy_brief.md`
-  di cabang `claude/riset-advokasi-sampah`.
+- Semua bahan berhasil dibaca pada tanggal 1 Desember 2026: lima artefak dan berkas
+  `metode_policy_brief.md` di cabang `claude/riset-advokasi-sampah`.
 - Pakem yang dirangkum adalah versi 1.1 (30 November 2026); P5 meminta pakem diubah setelah diuji
-  atasan dan tim. P5 dan P6 juga menyebut skill `brief-kebijakan-walhi` yang memuat pakem yang sama.
-- Modul P4 (Momen dan Pilihan Kebijakan) dirujuk P5 tetapi tidak termasuk bahan.
-- Sengaja tidak dimuat karena bersifat internal: isi draf brief yang menjadi bahan latihan di P1–P3,
+  atasan dan tim. P5 dan P6 juga menyebut *skill* `brief-kebijakan-walhi` yang memuat pakem yang sama.
+- Modul P4 (Momen dan Pilihan Kebijakan) dirujuk P5, tetapi tidak termasuk bahan.
+- Sengaja tidak dimuat karena bersifat internal: isi draf brief yang menjadi bahan latihan di P1—P3,
   tabel penyampaian dengan sasaran dan pembawa pesan nyata, dan penilaian kelemahan brief WALHI
   tertentu. Semua contoh di berkas ini rekaan.
 - Batasan yang dicatat bahan sendiri: korpus P6 tidak memuat brief WALHI (situs walhi.or.id menolak
   unduhan otomatis), dan situs WRI Indonesia, sebagian IESR, Chatham House, serta Stimson tidak bisa
-  diakses. Menurut M, panduan policy brief terbitan KSI dan panduan bersama FAO–ICCO tidak ditemukan.
+  diakses. Menurut M, panduan *policy brief* terbitan KSI dan panduan bersama FAO-ICCO tidak ditemukan.

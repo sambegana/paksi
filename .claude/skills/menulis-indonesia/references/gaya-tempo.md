@@ -1,6 +1,6 @@
-# Gaya Tempo: enak dibaca, sulit dibantah
+# Gaya Tempo: Enak Dibaca, Sulit Dibantah
 
-Rujukan untuk skill `menulis-indonesia`. Pakai saat menulis atau menyunting tulisan publik: berita,
+Rujukan untuk *skill* `menulis-indonesia`. Pakai saat menulis atau menyunting tulisan publik: berita,
 siaran pers, *feature*, opini, laporan kampanye, dan bagian naratif *policy brief*. Struktur dan aturan
 khusus brief ada di `brief-advokasi.md`. Kaidah ejaan dan kalimat efektif yang umum ada di
 `dasar-bahasa.md`; berkas ini hanya memuat yang khas dari bahan Tempo dan pakem WALHI.
@@ -31,18 +31,18 @@ adalah gabungan dari bahan yang tumpang tindih. Nomor modul mengikuti bahan asli
      terbit tanpa kajian." (rekaan)
 4. Rumuskan hipotesis sebagai satu pertanyaan sederhana, misalnya "Apakah izin terbit sebelum ada
    yang menghitung daya dukung lingkungan?" Setiap bagian tulisan harus menjawabnya. [P2]
-5. Sebelum menulis, buat kerangka acuan (TOR) satu halaman: *angle*, latar, daftar narasumber, dan
-   kerangka tulisan (*outline*). Reporter Tempo menyusunnya sebelum turun ke lapangan, ketika sekitar
-   30% bahan sudah terkumpul (*Long Trace*). Kelas *policy brief* Tempo Institute juga dimulai dari
-   rumusan masalah sebagai *angle* dan kerangka tulisan. [P2, M]
+5. Sebelum menulis, buat kerangka acuan (*terms of reference*/TOR) satu halaman: *angle*, latar,
+   daftar narasumber, dan kerangka tulisan (*outline*). Reporter Tempo menyusunnya sebelum turun ke
+   lapangan, ketika sekitar 30% bahan sudah terkumpul (*Long Trace*). Kelas *policy brief* Tempo
+   Institute juga dimulai dari rumusan masalah sebagai *angle* dan kerangka tulisan. [P2, M]
 6. Uji fokus: inti tulisan bisa diucapkan dalam satu kalimat di bawah 25 kata, atau dijelaskan kepada
-   orang awam dalam 20 detik (Hovland 2005; IDRC). Bila tidak bisa, *angle* belum ketemu. [P1, P5, M]
+   orang awam dalam 20 detik (Hovland 2005; IDRC). Bila tidak bisa, *angle* belum ditemukan. [P1, P5, M]
 
 ## 2. Judul
 
-1. Pasangkan judul pendek (2–5 kata) yang menyergap dengan subjudul literal berisi masalah, tempat,
+1. Pasangkan judul pendek (2—5 kata) yang menyergap dengan subjudul literal berisi masalah, tempat,
    dan tuntutan. Cara ini juga memenuhi syarat judul yang "singkat dan jelas mewakili substansi"
-   (Peraturan Lembaga Administrasi Negara [LAN] No. 28/2017). Sepuluh dari tiga belas brief LSM
+   (Peraturan Lembaga Administrasi Negara [LAN] No. 28/2017). Sebanyak 10 dari 13 brief LSM
    internasional di korpus P6 memakai pola ini, misalnya *Chipping Point* dan *System Overload*.
    [P2, P5, P6]
 2. Pola judul Tempo, dengan contoh judul Tempo: [P2]
@@ -55,15 +55,16 @@ adalah gabungan dari bahan yang tumpang tindih. Nomor modul mengikuti bahan asli
    rata-rata 11,2 kata (2025), yang dikaitkan dengan optimasi mesin pencari (Sakinah dkk. 2026).
    Pakai gaya lama untuk judul dan gaya baru untuk subjudul. [P2]
 4. Judul dan subjudul harus menunjukkan objek dan pihak yang dirugikan. Judul yang membuat pembaca
-   bertanya "sisa apa, izin apa, untuk siapa?" masih mengambang. [P2, P3, P5]
+   bertanya "Sisa apa, izin apa, untuk siapa?" masih mengambang. [P2, P3, P5]
 5. Nada menyindir hanya boleh di judul. Di badan tulisan, ketegasan datang dari angka dan kutipan,
    bukan dari ejekan. [P2, P5]
-6. Judul bagian berupa kalimat temuan, bukan nama topik: "Kebutuhan air melampaui sisa", bukan
-   "Kondisi air". [P6, M]
+6. Judul bagian berupa kalimat temuan, bukan nama topik: "Kebutuhan air industri melampaui sisa air
+   baku kota", bukan "Kondisi air". [P6, M]
 
 ## 3. Teras (*lead*)
 
-1. Kait pembaca dalam beberapa kata pertama, dengan kata aktif, paling panjang empat baris. [P2, P5]
+1. Kait pembaca dalam beberapa kata pertama, dengan kata kerja aktif, paling panjang empat baris.
+   [P2, P5]
 2. Tempo mengenal sembilan jenis teras: ringkasan (inti peristiwa di kalimat pertama), bercerita,
    deskriptif, kutipan, pertanyaan, menuding langsung (menyapa pembaca dengan "Anda"), menggoda
    (menahan inti agar pembaca penasaran), nyentrik (bentuk tak lazim), dan kombinasi. [P2]
@@ -89,18 +90,18 @@ adalah gabungan dari bahan yang tumpang tindih. Nomor modul mengikuti bahan asli
 2. Taruh tesis atau angka utama di paragraf sesudah teras. [P2]
 3. Gabungkan cerita dan data: adegan membuat pembaca peduli, angka membuat klaim sulit dibantah.
    Alasan berbasis riset ada di `brief-advokasi.md` bagian 1. [P1, P2]
-4. Uji setiap paragraf dengan pertanyaan "Lalu kenapa?" (*so what?*, FAO 2011). Paragraf yang tidak
-   lolos dihapus. [M]
+4. Uji setiap paragraf dengan pertanyaan "Lalu apa pentingnya?" (*so what?*, FAO 2011). Paragraf
+   yang tidak lolos dihapus. [M]
 5. Panjang bagian mengikuti bobot isinya; jangan samakan panjang semua bagian. [P5]
-6. Pakai butir hanya untuk hal yang setara, paling banyak 5–7 butir, masing-masing berupa pikiran utuh
+6. Pakai butir hanya untuk hal yang setara, paling banyak 5—7 butir, masing-masing berupa pikiran utuh
    (IDRC). Selebihnya tulis sebagai paragraf. [P5, M]
 
 ## 5. Penutup
 
 1. Akhiri paragraf dan tulisan di fakta, kutipan, atau gambaran yang paling kuat. Jangan menutup
    dengan kalimat yang merangkum ulang. [P5]
-2. Dalam tulisan advokasi, penutup cukup satu paragraf yang mengulang pesan inti dengan bahasa nilai
-   (`brief-advokasi.md` bagian 6). [P5]
+2. Dalam tulisan advokasi, penutup cukup satu paragraf yang menautkan pesan inti dengan nilai
+   (keadilan ekologis, hak atas air), bukan merangkum ulang isi (`brief-advokasi.md` bagian 6). [P5]
 3. Bila penutup tidak menambah apa pun, hapus. Dalam brief, fungsi kesimpulan sudah diambil alih
    ringkasan dan rekomendasi (FAO 2011). [M]
 4. Dalam tulisan majalah, kesimpulan boleh datang di akhir. Dalam brief, urutannya dibalik: jawaban dan
@@ -123,19 +124,20 @@ adalah gabungan dari bahan yang tumpang tindih. Nomor modul mengikuti bahan asli
 
 ## 7. Pilihan kata
 
-Pola nomor 3–7 membuat tulisan datar dan generik, dan sering muncul di draf yang dibantu kecerdasan
-artifisial (AI). Pola ini dihapus karena melemahkan tulisan, bukan untuk menyembunyikan pemakaian AI. [P5]
+Pola nomor 3—7 membuat tulisan datar dan generik, dan sering muncul di draf yang dibantu kecerdasan
+artifisial (*artificial intelligence*/AI). Pola ini dihapus karena melemahkan tulisan, bukan untuk
+menyembunyikan pemakaian AI. [P5]
 
 1. Pakai diksi populer, bukan bahasa birokrasi atau akademik. [M]
 2. Terjemahkan istilah teknis pada penyebutan pertama ("efisiensi air dalam liter per kWh", bukan
    "WUE"), dan jelaskan setiap akronim. [P2, P5, M]
 3. Buang pembuka klise seperti "Di era digital yang semakin berkembang", "Dalam konteks ini", atau
    "Penting untuk dicatat bahwa". Langsung ke adegan, angka, atau klaim. [P3, P5]
-4. Ganti kata sifat kosong (krusial, signifikan, komprehensif, holistik, sinergi, strategis) dengan
-   angka atau fakta yang membuat sesuatu penting. [P5]
+4. Ganti kata sifat kosong (krusial, signifikan, komprehensif, holistik, strategis) dan kata benda
+   kosong seperti sinergi dengan angka atau fakta yang membuat sesuatu penting. [P5]
 5. Buka paragraf dengan kalimat yang membawa gagasan baru. Penghubung seperti "Selain itu", "Lebih
-   lanjut", atau "Oleh karena itu" hanya dipakai bila memang menandai hubungan logis, bukan sebagai
-   pembuka kebiasaan. [P5]
+   lanjut", atau "Oleh karena itu" hanya dipakai bila memang menandai hubungan logis, bukan sekadar
+   pembuka karena kebiasaan. [P5]
 6. Pilih satu kata yang paling tepat. Hindari deret tiga kata yang berulang dan pola "bukan hanya X,
    tetapi juga Y" di banyak tempat. [P5]
 7. Ganti klaim umum dengan nama lembaga, nama tempat, tanggal, dan suara warga. [P5]
@@ -156,7 +158,7 @@ artifisial (AI). Pola ini dihapus karena melemahkan tulisan, bukan untuk menyemb
 7. Satu angka yang mengejutkan bisa menjadi kait. ISEAS menyandingkan angka kontrak beban 43% dengan
    angka aktual 3% (*ISEAS Perspective* 2025/43). [P6]
 8. Kutip ucapan yang tidak bisa ditulis lebih baik oleh penulis. [P2]
-9. Kutipan terkuat adalah ucapan atau janji pejabat yang berwenang, karena pejabat sulit membantah
+9. Kutipan terkuat adalah ucapan atau janji pejabat yang berwenang karena pejabat sulit membantah
    pemerintahnya sendiri dan kutipan itu menautkan tulisan ke janji politik. ISEAS bahkan mencetak
    ulang pedoman pemerintah dengan kata "*should*" ditebalkan. [P2, P5, P6]
 10. Pakai suara warga yang sudah terdokumentasi, dengan persetujuan bila diambil dari lapangan. [P5]
@@ -208,16 +210,16 @@ Semua contoh rekaan. Nama tempat, angka, dan kutipan hanya ilustrasi; jangan dip
    - Sesudah: "Fasilitas itu memakai 1,8 liter air untuk setiap kWh listrik."
 8. Sindiran → angka
    - Sebelum: "Para pejabat tampaknya lebih sibuk berfoto daripada mengurus sungai."
-   - Sesudah: "Dalam tiga tahun, dinas dua kali menguji kualitas air sungai. Aturannya mewajibkan
+   - Sesudah: "Dalam 3 tahun, dinas dua kali menguji kualitas air sungai. Aturannya mewajibkan
      empat kali setahun."
 9. Judul mengambang → judul dan subjudul
    - Sebelum: "Tata Kelola Sampah Berkelanjutan"
-   - Sesudah: "Kota Menanggung Kemasan", dengan subjudul "TPA Kota A penuh, dan mengapa produsen
-     kemasan harus ikut membayar penanganannya".
+   - Sesudah: "Kota Menanggung Kemasan", dengan subjudul "TPA Kota A sudah penuh; produsen kemasan
+     harus ikut membayar penanganannya".
 10. Teras konteks → teras tiga langkah
     - Sebelum: "Tulisan ini membahas dampak tambang terhadap air di Kabupaten A."
     - Sesudah: "Sumur di Desa B kering sejak Agustus. Dinas mencatat debit mata air turun 40% dalam
-      tiga tahun. Bupati sendiri pernah berjanji, 'Izin tambang tidak boleh mengorbankan mata air.'"
+      3 tahun. Bupati sendiri pernah berjanji, 'Izin tambang tidak boleh mengorbankan mata air.'"
 11. Penghubung dan rangkuman → fakta terakhir
     - Sebelum: "Selain itu, perlu dicatat bahwa dua sumur lagi kering. Dengan demikian, masalah ini
       sangat penting."
@@ -226,7 +228,7 @@ Semua contoh rekaan. Nama tempat, angka, dan kutipan hanya ilustrasi; jangan dip
 ## 11. Siaran pers
 
 Bahan Tempo dan pakem WALHI tidak memuat struktur siaran pers. Struktur di bawah adalah praktik umum
-kehumasan dan redaksi. Aturan bagian 1–8 tetap berlaku di dalamnya.
+kehumasan dan redaksi. Aturan bagian 1—8 tetap berlaku di dalamnya.
 
 1. Tulis siaran pers sebagai berita yang siap dimuat. Redaktur memotong tulisan dari bawah, jadi
    pakai piramida terbalik: hal terpenting di paragraf pertama, latar di bagian akhir.
@@ -234,9 +236,9 @@ kehumasan dan redaksi. Aturan bagian 1–8 tetap berlaku di dalamnya.
    - **Judul:** kalimat berita dengan pelaku dan kata kerja, bukan slogan kampanye. Subjudul boleh
      memuat angka utama atau tuntutan.
    - **Tempat dan tanggal** membuka paragraf pertama, misalnya Jakarta, 1 Desember 2026.
-   - **Teras:** satu paragraf yang menjawab apa yang terjadi, siapa pelakunya, dan kenapa penting
+   - **Teras:** satu paragraf yang menjawab apa yang terjadi, siapa pelakunya, dan mengapa penting
      sekarang. Untuk siaran pers, teras ringkasan (bagian 3 butir 2) lebih tepat daripada teras tiga
-     langkah (bagian 3 butir 4), karena wartawan harus menangkap beritanya dari paragraf pertama.
+     langkah (bagian 3 butir 4) karena wartawan harus menangkap beritanya dari paragraf pertama.
      Adegan bisa masuk di paragraf kedua.
    - **Isi:** data dan buktinya, lalu tuntutan yang menyebut lembaga, tindakan, dan tenggat
      (`brief-advokasi.md` bagian 5).
@@ -246,7 +248,7 @@ kehumasan dan redaksi. Aturan bagian 1–8 tetap berlaku di dalamnya.
    - **Narahubung:** nama, jabatan, dan nomor yang aktif hari itu, dengan persetujuan orangnya.
    - **Tentang WALHI:** satu paragraf baku yang sama di setiap siaran pers.
 3. Panjangnya satu halaman, paling banyak dua. Bahan yang tidak muat dipindah ke lampiran atau tautan.
-4. Bila berembargo, tulis "Embargo sampai [tanggal], pukul [jam] WIB" di baris paling atas.
+4. Bila berembargo, tulis "Embargo sampai [tanggal], pukul [waktu] WIB" di baris paling atas.
 5. Sebelum dikirim, periksa nama, jabatan, angka, dan ejaan nama tempat. Satu salah nama atau salah
    angka bisa membuat redaksi meragukan seluruh siaran pers (bagian 9).
 
@@ -256,8 +258,8 @@ kehumasan dan redaksi. Aturan bagian 1–8 tetap berlaku di dalamnya.
   ISAI dan Yayasan Alumni Tempo; edisi revisi Institut Tempo dan Tempo Publishing (2014).
 - Tajudin, Q., Parera, P., Hidayat, B. & Chamim, M. (2020). *Long Trace: The Impacts of Tempo Joint
   Investigative Coverages (2016–2020)*. Tempo Institute dan Free Press Unlimited.
-- Sakinah dkk. (2026). Evolusi struktur sintaksis judul berita Tempo tahun 2000 dan 2025.
-  *LINGUISTIK: Jurnal Bahasa & Sastra* 11(1): 39–49.
+- Sakinah dkk. (2026). "Evolusi Struktur Sintaksis Judul Berita Tempo Tahun 2000 dan 2025."
+  *LINGUISTIK: Jurnal Bahasa & Sastra* 11(1): 39—49.
 - Tempo (2018). "Main-Main Izin Sawit" (24 November 2018) dan "Tanpa Uang, Enggak Akan Kuat"
   (2 Desember 2018).
 - Tempo Institute: silabus kelas Menulis Policy Brief dan laporan pelatihan untuk INFID (2022) di blog
@@ -272,13 +274,14 @@ kehumasan dan redaksi. Aturan bagian 1–8 tetap berlaku di dalamnya.
 
 ## Catatan bahan
 
-- Semua bahan berhasil dibaca pada 1 Desember 2026: lima artefak (P1, P2, P3, P5, P6) dan berkas M.
-- P2 mencatat bahwa situs Tempo menolak akses otomatis, sehingga contoh teras diambil dari republikasi
-  resmi lalu diparafrasekan. Prinsip *Seandainya Saya Wartawan Tempo* berasal dari ringkasan Andreas
+- Semua bahan berhasil dibaca pada tanggal 1 Desember 2026: lima artefak (P1, P2, P3, P5, P6) dan
+  berkas M.
+- P2 mencatat bahwa situs Tempo menolak akses otomatis sehingga contoh teras diambil dari republikasi
+  resmi lalu diparafrasakan. Prinsip *Seandainya Saya Wartawan Tempo* berasal dari ringkasan Andreas
   Harsono dan pembaca lain, bukan dari teks buku langsung. Cek buku aslinya sebelum mengutip.
-- Menurut M, materi tertulis "kerangka policy brief ala TEMPO" dari Tempo Institute tidak tersedia
-  untuk publik, dan istilah "lead" serta "piramida terbalik" tidak ditemukan dalam materi kelas
-  *policy brief*-nya. Jadi aturan teras di sini bersumber dari jurnalisme Tempo, bukan dari kelas Tempo
+- Menurut M, materi tertulis "kerangka *policy brief* ala TEMPO" dari Tempo Institute tidak tersedia
+  untuk publik, dan istilah *lead* serta "piramida terbalik" tidak ditemukan dalam materi kelas
+  *policy brief*-nya. Jadi, aturan teras di sini bersumber dari jurnalisme Tempo, bukan dari kelas Tempo
   Institute, dan prinsip "jawaban di depan" berasal dari Minto (*The Pyramid Principle*).
 - Contoh latihan di P2 dan P3 memakai draf brief internal. Data, kutipan, dan nama tempatnya sengaja
   tidak dimuat.
