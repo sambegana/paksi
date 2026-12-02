@@ -1,0 +1,421 @@
+<title>Dari Brief ke Policy Paper</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: P7 genre, analisis pilihan, paket masukan */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+<style>.flow div.core{color:#18221e}</style>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Modul penulisan P7 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Dari Brief ke Policy Paper</h1>
+  <p class="lead">Brief membuat pejabat bertindak. Policy paper membuktikan mengapa tindakan itu yang paling tepat dibanding pilihan lain. Modul ini menjelaskan bedanya, cara menulis jantung sebuah paper, yaitu analisis pilihan, dan cara mengemas masukan tertulis untuk uji publik rancangan Perpres tentang pusat data.</p>
+  <div class="meta"><span>3 hari · ±1 jam per hari</span><span>Versi 1 · 2 Desember 2026</span><span>Dasar: Young &amp; Quinn 2002 dan 2012, Perlan LAN 28/2017, ODI, CHSRF, manual MCA DCLG 2009, HKS</span></div>
+  <nav class="days" aria-label="Hari dalam modul">
+    <a href="#hari1"><span class="n">Hari 1</span><b>Genre</b><span>Brief, paper, dan dokumen lain</span></a>
+    <a href="#hari2"><span class="n">Hari 2</span><b>Analisis pilihan</b><span>Kriteria, syarat ambang, matriks</span></a>
+    <a href="#hari3"><span class="n">Hari 3</span><b>Paket masukan</b><span>Matriks per pasal dan susunan paper</span></a>
+  </nav>
+  <p class="note-skip">Modul ini melanjutkan P5 (Pakem Brief WALHI). Lapis ketiga yang di P5 disebut "laporan latar" di sini diperlakukan sebagai kertas kebijakan (policy paper).</p>
+</header>
+
+<section id="hari1">
+  <div class="dayhead"><span class="eyebrow">P7 · Hari 1 · Genre</span><h2>Dua alat, dua tugas</h2></div>
+
+  <p>Young dan Quinn menyebut policy paper sebagai alat yang dipimpin masalah dan nilai, yang tujuannya memberi "a comprehensive and persuasive argument justifying the policy recommendations" sekaligus menjadi "a decision-making tool and a call to action". Kata kuncinya: <b>membenarkan rekomendasi</b>. Paper tidak cukup menyatakan sikap. Paper harus menunjukkan bahwa pilihan yang diusulkan lebih baik daripada pilihan lain.</p>
+
+  <div class="cmp">
+    <div><b class="l">Policy brief</b><span>Satu pesan untuk satu keputusan. Kesimpulan di depan. Bukti dipilih yang paling kuat. Untuk menteri, pejabat eselon I, DPR, media.</span><span>2–4 halaman, sekitar 1.500–2.000 kata.</span></div>
+    <div><b class="l">Policy paper (kertas kebijakan)</b><span>Membandingkan beberapa pilihan dengan kriteria yang dinyatakan, memilih satu, menjelaskan mengapa yang lain ditolak, lalu merinci cara pelaksanaannya. Untuk penyusun regulasi, staf teknis, analis, mitra.</span><span>Badan teks sekitar 4.000–9.000 kata, ditambah lampiran.</span></div>
+  </div>
+
+  <h3>Peta genre</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Genre</th><th>Tugas</th><th>Pembaca</th><th>Panjang lazim</th><th>Ciri wajib</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Policy study / laporan riset</td><td>Menghasilkan dan menjelaskan bukti</td><td>Ahli, analis</td><td>10.000–25.000 kata</td><td>Metode lengkap, data</td></tr>
+      <tr><td class="u">Policy paper / kertas kebijakan</td><td>Membandingkan pilihan dan membela satu</td><td>Staf teknis, perancang, mitra</td><td>4.000–12.000 kata</td><td>Masalah, kriteria, pilihan, keputusan, pelaksanaan, keterbatasan</td></tr>
+      <tr><td class="u">Policy brief / risalah kebijakan</td><td>Satu pesan untuk satu keputusan</td><td>Pejabat, pembaca nonahli yang terinformasi</td><td>2–4 halaman</td><td>Kesimpulan di depan, rekomendasi yang bisa dijalankan</td></tr>
+      <tr><td class="u">Policy memo</td><td>Saran untuk satu pejabat atau kantor</td><td>Satu klien</td><td>1–3 halaman</td><td>Kesimpulan di kalimat pertama, matriks pilihan ringkas</td></tr>
+      <tr><td class="u">Kertas posisi</td><td>Menyatakan sikap organisasi</td><td>Publik, mitra, pemerintah</td><td>Bervariasi</td><td>Sikap dan alasannya, biasanya tanpa analisis pilihan</td></tr>
+      <tr><td class="u">Masukan tertulis untuk konsultasi</td><td>Mengubah teks rancangan</td><td>Pemrakarsa, tim perancang, harmonisasi</td><td>Surat, matriks, lampiran</td><td>Merujuk pasal, usulan rumusan, alasan, dasar hak</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Apa kata pedoman pemerintah sendiri</h3>
+  <p>Analis kebijakan di Komdigi dan Kementerian Hukum dilatih dengan Peraturan LAN Nomor 28 Tahun 2017. Peraturan itu membedakan <b>risalah kebijakan (policy brief)</b>, yaitu tulisan ringkas untuk masalah yang butuh perhatian cepat (sekitar 1.500 kata, 2–4 halaman, maksimal 8), dari <b>kertas kerja kebijakan (policy paper)</b>, yaitu tulisan hasil penelitian yang menawarkan alternatif rekomendasi kepada pemangku kepentingan. Paper yang mengikuti urutan yang mereka kenali lebih mudah dicerna.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Bagian menurut LAN</th><th>Isi</th><th>Panjang</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Ringkasan eksekutif</td><td>Tanpa kutipan atau catatan kaki</td><td>500–750 kata</td></tr>
+      <tr><td class="u">Pendahuluan</td><td>Masalah, tujuan, arah pemecahan</td><td>500–1.250 kata</td></tr>
+      <tr><td class="u">Latar belakang kebijakan</td><td>Deskripsi masalah, kekuatan yang bisa dipakai, kebijakan yang bisa diusulkan</td><td>1.000–3.000 kata</td></tr>
+      <tr><td class="u">Pernyataan kebijakan</td><td>Tujuan, profil kebijakan, aktor kunci, alasan mengapa kebijakan akan berhasil</td><td>–</td></tr>
+      <tr><td class="u">Pembahasan</td><td>Kekuatan dan kelemahan kebijakan serta alternatif pilihannya</td><td>–</td></tr>
+      <tr><td class="u">Kesimpulan dan rekomendasi</td><td>Termasuk keterbatasan kebijakan yang diusulkan</td><td>–</td></tr>
+      <tr><td class="u">Referensi, lampiran, biografi penulis</td><td></td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <blockquote>Penulis harus dapat membedakan antara fakta, interpretasi, dan opini.<cite>Peraturan LAN Nomor 28 Tahun 2017, Lampiran</cite></blockquote>
+
+  <h3>Tiga salah kaprah yang sering beredar</h3>
+  <ol>
+    <li><b>"Young dan Quinn membedakan brief dari paper."</b> Buku 2002 mereka tidak membahas brief sama sekali. Yang mereka bedakan adalah <i>policy study</i> untuk sesama ahli (sampai 20.000 kata) dan <i>policy analysis</i> untuk pengambil keputusan ("not usually longer than 5,000 words"). Pembedaan brief untuk nonahli dan paper untuk ahli baru muncul di buku mereka tahun 2012.</li>
+    <li><b>"Format 1:3:25 adalah format IDRC."</b> Format itu berasal dari Canadian Health Services Research Foundation: satu halaman pesan pokok, tiga halaman ringkasan, laporan paling banyak 25 halaman. IDRC memakainya dalam toolkit-nya. Halaman panduan brief IDRC sendiri menyarankan brief tidak lebih dari 1.500 kata.</li>
+    <li><b>"Labelnya menentukan genrenya."</b> Di korpus 52 brief yang kita pelajari (P6), dokumen berlabel "policy brief" di Indonesia rata-rata 14 halaman. Nilai sebuah dokumen dari fungsinya: apakah ada pilihan, kriteria, keputusan, dan rencana pelaksanaan?</li>
+  </ol>
+  <p>Soal label: hindari "white paper" atau "buku putih", karena di Indonesia istilah itu dipakai untuk dokumen pemerintah, misalnya buku putih peta jalan AI Komdigi. Jangan pula mencampurkannya dengan <b>Naskah Akademik</b>, genre hukum yang wajib menyertai RUU dan Raperda. Label yang paling aman adalah <b>Kertas Kebijakan</b>, seperti dipakai ICEL untuk masukannya atas rancangan Perpres BPGMN.</p>
+
+  <h3>Diagnosis: laporan latar kita</h3>
+  <p>Versi panjang brief data center (sekitar 9 halaman) masih "brief yang diperpanjang". Untuk menjadi kertas kebijakan, ia perlu lima tambahan:</p>
+  <ol>
+    <li>Kerangka analisis dengan kriteria yang dinyatakan.</li>
+    <li>Pilihan kebijakan, termasuk status quo dan pilihan yang disukai industri, beserta alasan menolaknya.</li>
+    <li>Rencana pelaksanaan: siapa, kapan, dengan instrumen apa, data apa, dan indikator apa.</li>
+    <li>Metode, keterbatasan, dan ketidakpastian, termasuk pemisahan hitungan sendiri dari angka kutipan.</li>
+    <li>Jawaban atas argumen tandingan.</li>
+  </ol>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Tulis masalah paper kita dalam <b>dua kalimat</b> (uji ODI). Lalu jelaskan kepada orang awam dalam tiga kalimat (uji "sopir taksi" Young dan Quinn).</li>
+      <li>Ambil satu halaman laporan latar. Tandai setiap kalimat sebagai fakta, interpretasi, atau opini.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="hari2">
+  <div class="dayhead"><span class="eyebrow">P7 · Hari 2 · Analisis pilihan</span><h2>Jantung paper: memilih di antara pilihan</h2></div>
+
+  <div class="flow">
+    <div><b>1 · Rumuskan masalah</b><span>Masalah yang mendesak, dalam kerangka kebijakan yang berlaku sekarang.</span></div>
+    <div><b>2 · Susun pilihan</b><span>Termasuk status quo dan usulan pihak lain. Pilihan harus saling eksklusif.</span></div>
+    <div><b>3 · Nilai dengan kriteria</b><span>Kerangka analisis dinyatakan sebelum penilaian dimulai.</span></div>
+    <div class="core"><b>4 · Pilih dan bela</b><span>Mengapa pilihan ini terbaik, dan mengapa yang lain ditolak.</span></div>
+  </div>
+  <p>Empat langkah ini dari Young dan Quinn (2002). Bardach menguraikannya menjadi delapan: rumuskan masalah, kumpulkan bukti, susun pilihan, tetapkan kriteria, proyeksikan hasil, hadapi untung-rugi, putuskan, ceritakan.</p>
+
+  <h3>Kriteria</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Sumber</th><th>Kriteria</th><th>Gunanya bagi WALHI</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Young dan Quinn</td><td>Efektivitas, efisiensi, keadilan, kelayakan (politik, administratif, hukum), fleksibilitas</td><td>Kerangka dasar yang ringkas</td></tr>
+      <tr><td class="u">Dunn</td><td>Efektivitas, efisiensi, kecukupan, perataan, responsivitas, ketepatan</td><td>Bahasa yang dikenal ASN dan akademisi administrasi publik Indonesia</td></tr>
+      <tr><td class="u">Bardach</td><td>Kriteria praktis: legalitas, penerimaan politik, ketahanan administratif, keberlanjutan</td><td>Menjawab pertanyaan pejabat: bisa dijalankan atau tidak?</td></tr>
+    </tbody>
+  </table></div>
+  <p>Usulan untuk paper data center, delapan kriteria: <b>efektivitas</b> melindungi air warga, <b>kecukupan</b> menjawab beban bersama banyak pusat data, <b>keadilan</b> siapa menanggung risiko, <b>kelayakan hukum</b>, <b>kelayakan administratif</b>, <b>biaya</b> bagi negara dan investor, <b>penerimaan politik</b>, dan <b>ketahanan</b> (bisa diperbarui). Uji setiap kriteria: lengkap, tidak tumpang tindih, bisa dinilai untuk setiap pilihan, dan tidak menghitung hal yang sama dua kali (manual MCA DCLG, §5.4.4).</p>
+  <p class="note-skip">Kriteria Dunn dan Bardach di atas dikonfirmasi lewat sumber sekunder. Bila paper mengutip definisi persisnya, cek bukunya dulu.</p>
+
+  <h3>Syarat ambang: hak yang tidak bisa ditukar</h3>
+  <p>Sebagian kriteria boleh saling menutupi: biaya tinggi bisa diimbangi efektivitas tinggi. Tetapi manual analisis multikriteria pemerintah Inggris mengakui ada keputusan, "perhaps where ethical issues are central", yang tidak boleh ditukar seperti itu. Untuk paper kita, <b>kebutuhan pokok air warga</b> menjadi syarat ambang: pilihan yang tidak menjaminnya gugur, berapa pun nilainya di kriteria lain. Dasar hukumnya perlu dikutip pasalnya: prioritas kebutuhan pokok sehari-hari dalam UU 17/2019 tentang Sumber Daya Air, dan daya dukung dalam UU 32/2009.</p>
+
+  <h3>Matriks kinerja</h3>
+  <p class="note-skip">Ilustrasi format. Isi sel di bawah ini belum temuan; penilaian sebenarnya diisi dari bukti di bab masalah.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Kriteria</th><th>O0 · Status quo (draf)</th><th>O1 · Keterbukaan saja</th><th>O2 · Kajian daya dukung + keterbukaan</th><th>O3 · Moratorium wilayah</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Syarat ambang: air pokok warga</td><td>Gagal</td><td>Lulus bersyarat</td><td>Lulus</td><td>Lulus</td></tr>
+      <tr><td class="u">Efektivitas</td><td>− tidak ada rem</td><td>0/+ pengawasan publik</td><td>++ rem sebelum izin</td><td>++ di wilayah defisit</td></tr>
+      <tr><td class="u">Kecukupan (beban bersama)</td><td>−</td><td>0</td><td>+ bila neraca per wilayah</td><td>+ tetapi tumpul</td></tr>
+      <tr><td class="u">Keadilan</td><td>− warga menanggung</td><td>0</td><td>+ beban bukti pada pemohon</td><td>+/− bisa menggeser tekanan</td></tr>
+      <tr><td class="u">Kelayakan hukum</td><td>+</td><td>+</td><td>+ (cek keselarasan perizinan)</td><td>0 rentan digugat</td></tr>
+      <tr><td class="u">Kelayakan administratif</td><td>++</td><td>+</td><td>0 butuh data neraca</td><td>+ sederhana</td></tr>
+      <tr><td class="u">Biaya</td><td>++</td><td>+</td><td>0</td><td>− menunda investasi</td></tr>
+      <tr><td class="u">Penerimaan politik</td><td>++</td><td>+</td><td>0</td><td>− −</td></tr>
+      <tr><td class="u">Keputusan</td><td>Ditolak</td><td>Perlu, tidak cukup</td><td><b>Dipilih</b></td><td>Cadangan di wilayah defisit</td></tr>
+    </tbody>
+  </table></div>
+  <p>Aturan matriks: tanpa bobot angka bila tidak ada data, karena angka palsu memberi kesan presisi. Setiap sel punya alasan singkat yang merujuk bab bukti. Ceritakan matriks itu dalam paragraf, jangan hanya menempelkan tabel (panduan memo Harvard Kennedy School).</p>
+
+  <h3>Contoh paragraf untung-rugi</h3>
+  <div class="para"><span>O2 lebih mahal secara administratif dan kurang disukai investor dibanding status quo atau keterbukaan saja. Tetapi O2 satu-satunya pilihan yang lulus syarat ambang dan tetap layak secara hukum. Moratorium wilayah paling protektif dalam jangka pendek, tetapi biaya politik dan risiko hukumnya tinggi, sehingga ia ditempatkan sebagai pengaman sementara di wilayah yang sudah defisit sampai O2 berjalan. Kelemahan O2 adalah ketergantungannya pada data neraca air yang belum ada di banyak wilayah; karena itu paper ini mengusulkan penerapan bertahap.</span></div>
+
+  <h3>Aturan bukti di dalam paper</h3>
+  <ul>
+    <li>Beri label setiap angka: <span class="st">resmi</span> <span class="st">data WALHI</span> <span class="st">hitungan WALHI</span> <span class="st">pers</span>. Rumus, input, dan asumsi hitungan sendiri ditaruh di lampiran metode.</li>
+    <li>Pakai rentang untuk perkiraan, dan sebutkan asumsi yang paling memengaruhi hasil.</li>
+    <li>Tulis ketiadaan data sebagai temuan: "pemakaian air per pusat data tidak dipublikasikan" adalah dasar tuntutan keterbukaan.</li>
+    <li>Proyeksikan hasil pilihan secara realistis, bukan optimistis (Bardach).</li>
+  </ul>
+  <div class="para"><b>Pelajaran dari brief kita sendiri</b><span>Angka "kontrak listrik pusat data 1.130 MW" dan "sisa pasokan 143 MW" sempat tercatat sebagai angka Batam Pos. Saat dicek pada 2 Desember 2026, keduanya tidak ditemukan di sumber mana pun. Kemungkinan besar 1.130 MW adalah penjumlahan kita sendiri atas tiga kontrak yang tercatat dalam MVA. Angka itu diganti dengan yang bisa dicek: kontrak sekitar 1.290 MVA (kira-kira 1.100 MW, hitungan WALHI) dan selisih daya pasok dan beban puncak sekitar 150 MW. Label "hitungan WALHI" sejak di catatan riset akan mencegah kesalahan seperti ini.</span></div>
+
+  <h3>Argumen tandingan yang hampir pasti muncul</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Argumen</th><th>Cara menjawab</th></tr></thead>
+    <tbody>
+      <tr><td class="u">"Pusat data membawa investasi dan lapangan kerja."</td><td>Jangan membantah manfaatnya; tunjukkan bahwa syarat yang jelas justru memberi kepastian. Singapura tetap menerima lebih dari 20 proposal setelah syaratnya diperketat.</td></tr>
+      <tr><td class="u">"Penyulingan air laut menyelesaikan masalah air."</td><td>Akui arahnya tepat, lalu tunjukkan urutan yang terbalik, sumber air masa peralihan yang tidak jelas, serta beban listrik dan air garam pekat.</td></tr>
+      <tr><td class="u">"Teknologi pendingin baru hemat air."</td><td>Tanpa kewajiban mengungkapkan teknologi dan pemakaian aktual, klaim itu tidak bisa diperiksa. Pendinginan tanpa air juga menambah beban listrik.</td></tr>
+      <tr><td class="u">"Kedaulatan data menuntut pusat data di dalam negeri."</td><td>Lokasinya tetap di dalam negeri; yang diatur adalah di mana dan dengan syarat apa.</td></tr>
+      <tr><td class="u">"Pemakaian airnya kecil dibanding sektor lain."</td><td>Bandingkan dengan sisa air di lokasi, bukan dengan total nasional. Di Batam, kebutuhan sembilan pusat data yang efisien pun melampaui sisa air kota.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Isi matriks kinerja dengan bukti nyata dari brief dan catatan riset. Setiap sel harus punya satu alasan dan satu rujukan.</li>
+      <li>Tulis paragraf untung-rugi versimu sendiri, maksimal 120 kata.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="hari3">
+  <div class="dayhead"><span class="eyebrow">P7 · Hari 3 · Paket masukan</span><h2>Empat dokumen, satu rekomendasi</h2></div>
+
+  <div class="flow">
+    <div><b>Surat pengantar</b><span>1–2 halaman: siapa WALHI, dasar hak, versi draf yang dikomentari, permintaan tanggapan tertulis per butir.</span></div>
+    <div class="core"><b>Matriks masukan</b><span>Dokumen kerja tim perancang. Satu baris, satu ayat, satu masalah.</span></div>
+    <div><b>Kertas kebijakan</b><span>Bukti dan analisis yang dirujuk dari kolom alasan di matriks.</span></div>
+    <div><b>Brief 4 halaman</b><span>Untuk pejabat, dikirim terpisah atau di atas paket.</span></div>
+  </div>
+  <p>Rekomendasi di keempatnya harus <b>sama persis</b>. Pola surat, matriks, dan lampiran bukti ini dipakai submisi koalisi Foxglove ke Komisi HAM Afrika Selatan dan koalisi RUU KSDAHE di Indonesia.</p>
+
+  <h3>Dasar hak dan istilah</h3>
+  <ul>
+    <li>UU 13/2022 Pasal 96: masyarakat berhak memberi masukan lisan dan/atau tertulis dalam setiap tahap pembentukan peraturan. Tiga hak (didengar, dipertimbangkan, mendapat penjelasan) ada di Penjelasan Umum dan Putusan MK 91/PUU-XVIII/2020.</li>
+    <li>Perpres 87/2014 Pasal 170–175 jo. Pasal 180: rancangan Perpres disebarluaskan untuk memperoleh masukan masyarakat.</li>
+    <li>"DIM" adalah istilah formal proses RUU antara DPR dan Presiden. Untuk rancangan Perpres, sebut <b>Matriks Masukan</b>, agar tidak dianggap salah prosedur.</li>
+  </ul>
+
+  <h3>Templat matriks</h3>
+  <p>Kepala matriks: judul rancangan, <b>versi dan tanggal draf yang dikomentari beserta sumbernya</b>, nama lembaga dan kontak, tanggal penyampaian, dasar hak, permintaan tanggapan tertulis.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>No.</th><th>Pasal/ayat</th><th>Rumusan draf (kutip persis)</th><th>Masalah</th><th>Usulan rumusan</th><th>Alasan dan bukti</th><th>Dasar</th><th>Prioritas</th></tr></thead>
+    <tbody>
+      <tr><td class="u">1</td><td>Pasal __</td><td>"…"</td><td>Pusat data kelas kecil dikecualikan dari pendataan</td><td>Ubah: "Setiap Penyelenggara Pusat Data wajib melaporkan pemakaian air dan listrik …"</td><td>Bab 2 paper: tanpa data, daya dukung tidak bisa diuji</td><td>Permenkum 7/2026 Pasal 13(3) huruf a, b, h</td><td>Krusial</td></tr>
+      <tr><td class="u">2</td><td>Norma baru</td><td>tidak ada</td><td>Tidak ada syarat kajian daya dukung sebelum izin</td><td>Sisipkan Pasal __A: "Persetujuan … hanya dapat diberikan setelah …"</td><td>Bab 4 paper: pilihan O2</td><td>UU 26/2007 Pasal 34 ayat (4)</td><td>Krusial</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note-skip">Isi baris ilustratif. Nomor pasal sengaja dikosongkan karena naskah resmi belum dibuka.</p>
+
+  <h3>Aturan menulis matriks</h3>
+  <ol>
+    <li>Satu baris untuk satu ayat dan satu masalah.</li>
+    <li>Selalu beri rumusan pengganti dalam bahasa peraturan ("wajib", "dilarang", "sebagaimana dimaksud dalam"). Matriks koalisi RUU Polri melemah karena banyak barisnya hanya berbunyi "Hapus".</li>
+    <li>Kutip rumusan draf persis, dengan versi dan tanggalnya. Bila draf tidak resmi, sebut sumbernya.</li>
+    <li>Masukkan norma yang belum ada dan juga Penjelasan pasal. Matriks tanggapan resmi OJK menyediakan kolom untuk Penjelasan.</li>
+    <li>Kolom alasan berisi masalah, dampak, dan dasar, dengan rujukan ke bab paper.</li>
+    <li>Beri prioritas: krusial, penting, redaksional.</li>
+    <li>Selama naskah resmi belum dibuka, buat <b>matriks tematik</b>: Tema, Masalah, Muatan minimal ("Perpres sekurang-kurangnya mengatur …"), Usulan norma, Alasan, Dasar.</li>
+    <li>Minta tanggapan tertulis atas setiap baris. Ini menguji hak "mendapat penjelasan" dan menjadi arsip advokasi berikutnya.</li>
+  </ol>
+
+  <h3>Bahasa kolom "dasar"</h3>
+  <p>Saat harmonisasi, Kementerian Hukum memeriksa rancangan Perpres dengan daftar di Permenkum 7/2026 Pasal 13 ayat (3): (a) keselarasan dengan UUD dan peraturan lain, (b) asas hukum, (c) putusan MK, (d) putusan MA, (e) yurisprudensi, (f) alasan pembentukan, (g) dasar kewenangan, (h) arah dan jangkauan pengaturan, (i) keterkaitan dengan RPJPN, RPJMN, dan RKP, (j) hubungan kelembagaan, (k) konsekuensi keuangan negara. Pakai huruf-huruf ini di kolom dasar, supaya analis harmonisasi bisa langsung memetakan masukan WALHI ke daftar periksanya.</p>
+
+  <h3>Susunan Kertas Kebijakan WALHI</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Bagian</th><th>Isi</th><th>Kata</th></tr></thead>
+    <tbody>
+      <tr><td class="u">Sampul</td><td>"Kertas Kebijakan: Masukan WALHI atas Rancangan Perpres tentang Pusat Data", versi dan tanggal</td><td>–</td></tr>
+      <tr><td class="u">Pesan pokok</td><td>4–5 butir: apa artinya bagi perancang</td><td>250</td></tr>
+      <tr><td class="u">Ringkasan eksekutif</td><td>Masalah, pilihan yang dinilai, pilihan terpilih dan alasannya, rekomendasi bernomor. Tanpa catatan kaki</td><td>800–1.200</td></tr>
+      <tr><td class="u">1. Pendahuluan</td><td>Pertanyaan kebijakan, tujuan, metode dan keterbatasan</td><td>700–1.000</td></tr>
+      <tr><td class="u">2. Masalah</td><td>Mekanisme, bukti per wilayah, tabel celah regulasi, siapa menanggung risiko</td><td>2.000–3.000</td></tr>
+      <tr><td class="u">3. Kerangka analisis</td><td>Nilai, syarat ambang, kriteria dan cara menilainya</td><td>500–800</td></tr>
+      <tr><td class="u">4. Pilihan dan penilaiannya</td><td>Matriks kinerja, paragraf untung-rugi, pelajaran negara lain</td><td>1.500–2.000</td></tr>
+      <tr><td class="u">5. Rekomendasi</td><td>Muatan minimal Perpres; rekomendasi per lembaga dengan instrumen hukumnya</td><td>800–1.200</td></tr>
+      <tr><td class="u">6. Pelaksanaan dan pemantauan</td><td>Tabel tindakan, lembaga, instrumen, tenggat, data, biaya, indikator</td><td>600–900</td></tr>
+      <tr><td class="u">7. Keterbatasan dan argumen tandingan</td><td>Ketidakpastian data, risiko hukum, jawaban atas keberatan</td><td>600–900</td></tr>
+      <tr><td class="u">8. Penutup</td><td>Kembali ke gambaran besar</td><td>200–300</td></tr>
+      <tr><td class="u">Lampiran</td><td>A. Matriks masukan; B. Metode dan hitungan; C. Data per pusat data; D. Peraturan yang dirujuk</td><td>–</td></tr>
+      <tr><td class="u"></td><td>Jumlah badan teks</td><td>6.000–9.000</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Contoh yang bisa ditiru</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Dokumen</th><th>Yang dipinjam</th></tr></thead>
+    <tbody>
+      <tr><td class="u"><a href="https://www.foxglove.org.uk/wp-content/uploads/2026/08/2026_08_-20-PUB-Foxglove-SAHRC-Data-Centre-Submission-V265.pdf">Foxglove dkk., <i>Data Centres and Human Rights in South Africa</i> (2026)</a></td><td>Empat permintaan bernomor, tabel celah regulasi, menjawab argumen industri sebelum muncul</td></tr>
+      <tr><td class="u"><a href="https://www.energytransitionpartnership.org/wp-content/uploads/2026/06/20251230_Policy-Brief_Proposed-Measures_IDN-1.pdf">ETP/UNOPS, <i>Langkah Insentif yang Diusulkan</i> (2025)</a></td><td>Analisis multikriteria yang dinyatakan; tabel usulan perubahan regulasi</td></tr>
+      <tr><td class="u"><a href="https://icel.or.id/media/pdf/ICEL-DARI-RESTORASI-MENUJU-PENGELOLAAN_-MEMASTIKAN-BPGMN-MENDORONG-PEMBENAHAN-TATA-KELOLA-GAMBUT-DAN-MANGROVE-2_.pdf">ICEL, <i>Dari Restorasi Menuju Pengelolaan</i> (2026)</a></td><td>Masukan LSM untuk Perpres yang sedang disusun; rumusan "sekurang-kurangnya mengatur"</td></tr>
+      <tr><td class="u"><a href="https://www.isis.org.my/wp-content/uploads/2026/06/Data-centres-Web_zayana41.pdf">ISIS Malaysia, <i>Extracting green premium from data centres</i> (2026)</a></td><td>Matriks celah kebijakan pusat data di negara tetangga</td></tr>
+      <tr><td class="u"><a href="https://www.oxfamintermon.org/hubfs/Oxfam-Website/oi-informes/huella-dejan-nubes.pdf">Oxfam, <i>La huella que dejan las nubes</i> (2025)</a></td><td>Menguji janji industri satu per satu dengan data</td></tr>
+    </tbody>
+  </table></div>
+  <p>Belum ditemukan kertas kebijakan LSM lingkungan Indonesia yang memuat semua unsur: metode, kriteria, pilihan termasuk status quo, rencana pelaksanaan, dan keterbatasan. Itu celah yang bisa diisi WALHI.</p>
+
+  <h3>Daftar periksa sebelum kirim</h3>
+  <ul>
+    <li>Masalah bisa diringkas dalam dua kalimat; ada satu pertanyaan kebijakan.</li>
+    <li>Fakta, interpretasi, dan opini dibedakan; setiap angka punya sumber, tanggal, dan label.</li>
+    <li>Hitungan sendiri diberi label dan rumusnya ada di lampiran.</li>
+    <li>Metode dan keterbatasan dinyatakan di pendahuluan.</li>
+    <li>Pilihan mencakup status quo dan usulan lawan; kriteria dinyatakan sebelum penilaian.</li>
+    <li>Alasan menolak pilihan lain ditulis; argumen tandingan dijawab.</li>
+    <li>Setiap rekomendasi menyebut siapa, apa, kapan, dan instrumen hukumnya.</li>
+    <li>Rekomendasi di ringkasan, bab rekomendasi, matriks, dan brief identik.</li>
+    <li>Ringkasan eksekutif ditulis tersendiri, tanpa catatan kaki.</li>
+    <li>Ditelaah satu ahli hukum, satu ahli teknis, dan satu orang awam yang hanya membaca ringkasannya.</li>
+  </ul>
+
+  <div class="task">
+    <h3>Tugas</h3>
+    <ol>
+      <li>Susun matriks tematik lima baris dari Rekomendasi 1 brief kita (huruf a sampai d, ditambah pengecualian Kelas C).</li>
+      <li>Kirim permohonan naskah rancangan Perpres lewat PPID Komdigi, supaya matriks tematik bisa diubah menjadi matriks per pasal.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="rujukan">
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Young, E. &amp; Quinn, L. (2002). <i>Writing Effective Public Policy Papers</i>. LGI/Open Society Institute.</li>
+    <li>Young, E. &amp; Quinn, L. (2012). <i>Making Research Evidence Matter: A Guide to Policy Advocacy in Transition Countries</i>. Open Society Foundations.</li>
+    <li>Peraturan LAN Nomor 28 Tahun 2017 tentang Pedoman Penulisan Karya Tulis Ilmiah bagi Analis Kebijakan.</li>
+    <li>ODI. <i>Successful Communication: Writing Policy Papers</i>; Jones, N. &amp; Walsh, C. (2008). <i>Policy briefs as a communication tool for development research</i>.</li>
+    <li>CHSRF. <i>Reader-Friendly Writing: 1:3:25</i>.</li>
+    <li>DCLG (2009). <i>Multi-criteria analysis: a manual</i>. London.</li>
+    <li>Brodsky, L.N. <i>How to Write a Policy Memo</i>. Harvard Kennedy School Communications Program, revisi 2026.</li>
+    <li>Bardach, E. &amp; Patashnik, E.M. <i>A Practical Guide for Policy Analysis</i>; Dunn, W.N. <i>Pengantar Analisis Kebijakan Publik</i> (dikutip lewat sumber sekunder).</li>
+    <li>UU 13/2022 Pasal 96; Perpres 87/2014 Pasal 170–175 jo. Pasal 180; Permenkum 7/2026 Pasal 13 ayat (3); Putusan MK 91/PUU-XVIII/2020.</li>
+    <li>Modul P5 (Pakem Brief WALHI) dan P6 (Perpustakaan Brief).</li>
+  </ul>
+</section>
+<footer>Catatan perubahan: versi 1 (2 Desember 2026) disusun dari riset genre policy paper. Yang belum terverifikasi: isi Permenkumham 11/2021 tentang konsultasi publik, status berlaku Perlan LAN 28/2017, dan definisi persis Bardach dan Dunn dari buku aslinya.</footer>
+</div>
