@@ -1,0 +1,453 @@
+<title>Regulasi Pusat Data di Asia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: riset regulasi R2: Singapura, Malaysia, Tiongkok, Korea, Jepang */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+
+<style>
+.days{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.days a{border-bottom:1px solid var(--line)}
+.days a[aria-current="page"]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--ink)}
+.st.w{border-color:var(--warn);color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.88rem;color:var(--muted)}
+section ul,section ol{padding-left:22px;display:flex;flex-direction:column;gap:6px;margin:0}
+section p{margin:0}
+td,th{min-width:120px}
+hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+section,.note-skip,footer{overflow-wrap:anywhere}
+section code{white-space:normal}
+.note-skip{display:flex;flex-direction:column;gap:8px}
+.note-skip ul{padding-left:20px;margin:0}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Riset regulasi R2 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Regulasi Pusat Data di Asia</h1>
+  <p class="lead">Singapura, Malaysia dan Johor, Tiongkok, Korea Selatan, dan Jepang: kuota kapasitas, larangan di wilayah dengan cadangan air kritis, target listrik hijau, serta celah yang sama di kelima negara.</p>
+  <div class="meta"><span>Versi 1 · 2 Desember 2026</span><span>Cakupan: Singapura, Malaysia, Tiongkok, Korea, Jepang</span><span>Sumber: riset/brief/regulasi-asia.md</span></div>
+  <div class="legend"><span>Status klaim:</span><span class="st k">terkonfirmasi</span><span>teks primer dibaca</span><span class="st">pers</span><span>media atau firma hukum</span><span class="st w">belum terverifikasi</span><span>sumber tunggal atau bertentangan</span></div>
+  <nav class="days" aria-label="Seri riset regulasi">
+    <a href="riset-r0-perbandingan-regulasi.html"><span class="n">R0</span><b>Perbandingan</b><span>24 yurisdiksi, tujuh dimensi</span></a>
+    <a href="riset-r1-regulasi-eropa.html"><span class="n">R1</span><b>Eropa</b><span>UE, Belanda, Jerman, Irlandia</span></a>
+    <a href="riset-r2-regulasi-asia.html" aria-current="page"><span class="n">R2</span><b>Asia</b><span>Singapura, Malaysia, Tiongkok, Korea, Jepang</span></a>
+    <a href="riset-r3-regulasi-amerika.html"><span class="n">R3</span><b>Amerika</b><span>Chile, Uruguay, AS, Meksiko, Brasil</span></a>
+    <a href="riset-r4-regulasi-inggris-nordik.html"><span class="n">R4</span><b>Inggris &amp; Nordik</b><span>Inggris, Norwegia, Swedia, Denmark, Finlandia</span></a>
+  </nav>
+  <div class="note-skip"><p>Disusun 2 Desember 2026 sebagai pelengkap <code>preseden.md</code>. Dokumen ini tidak mengulang temuan yang sudah ada di sana, tetapi memeriksa delapan dimensi daya dukung: (a) air, (b) lahan/habitat/tata ruang, (c) energi dan karbon, (d) limbah dan material, (e) beban kumulatif, (f) keterbukaan data, (g) beban pada pengguna lain, (h) penegakan, partisipasi, dan pengadilan.</p>
+<p>Status setiap klaim:</p>
+<ul>
+<li><span class="st k">terkonfirmasi</span>: teks primer dibaca langsung pada sesi ini (PDF atau halaman resmi).</li>
+<li><span class="st">pers</span>: dari media atau firma hukum yang kredibel; teks primernya tidak dibuka.</li>
+<li><span class="st w">belum terverifikasi</span>: hanya terlihat sebagai ringkasan mesin pencari, satu sumber sekunder, atau sumbernya saling bertentangan.</li>
+</ul>
+<p>Keterbatasan akses di sesi ini: <strong>span.gov.my dan parlimen.gov.my tidak bisa dihubungi</strong> (koneksi diputus), sehingga PDF pedoman air SPAN dan Hansard tidak terbaca. <strong>meti.go.jp dan enecho.meti.go.jp menolak akses (403)</strong>; materi METI dibaca lewat salinannya di situs Pemerintah Metropolitan Tokyo. Halaman NEA Singapura gagal dimuat, dan sebagai gantinya dipakai halaman MSE dan REACH. Teks pasal UU Energi Terdistribusi Korea di law.go.kr tidak tampil; yang terbaca hanya kepala peraturannya.</p>
+</div>
+</header>
+
+<section>
+<h2 id="ringkasan-temuan">Ringkasan temuan</h2>
+<ol type="1">
+<li><strong>Tidak ada satu pun dari lima yurisdiksi ini yang menetapkan batas WUE yang mengikat secara hukum dan berlaku umum.</strong> Instrumen air terkuat ada di Malaysia: larangan di lokalitas dengan margin cadangan air kritis (jawaban di Parlemen) dan pedoman SPAN (WUE ≤ 2,2, katup aliran konstan, biaya kapasitas tak terpakai). Status hukum pedoman SPAN pun dipertanyakan oleh mantan ketua SPAN sendiri.</li>
+<li><strong>Instrumen paling kuat untuk mengendalikan beban kumulatif adalah kuota kapasitas</strong> (Singapura, dalam MW yang dialokasikan negara) <strong>dan uji dampak jaringan</strong> (Korea, wajib untuk beban ≥ 10 MW). Tiongkok memakai zonasi simpul nasional ditambah larangan klaster baru di kota yang tingkat okupansi rak DC-nya di bawah 50%.</li>
+<li><strong>Tiongkok punya angka energi paling tegas:</strong> PUE ≤ 1,25 untuk DC besar baru, ≤ 1,2 di simpul nasional, dan <strong>porsi listrik hijau &gt; 80% untuk DC baru di simpul nasional</strong> pada akhir 2025 (<span class="st k">terkonfirmasi</span>, Rencana Aksi 2024). Instrumennya kebijakan administratif, bukan undang-undang.</li>
+<li><strong>Hanya Jepang yang merencanakan publikasi data efisiensi per fasilitas</strong> (rancangan METI, Juni 2025). Di yurisdiksi lain data per fasilitas tidak dibuka; yang ada hanya agregat, atau laporan keberlanjutan perusahaan yang sukarela atau terkait insentif.</li>
+<li><strong>Celah yang sama di kelima yurisdiksi:</strong> brine desalinasi dan buangan pesisir, air tanah (di luar larangan lokasi dalam pedoman perencanaan Malaysia), emisi genset diesel, dan pemanfaatan panas buang (kecuali target Tiongkok untuk wilayah utara) hampir tidak diatur khusus untuk DC. Partisipasi publik juga lemah, dan <strong>tidak ditemukan putusan pengadilan</strong> yang membatalkan izin DC atas dasar lingkungan di kelima yurisdiksi ini.</li>
+</ol>
+<hr />
+</section>
+
+<section>
+<h2 id="tabel-ringkas-yurisdiksi--dimensi">Tabel ringkas (yurisdiksi × dimensi)</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>(a) Air</th>
+<th>(b) Lahan/tata ruang</th>
+<th>(c) Energi &amp; karbon</th>
+<th>(d) Limbah &amp; material</th>
+<th>(e) Beban kumulatif</th>
+<th>(f) Keterbukaan</th>
+<th>(g) Beban pada warga</th>
+<th>(h) Penegakan/partisipasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Singapura</strong></td>
+<td>Target WUE ≤ 2,0 (tidak mengikat); rencana efisiensi air wajib bagi pengguna ≥ 60.000 m³</td>
+<td>Lokasi ditentukan negara (DC-CFA2 wajib di Jurong Island)</td>
+<td>PUE ≤ 1,25 dan ≥ 50% "energi hijau" sebagai syarat alokasi</td>
+<td>Ambil-kembali server gratis (EPR); chiller ber-GWP tinggi dilarang dijual</td>
+<td>Kuota MW nasional lewat seleksi</td>
+<td>Hanya nama pemenang dan MW; WUE diungkap sukarela</td>
+<td>Tidak ditemukan tarif khusus DC</td>
+<td>Diskresi administratif; tanpa partisipasi publik</td>
+</tr>
+<tr class="even">
+<td><strong>Malaysia/Johor</strong></td>
+<td>Larangan di lokalitas dengan margin air kritis; pedoman SPAN; Johor WUE &lt; 1,8</td>
+<td>Pedoman perencanaan: di luar KSAS (pantai, tadahan, air tanah), buffer 50 m</td>
+<td>PUE desain 1,4–1,7 (hanya syarat insentif); kuota EBT 30%</td>
+<td>e-waste sebagai limbah terjadwal; rencana e-waste (Johor)</td>
+<td>Johor stop Tier 1–2; tanpa plafon nasional</td>
+<td>Pengungkapan WUE di laporan keberlanjutan (syarat insentif)</td>
+<td>Tarif air kategori DC; biaya infrastruktur dibebankan ke pengembang</td>
+<td>DC tidak wajib AMDAL; keberatan warga hanya 7 hari</td>
+</tr>
+<tr class="odd">
+<td><strong>Tiongkok</strong></td>
+<td>Wajib "evaluasi penghematan air"; tidak ada batas WUE yang mengikat</td>
+<td>Delapan simpul dan sepuluh klaster dengan batas kawasan awal</td>
+<td>PUE ≤ 1,25/≤ 1,2; listrik hijau &gt; 80% di simpul</td>
+<td>Target pemanfaatan panas buang 2030; daur ulang peralatan (tanpa angka)</td>
+<td>Porsi simpul ≥ 60%; larangan klaster baru bila okupansi &lt; 50%</td>
+<td>Survei energi provinsi, tidak dipublikasikan</td>
+<td>Wacana tarif listrik progresif bagi DC tidak efisien</td>
+<td>Inspeksi hemat energi; tanpa jalur partisipasi</td>
+</tr>
+<tr class="even">
+<td><strong>Korea Selatan</strong></td>
+<td>Tidak ditemukan</td>
+<td>Insentif di luar ibu kota; UU AIDC 2026 membebaskan DC non-metro dari uji jaringan</td>
+<td>Uji dampak jaringan ≥ 10 MW; DC metro wajib skor 75</td>
+<td>Tidak ditemukan aturan khusus DC</td>
+<td>Uji dampak jaringan per wilayah</td>
+<td>KEPCO mempublikasikan agregat per wilayah dan sektor</td>
+<td>Tarif listrik regional (rancangan)</td>
+<td>Gugatan warga atas izin bangunan; UU AIDC memuat persetujuan otomatis</td>
+</tr>
+<tr class="odd">
+<td><strong>Jepang</strong></td>
+<td>Tidak ditemukan</td>
+<td>Kebijakan <em>watt-bit</em>: DC diarahkan ke dekat sumber listrik (tidak mengikat)</td>
+<td>PUE ≤ 1,3 untuk DC baru mulai FY2029 (UU Konservasi Energi)</td>
+<td>Tidak ditemukan</td>
+<td>Tidak ditemukan</td>
+<td>Rencana publikasi per DC</td>
+<td>Tidak ditemukan</td>
+<td>Rencana rasionalisasi jika gagal memenuhi standar</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+</section>
+
+<section>
+<h2 id="1-singapura">1. Singapura</h2>
+<p><strong>(a) Air.</strong> IMDA <em>Green DC Roadmap</em> (2024) mencatat median WUE DC pengguna air besar sebesar 2,2 m³/MWh pada 2021. Menara pendingin menyumbang hingga 97% pemakaian air DC. DC yang memakai ≥ 60.000 m³ per tahun wajib mematuhi <em>Mandatory Water Efficiency Management Practices</em> PUB, yaitu memasang meter privat di titik kunci dan menyerahkan <em>Water Efficiency Plan</em> (<span class="st k">terkonfirmasi</span>, PDF roadmap). Roadmap juga menyebut sebagian operator mengungkap WUE "in their annual ESG reports" atas kemauan sendiri. Artinya, tidak ada kewajiban publikasi (<span class="st k">terkonfirmasi</span>). Fact sheet hasil DC-CFA2 (21 Agustus 2026) memuat syarat energi hijau, <em>liquid cooling</em>, perangkat TI 100% hemat energi, dan Green Mark DC Platinum, tetapi <strong>tidak memuat syarat air</strong> (<span class="st k">terkonfirmasi</span>). Green Mark DC sendiri mencakup komponen efisiensi air (<span class="st k">terkonfirmasi</span>, roadmap). Untuk air tanah, buangan air laut, pendinginan air laut, brine, dan prioritas rumah tangga: <strong>tidak ditemukan aturan khusus DC</strong>.</p>
+<p><strong>(b) Lahan dan tata ruang.</strong> Lokasi ditentukan negara. DC pemenang DC-CFA2 "will locate their facilities on Jurong Island" di taman DC rendah karbon yang dikembangkan JTC (<span class="st k">terkonfirmasi</span>, fact sheet). Luas sekitar 20 ha dengan potensi hingga 700 MW bersumber <span class="st">pers</span> (DCD, TechNode). Singapura tidak memiliki undang-undang AMDAL umum (<span class="st w">belum terverifikasi</span> di sesi ini). Kriteria habitat untuk DC: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(c) Energi dan karbon.</strong> Roadmap menargetkan seluruh DC mencapai PUE ≤ 1,3 dalam 10 tahun dan menyediakan "at least 300 MW of additional capacity in the near term, with much more through green energy deployments". Sumber "energi hijau" yang diakui adalah "bioenergy, fuel cells with carbon capture, low-carbon hydrogen and ammonia, and vertical building integrated photovoltaics" (<span class="st k">terkonfirmasi</span>). Keempat pemenang DC-CFA2 berkomitmen memasok &gt; 50% kapasitas dari biometana, amonia rendah karbon, hidrogen rendah karbon, dan/atau BIPV/BAPV (<span class="st k">terkonfirmasi</span>). Rezim UU Konservasi Energi (manajemen energi wajib bagi fasilitas industri ≥ 54 TJ per tahun) terlihat di halaman NEA, tetapi <strong>tidak terverifikasi apakah DC termasuk di dalamnya</strong>. Standar SS 697:2023 (suhu operasi DC tropis 26°C ke atas) dan SS 715:2025 (efisiensi perangkat TI) bersifat sukarela (<span class="st w">belum terverifikasi</span>, ringkasan halaman IMDA). Aturan genset fosil cadangan: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(d) Limbah dan material.</strong> Berdasarkan <em>Resource Sustainability Act</em>, "All producers of servers will be required to offer free take-back" atas perangkat akhir pakai, termasuk baterai industri dan panel surya, tanpa pengecualian (<span class="st k">terkonfirmasi</span>, rilis MEWR 2019 di situs MSE, Annex B). Singapura meratifikasi Amandemen Kigali (rilis MSE 9 Juni 2022). Regulasi emisi HFC di bawah EPMA berlaku 1 Oktober 2022 dan mewajibkan pengumpulan serta pengolahan refrigeran bekas (<span class="st k">terkonfirmasi</span>). Sejak Oktober 2022, penjualan "water-cooled chillers that use refrigerants with high GWP" dilarang (<span class="st k">terkonfirmasi</span>, halaman konsultasi REACH 2025). Konsultasi September 2025 mengusulkan batas GWP 150 mulai 1 April 2027, tetapi <strong>chiller tidak termasuk</strong> (<span class="st k">terkonfirmasi</span>). Aturan genset diesel dan pemanfaatan panas buang: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(e) Beban kumulatif.</strong> Kapasitas baru hanya dibuka lewat alokasi negara, yaitu Pilot DC-CFA sekitar 80 MW (lihat <code>preseden.md</code>) dan DC-CFA2 200 MW (empat operator, masing-masing 50 MW, bersifat sementara). EDB/IMDA akan menilai perlunya CFA berikutnya "in 18 to 24 months" (<span class="st k">terkonfirmasi</span>, fact sheet).</p>
+<p><strong>(f) Keterbukaan.</strong> Pemerintah mengumumkan nama pemenang dan MW. PUE/WUE per fasilitas tidak dipublikasikan pemerintah (<span class="st k">terkonfirmasi</span> secara tidak langsung oleh roadmap).</p>
+<p><strong>(g) Beban pada warga.</strong> Tarif khusus DC dan mekanisme pemulihan biaya infrastruktur: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(h) Penegakan, partisipasi, pengadilan.</strong> Seleksi CFA bersifat diskresioner. "Minimum sustainability requirements" DC-CFA2 dan sanksi bila komitmen dilanggar tidak dipublikasikan secara lengkap. Partisipasi publik dan perkara pengadilan: <strong>tidak ditemukan</strong>.</p>
+<p><strong>Respons investasi.</strong> Kedua putaran CFA menerima lebih dari 20 proposal. Pemenang DC-CFA2 adalah Digital Realty, Equinix, Keppel DC, dan STT GDC (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>Kritik.</strong> (1) Pengendali utamanya keran kapasitas, bukan standar lingkungan yang bisa digugat. Seluruhnya diskresi eksekutif tanpa partisipasi publik. (2) Air tidak menjadi syarat alokasi meskipun Singapura kekurangan air. Target WUE 2,0 hanya aspirasi 10 tahun. (3) Definisi "energi hijau" mencakup jalur yang bisa berbasis fosil (<em>fuel cells with carbon capture</em>, hidrogen/amonia "rendah karbon"), sehingga syarat 50% tidak sama dengan 50% energi terbarukan. (4) DC yang ditolak atau tidak tertampung pindah ke Johor, dan kini ke Batam. Kuota Singapura memindahkan beban, bukan menguranginya.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="2-malaysia-nasional-dan-johor">2. Malaysia (nasional) dan Johor</h2>
+<p><strong>(a) Air.</strong></p>
+<ul>
+<li><em>Pedoman SPAN</em> (berlaku 1 September 2025). Dokumen primer <strong>tidak bisa dibuka</strong>. Menurut King &amp; Wood Mallesons (November 2026), pedoman ini mengatur perencanaan pasokan, estimasi kebutuhan, teknologi pendingin, sumber alternatif, kapasitas tampungan, dan WUE (<span class="st">pers</span>). Ringkasan jawaban Parlemen Wakil Menteri PETRA Abdul Rahman Mohamad yang dimuat portal UMNO (23 November 2026) menyebut isinya: WUE tidak boleh melebihi 2,2 m³/MWh, wajib memasang <em>Constant Flow Valve</em>, kontribusi modal pengembang untuk peningkatan sistem pasokan, dan <strong>biaya <em>Unutilised Granted Capacity</em></strong> untuk mencegah permohonan kapasitas berlebih atau tak terpakai. Usulan yang kapasitas pasokannya tidak cukup atau mengancam margin cadangan "tidak akan disokong untuk diteruskan" (<span class="st">pers</span>, portal partai yang mengutip jawaban Parlemen). Bernama (4 Agustus 2026) dan Malaysiakini menyebut prioritas pedoman ini adalah air reklamasi, atau pendingin udara <em>zero discharge</em> (<span class="st">pers</span>).</li>
+<li><em>Status hukum.</em> Mantan ketua SPAN Charles Santiago (Malaysiakini, 14 Oktober 2026) mempertanyakan apakah usulan baru pemerintah "would make these enforceable" (<span class="st">pers</span>). Ini mengisyaratkan pedoman SPAN belum mengikat penuh.</li>
+<li><em>Federal dan negara bagian.</em> Di Dewan Rakyat (15 Oktober 2026), Menteri Investasi, Perdagangan dan Industri <strong>Johari Abdul Ghani</strong> menyatakan sebagian negara bagian menyetujui DC "without checking whether enough water exists". Karena air adalah kewenangan negara bagian, pemerintah federal tidak bisa membatalkan komitmen air yang sudah diberikan negara bagian (<span class="st">pers</span>, Malaysiakini).</li>
+<li><em>Pedoman MITI (2024).</em> Pengembang "should avoid water stress areas" dengan WSI &lt; 0,8 (hanya Semenanjung). WUE desain 2,2 m³/MWh atau lebih rendah bersifat <em>recommended</em>, dan pengembang "shall continuously monitor and disclose the actual WUE in their annual sustainability report" (<span class="st k">terkonfirmasi</span>, PDF MITI §2.1.3).</li>
+<li><em>Air tanah.</em> Pedoman perencanaan nasional (PLANMalaysia) dan pedoman Johor menempatkan DC "di luar kawasan sensitif alam sekitar (KSAS) seperti persisiran pantai, kawasan tadahan air, sumber air bawah tanah, kawasan bukit" (<span class="st k">terkonfirmasi</span>, kedua PDF). Pada Februari 2026 Johor mulai mengkaji air tanah sebagai sumber alternatif untuk DC, sambil mengakui sumber air tanahnya terbatas dibanding Perak dan Kedah (<span class="st">pers</span>, The Star 8 Februari 2026).</li>
+<li><em>Johor.</em> Johor mendorong investor mengolah air sungai tercemar. Instalasi DayOne di Sungai Tebrau mengambil maksimum 10 juta liter per hari dari debit sekitar 80 juta liter per hari, dan statusnya <strong>dorongan, bukan kewajiban</strong> (<span class="st">pers</span>, NST 5 November 2026). Brine dan buangan pesisir: <strong>tidak ditemukan</strong>.</li>
+</ul>
+<p><strong>(b) Lahan dan tata ruang.</strong></p>
+<ul>
+<li><em>Garis Panduan Perancangan Pusat Data</em> (PLANMalaysia, disetujui Kabinet 8 Oktober 2024) mengatur DC di zona industri/komersial, di luar kawasan rawan bencana dan KSAS, serta "tidak digalakkan di kawasan tanah gambut". Pedoman ini mensyaratkan <strong>buffer 50 m dari lot perumahan, "atau tidak perlu zon penampan sekiranya tahap kebisingan tidak &gt; 5dB daripada tahap kebisingan asal"</strong>, dan mewajibkan pemanenan air hujan (SPAH) untuk atap ≥ 100 m² (<span class="st k">terkonfirmasi</span>).</li>
+<li><em>Garis Panduan Johor</em> (April 2024; JPN Bil. 3/2023; MMKN Bil. 279/2024) memuat kriteria lokasi yang sama, buffer 50 m, kepatuhan GBI, dan rencana pengelolaan e-waste. Pedoman ini juga membentuk JPPPDNJ (komite penyelaras yang beranggotakan JAS, TNB, Ranhill SAJ, dan lain-lain). <strong>Tidak ada tahap konsultasi publik</strong> dalam alur persetujuannya (<span class="st k">terkonfirmasi</span>).</li>
+<li><em>AMDAL.</em> DC tidak tercantum sebagai aktivitas wajib AMDAL dalam <em>EIA Order 2015</em>. AMDAL hanya diwajibkan bila proyek memenuhi kategori lain, misalnya luas atau kemiringan lahan (<span class="st">pers</span>: KWM, Malaysiakini, SAM via NST).</li>
+<li><em>Data Centre Task Force</em> (Februari 2025) menilai rencana keberlanjutan (PUE, WUE, CUE) dan juga penciptaan kerja (<span class="st">pers</span>, KWM).</li>
+</ul>
+<p><strong>(c) Energi dan karbon.</strong></p>
+<ul>
+<li>Pedoman MITI menetapkan PUE desain ≤ 1,4 (hyperscale), ≤ 1,6 (colocation pasca-2020), dan ≤ 1,7 (lainnya). Pedoman itu <strong>hanya berlaku untuk "Applications received by MIDA for tax incentives under the DESAC scheme until 31 December 2027"</strong> (<span class="st k">terkonfirmasi</span>, §3.1 dan Lampiran 1). Faktor emisi jaringan Semenanjung yang dirujuk adalah 0,758 tCO₂/MWh (<span class="st k">terkonfirmasi</span>, Lampiran 2).</li>
+<li>Kuota EBT minimum 30%, penyaringan teknis TNB, dan genset untuk <em>demand response</em> berasal dari jawaban di Parlemen 28 Oktober 2026 (lihat <code>preseden.md</code>).</li>
+<li>CRESS (2024) memungkinkan PPA terbarukan ≥ 30 MW lewat jaringan TNB. <em>Energy Efficiency and Conservation Act 2024</em> mewajibkan audit dan manajemen energi bagi konsumen ≥ 21.600 GJ per 12 bulan (<span class="st">pers</span>, KWM).</li>
+<li>Johari (15 Oktober 2026): pemerintah sedang mencegah DC menyedot listrik yang dicadangkan untuk industri dan rumah tangga (<span class="st">pers</span>).</li>
+</ul>
+<p><strong>(d) Limbah dan material.</strong> E-waste dari server mengikuti <em>EQ (Scheduled Wastes) Regulations 2005</em> (<span class="st">pers</span>, KWM). Pedoman Johor mewajibkan "perancangan mengurus sisa elektronik" dan <em>noise barrier</em> untuk genset di dekat perumahan (<span class="st k">terkonfirmasi</span>). Sistem lisensi HFC dilaporkan ke UNEP sejak 25 November 2020, dan strategi pengurangan HFC disetujui Kabinet pada Januari 2024 (<span class="st w">belum terverifikasi</span>, ringkasan profil UNEP dan dokumen Bank Dunia). Aturan emisi genset diesel dan panas buang khusus DC: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(e) Beban kumulatif.</strong> Johor menghentikan persetujuan DC Tier 1–2 (November 2025) dan mensyaratkan WUE &lt; 1,8 serta kecukupan pasokan (Januari 2026). Plafon kapasitas nasional tidak ada. Johari menyebut 57 DC butuh sekitar 6.230 MW dan 60 DC lain akan butuh tambahan 11.172 MW (<span class="st">pers</span>, Malaysiakini 15 Oktober 2026). Anwar menyebut 117 DC telah disetujui dengan total permintaan sekitar 23.500 MW (<span class="st">pers</span>, The Star 4 November 2026).</p>
+<p><strong>(f) Keterbukaan.</strong> Pengungkapan WUE hanya lewat laporan keberlanjutan tahunan, dan hanya diwajibkan bagi penerima insentif DESAC (<span class="st k">terkonfirmasi</span>). Registri publik per fasilitas: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(g) Beban pada warga.</strong> Sejak Agustus 2025, tarif air DC menjadi kategori tersendiri (Johor RM5,33/m³) dan biaya infrastruktur dibebankan kepada pengembang (lihat <code>preseden.md</code>). Biaya UGC ditambahkan oleh pedoman SPAN (<span class="st">pers</span>).</p>
+<p><strong>(h) Penegakan, partisipasi, pengadilan.</strong> Sanksi UU Kualitas Lingkungan (denda RM100.000–1 juta, penjara hingga 5 tahun) hanya berlaku bila DC termasuk aktivitas wajib AMDAL (<span class="st">pers</span>, Rajah &amp; Tann). Di Kota Damansara, warga hanya diberi masa keberatan <strong>tujuh hari</strong>. Permohonan DC di sana dilaporkan ditunda setelah 500 rumah tangga keberatan (<span class="st">pers</span>, w.media 3 Agustus 2026), dan warga Gelang Patah (Johor) berunjuk rasa pada Februari 2026 (<span class="st">pers</span>). Pada 24 Juli 2026, koalisi sembilan organisasi (RimbaWatch, Greenpeace Malaysia, EPSM, dan lain-lain) menuntut DC dijadikan aktivitas wajib AMDAL Jadual 2 dengan masa keberatan publik, serta moratorium izin di dekat permukiman (<span class="st k">terkonfirmasi</span> sebagai pernyataan organisasi). Perkara pengadilan: <strong>tidak ditemukan</strong>.</p>
+<p><strong>Respons investasi.</strong> MIDA menyetujui sekitar RM144,4 miliar investasi DC pada 2021–pertengahan 2025 (<span class="st">pers</span>, KWM). MITI menyatakan per Januari 2026 tidak ada investasi yang tertunda karena kendala air (<span class="st">pers</span>, EdgeProp/Malay Mail).</p>
+<p><strong>Kritik.</strong> (1) Hampir seluruh instrumennya berbentuk <em>garis panduan</em>. Pedoman MITI mengikat hanya sebagai syarat insentif pajak, sehingga DC yang tidak meminta insentif DESAC tidak terikat PUE/WUE. (2) Pembagian kewenangan air federal–negara bagian membuat negara bagian bisa "menjual" air yang tidak ada, dan federal mengakui tidak bisa membatalkannya. (3) Celah buffer 5 dB dalam pedoman nasional menghapus jarak aman hanya berdasarkan kebisingan, tanpa mempertimbangkan panas, genset, atau air. (4) DC di luar daftar AMDAL berarti tidak ada kajian kumulatif dan tidak ada partisipasi publik yang bermakna. (5) Pengetatan datang <em>setelah</em> 117 DC disetujui. Pola "setujui dulu, cari air kemudian" inilah yang sedang terjadi di Batam.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="3-tiongkok">3. Tiongkok</h2>
+<p><strong>(a) Air.</strong> <em>Rencana Aksi Khusus Pengembangan Hijau dan Rendah Karbon Pusat Data</em> (NDRC, MIIT, NEA, Badan Data Nasional; terbit 23 Juli 2024; nomor 发改环资〔2024〕970号 hanya terlihat di halaman penjelasan NDRC, <span class="st w">belum terverifikasi</span>) mewajibkan "加强新建及改扩建数据中心项目节水评价" (evaluasi penghematan air untuk proyek baru dan perluasan). Rencana itu juga mendorong penggunaan air reklamasi untuk pendinginan dan memerintahkan penyusunan standar "节水评价、用水定额" (evaluasi hemat air dan kuota air) (<span class="st k">terkonfirmasi</span>, §2(2), §2(5), §3(2)). Surat persetujuan simpul hanya meminta koordinasi sumber daya "土地、用能、水、电" tanpa angka (<span class="st k">terkonfirmasi</span>, 发改高技〔2022〕66号). Standar WUE GB/T 32910.6-2025 dilaporkan berlaku 1 Desember 2025 (<span class="st w">belum terverifikasi</span>, satu artikel). Batas WUE yang mengikat, aturan air tanah, dan aturan buangan: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(b) Lahan dan tata ruang.</strong> Program "东数西算" (data dari timur, komputasi di barat) menetapkan delapan simpul dan sepuluh klaster. Setiap klaster punya batas kawasan awal, misalnya "起步区边界为韶关高新区" (<span class="st k">terkonfirmasi</span>, 66号, 7 Februari 2022) dan Zhongwei/Ningxia (<span class="st k">terkonfirmasi</span>, 发改高技〔2021〕1841号, 20 Desember 2021). Rencana 2024 menyatakan "强化'东数西算'规划布局刚性约束" (memperkuat sifat mengikat tata letak), mengarahkan DC besar baru ke klaster simpul, dan meminta pusat komputasi AI mempertimbangkan "新增用能用水需求和资源保障能力" (kebutuhan energi dan air baru serta kapasitas penyediaannya) (<span class="st k">terkonfirmasi</span>). Klasifikasi AMDAL untuk DC: <strong>tidak dapat dipastikan</strong>.</p>
+<p><strong>(c) Energi dan karbon.</strong> Rencana 2024 menetapkan target akhir 2025: PUE rata-rata nasional &lt; 1,5; DC besar dan hyperscale baru atau diperluas ≤ 1,25; proyek di simpul nasional "不得高于1.2"; pemanfaatan EBT naik 10% per tahun; dan "国家枢纽节点新建数据中心绿电占比超过80%" (<span class="st k">terkonfirmasi</span>). Target dan rencana EBT menjadi "节能审查重要内容" (bagian penting kajian hemat energi) (<span class="st k">terkonfirmasi</span>). Surat persetujuan klaster mematok PUE ≤ 1,2 di Ningxia dan ≤ 1,25 di Shaoguan, dengan okupansi rak ≥ 65% (<span class="st k">terkonfirmasi</span>). Rencana 2024 juga memerintahkan penghapusan tarif listrik preferensial daerah dan pengkajian <strong>tarif listrik bertingkat</strong> bagi DC yang tidak efisien (<span class="st k">terkonfirmasi</span>, §3(1)). Standar wajib GB 40879-2021 berlaku 1 November 2022 (<span class="st">pers</span>, listing terjemahan standar). Beijing dilaporkan mengenakan tarif listrik diferensial bagi DC dengan PUE &gt; 1,35 mulai 2026 (<span class="st w">belum terverifikasi</span>).</p>
+<p><strong>(d) Limbah dan material.</strong> Target 2030 adalah peningkatan pemanfaatan panas buang DC besar baru "北方采暖地区" (wilayah pemanas utara), disertai dorongan memasok panas ke kawasan, pemanas kota, dan pertanian. Rencana ini juga meminta penyempurnaan daur ulang peralatan DC bekas, tanpa angka (<span class="st k">terkonfirmasi</span>). Tiongkok menerima Amandemen Kigali pada 2021 dan membekukan HFC mulai 2024 (<span class="st">pers</span>, NRDC). Genset diesel: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(e) Beban kumulatif.</strong> Pada akhir 2025, ≥ 60% komputasi baru harus berada di simpul. Kota yang memiliki DC beroperasi lebih dari 1 tahun dengan okupansi &lt; 50% "原则上不再规划建设新的数据中心集群及大型和超大型数据中心项目" (pada prinsipnya tidak lagi merencanakan klaster atau DC besar baru). Rencana ini juga mendorong "能耗等量或减量置换" (penggantian konsumsi energi setara atau lebih kecil) (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(f) Keterbukaan.</strong> Otoritas energi provinsi wajib memetakan konsumsi, struktur energi, dan efisiensi DC, lalu menyusun daftar proyek retrofit (<span class="st k">terkonfirmasi</span>, §4(2)). Tidak ada kewajiban publikasi; data per fasilitas yang dibuka ke publik: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(g) Beban pada warga.</strong> Selain tarif bertingkat, rencana ini menyebut "利益分配机制" (mekanisme bagi hasil) timur–barat seperti "算力飞地" (enklave komputasi) (<span class="st k">terkonfirmasi</span>). Prioritas air atau listrik rumah tangga: <strong>tidak ditemukan</strong>.</p>
+<p><strong>(h) Penegakan.</strong> Rencana ini memerintahkan inspeksi hemat energi, pemeriksaan kepatuhan hasil kajian energi, penindakan proyek ilegal dan pemalsuan data penghematan, penindakan penambangan kripto, serta audit meteran energi (<span class="st k">terkonfirmasi</span>, §4(3)). Partisipasi publik dan pengadilan: <strong>tidak ditemukan</strong>.</p>
+<p><strong>Respons investasi.</strong> Investasi langsung di delapan simpul dilaporkan melebihi 43,5 miliar yuan per Juni 2024 (<span class="st w">belum terverifikasi</span>).</p>
+<p><strong>Kritik.</strong> Angka energi Tiongkok paling tegas, dan zonasi nasionalnya benar-benar memindahkan beban dari kota pesisir. Tetapi (1) instrumennya rencana aksi administratif, dan target 2025 sudah jatuh tempo tanpa laporan capaian yang terbuka; (2) air hanya diatur lewat "evaluasi", padahal sebagian simpul barat berada di wilayah kering, sehingga memindahkan DC ke barat bisa memindahkan tekanan air; (3) tidak ada jalur partisipasi warga.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="4-korea-selatan">4. Korea Selatan</h2>
+<p><strong>(a) Air.</strong> <strong>Tidak ditemukan</strong> aturan air khusus DC.</p>
+<p><strong>(b) Lahan dan tata ruang.</strong> Kebijakan Korea memakai instrumen listrik untuk mendorong DC keluar dari wilayah ibu kota. <em>UU Khusus Promosi Industri Pusat Data AI</em> (disahkan pleno DPR 7 Mei 2026, diperkirakan berlaku sekitar Februari 2027) memuat tiga ketentuan utama. Pasal 19 membebaskan AIDC <strong>di luar wilayah ibu kota</strong>, dalam batas kapasitas yang ditetapkan Keputusan Presiden, dari uji dampak jaringan. Pasal 18 menetapkan persetujuan otomatis bila instansi tidak menolak dalam tenggat, dengan perpanjangan satu kali hingga 30 hari untuk konsultasi warga. Pasal 23 mengatur akses ke kawasan logistik pelabuhan (<span class="st">pers</span>, Law Times 1 Juni 2026; smartcity.go.kr). Gugatan warga terhadap izin bangunan DC muncul di Geumcheon/Seoul (Juni 2026) dan Gimpo (<span class="st">pers</span>).</p>
+<p><strong>(c) Energi dan karbon.</strong> <em>UU Khusus Aktivasi Energi Terdistribusi</em> berlaku 14 Juni 2024. Kepala peraturan di law.go.kr menunjukkan versi terkini sebagai Undang-Undang No. 21467, diubah 17 Maret 2026 dan berlaku 18 September 2026 (<span class="st k">terkonfirmasi</span>, kepala peraturan saja). Pasal 23 mewajibkan uji dampak jaringan (전력계통영향평가) bagi beban baru atau tambahan ≥ 10 MW (<span class="st">pers</span>: Chambers, firma hukum, ringkasan rilis MOTIE). <em>Peraturan Operasional Sistem Uji Dampak Jaringan</em> (Kementerian Iklim, Energi dan Lingkungan, Pengumuman No. 2026-284, berlaku 16 November 2026) menaikkan skor lulus <strong>DC di wilayah ibu kota menjadi 75</strong> (umum 70) dan menambah pengurangan 5 poin untuk "kepadatan pemakaian daya" (<span class="st k">terkonfirmasi</span>, rilis korea.kr 15 November 2026). Komposisi skornya adalah teknis 55 poin (margin pasokan 25, kesulitan pengamanan margin 20, mitigasi 10) dan nonteknis 45 poin, ditambah bonus 5 untuk lokasi non-ibu kota dan efek penyebaran ±15. Lulus skor saja tidak cukup bila syarat margin pasokan dan tegangan tidak terpenuhi (<span class="st">pers</span>, Electronic Times 15 November 2026). Kewajiban PUE atau EBT untuk DC: <strong>tidak ditemukan</strong>. UU AIDC memuat kekhususan pasokan langsung EBT dan LNG (Pasal 19-2) (<span class="st">pers</span>).</p>
+<p><strong>(d) Limbah dan material.</strong> <strong>Tidak ditemukan</strong> aturan khusus DC.</p>
+<p><strong>(e) Beban kumulatif.</strong> Uji dampak jaringan berfungsi sebagai gerbang kumulatif per wilayah jaringan. Dalam uji coba sejak Agustus 2024 tercatat 28 lokasi DC di ibu kota (1,9 GW) dan 64 lokasi di luar ibu kota (7 GW) (<span class="st k">terkonfirmasi</span>, korea.kr).</p>
+<p><strong>(f) Keterbukaan.</strong> KEPCO mempublikasikan data wilayah, sektor, jumlah kasus, dan kapasitas di online.kepco.co.kr. Data ini agregat, bukan per fasilitas (<span class="st k">terkonfirmasi</span>). Sistem informasi terpadu dijadwalkan awal 2027.</p>
+<p><strong>(g) Beban pada warga.</strong> Pasal 45 UU tersebut menjadi dasar tarif listrik regional. Rancangan tarif industri regional diumumkan Agustus 2026 dan ditargetkan berlaku tahun ini (<span class="st">pers</span>, Hankyung, ddaily).</p>
+<p><strong>(h) Penegakan dan partisipasi.</strong> Hasil uji berlaku satu tahun (dapat diperpanjang satu kali) dan <strong>tidak boleh dialihkan ke pihak lain</strong>, untuk mencegah perdagangan kuota sambungan (<span class="st k">terkonfirmasi</span>). Komisi Banding Administratif Provinsi Gyeonggi pada Oktober 2024 memenangkan pengembang melawan penolakan izin mulai konstruksi oleh Pemkot Gimpo (<span class="st">pers</span>).</p>
+<p><strong>Respons investasi.</strong> Industri pada 2024 menyebut aturan ini "UU larangan DC de facto". Saat itu 72,9% DC swasta berada di wilayah ibu kota (<span class="st">pers</span>, Asia Economy). Industri menolak skor 75 karena dinilai diskriminatif (<span class="st">pers</span>).</p>
+<p><strong>Kritik.</strong> Korea sangat maju dalam mengaitkan izin dengan <strong>daya dukung jaringan per lokasi</strong>, tetapi hanya untuk listrik. Air, lahan, dan emisi tidak dinilai. UU AIDC justru membuka pengecualian dan persetujuan otomatis yang berisiko mengurangi kajian lingkungan di daerah tujuan relokasi.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="5-jepang-ringkas">5. Jepang (ringkas)</h2>
+<p><strong>(c) Energi.</strong> Materi METI "データセンターの効率化に向けた制度面での対応" (9 Juni 2025) memuat tiga langkah utama. Pertama, target benchmark PUE rata-rata ≤ 1,4 pada FY2030. Kedua, standar wajib bagi DC baru: "2029年度以降の新設データセンターは稼働して２年経過後は、PUE＝1.3以下". Ketiga, laporan berkala tambahan "データセンター毎" (per DC) dan <strong>publikasi sebagian data efisiensi per DC</strong>. Langkah baru ini masih berlabel 案 (rancangan) (<span class="st k">terkonfirmasi</span>, salinan di situs Pemerintah Metropolitan Tokyo). Laporan berkala FY2026 dilaporkan sudah memuat item DC (<span class="st w">belum terverifikasi</span>).</p>
+<p><strong>(b) Lahan dan siting.</strong> Forum pemerintah–swasta <em>watt-bit</em> (sejak Maret 2025) merilis 取りまとめ1.0 pada 12 Juni 2025 (<span class="st">pers</span>; halaman METI 403). Materi kelompok kerjanya (Agustus 2025) menyebut sekitar 90% luas DC berada di Kanto/Kansai, rencana "ウェルカムゾーンマップ" (peta zona siap pasok listrik), dan klaster DC berskala GW di dekat sumber listrik (<span class="st w">belum terverifikasi</span>). Seluruhnya instrumen fasilitasi, bukan larangan.</p>
+<p><strong>(a), (d), (e), (g), (h):</strong> <strong>tidak ditemukan</strong> dalam riset ini.</p>
+<p><strong>Kritik.</strong> Jepang adalah satu-satunya yang merencanakan publikasi per fasilitas, tetapi tujuan publikasi itu dinyatakan sebagai "立地受容性の向上" (meningkatkan penerimaan lokasi). Kebijakan ini mempromosikan DC, bukan membatasinya, dan air tidak disentuh.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="6-penilaian-lintas-yurisdiksi">6. Penilaian lintas yurisdiksi</h2>
+<ul>
+<li><strong>Mengikat vs sukarela.</strong> Yang benar-benar mengikat adalah (i) keran kapasitas negara (Singapura), (ii) uji jaringan berbasis undang-undang (Korea), (iii) zonasi dan PUE administratif (Tiongkok), (iv) larangan lokasi ber-margin air kritis (Malaysia, sejauh dijalankan), dan (v) PUE 1,3 untuk DC baru (Jepang, mulai FY2029). Hampir semua ketentuan air bersifat target, garis panduan, atau syarat insentif.</li>
+<li><strong>Celah yang berulang.</strong> Pertama, air tanah dan brine tidak diatur khusus. Kedua, genset diesel tidak diatur khusus. Ketiga, "energi hijau" didefinisikan longgar (Singapura). Keempat, ketentuan hanya berlaku bagi penerima insentif (Malaysia). Kelima, DC tidak wajib AMDAL (Malaysia, dan kemungkinan lainnya). Keenam, persetujuan otomatis (Korea). Ketujuh, kewenangan air negara bagian lepas dari kendali federal (Malaysia).</li>
+<li><strong>Efek limpahan regional.</strong> Jeda Singapura (2019–2022) mendorong DC ke Johor. Johor menghentikan Tier 1–2 dan mematok WUE &lt; 1,8 pada 2025–2026. Proyek yang boros air kini mencari lokasi yang aturannya paling longgar, dan Batam berada tepat di seberang.</li>
+</ul>
+<hr />
+</section>
+
+<section>
+<h2 id="7-relevansi-untuk-indonesia-batam-dan-rancangan-perpres">7. Relevansi untuk Indonesia (Batam dan Rancangan Perpres)</h2>
+<ol type="1">
+<li><strong>Alokasi kapasitas berbasis daya dukung, sebelum izin, dalam satuan MW <em>dan</em> m³.</strong> Singapura membuka kapasitas lewat seleksi berkuota, Korea mensyaratkan uji jaringan untuk beban ≥ 10 MW dengan skor lebih ketat di wilayah padat, dan Malaysia menolak lokasi yang margin airnya kritis. Bandingkan dengan Batam: daya mampu pasok 949 MW, beban puncak 806 MW, <em>reserve margin</em> sekitar 15%, dan proyeksi beban DC 1.152 MW mulai 2031. Renstra BP Batam bahkan memperkirakan defisit air pada 2030 (lihat <code>update-batam-des2026.md</code>). Perpres sebaiknya mewajibkan BP Batam dan PLN Batam menerbitkan <strong>neraca kapasitas air dan listrik per sistem pulau</strong>, lalu membagi kapasitas yang tersisa lewat seleksi terbuka. Hasil uji tidak boleh dipindahtangankan (pelajaran dari Korea).</li>
+<li><strong>Syarat air ditulis sebagai kewajiban hukum, bukan garis panduan.</strong> Kewajiban SWRO untuk DC di Batam ternyata <strong>tidak tertulis</strong> di JDIH BP Batam. Malaysia menunjukkan kelemahan pedoman yang status hukumnya kabur. Perpres dan peraturan turunannya perlu memuat: batas WUE operasional (bukan hanya desain); larangan memakai air waduk dan air tanah untuk pendinginan; tampungan minimal dua hari; <strong>biaya kapasitas tak terpakai</strong> untuk menekan <em>phantom demand</em> (pola SPAN); dan <strong>baku mutu buangan brine dan panas ke laut</strong>. Soal brine, tidak satu pun dari lima yurisdiksi ini punya aturannya, sehingga Indonesia justru bisa memimpin.</li>
+<li><strong>"Energi bersih" didefinisikan ketat, tambahan (<em>additional</em>), dan tanpa batu bara captive.</strong> Listrik Batam sekitar 88% berbasis gas. Dokumen AMDAL KI Batamindo 2 mencadangkan DC 625 MW berdampingan dengan rencana PLTU 2.730 MW. Pelajaran dari Tiongkok adalah porsi listrik hijau numerik (&gt; 80% di simpul) yang menjadi bagian kajian energi. Pelajaran dari Singapura adalah bahayanya definisi longgar, sebab hidrogen/amonia "rendah karbon" dan <em>fuel cell</em> dengan CCS bisa tetap berbasis fosil. Perpres sebaiknya melarang pasokan PLTU captive untuk DC, menetapkan porsi EBT tambahan yang meningkat setiap tahun, dan mengatur genset (jam operasi, baku emisi, bahan bakar).</li>
+<li><strong>AMDAL wajib, partisipasi bermakna, dan keterbukaan per fasilitas.</strong> Malaysia memperlihatkan akibat bila DC berada di luar daftar AMDAL: masa keberatan 7 hari, protes warga, dan tidak ada kajian kumulatif. Jepang menunjukkan bahwa data efisiensi per DC bisa dipublikasikan. Untuk Batam, DC ≥ ambang tertentu perlu masuk daftar wajib AMDAL dengan kajian kumulatif per pulau atau DAS. Laporan tahunan PUE, WUE, sumber air, dan porsi EBT per fasilitas perlu dipublikasikan, dan buffer dari permukiman perlu ditetapkan tanpa celah "5 dB". Agar Batam tidak menjadi penampung DC yang ditolak Johor, persyaratannya harus <strong>minimal setara Johor</strong> (WUE &lt; 1,8 dan uji kecukupan air) sejak hari pertama.</li>
+</ol>
+<hr />
+</section>
+
+<section>
+<h2 id="8-yang-belum-terverifikasi-atau-perlu-dicek-ulang">8. Yang belum terverifikasi atau perlu dicek ulang</h2>
+<ul>
+<li>Teks pedoman SPAN (nomor, pasal, ambang UGC, status hukum). Situs SPAN dan Parlimen tidak bisa diakses dari sesi ini.</li>
+<li>Bunyi Pasal 23 dan 45 UU Energi Terdistribusi Korea (teks pasal di law.go.kr tidak tampil), kapasitas pengecualian dalam UU AIDC, serta tanggal pengundangannya.</li>
+<li>Nomor 发改环资〔2024〕970号, GB/T 32910.6-2025, tarif diferensial Beijing, dan capaian target Tiongkok 2025.</li>
+<li>Apakah DC di Singapura tercakup rezim UU Konservasi Energi, dan ketentuan sanksi DC-CFA2.</li>
+<li>Kebijakan <em>watt-bit</em> Jepang (situs METI 403) dan status final rancangan PUE 1,3.</li>
+<li>Klaim "WUE 1,8 sama dengan Singapura" dari Johor tetap tidak cocok dengan roadmap IMDA, yang menargetkan 2,0.</li>
+</ul>
+<hr />
+</section>
+
+<section>
+<h2 id="sumber">Sumber</h2>
+<p><strong>Singapura</strong></p>
+<ul>
+<li>IMDA, <em>Green Data Centre Roadmap</em> (2024): <a href="https://www.imda.gov.sg/assets/c99c4fa7-8fe9-4082-9969-1e86f69375e4.pdf">https://www.imda.gov.sg/assets/c99c4fa7-8fe9-4082-9969-1e86f69375e4.pdf</a> (dibaca)</li>
+<li>EDB/IMDA, Fact sheet hasil DC-CFA2, 21 Agustus 2026: <a href="https://www.edb.gov.sg/content/dam/edb-en/about-edb/media-releases/news/four-data-centre-proposals-selected-as-part-of-second-data-centre/Fact%20Sheet%20-Four%20data%20centre%20proposals%20selected%20as%20part%20of%20second%20data%20centre.pdf">https://www.edb.gov.sg/content/dam/edb-en/about-edb/media-releases/news/four-data-centre-proposals-selected-as-part-of-second-data-centre/Fact%20Sheet%20-Four%20data%20centre%20proposals%20selected%20as%20part%20of%20second%20data%20centre.pdf</a> (dibaca)</li>
+<li>MSE, Resource Sustainability Act (rilis dan Annex B): <a href="https://www.mse.gov.sg/latest-news/resource-sustainability-act/">https://www.mse.gov.sg/latest-news/resource-sustainability-act/</a> (dibaca)</li>
+<li>MSE, ratifikasi Kigali 9 Juni 2022: <a href="https://www.mse.gov.sg/latest-news/press-release-singapore-ratifies-kigali-amendment/">https://www.mse.gov.sg/latest-news/press-release-singapore-ratifies-kigali-amendment/</a> (dibaca)</li>
+<li>REACH, konsultasi HFC September 2025: <a href="https://www.reach.gov.sg/latest-happenings/public-consultation-pages/2025/public-consultation-on-requirements-for-equipment-containing-hydrofluorocarbon--hfc--refrigerants/">https://www.reach.gov.sg/latest-happenings/public-consultation-pages/2025/public-consultation-on-requirements-for-equipment-containing-hydrofluorocarbon--hfc--refrigerants/</a> (dibaca)</li>
+<li>DCD tentang taman DC Jurong Island: <a href="https://www.datacenterdynamics.com/en/news/singapore-govt-allocates-200mw-of-power-for-four-data-center-developers-on-jurong-island/">https://www.datacenterdynamics.com/en/news/singapore-govt-allocates-200mw-of-power-for-four-data-center-developers-on-jurong-island/</a> (pers)</li>
+</ul>
+<p><strong>Malaysia/Johor</strong></p>
+<ul>
+<li>MITI, <em>Guidelines for Sustainable Development of Data Centre</em>: <a href="https://www.miti.gov.my/miti/resources/Media%20Release/Final_Guidelines_for_Sustainable_Data_Centre.pdf">https://www.miti.gov.my/miti/resources/Media%20Release/Final_Guidelines_for_Sustainable_Data_Centre.pdf</a> (dibaca)</li>
+<li>PLANMalaysia, <em>Garis Panduan Perancangan Pusat Data</em> (2024): <a href="https://www.planmalaysia.gov.my/uploads/content-downloads/file_20251114204421.pdf">https://www.planmalaysia.gov.my/uploads/content-downloads/file_20251114204421.pdf</a> (dibaca)</li>
+<li>PLANMalaysia Johor, <em>Garis Panduan Perancangan Pembangunan Pusat Data Negeri Johor</em> (April 2024): <a href="https://jpbd.johor.gov.my/wp-content/uploads/2025/02/80-GP-DATA-CENTRE-bm.pdf">https://jpbd.johor.gov.my/wp-content/uploads/2025/02/80-GP-DATA-CENTRE-bm.pdf</a> (dibaca)</li>
+<li>King &amp; Wood Mallesons, <em>Data Centres APAC Regulatory Guide 2026 – Malaysia</em>: <a href="https://www.mallesons.com/content/dam/mallesons/insights/download-publication/australia/2026/11/00122_Data%20Centre%20Regulatory%20Guide%202026%20Chapter%207%20Malaysia.pdf">https://www.mallesons.com/content/dam/mallesons/insights/download-publication/australia/2026/11/00122_Data%20Centre%20Regulatory%20Guide%202026%20Chapter%207%20Malaysia.pdf</a> (pers/firma hukum)</li>
+<li>UMNO Online, 23 November 2026 (jawaban Parlemen soal pedoman SPAN): <a href="https://umno-online.my/2026/11/23/pembangunan-pusat-data-tertakluk-keupayaan-infrastruktur-bekalan-air/">https://umno-online.my/2026/11/23/pembangunan-pusat-data-tertakluk-keupayaan-infrastruktur-bekalan-air/</a></li>
+<li>Malaysiakini, 14 dan 15 Oktober 2026: <a href="https://www.malaysiakini.com/news/887071-ex-span-chief-questions-data-centre-water-source-plan-warns-of-public-costs">https://www.malaysiakini.com/news/887071-ex-span-chief-questions-data-centre-water-source-plan-warns-of-public-costs</a> ; <a href="https://www.malaysiakini.com/news/887144-johari-warns-states-against-overcommitting-water-for-data-centres">https://www.malaysiakini.com/news/887144-johari-warns-states-against-overcommitting-water-for-data-centres</a></li>
+<li>Bernama, 4 Agustus 2026: <a href="https://bernama.com/bm/news.php?id=2584832">https://bernama.com/bm/news.php?id=2584832</a></li>
+<li>The Star, 4 November 2026 (Anwar): <a href="https://www.thestar.com.my/news/nation/2026/11/04/strict-environmental-conditions-imposed-on-data-centres-says-anwar">https://www.thestar.com.my/news/nation/2026/11/04/strict-environmental-conditions-imposed-on-data-centres-says-anwar</a></li>
+<li>NST, 5 November 2026 (Sungai Tebrau): <a href="https://www.nst.com.my/amp/news/nation/2026/11/1571372/johor-pushes-data-centres-use-treated-water-polluted-rivers">https://www.nst.com.my/amp/news/nation/2026/11/1571372/johor-pushes-data-centres-use-treated-water-polluted-rivers</a></li>
+<li>The Star, 8 Februari 2026 (air tanah Johor): <a href="https://www.thestar.com.my/news/nation/2026/02/08/johor-reviews-groundwater-potential-for-data-centres">https://www.thestar.com.my/news/nation/2026/02/08/johor-reviews-groundwater-potential-for-data-centres</a></li>
+<li>Greenpeace Malaysia dkk., 24 Juli 2026: <a href="https://www.greenpeace.org/malaysia/press/83760/civil-society-calls-for-ban-on-data-centres-near-residential-areas/">https://www.greenpeace.org/malaysia/press/83760/civil-society-calls-for-ban-on-data-centres-near-residential-areas/</a></li>
+<li>w.media, 3 Agustus 2026 (Kota Damansara): <a href="https://w.media/data-center-application-shelved-in-malaysia-after-outcry-from-500-households/">https://w.media/data-center-application-shelved-in-malaysia-after-outcry-from-500-households/</a></li>
+</ul>
+<p><strong>Tiongkok</strong></p>
+<ul>
+<li>《数据中心绿色低碳发展专项行动计划》(2024): <a href="https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf">https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf</a> (dibaca)</li>
+<li>发改高技〔2022〕66号 (Guangdong-Hong Kong-Macao): <a href="https://www.gov.cn/zhengce/zhengceku/2022-02/17/content_5674349.htm">https://www.gov.cn/zhengce/zhengceku/2022-02/17/content_5674349.htm</a> (dibaca)</li>
+<li>发改高技〔2021〕1841号 (Ningxia): <a href="https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310526.html">https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310526.html</a> (dibaca)</li>
+<li>Penjelasan NDRC (nomor 970号): <a href="https://www.ndrc.gov.cn/fggz/fgzy/xmtjd/202407/t20240730_1392078.html">https://www.ndrc.gov.cn/fggz/fgzy/xmtjd/202407/t20240730_1392078.html</a> (tidak dibuka)</li>
+<li>NRDC tentang Kigali: <a href="https://www.nrdc.org/experts/alex-hillbrand/china-accepts-kigali-amendment-will-phase-down-hfcs">https://www.nrdc.org/experts/alex-hillbrand/china-accepts-kigali-amendment-will-phase-down-hfcs</a> (pers)</li>
+</ul>
+<p><strong>Korea Selatan</strong></p>
+<ul>
+<li>korea.kr, rilis Kementerian Iklim, Energi dan Lingkungan, 15 November 2026: <a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789255">https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789255</a> (dibaca)</li>
+<li>Electronic Times, 15 November 2026: <a href="https://etnews.com/20261113000210">https://etnews.com/20261113000210</a> (pers)</li>
+<li>law.go.kr, 분산에너지 활성화 특별법 (kepala peraturan): <a href="https://www.law.go.kr/법령/분산에너지활성화특별법">https://www.law.go.kr/법령/분산에너지활성화특별법</a></li>
+<li>Law Times, 1 Juni 2026 (UU AIDC): <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=221405">https://www.lawtimes.co.kr/news/articleView.html?idxno=221405</a> (pers)</li>
+<li>Chambers, <em>Power Generation, Transmission &amp; Distribution 2026 – South Korea</em>: <a href="https://chambers.com/practice-guides/guides/power-generation-transmission-distribution-2026/south-korea/trends-and-developments">https://chambers.com/practice-guides/guides/power-generation-transmission-distribution-2026/south-korea/trends-and-developments</a> (pers)</li>
+<li>New Daily, 10 Juni 2026 (gugatan Geumcheon): <a href="https://www.newdaily.co.kr/site/data/html/2026/06/10/2026061000200.html">https://www.newdaily.co.kr/site/data/html/2026/06/10/2026061000200.html</a> (pers)</li>
+</ul>
+<p><strong>Jepang</strong></p>
+<ul>
+<li>METI/ANRE, "データセンターの効率化に向けた制度面での対応" (9 Juni 2025), salinan Pemerintah Metropolitan Tokyo: <a href="https://www.sangyo-rodo.metro.tokyo.lg.jp/documents/d/sangyo-rodo/2025-06-18-104111-490">https://www.sangyo-rodo.metro.tokyo.lg.jp/documents/d/sangyo-rodo/2025-06-18-104111-490</a> (dibaca)</li>
+<li>METI, rilis 取りまとめ1.0 <em>watt-bit</em>, 12 Juni 2025: <a href="https://www.meti.go.jp/press/2025/06/20250612001/20250612001.html">https://www.meti.go.jp/press/2025/06/20250612001/20250612001.html</a> (403, tidak dibuka)</li>
+<li>Materi WG <em>watt-bit</em>: <a href="https://www.meti.go.jp/shingikai/economy/watt_bit/watt_bit_wg/pdf/002_01_00.pdf">https://www.meti.go.jp/shingikai/economy/watt_bit/watt_bit_wg/pdf/002_01_00.pdf</a> (tidak dibuka)</li>
+</ul>
+</section>
+
+<footer>Versi 1, 2 Desember 2026. Disusun dari riset dengan sumber primer sejauh bisa dibuka. Klaim berstatus pers atau belum terverifikasi jangan dikutip di brief atau surat resmi sebelum dicek ke teks aslinya. Berkas sumber: riset/brief/regulasi-asia.md.</footer>
+</div>

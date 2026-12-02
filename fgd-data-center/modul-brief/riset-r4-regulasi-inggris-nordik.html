@@ -1,0 +1,464 @@
+<title>Regulasi Pusat Data di Inggris dan Nordik</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: riset regulasi R4: Inggris, Norwegia, Swedia, Denmark, Finlandia */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+
+<style>
+.days{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.days a{border-bottom:1px solid var(--line)}
+.days a[aria-current="page"]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--ink)}
+.st.w{border-color:var(--warn);color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.88rem;color:var(--muted)}
+section ul,section ol{padding-left:22px;display:flex;flex-direction:column;gap:6px;margin:0}
+section p{margin:0}
+td,th{min-width:120px}
+hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+section,.note-skip,footer{overflow-wrap:anywhere}
+section code{white-space:normal}
+.note-skip{display:flex;flex-direction:column;gap:8px}
+.note-skip ul{padding-left:20px;margin:0}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Riset regulasi R4 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Regulasi Pusat Data di Inggris dan Nordik</h1>
+  <p class="lead">Inggris, Norwegia, Swedia, Denmark, dan Finlandia: jalur cepat perizinan dan remnya, sambungan listrik berdasarkan manfaat publik, pencabutan keringanan pajak, dan kewajiban memanfaatkan panas buang.</p>
+  <div class="meta"><span>Versi 1 · 2 Desember 2026</span><span>Cakupan: Inggris, Norwegia, Swedia, Denmark, Finlandia</span><span>Sumber: riset/brief/regulasi-inggris-nordik.md</span></div>
+  <div class="legend"><span>Status klaim:</span><span class="st k">terkonfirmasi</span><span>teks primer dibaca</span><span class="st">pers</span><span>media atau firma hukum</span><span class="st w">belum terverifikasi</span><span>sumber tunggal atau bertentangan</span></div>
+  <nav class="days" aria-label="Seri riset regulasi">
+    <a href="riset-r0-perbandingan-regulasi.html"><span class="n">R0</span><b>Perbandingan</b><span>24 yurisdiksi, tujuh dimensi</span></a>
+    <a href="riset-r1-regulasi-eropa.html"><span class="n">R1</span><b>Eropa</b><span>UE, Belanda, Jerman, Irlandia</span></a>
+    <a href="riset-r2-regulasi-asia.html"><span class="n">R2</span><b>Asia</b><span>Singapura, Malaysia, Tiongkok, Korea, Jepang</span></a>
+    <a href="riset-r3-regulasi-amerika.html"><span class="n">R3</span><b>Amerika</b><span>Chile, Uruguay, AS, Meksiko, Brasil</span></a>
+    <a href="riset-r4-regulasi-inggris-nordik.html" aria-current="page"><span class="n">R4</span><b>Inggris &amp; Nordik</b><span>Inggris, Norwegia, Swedia, Denmark, Finlandia</span></a>
+  </nav>
+  <div class="note-skip"><p>Disusun 2 Desember 2026 untuk kertas kebijakan WALHI. Cakupan: Inggris (terutama England), Denmark, Norwegia, Swedia, Finlandia. Aturan UE (EED 2023/1791, Regulasi Delegasi 2024/1364) hanya disebut sebagai konteks.</p>
+<p>Status setiap klaim:</p>
+<ul>
+<li><span class="st k">terkonfirmasi</span>: teks primer dibaca langsung (legislasi, keputusan, dokumen atau siaran resmi lembaga).</li>
+<li><span class="st">pers</span>: media atau firma hukum kredibel; teks primer tidak berhasil dibuka.</li>
+<li><span class="st w">belum terverifikasi</span>: cuplikan mesin pencari, sumber tunggal, atau sumber yang bertentangan.</li>
+</ul>
+<p><strong>Catatan akses.</strong> committees.parliament.uk (termasuk bukti tertulis Environment Agency), regjeringen.no, valtioneuvosto.fi, vm.fi, datacenterdynamics.com, dan computerweekly.com menolak akses (403/Cloudflare). Teks undang-undang di finlex.fi tidak terbaca (JavaScript). Isi dari sumber-sumber itu bertanda <span class="st">pers</span> atau <span class="st w">belum terverifikasi</span>.</p>
+<p><strong>Pesan inti.</strong> Tidak satu pun dari lima yurisdiksi ini punya rezim izin air khusus pusat data. Pengendalian yang benar-benar bekerja ada di <strong>listrik</strong> (antrean sambungan jaringan) dan <strong>panas buang</strong>. Inggris memilih jalur percepatan: status infrastruktur kritis, opsi jalur NSIP dengan "praduga persetujuan", dan zona AI dengan diskon listrik. Norwegia dan Denmark justru berbalik ke pengendalian pada akhir 2026: reservasi jaringan dihentikan sementara, skema lisensi disiapkan, dan pusat data ditaruh di belakang antrean. Swedia dan Finlandia mencabut keringanan pajak listrik untuk pusat data.</p>
+</div>
+</header>
+
+<section>
+<h2 id="0-tabel-ringkas-yurisdiksi--dimensi">0. Tabel ringkas (yurisdiksi × dimensi)</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>(a) Air</th>
+<th>(b) Lahan &amp; tata ruang</th>
+<th>(c) Energi &amp; karbon</th>
+<th>(d) Limbah &amp; panas</th>
+<th>(e) Kumulatif</th>
+<th>(f) Data</th>
+<th>(g) Beban warga</th>
+<th>(h) Penegakan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Inggris</strong></td>
+<td>Izin abstraksi umum (&gt;20 m³/hari); DC pakai air jaringan, tanpa lapor wajib</td>
+<td>CNI 2024; opsi NSIP (SI 2026/13); draf NPS ≥100 MW, "praduga persetujuan"</td>
+<td>73 GW DC antre; <em>commitment fee</em> diusulkan</td>
+<td>Izin genset (uji ≤50 jam/thn); panas cukup "dipertimbangkan"</td>
+<td>Tak ada batas; kajian kumulatif air (draf NPS)</td>
+<td>Sukarela; wajib terbatas jalur NSIP</td>
+<td>Diskon listrik AIGZ ≤£24/MWh</td>
+<td>Banding sabuk hijau dikabulkan; Iver: "serious logical error"</td>
+</tr>
+<tr class="even">
+<td><strong>Norwegia</strong></td>
+<td>Tidak ditemukan</td>
+<td>DC bukan "industri" (tafsir); Ertsmyra dibatalkan</td>
+<td>Registrasi ≥0,5 MW; pajak penuh sejak 2023; jeda Statnett</td>
+<td>Kajian panas &gt;2 MW; DC kebal perintah wajib</td>
+<td>Antre 9.100 MW; lisensi 2027</td>
+<td>Daftar operator, tanpa konsumsi</td>
+<td>Biaya jaringan lebih besar bagi konsumen besar (rencana)</td>
+<td>Keberatan warga diterima Statsforvalteren</td>
+</tr>
+<tr class="odd">
+<td><strong>Swedia</strong></td>
+<td>Tidak ditemukan; DC sendiri tak wajib izin lingkungan</td>
+<td>Rencana detail kota; tak ada rencana nasional</td>
+<td>Potongan pajak dicabut Juli 2023; antre 5.500 MW</td>
+<td>Izin genset: lapor PUE &amp; upaya panas</td>
+<td>Tidak ditemukan</td>
+<td>Lapor ke basis data UE (≥500 kW)</td>
+<td>Subsidi tak pernah dievaluasi (audit)</td>
+<td>Syarat izin; audit Riksrevisionen</td>
+</tr>
+<tr class="even">
+<td><strong>Denmark</strong></td>
+<td>Tidak ditemukan</td>
+<td>Rencana lokal; tak ada arahan nasional</td>
+<td>Jeda Energinet Mar–Okt 2026; DC di belakang antrean</td>
+<td>DC &gt;1 MW wajib manfaatkan panas (BEK 1167/2025)</td>
+<td>Antre ±14 GW vs puncak ±7 GW</td>
+<td>Tak ada data per fasilitas</td>
+<td>Konsumen lain didahulukan</td>
+<td>Tidak ditemukan</td>
+</tr>
+<tr class="odd">
+<td><strong>Finlandia</strong></td>
+<td>Drainase tapak wajib izin Water Act</td>
+<td>YVA; LVV hentikan kerja tapak Google</td>
+<td>Pajak listrik DC naik ke kelas umum (Juli 2026)</td>
+<td>Panas sukarela (Fortum–Microsoft)</td>
+<td>Izin nasional baru dituntut oposisi</td>
+<td>Lapor ke basis data UE</td>
+<td>Pajak setara rumah tangga, ada refund ≤€30 juta</td>
+<td>Perintah LVV; laporan polisi</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+</section>
+
+<section>
+<h2 id="1-inggris">1. Inggris</h2>
+<h3 id="a-air">(a) Air</h3>
+<ul>
+<li>Pengambilan air permukaan atau air tanah lebih dari <strong>20 m³ per 24 jam</strong> wajib berizin; di bawah itu dibebaskan (Water Resources Act 1991 s.27, "Rights to abstract small quantities") (<span class="st k">terkonfirmasi</span>, legislation.gov.uk). Tidak ada ketentuan khusus untuk pusat data.</li>
+<li>Bukti tertulis Environment Agency (DCU0093) kepada Environmental Audit Committee: EA tidak mengatur DC sebagai sektor, kebanyakan DC memakai air jaringan publik sehingga umumnya tidak perlu izin abstraksi, dan <strong>tidak ada pelaporan atau pemantauan wajib konsumsi air DC</strong>. Water UK (DCU0037) dan Affinity Water (DCU0083) menyebut permintaan DC tidak masuk proyeksi kebutuhan air maupun WRMP24 (<span class="st w">belum terverifikasi</span>: halaman diblokir, isi dari cuplikan pencarian).</li>
+<li><strong>Prioritas air minum:</strong> perusahaan air tidak wajib memberi sambungan baru untuk keperluan non-domestik bila hal itu mengancam kemampuannya memenuhi kewajiban domestik saat ini dan "probable future" (Water Industry Act 1991 s.55(3)) (<span class="st k">terkonfirmasi</span>). Inilah satu-satunya rem hukum yang mendahulukan rumah tangga.</li>
+<li><em>National Framework for Water Resources 2025</em>, §9.4, mengakui sebagian perusahaan air <strong>sudah menolak permohonan air dari DC</strong>. Pemerintah masih "considering" kewajiban kajian opsi sumber air untuk DC baru dan membantu MOSL menyiapkan <em>dashboard</em> konsumsi air DC (<span class="st k">terkonfirmasi</span>, gov.uk; diperbarui 25 November 2026).</li>
+<li><strong>Status laporan "Water use in data centre and AI".</strong> Penulis utama: Rich Kenny, Co-Chair Planetary Impact Working Group, <strong>Government Digital Sustainability Alliance (GDSA)</strong>, forum pemerintah–pemasok di bawah strategi keberlanjutan digital Defra. PDF-nya di-<em>host</em> di assets.publishing.service.gov.uk (2025) (<span class="st k">terkonfirmasi</span>). Ini <strong>bukan kebijakan resmi pemerintah</strong>; tidak ditemukan halaman publikasi atau tanggapan resmi. Lampiran 1 merekomendasikan pelaporan <strong>air, energi, dan karbon wajib berbasis lokasi untuk DC &gt;1 MW</strong> (dengan rincian air minum vs non-minum), revisi National Framework 2025 dan WRMP, pembatasan DC baru di wilayah "seriously water stressed", dan target menghapus air minum untuk pendinginan (<span class="st k">terkonfirmasi</span>). Sampai Desember 2026 <strong>pelaporan wajib &gt;1 MW belum diadopsi</strong>; yang ada hanya imbauan Covenant dan syarat jalur NSIP (lihat (f)).</li>
+</ul>
+<h3 id="b-lahan-habitat-tata-ruang">(b) Lahan, habitat, tata ruang</h3>
+<ul>
+<li><strong>CNI:</strong> pusat data ditetapkan sebagai Critical National Infrastructure pada September 2024 (draf NPS para 43) (<span class="st k">terkonfirmasi</span>). Penetapan ini tidak mengubah hukum perencanaan (<span class="st">pers</span>, CMS).</li>
+<li><strong>NSIP:</strong> <strong>SI 2026/13</strong> (<em>Infrastructure Planning (Business or Commercial Projects) (Amendment) Regulations 2026</em>) menambahkan "data centres" ke proyek yang <strong>boleh diminta</strong> masuk rezim Planning Act 2008 lewat arahan <strong>s.35</strong> (<span class="st k">terkonfirmasi</span> keberadaannya; isi pasal tidak terbaca). Pengembang yang memilih; menteri yang memutus, bukan pemerintah daerah (<span class="st">pers</span>, CMS 16 Januari 2026).</li>
+<li><strong>Draf NPS Pusat Data</strong> ("Initial Proposal", Oktober 2026; telaah parlemen 28 Oktober 2026–17 Februari 2027) (<span class="st k">terkonfirmasi</span>): ambang indikatif <strong>≥100 MW beban TI</strong> (para 24–28), dan menteri memulai dari <strong>"presumption of consent"</strong> (para 81–84): dampak residual setelah mitigasi "unlikely to outweigh the need". Pengecualiannya hanya situs Habitat yang tak bisa dimitigasi, risiko kesehatan/keselamatan, habitat tak tergantikan, dan <strong>Green Belt</strong>.</li>
+<li><strong>AI Growth Zones (AIGZ):</strong> <em>Delivering AI Growth Zones</em> (13 November 2025, CP 1440) menjanjikan tim perencanaan £4,5 juta, <em>call-in</em> oleh menteri, dan pemangkasan waktu DCO dari 18 ke 12 bulan, <strong>tanpa menyebut air atau syarat lingkungan sama sekali</strong> (<span class="st k">terkonfirmasi</span>). Ada lima AIGZ (Covenant, <span class="st k">terkonfirmasi</span>): Culham, Cobalt Park, Anglesey, Bridgend, Lanarkshire (<span class="st">pers</span>, WilmerHale).</li>
+<li><strong>Sabuk hijau.</strong> Banding Bedmond Road, Abbots Langley (APP/P1940/W/24/3346061, 12 Mei 2025): menteri mengabulkan DC hingga 84.000 m² yang ditolak Three Rivers DC, menilai lahannya <strong>"grey belt"</strong> (para 42) dan menerima analisis pasokan air inspektur (para 52) (<span class="st k">terkonfirmasi</span>). Court Lane, Iver (Desember 2024) dan Woodlands Park, Iver (Juli 2025) juga dikabulkan lewat banding (<span class="st">pers</span>).</li>
+</ul>
+<h3 id="c-energi-dan-karbon">(c) Energi dan karbon</h3>
+<ul>
+<li>Ofgem, konsultasi <em>Curate – Demand Connections Reform</em> (29 Juli 2026): kontrak permintaan dalam antrean naik dari 41 GW (November 2024) ke 125 GW (Juni 2025), <strong>±73 GW di antaranya DC</strong>; beban puncak Inggris Raya 2025 hanya 45 GW. Usulannya <strong>commitment fee</strong> untuk DC &gt;40 MW sebesar 2,5–7,5% belanja modal (±£237.500–712.500 per MW) sejak penerimaan tawaran Gate 2, ditambah <em>milestone</em>; DC yang gagal kehilangan posisi antrean (<span class="st k">terkonfirmasi</span>). Persetujuan Ofgem atas reformasi Gate 2 NESO (April 2025) bersumber <span class="st">pers</span>.</li>
+<li>Draf NPS: sambungan jaringan bukan prasyarat permohonan (para 187); pembangkit di belakang meter boleh dipakai bila jaringan terbatas (para 157) (<span class="st k">terkonfirmasi</span>).</li>
+<li>Data Centre Covenant (HM Treasury, 28 Oktober 2026): PUE ≤1,3 untuk fasilitas baru, "fair share" biaya energi, dan pencadangan kapasitas jaringan untuk DC strategis. <strong>Tidak mengikat</strong>, kecuali bagi DC "strategis" yang meminta dukungan tambahan (<span class="st k">terkonfirmasi</span>).</li>
+</ul>
+<h3 id="d-limbah-material-panas">(d) Limbah, material, panas</h3>
+<ul>
+<li>Genset cadangan wajib izin lingkungan EA (draf NPS para 234, 238; Environmental Permitting Regulations 2016) (<span class="st k">terkonfirmasi</span>). Genset murni darurat dikecualikan dari kontrol <em>specified generator</em> tetapi tetap tergolong Medium Combustion Plant, dengan uji <strong>maksimal 50 jam/tahun per genset</strong> (gov.uk, <em>Specified generator: when you need a permit</em>) (<span class="st k">terkonfirmasi</span>).</li>
+<li>Panas buang: draf NPS para 155 hanya meminta pemohon "consider" pemanfaatan panas dan menjelaskan bila tidak layak. Covenant menyebut "wherever practical" (<span class="st k">terkonfirmasi</span>). Zonasi jaringan panas (Energy Act 2023 Part 8) menyebut DC sebagai sumber panas potensial, tetapi regulasi pelaksananya belum terkonfirmasi berlaku (<span class="st">pers</span>).</li>
+<li>Refrigeran (F-gas), limbah elektronik: <strong>tidak ditemukan</strong> aturan khusus DC.</li>
+</ul>
+<h3 id="e-beban-kumulatif">(e) Beban kumulatif</h3>
+<p><strong>Tidak ditemukan</strong> batas kumulatif atau kuota wilayah. Draf NPS para 426 meminta pemohon menilai efek kumulatif penggunaan air dalam DAS (<span class="st k">terkonfirmasi</span>), tetapi ini kewajiban kajian, bukan ambang.</p>
+<h3 id="f-keterbukaan-data">(f) Keterbukaan data</h3>
+<p>Draf NPS mewajibkan pemohon jalur NSIP mengungkap perkiraan konsumsi air tahunan dan harian puncak (para 419) serta punya "agreed plan" untuk laporan tahunan air dan energi kepada pemerintah (para 136) (<span class="st k">terkonfirmasi</span>). Di luar jalur NSIP, pelaporan sukarela (Covenant: "encouraged") (<span class="st k">terkonfirmasi</span>).</p>
+<h3 id="g-beban-pada-pengguna-lain-dan-warga">(g) Beban pada pengguna lain dan warga</h3>
+<p>Diskon listrik AIGZ untuk situs 500 MW: hingga £24/MWh (Skotlandia), £16/MWh (Cumbria), £14/MWh (North East). Diskon berlaku mulai April 2027, "subject to legislative timetables". Dokumen pemerintah mengklaim "no additional cost for other electricity billpayers" (<span class="st k">terkonfirmasi</span>). The Register menilai, bila pemerintah yang menutup diskon itu, pembayar pajaklah yang mensubsidi (<span class="st">pers</span>, 18 November 2025).</p>
+<h3 id="h-penegakan-partisipasi-pengadilan">(h) Penegakan, partisipasi, pengadilan</h3>
+<p>Foxglove dan Global Action Plan menggugat persetujuan DC 90 MW Woodlands Park, Iver. Pada 19 Januari 2026 pemerintah mengakui <strong>"serious logical error"</strong>: penapisan AMDAL bersandar pada komitmen energi rendah karbon yang tidak diikat dalam syarat izin. High Court memberi izin gugatan pada 22 Januari 2026 (<span class="st">pers</span>, Leigh Day). Perkara berakhir dengan janji pengembang menjadikan komitmen itu kewajiban yang bisa ditegakkan pemerintah daerah (<span class="st">pers</span>, WilmerHale). Laporan inkuiri EAC soal keberlanjutan DC belum terbit (<span class="st">pers</span>).</p>
+<h3 id="kritik">Kritik</h3>
+<ol type="1">
+<li><strong>Pengawasan lokal melemah dua kali</strong>: pengembang memilih NSIP (menteri yang memutus), lalu menteri memulai dari praduga persetujuan. Air <strong>tidak</strong> termasuk alasan pengecualian; sabuk hijau termasuk, padahal banding-banding di sabuk hijau sudah dikabulkan menteri.</li>
+<li><strong>Percepatan tanpa data</strong>: defisit air hampir 5 miliar liter/hari pada 2050 diakui, tetapi pelaporan air DC tetap sukarela.</li>
+<li><strong>Kasus Iver</strong>: komitmen hijau yang tak diikat hukum dipakai untuk menghindari AMDAL, dan baru terkoreksi karena digugat masyarakat sipil.</li>
+</ol>
+<p><strong>Sumber Inggris:</strong></p>
+<ul>
+<li><a href="https://assets.publishing.service.gov.uk/media/688cb407dc6688ed50878367/Water_use_in_data_centre_and_AI_report.pdf">https://assets.publishing.service.gov.uk/media/688cb407dc6688ed50878367/Water_use_in_data_centre_and_AI_report.pdf</a> (dan lampiran 1: …/688cb41cdc6688ed50878368/…)</li>
+<li><a href="https://www.legislation.gov.uk/ukpga/1991/57/section/27">https://www.legislation.gov.uk/ukpga/1991/57/section/27</a> ; <a href="https://www.legislation.gov.uk/ukpga/1991/56/section/55">https://www.legislation.gov.uk/ukpga/1991/56/section/55</a> ; <a href="https://www.legislation.gov.uk/uksi/2026/13/contents/made">https://www.legislation.gov.uk/uksi/2026/13/contents/made</a></li>
+<li><a href="https://www.gov.uk/government/publications/national-framework-for-water-resources-2025-water-for-growth-nature-and-a-resilient-future">https://www.gov.uk/government/publications/national-framework-for-water-resources-2025-water-for-growth-nature-and-a-resilient-future</a> (bab 9)</li>
+<li><a href="https://assets.publishing.service.gov.uk/media/6ae37e6183b993d8d93eb7d4/draft-national-policy-statement-for-data-centres.pdf">https://assets.publishing.service.gov.uk/media/6ae37e6183b993d8d93eb7d4/draft-national-policy-statement-for-data-centres.pdf</a></li>
+<li><a href="https://www.gov.uk/government/publications/data-centre-covenant/the-data-centre-covenant">https://www.gov.uk/government/publications/data-centre-covenant/the-data-centre-covenant</a> ; <a href="https://www.gov.uk/government/publications/delivering-ai-growth-zones/delivering-ai-growth-zones">https://www.gov.uk/government/publications/delivering-ai-growth-zones/delivering-ai-growth-zones</a></li>
+<li><a href="https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf">https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf</a></li>
+<li><a href="https://www.gov.uk/guidance/specified-generator-when-you-need-a-permit">https://www.gov.uk/guidance/specified-generator-when-you-need-a-permit</a></li>
+<li><a href="https://assets.publishing.service.gov.uk/media/6821f977c66deec8488f7f42/Recovered_appeal_-_land_off_Bedmond_Road__Abbots_Langley.pdf">https://assets.publishing.service.gov.uk/media/6821f977c66deec8488f7f42/Recovered_appeal_-_land_off_Bedmond_Road__Abbots_Langley.pdf</a></li>
+<li>Leigh Day (26 Januari 2026), WilmerHale (16 November 2026), The Register (18 November 2025); committees.parliament.uk/writtenevidence/170495 (tidak bisa dibuka)</li>
+</ul>
+<hr />
+</section>
+
+<section>
+<h2 id="2-norwegia-anggota-eea-bukan-ue">2. Norwegia (anggota EEA, bukan UE)</h2>
+<h3 id="a-air-1">(a) Air</h3>
+<p><strong>Tidak ditemukan</strong> aturan khusus DC soal pengambilan air, air tanah, atau prioritas air minum.</p>
+<h3 id="b-lahan-habitat-tata-ruang-1">(b) Lahan, habitat, tata ruang</h3>
+<ul>
+<li>Tafsir kementerian (8 September 2026, ref. 26/2656): DC <strong>tidak otomatis termasuk "industri"</strong> dalam rencana tata ruang (plan- og bygningsloven § 12-5) (<span class="st w">belum terverifikasi</span>, cuplikan; halaman diblokir).</li>
+<li><strong>Statsforvalteren i Agder membatalkan</strong> perubahan rencana detail kawasan usaha Ertsmyra (Sirdal) untuk pusat data (November 2026). Kota memakai prosedur sederhana § 12-14, padahal seharusnya proses biasa dengan dengar pendapat publik. Kajian dampak (konsekvensutredning) tingkat proyek juga tidak ada, termasuk untuk energi, emisi, kebisingan, dan alam (<span class="st k">terkonfirmasi</span>, statsforvalteren.no).</li>
+<li>Strategi DC (27 Juni 2025) meminta pembangunan hemat lahan dan menghindari kawasan bernilai lingkungan nasional/regional (<span class="st">pers</span>). Natura 2000 tidak berlaku di Norwegia.</li>
+</ul>
+<h3 id="c-energi-dan-karbon-1">(c) Energi dan karbon</h3>
+<ul>
+<li><strong>Registrasi wajib</strong>: <em>Forskrift om datasenter</em> <strong>FOR-2024-12-18-3313</strong> (dasar: ekomloven, lov 13. desember 2024 nr. 76), berlaku <strong>1 Januari 2025</strong>, diubah FOR-2026-06-22-1320. Ambang <strong>0,5 MW</strong> (§ 1-2); daftar ke Nkom <strong>sebelum</strong> beroperasi (§ 1-3); operator lama paling lambat 1 Juli 2025 (§ 4-2). Isi registrasi antara lain lokasi fisik, layanan, pelanggan instansi pemerintah, <strong>perkiraan persentase listrik untuk kripto</strong>, dan <strong>daya berlangganan</strong> (<span class="st k">terkonfirmasi</span>, Lovdata). Tujuannya <strong>keamanan nasional</strong>, bukan lingkungan (Bab 2).</li>
+<li><strong>Pajak listrik</strong>: sejak 1 Januari 2023 DC membayar tarif penuh; kripto sudah dikecualikan dari tarif rendah sejak 2019 (<span class="st">pers</span>, cuplikan dokumen Storting/pemerintah). Usulan menaikkan pajak lebih lanjut (Dokument 8:105 S (2025–2026)) hanya didukung minoritas komite (Innst. 183 S, 26 Maret 2026) (<span class="st k">terkonfirmasi</span>).</li>
+<li><strong>Energiloven § 3-8</strong> (lov 19. juni 2026 nr. 37, berlaku 1 Juli 2026): Raja dalam Dewan dapat memerintahkan operator jaringan <strong>mendahulukan sambungan konsumen tertentu demi keamanan nasional</strong>. Kapasitas yang sudah dipakai pelanggan lain tidak boleh dicabut (<span class="st k">terkonfirmasi</span>, Lovdata).</li>
+<li><strong>Statnett menghentikan reservasi kapasitas baru untuk DC sejak 9 November 2026</strong> sampai paling lambat 1 Agustus 2027 (tersambung 800 MW, direservasi 4.200 MW, antre 9.100 MW; beban puncak ±25.000 MW). Pemerintah mengumumkan <strong>skema lisensi</strong> untuk DC baru dan lama (target musim gugur 2027), memprioritaskan pertahanan, kesehatan, telekomunikasi, keuangan, dan AI domestik; <strong>kripto tidak memenuhi syarat</strong> (<span class="st">pers</span>, 10 November 2026; siaran regjeringen.no diblokir).</li>
+</ul>
+<h3 id="d-limbah-material-panas-1">(d) Limbah, material, panas</h3>
+<p>Energiloven § 7-2 huruf e mewajibkan <strong>kajian biaya-manfaat pemanfaatan panas buang untuk DC &gt;2 MW</strong>, yang harus disetujui kementerian sebelum konstruksi (§ 7-4). Aturan pelaksananya <strong>FOR-2024-09-25-2263</strong>, berlaku 1 April 2025. <strong>Tetapi § 7-4 kalimat terakhir mengecualikan DC dari kewenangan kementerian memerintahkan pemanfaatan panas</strong>, sekalipun kajian menunjukkan manfaat lebih besar dari biaya. Pasal-pasal ini sudah diubah lewat lov 19. juni 2026 nr. 38, yang belum berlaku (<span class="st k">terkonfirmasi</span>, Lovdata). Arah perubahannya (penurunan ambang, kewajiban lebih ketat) bersumber <span class="st">pers</span>.</p>
+<h3 id="e-beban-kumulatif-1">(e) Beban kumulatif</h3>
+<p>Belum ada batas formal, tetapi jeda Statnett adalah pengakuan de facto bahwa daya dukung jaringan terlampaui. NVE: konsumsi DC ±3 TWh/tahun bisa menjadi ±25 TWh pada 2035, sementara surplus tahun normal ±15 TWh (<span class="st">pers</span>).</p>
+<h3 id="f-keterbukaan-data-1">(f) Keterbukaan data</h3>
+<p>Nkom menerbitkan daftar operator <strong>komersial</strong> saja (per 7 Agustus 2026: 115 DC, 61 operator komersial) (<span class="st">pers</span>, Fafo). Registri tidak memuat <strong>konsumsi energi atau air aktual</strong>.</p>
+<h3 id="g-beban-pada-warga">(g) Beban pada warga</h3>
+<p>Pemerintah berencana membebankan porsi biaya jaringan dan sistem yang lebih besar kepada konsumen besar baru. NVE memperingatkan harga listrik 2035 bisa 35–55% lebih tinggi dari proyeksi sebelumnya (<span class="st">pers</span>).</p>
+<h3 id="h-penegakan-dan-partisipasi">(h) Penegakan dan partisipasi</h3>
+<p>Pembatalan Ertsmyra lahir dari keberatan warga (lihat (b)). Nkom mengawasi registrasi dengan denda administratif (§ 3-2) (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>Sumber Norwegia:</strong> lovdata.no/dokument/SF/forskrift/2024-12-18-3313; lovdata.no/dokument/NL/lov/1990-06-29-50 (§ 3-8, § 7-2–7-4); lovdata.no/dokument/SF/forskrift/2024-09-25-2263; stortinget.no (Innst. 183 S (2025–2026)); statsforvalteren.no/nb/agder/nyheter/2026/11/opphever-vedtak-om-datasenter-pa-ertsmyra; cms.law (27 Juli 2026); environmentenergyleader.com (10 November 2026); brusselssignal.eu/2026/11/norway-curbs-data-centre-industry.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="3-swedia-anggota-ue">3. Swedia (anggota UE)</h2>
+<h3 id="a-air-2">(a) Air</h3>
+<p><strong>Tidak ditemukan</strong> aturan air khusus DC. Menurut izin Microsoft di Gävle, <strong>DC itu sendiri tidak wajib izin</strong> menurut miljöbalken bab 9; yang wajib izin hanya pembangkit cadangannya (<span class="st k">terkonfirmasi</span>, lihat (d)).</p>
+<h3 id="b-lahan-habitat-tata-ruang-2">(b) Lahan, habitat, tata ruang</h3>
+<p>Penempatan DC diatur lewat rencana detail kota (PBL). <strong>Tidak ditemukan</strong> rencana nasional DC atau kasus Natura 2000 khusus DC. Dalam interpelasi 2025/26:414 (April 2026), menteri menyatakan pemerintah tidak berkomitmen membuat rencana nasional DC (<span class="st">pers</span>/cuplikan riksdagen).</p>
+<h3 id="c-energi-dan-karbon-2">(c) Energi dan karbon</h3>
+<ul>
+<li><strong>Potongan pajak energi atas listrik DC dicabut sejak 1 Juli 2023</strong>, termasuk pengembalian pajak terkait pasokan panas/dingin; <em>norrlandsavdrag</em> di utara masih mungkin berlaku (Skatteverket, 16 Desember 2022) (<span class="st k">terkonfirmasi</span>). Dasarnya prop. 2022/23:1, diputus Riksdag 13 Desember 2022 (<span class="st">pers</span>); nomor SFS tidak ditemukan.</li>
+<li>Svenska kraftnät (slide 24 November 2025): permohonan kapasitas <strong>DC besar dalam antrean 5.500 MW</strong> di Mälardalen, Gävleborg, Uppsala, dan Stockholm, dibandingkan beban puncak nasional 22.500 MW (Februari 2025) (<span class="st k">terkonfirmasi</span>).</li>
+</ul>
+<h3 id="d-limbah-material-panas-2">(d) Limbah, material, panas</h3>
+<p>Izin Miljöprövningsdelegationen Länsstyrelsen Dalarna, 1 Juni 2022 (dnr 551-9633-2021), untuk Microsoft Ersbo, Gävle: pembangkit cadangan hingga 300 MW, berlaku sampai 31 Desember 2037. Syaratnya antara lain batas kebisingan, "sträva efter" (berupaya) memakai <strong>hanya bahan bakar fosil-bebas untuk genset pada 2030</strong>, rencana energi tiap 4 tahun, serta <strong>laporan PUE kuartalan</strong> dan langkah pemanfaatan panas buang dalam laporan lingkungan tahunan. Delegasi menilai pengabaian isu panas dalam kajian lokasi sebagai <strong>kekurangan</strong>, merujuk putusan Mark- och miljödomstolen Nacka <strong>M 60-20 (23 Juni 2021)</strong>, tetapi tidak memasang kewajiban panas dan memilih membukanya pada perizinan ulang (<span class="st k">terkonfirmasi</span>). Perkara M 60-20 kemungkinan menyangkut DC Google di Horndal; media melaporkan pengadilan mensyaratkan energi terbarukan dan penyediaan panas ke jaringan pemanas distrik (<span class="st w">belum terverifikasi</span> keterkaitannya). Implementasi kewajiban panas EED Pasal 26 di Swedia tidak berhasil diverifikasi.</p>
+<h3 id="e-beban-kumulatif-2">(e) Beban kumulatif</h3>
+<p><strong>Tidak ditemukan</strong> batas atau rencana nasional.</p>
+<h3 id="f-keterbukaan-data-2">(f) Keterbukaan data</h3>
+<p><strong>Lag (2025:570)</strong>: DC dengan <strong>beban TI ≥500 kW</strong> wajib melaporkan kinerja energi tiap tahun ke basis data UE (EED Pasal 12), kecuali data rahasia (§ 3) dan DC pertahanan/kesiapsiagaan (§ 4); pelanggaran dikenai perintah dengan denda (§ 7) (<span class="st k">terkonfirmasi</span>). Parameternya mencakup asupan air (<span class="st">pers</span>). Data per fasilitas tidak otomatis terbuka ke publik.</p>
+<h3 id="g-beban-pada-warga-1">(g) Beban pada warga</h3>
+<p>Riksrevisionen menyimpulkan pemerintah tidak pernah mengevaluasi efek subsidi DC terhadap tujuan ekonomi maupun energi. Partai Kiri mencatat hanya segelintir perusahaan yang diuntungkan dan lapangan kerja yang dijanjikan tidak terwujud (betänkande 2022/23:NU11, 16 Februari 2023) (<span class="st k">terkonfirmasi</span>).</p>
+<h3 id="h-penegakan-dan-pengadilan">(h) Penegakan dan pengadilan</h3>
+<p>Lihat (d).</p>
+<p><strong>Sumber Swedia:</strong> skatteverket.se (berita 16 Desember 2022, "Slopad skattenedsättning för datorhallar"); data.riksdagen.se/dokument/HA01NU11.html; data.riksdagen.se/dokument/sfs-2025-570.html; svk.se (svk-anslutningsprocess-rundabordssamtal-251124.pdf); naturvardsverket.se (2022-06-01-mpd-dalarna.pdf); datacenterdynamics.com (Horndal, tidak dibuka).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="4-denmark-anggota-ue">4. Denmark (anggota UE)</h2>
+<h3 id="a-air-3">(a) Air</h3>
+<p><strong>Tidak ditemukan</strong> aturan khusus DC. Microsoft menyatakan DC-nya di Denmark hanya didinginkan udara luar (<span class="st">pers</span>, klaim perusahaan).</p>
+<h3 id="b-lahan-habitat-tata-ruang-3">(b) Lahan, habitat, tata ruang</h3>
+<p>Lokasi ditetapkan lewat <em>kommuneplantillæg</em> dan <em>lokalplan</em>; di Varde, masukan publik menyoroti kebisingan, cahaya, dan panas buang (<span class="st">pers</span>). <strong>Tidak ditemukan</strong> arahan nasional khusus DC.</p>
+<h3 id="c-energi-dan-karbon-3">(c) Energi dan karbon</h3>
+<ul>
+<li>Energinet menghentikan perjanjian sambungan transmisi baru sejak <strong>2 Maret 2026</strong> (DC ±14 GW di antrean transmisi dan ±3 GW di distribusi; beban puncak ±7 GW); jeda dilaporkan dicabut Oktober 2026 (<span class="st">pers</span>: Ritzau, Ingeniøren, Dansk Erhverv).</li>
+<li><strong>Rencana darurat jaringan</strong> menaruh DC di belakang antrean kecuali terbukti "samfundskritisk"; disahkan 1 Oktober dan berlaku 12 Oktober 2026 (<span class="st">pers</span>, DCD; teks tidak dibuka).</li>
+</ul>
+<h3 id="d-limbah-material-panas-3">(d) Limbah, material, panas</h3>
+<ul>
+<li><strong>BEK nr. 1167 af 2. oktober 2025</strong> (berlaku 11 Oktober 2025, melaksanakan EED 2023/1791). Pusat data dengan <strong>total energi masuk nominal &gt;1 MW</strong> wajib membuat kajian biaya-manfaat saat dibangun atau direnovasi besar (§ 3). Kajian itu harus mencakup solusi pendinginan yang memungkinkan panas ditangkap pada suhu berguna. Lalu <strong>§ 6: "Datacentre skal udnytte overskudsvarme…"</strong> kecuali kajian menunjukkan tidak layak secara teknis atau ekonomis (<span class="st k">terkonfirmasi</span>, retsinformation.dk). Ini satu-satunya <strong>kewajiban hukum pemanfaatan panas DC</strong> yang terkonfirmasi di kelima yurisdiksi.</li>
+<li>Insentif: <strong>Lov nr. 2606 af 28. december 2021</strong> (berlaku 1 Januari 2022) membentuk skema efisiensi panas buang dengan pembebasan pajak dan wewenang plafon harga (<span class="st k">terkonfirmasi</span>). Plafon dihapus lewat <strong>lov nr. 738 af 20. juni 2025</strong> karena dinilai menghambat proyek (<span class="st">pers</span>). Panas buang berbasis listrik, seperti dari DC, tidak lagi dikenai pajak panas buang (<span class="st">pers</span>, PwC). Meta di Odense memasok ±100.000 MWh panas per tahun (<span class="st">pers</span>).</li>
+</ul>
+<h3 id="e-beban-kumulatif-3">(e) Beban kumulatif</h3>
+<p>Rasio antrean DC terhadap beban puncak (±14 GW vs ±7 GW) menjadi dasar rencana darurat (<span class="st">pers</span>). <strong>Tidak ditemukan</strong> batas kumulatif per wilayah.</p>
+<h3 id="f-keterbukaan-data-3">(f) Keterbukaan data</h3>
+<p>Tidak ada data publik per fasilitas; konsumsi per DC ditutup dengan alasan rahasia dagang. Ditanya soal pembagian konsumsi energi DC, menteri energi menjawab "vi ved det ikke" (kami tidak tahu) (<span class="st">pers</span>, Ingeniøren 15 September 2026).</p>
+<h3 id="g-beban-pada-warga-2">(g) Beban pada warga</h3>
+<p>Rencana darurat mendahulukan konsumen lain (<span class="st">pers</span>). Perlakuan pajak listrik khusus DC tidak diverifikasi.</p>
+<h3 id="h-penegakan-dan-pengadilan-1">(h) Penegakan dan pengadilan</h3>
+<p><strong>Tidak ditemukan</strong> putusan pengadilan khusus DC.</p>
+<p><strong>Sumber Denmark:</strong> retsinformation.dk/eli/lta/2025/1167/pdf; retsinformation.dk/eli/lta/2021/2606/pdf; retsinformation.dk/eli/lta/2025/738 (tidak dibuka); via.ritzau.dk/pressemeddelelse/14813920; ing.dk/holdning/regeringen-regulerer-i-blinde-datacentrenes-hemmelighedskraemmeri-skal-stoppe-nu; datacenterdynamics.com (rencana darurat, tidak dibuka).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="5-finlandia-anggota-ue">5. Finlandia (anggota UE)</h2>
+<h3 id="a-air-4">(a) Air</h3>
+<p>Dalam kasus Google, <strong>Lupa- ja valvontavirasto (LVV)</strong> menyimpulkan bahwa drainase tapak DC Muhos (±9 km parit baru) <strong>wajib izin menurut Water Act (vesilaki)</strong>. LVV menilai langkah pengapuran tidak cukup mencegah limpasan asam bermuatan logam dari tanah sulfida, dan pemantauan perusahaan sendiri sudah menunjukkan tanda pengasaman (siaran LVV 22 Oktober 2026) (<span class="st k">terkonfirmasi</span>). <strong>Tidak ditemukan</strong> aturan khusus soal konsumsi air DC.</p>
+<h3 id="b-lahan-habitat-tata-ruang-4">(b) Lahan, habitat, tata ruang</h3>
+<ul>
+<li>Pada <strong>6 Oktober 2026</strong> LVV memerintahkan <strong>Tuike Finland Oy (Google)</strong> menghentikan pekerjaan persiapan di Muhos dan Kajaani-Otanmäki paling lambat 23 Oktober 2026 sampai AMDAL (YVA) selesai, berdasarkan YVA-laki § 32 ayat 2 (<span class="st">pers</span>, siaran LVV 6 Oktober lewat cuplikan). Perusahaan patuh (14 Oktober). LVV lalu meminta rencana pengelolaan air rinci dan laporan tempat berbiak katak <em>Bufo bufo</em>; situs Muhos juga belum punya rencana detail yang mengikat (<span class="st k">terkonfirmasi</span>, siaran LVV 22 Oktober 2026). Hutan yang sudah dibuka: ±330 ha di Muhos dan hampir 200 ha di Kajaani-Otanmäki (<span class="st">pers</span>, Yle).</li>
+</ul>
+<h3 id="c-energi-dan-karbon-4">(c) Energi dan karbon</h3>
+<p><strong>HE 156/2025 vp</strong>, disahkan sesuai laporan Komite Keuangan <strong>VaVM 28/2025 vp</strong> (5 Desember 2025): sejak <strong>1 Juli 2026</strong> listrik DC pindah dari kelas pajak II (0,05 sen/kWh) ke kelas I (2,24 sen/kWh). Alasannya: DC adalah jasa, bukan industri, sehingga dikenai pajak "kotitalouksien tapaan" (seperti rumah tangga), dan selisih kelas pajak tergolong bantuan negara. Tambahan penerimaan ±€47 juta/tahun. Pemerintah menyiapkan <strong>skema pengembalian pajak 10 tahun</strong> dengan dampak fiskal maksimal <strong>€30 juta</strong> (<span class="st k">terkonfirmasi</span>, teks laporan komite via Edilex). Syarat kelas II sebelumnya (PUE ≤1,20 bagi DC yang tak bisa memanfaatkan panas) bersumber <span class="st w">belum terverifikasi</span> (cuplikan vero.fi).</p>
+<h3 id="d-limbah-material-panas-4">(d) Limbah, material, panas</h3>
+<p>Pemanfaatan panas berjalan sukarela; Fortum menyerap panas buang DC Microsoft (Espoo/Kirkkonummi) mulai 2027 (<span class="st">pers</span>, Fortum). Implementasi kewajiban panas EED Pasal 26 di Finlandia tidak terverifikasi.</p>
+<h3 id="e-beban-kumulatif-4">(e) Beban kumulatif</h3>
+<p>Oposisi menuntut <strong>sistem izin nasional untuk DC</strong> demi mencegah kekurangan listrik dan lonjakan harga; usulan ini belum diterapkan (<span class="st">pers</span>, Al Jazeera 7 Oktober 2026).</p>
+<h3 id="f-keterbukaan-data-4">(f) Keterbukaan data</h3>
+<p>Pelaporan DC ke basis data UE sudah dimulai (<span class="st">pers</span>, judul siaran valtioneuvosto.fi; isi tidak dibuka).</p>
+<h3 id="g-beban-pada-warga-3">(g) Beban pada warga</h3>
+<p>Pajak listrik DC kini setara rumah tangga, tetapi skema pengembalian hingga €30 juta mengembalikan sebagian keringanan (<span class="st k">terkonfirmasi</span>, VaVM 28/2025).</p>
+<h3 id="h-penegakan-dan-pengadilan-2">(h) Penegakan dan pengadilan</h3>
+<p>Selain perintah penghentian, LVV mempertimbangkan penegakan administratif dengan <strong>uhkasakko</strong> (denda bersyarat) dan telah <strong>membuat laporan polisi</strong> terkait proyek Muhos (<span class="st k">terkonfirmasi</span>, siaran LVV 22 Oktober 2026).</p>
+<p><strong>Sumber Finlandia:</strong> sttinfo.fi/tiedote/72435808 (LVV, 22 Oktober 2026); sttinfo.fi/tiedote/72390663 (LVV, 6 Oktober 2026, lewat cuplikan); edilex.fi/mt/vavm20250028; aljazeera.com/news/2026/10/7/finland-orders-halt-to-work-on-google-data-sites-over-environment-concerns; fortum.com/media/2026/05.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="6-respons-investasi">6. Respons investasi</h2>
+<ul>
+<li><strong>Inggris</strong>: pemerintah mengklaim FDI sektor DC <strong>£19,4 miliar</strong> sejak Juli 2024 (draf NPS, mengutip FT fDi Markets) (<span class="st k">terkonfirmasi</span> sebagai klaim).</li>
+<li><strong>Norwegia/Denmark</strong>: permintaan melampaui jaringan. Permohonan konsumsi baru ke Statnett pada 2026 ±26.000 MW, tiga perempatnya DC; asosiasi bisnis Abelia memperingatkan "kekacauan birokrasi" akibat skema lisensi (<span class="st">pers</span>).</li>
+<li><strong>Swedia/Finlandia</strong>: pencabutan keringanan pajak tidak menghentikan modal. Google mengumumkan <strong>€13 miliar</strong> di Finlandia (September 2026) (<span class="st">pers</span>); antrean DC Swedia 5.500 MW (<span class="st k">terkonfirmasi</span>). Yang membatasi adalah listrik dan penegakan hukum lingkungan, bukan pajak.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="7-penilaian-kritis-lintas-yurisdiksi">7. Penilaian kritis lintas yurisdiksi</h2>
+<ol type="1">
+<li><strong>Air adalah titik buta bersama.</strong> Di iklim dingin dengan pendinginan udara, air dianggap isu kecil. Inggris, yang mengaku defisit air, hanya meminta data air dari proyek ≥100 MW yang memilih jalur NSIP.</li>
+<li><strong>Percepatan Inggris menggeser beban pembuktian</strong> ke warga dan pemerintah daerah: merekalah yang harus membuktikan kerugian, bukan pengembang yang membuktikan daya dukung.</li>
+<li><strong>Nordik bergerak dari insentif ke pengendalian</strong>: pajak listrik DC dinaikkan (Swedia 2023, Finlandia 2026), sambungan jaringan dikendalikan berdasarkan manfaat publik (Norwegia, Denmark 2026). Namun registri Norwegia memuat data keamanan, bukan konsumsi sumber daya, dan Denmark mengaku tidak tahu konsumsi DC-nya.</li>
+<li><strong>Panas buang</strong>: hanya Denmark yang mewajibkan (BEK 1167/2025 § 6). Norwegia mengecualikan DC dari perintah wajib; Swedia menundanya ke perizinan ulang.</li>
+</ol>
+</section>
+
+<section>
+<h2 id="8-relevansi-untuk-indonesia">8. Relevansi untuk Indonesia</h2>
+<ol type="1">
+<li><strong>Jangan meniru jalur cepat Inggris tanpa remnya.</strong> Inggris pun mengecualikan sabuk hijau dan situs habitat dari praduga persetujuan, dan tetap memeriksa AMDAL. Pelajaran dari kasus Iver: komitmen sukarela (energi terbarukan, efisiensi air) tidak boleh dipakai untuk melewati AMDAL kecuali diikat sebagai syarat izin. Untuk RPerpres peta jalan infrastruktur yang memasukkan DC ke KEK, WALHI dapat menuntut agar <strong>daya dukung air dan listrik menjadi alasan penolakan</strong>, bukan sekadar bahan "pertimbangan". Sebagai pembanding, NPS Inggris tidak menjadikan air alasan pengecualian.</li>
+<li><strong>Prioritas air minum harus tertulis.</strong> Water Industry Act 1991 s.55(3) membolehkan perusahaan air menolak pasokan non-domestik yang mengancam pasokan domestik saat ini dan masa depan, dan sebagian perusahaan air Inggris sudah menolak DC. Untuk Batam (SPAM BP Batam) dan WS Citarum, klausul serupa bisa dimasukkan dalam izin/SIPA dan kontrak pasokan: DC tidak boleh memakai air baku yang dialokasikan untuk rumah tangga.</li>
+<li><strong>Sambungan listrik berdasarkan manfaat publik, bukan siapa datang duluan.</strong> Norwegia (§ 3-8, rencana lisensi) dan Denmark (DC di belakang antrean) memberi preseden bahwa negara boleh menolak atau menunda DC demi konsumen lain. Di jaringan Jawa–Bali dan Batam yang dominan fosil, ini juga soal emisi. <em>Commitment fee</em> ala Ofgem bisa dipakai menyaring proyek spekulatif di KEK.</li>
+<li><strong>Wajibkan data per fasilitas sejak izin.</strong> Model minimum: registrasi wajib ≥0,5 MW (Norwegia) yang diperluas dengan <strong>konsumsi air (air baku vs air minum), energi, dan emisi tahunan per lokasi</strong> (rekomendasi GDSA). Data ini harus dibuka ke publik, karena registri Norwegia dan basis data UE tidak membuka data konsumsi per fasilitas. Denmark ("kami tidak tahu") menunjukkan akibatnya bila data tidak diwajibkan. Kasus Google di Finlandia menunjukkan pentingnya penegak yang berwenang <strong>menghentikan pekerjaan tapak sebelum AMDAL selesai</strong>. Ini relevan untuk pembukaan lahan DC di kawasan hutan atau resapan Jawa Barat.</li>
+</ol>
+</section>
+
+<footer>Versi 1, 2 Desember 2026. Disusun dari riset dengan sumber primer sejauh bisa dibuka. Klaim berstatus pers atau belum terverifikasi jangan dikutip di brief atau surat resmi sebelum dicek ke teks aslinya. Berkas sumber: riset/brief/regulasi-inggris-nordik.md.</footer>
+</div>

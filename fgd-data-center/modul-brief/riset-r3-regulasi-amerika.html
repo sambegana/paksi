@@ -1,0 +1,520 @@
+<title>Regulasi Pusat Data di Benua Amerika</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: riset regulasi R3: Chile, Uruguay, AS, Meksiko, Brasil */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+
+<style>
+.days{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.days a{border-bottom:1px solid var(--line)}
+.days a[aria-current="page"]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--ink)}
+.st.w{border-color:var(--warn);color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.88rem;color:var(--muted)}
+section ul,section ol{padding-left:22px;display:flex;flex-direction:column;gap:6px;margin:0}
+section p{margin:0}
+td,th{min-width:120px}
+hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+section,.note-skip,footer{overflow-wrap:anywhere}
+section code{white-space:normal}
+.note-skip{display:flex;flex-direction:column;gap:8px}
+.note-skip ul{padding-left:20px;margin:0}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Riset regulasi R3 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Regulasi Pusat Data di Benua Amerika</h1>
+  <p class="lead">Chile, Uruguay, enam negara bagian AS, serta Meksiko dan Brasil: pengadilan yang membatalkan izin karena akuifer, prioritas air minum dalam konstitusi, dan tarif yang mengembalikan beban biaya ke pusat data.</p>
+  <div class="meta"><span>Versi 1 · 2 Desember 2026</span><span>Cakupan: Chile, Uruguay, AS, Meksiko, Brasil</span><span>Sumber: riset/brief/regulasi-amerika.md</span></div>
+  <div class="legend"><span>Status klaim:</span><span class="st k">terkonfirmasi</span><span>teks primer dibaca</span><span class="st">pers</span><span>media atau firma hukum</span><span class="st w">belum terverifikasi</span><span>sumber tunggal atau bertentangan</span></div>
+  <nav class="days" aria-label="Seri riset regulasi">
+    <a href="riset-r0-perbandingan-regulasi.html"><span class="n">R0</span><b>Perbandingan</b><span>24 yurisdiksi, tujuh dimensi</span></a>
+    <a href="riset-r1-regulasi-eropa.html"><span class="n">R1</span><b>Eropa</b><span>UE, Belanda, Jerman, Irlandia</span></a>
+    <a href="riset-r2-regulasi-asia.html"><span class="n">R2</span><b>Asia</b><span>Singapura, Malaysia, Tiongkok, Korea, Jepang</span></a>
+    <a href="riset-r3-regulasi-amerika.html" aria-current="page"><span class="n">R3</span><b>Amerika</b><span>Chile, Uruguay, AS, Meksiko, Brasil</span></a>
+    <a href="riset-r4-regulasi-inggris-nordik.html"><span class="n">R4</span><b>Inggris &amp; Nordik</b><span>Inggris, Norwegia, Swedia, Denmark, Finlandia</span></a>
+  </nav>
+  <div class="note-skip"><p>Disusun 2 Desember 2026 sebagai pelengkap <code>preseden.md</code> (bagian 4 dan 7). Butir yang sudah ada di sana tidak diulang, kecuali bila ada koreksi atau pendalaman. Label status:</p>
+<ul>
+<li><span class="st k">terkonfirmasi</span>: teks primer (undang-undang, putusan, perintah regulator, siaran resmi pemerintah) dibaca langsung.</li>
+<li><span class="st">pers</span>: dari media atau firma hukum yang kredibel. Teks primernya tidak dibuka.</li>
+<li><span class="st w">belum terverifikasi</span>: sumber tunggal yang lemah, sumber yang saling bertentangan, atau hanya cuplikan.</li>
+</ul>
+<p><strong>Pesan inti.</strong> Di benua Amerika, aturan yang paling cepat matang adalah <strong>pembebanan biaya listrik kepada DC</strong> (Virginia, Oregon, Georgia, Minnesota, Texas). Aturan <strong>air</strong> tertinggal dan umumnya hanya berupa pelaporan agregat yang dilindungi "rahasia dagang". <strong>Celah AMDAL</strong> justru melebar: di Chile, ambang baru membuat DC 120 MW milik Google lolos dari evaluasi lingkungan. Terobosan terkuat untuk air datang dari pengadilan (Chile, Uruguay) dan dari tindakan eksekutif yang sifatnya sementara (Texas, Virginia), bukan dari undang-undang.</p>
+</div>
+</header>
+
+<section>
+<h2 id="tabel-ringkas-yurisdiksi--dimensi">Tabel ringkas (yurisdiksi × dimensi)</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Yurisdiksi</th>
+<th>(a) Air</th>
+<th>(b) Lahan/tata ruang</th>
+<th>(c) Energi &amp; karbon</th>
+<th>(d) Genset, limbah, bising</th>
+<th>(e) Beban kumulatif</th>
+<th>(f) Keterbukaan data</th>
+<th>(g) Beban ke warga</th>
+<th>(h) Penegakan/pengadilan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chile</td>
+<td>Prioritas konsumsi manusia (Código de Aguas art. 5 bis)</td>
+<td>DC tanpa tipologi SEIA; masuk lewat diesel/transmisi</td>
+<td>Hanya APL sukarela</td>
+<td>Detail genset dirahasiakan; ambang diesel dinaikkan</td>
+<td>Zona larangan akuifer (DGA)</td>
+<td>Tidak ada kewajiban</td>
+<td>Tidak ditemukan</td>
+<td>RCA Google dibatalkan sebagian (2024)</td>
+</tr>
+<tr class="even">
+<td>Uruguay</td>
+<td>Air minum prioritas pertama (Konstitusi art. 47)</td>
+<td>Izin AAP bersyarat</td>
+<td>560 GWh/tahun (angka proyek)</td>
+<td>Genset diduga 17× batas NO₂</td>
+<td>Tidak ditemukan</td>
+<td>Pengadilan: volume air = info publik</td>
+<td>Tidak ditemukan</td>
+<td>Banding perdata dimenangkan warga (2023)</td>
+</tr>
+<tr class="odd">
+<td>AS federal</td>
+<td>Tidak ditemukan</td>
+<td>EO 14318 mempercepat izin</td>
+<td>FERC memerintahkan reformasi interkoneksi beban besar</td>
+<td>Tidak ditemukan</td>
+<td>DOE/FERC soal antrean</td>
+<td>Tidak ditemukan</td>
+<td>FERC: cegah <em>cost shifting</em></td>
+<td>Tidak ditemukan</td>
+</tr>
+<tr class="even">
+<td>Virginia</td>
+<td>Lapor air agregat (HB 496); zona langka air pendingin (EO 22)</td>
+<td>Kajian tapak wajib ≥100 MW; Loudoun hapus <em>by-right</em></td>
+<td>Kelas tarif GS-5 ≥25 MW; pajak konsumsi listrik</td>
+<td>Genset baru wajib setara Tier 4</td>
+<td>Kajian kumulatif genset (EO 22)</td>
+<td>Data per fasilitas tetap rahasia</td>
+<td>Pembebasan PPN tetap ($928 juta, FY23)</td>
+<td>Rezoning Digital Gateway batal</td>
+</tr>
+<tr class="odd">
+<td>Texas</td>
+<td>Survei air wajib, hanya ~28% patuh</td>
+<td>Tidak ada zonasi negara bagian</td>
+<td>SB 6: ≥75 MW, kurtailmen, biaya studi</td>
+<td>Izin TCEQ dibekukan Sep–Nov 2026</td>
+<td>Audit ERCOT seluruh antrean</td>
+<td>Data SB 6 dikecualikan dari UU keterbukaan</td>
+<td>Evaluasi metode 4CP</td>
+<td>Penyelidikan Jaksa Agung (18 county)</td>
+</tr>
+<tr class="even">
+<td>Arizona</td>
+<td><em>Assured supply</em> hanya untuk lahan kavling</td>
+<td>Aturan DC Tucson (setback ½ mil)</td>
+<td>Tarif beban besar ACC</td>
+<td>Tucson: baterai sebelum diesel</td>
+<td>Tidak ditemukan</td>
+<td>Berkas Tucson terbuka</td>
+<td>Insentif pajak dibekukan 2026–2029</td>
+<td>Project Blue ditolak kota</td>
+</tr>
+<tr class="odd">
+<td>Oregon</td>
+<td>Tidak ada aturan negara bagian</td>
+<td>Moratorium kota (Hillsboro, Salem)</td>
+<td>POWER Act: kelas ≥20 MW</td>
+<td>Tidak ditemukan</td>
+<td>PUC buta di luar wilayah IOU</td>
+<td>Kasus The Dalles (2022)</td>
+<td>DC +29%, rumah tangga −1,3%</td>
+<td>Gugatan arsip air diselesaikan</td>
+</tr>
+<tr class="even">
+<td>Georgia</td>
+<td>Tidak ditemukan</td>
+<td>Tidak ditemukan</td>
+<td>Aturan PSC &gt;100 MW (2025)</td>
+<td>Tidak ditemukan</td>
+<td>IRP ~10 GW untuk beban besar</td>
+<td>Tidak ditemukan</td>
+<td>Pembebasan pajak bertahan</td>
+<td>Pemilu PSC 2025–2026</td>
+</tr>
+<tr class="odd">
+<td>Minnesota</td>
+<td>Uji akuifer, air reklamasi (DNR)</td>
+<td>Tidak ditemukan</td>
+<td>Kelas pelanggan sangat besar; wajib penuhi standar listrik bersih</td>
+<td>Tidak ditemukan</td>
+<td>Tidak ditemukan</td>
+<td>Data pra-permohonan dan iuran nonpublik</td>
+<td>Iuran $2–5 juta/tahun</td>
+<td>Tidak ditemukan</td>
+</tr>
+<tr class="even">
+<td>Meksiko (Querétaro)</td>
+<td>Publikasi air mulai 2027 (rencana)</td>
+<td>Tidak ditemukan</td>
+<td>Tidak ditemukan</td>
+<td>Tidak ditemukan</td>
+<td>7 dari 11 akuifer defisit</td>
+<td>Rencana, belum mengikat</td>
+<td>Tidak ditemukan</td>
+<td>Tidak ditemukan</td>
+</tr>
+<tr class="odd">
+<td>Brasil</td>
+<td>Indeks air ≤0,05 L/kWh (syarat insentif)</td>
+<td>Tidak ditemukan</td>
+<td>100% listrik bersih/rendah emisi</td>
+<td>Tidak ditemukan</td>
+<td>Tidak ditemukan</td>
+<td>Laporan keberlanjutan</td>
+<td>Insentif R$5–7 miliar</td>
+<td>Tidak ditemukan</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+</section>
+
+<section>
+<h2 id="1-chile">1. Chile</h2>
+<p><strong>(a) Air.</strong> <strong>Ley 21.435</strong> (diundangkan 6 April 2022) mengganti art. 5 Código de Aguas dan menyatakan bahwa akses air minum dan sanitasi adalah "derecho humano esencial e irrenunciable". Ketentuan prioritas yang tepat ada di <strong>art. 5 bis inciso 2</strong>, bukan art. 5: "Siempre prevalecerá el uso para el consumo humano, el uso doméstico de subsistencia y el saneamiento, tanto en el otorgamiento como en la limitación al ejercicio de los derechos de aprovechamiento." Menurut inciso 5, DGA wajib mengikuti urutan ini saat memangkas atau meredistribusi air. Hak guna air baru kini bersifat sementara, <strong>30 tahun</strong> (art. 6) (<span class="st k">terkonfirmasi</span>, teks konsolidasi BCN via FAOLEX). Catatan penting: proyek Cerrillos tidak membutuhkan hak baru. Google memakai hak guna air tanah milik pihak ketiga yang titik pengambilannya dipindahkan (Res. Ex. DGA 630/2019). Prioritas konsumsi manusia baru bekerja saat hak baru diberikan atau saat pemakaian dibatasi.</p>
+<p><strong>Putusan Cerrillos, didalami.</strong> Putusan ditandatangani <strong>26 Februari 2024</strong> (Rol R-271-2020, digabung dengan R-270-2020); pers memberitakannya 27 Februari. Pemohonnya warga, Claudia Fuentes Lizama (R-270), bersama satu perkara lain yang digabungkan. Yang digugat adalah RCA No. 127 tanggal 24 Februari 2020 (COEVA RM) atas nama Inversiones y Servicios Dataluna Ltda. Temuan kunci (<span class="st k">terkonfirmasi</span>, teks putusan):</p>
+<ul>
+<li>Pemodelan pemrakarsa memakai debit maksimum <strong>169 l/s</strong> selama 30 tahun dengan radius sekitar 1 km.</li>
+<li>Akuifer Santiago Central sudah ditetapkan sebagai <strong>área de restricción</strong> (Res. DGA 286/2005, diubah 231/2011), lalu sebagai <strong>zona de prohibición</strong> untuk eksploitasi baru (Res. DGA No. 22, 22 November 2019).</li>
+<li>Pengadilan mengakui bahwa saat itu "no existe obligación legal o reglamentaria" untuk memasukkan perubahan iklim ke dalam SEIA. Namun prinsip pencegahan dan kehati-hatian mewajibkan akuifer yang rentan dinilai "en el peor escenario posible".</li>
+<li>Amar putusan: RCA dibatalkan sebagian, prosedur diulang ke tahap sebelum ICSARA terakhir untuk memasukkan efek perubahan iklim pada komponen air, "teniendo presente una eventual modificación del sistema de enfriamiento". Bagian RCA yang tidak dibatalkan ditangguhkan, sehingga proyek tidak boleh dibangun.</li>
+</ul>
+<p><strong>(b) Lahan dan tata ruang.</strong> Ini temuan terpenting. Proyek Cerrillos masuk SEIA lewat jalur DIA dengan tipologi <strong>art. 10 letra b) Ley 19.300</strong>, yaitu jalur <strong>transmisi listrik tegangan tinggi</strong>, bukan karena DC-nya (<span class="st k">terkonfirmasi</span>, putusan). SEA menegaskan hal itu dalam <strong>"Criterio de evaluación en el SEIA: introducción a proyectos de data center"</strong> (resolusi eksekutif, ditandatangani 20 Januari 2026): "Los data centers no cuentan con una tipología expresa de ingreso al SEIA". DC hanya wajib masuk SEIA bila komponennya memenuhi tipologi lain, terutama <strong>penyimpanan zat mudah terbakar (diesel) ≥80.000 kg</strong> (lit. ñ.3) atau jalur transmisi &gt;23 kV (lit. b.1). Genset &gt;3 MW (lit. c) dinilai kasus per kasus oleh pemrakarsa sendiri, dan gardu penurun tegangan tidak dihitung (<span class="st k">terkonfirmasi</span>, dokumen SEA). <strong>DS 17/2025</strong> (terbit di Diario Oficial 21 Januari 2026) menambahkan syarat panjang jalur &gt;2 km dan, menurut firma hukum, menaikkan ambang zat mudah terbakar dari <strong>80 menjadi 1.000 ton</strong> (<span class="st">pers</span>: Cuatrecasas, Guerrero; DS 17 sebagai perubahan tipologi disebut dalam dokumen SEA, <span class="st k">terkonfirmasi</span>).</p>
+<p><strong>Plan Nacional de Data Centers 2024–2030</strong> (Minciencia, Desember 2024) memuat sembilan langkah. Langkah 1 adalah alat digital untuk memetakan zona layak berdasarkan subestasiun, fiber, "uso de suelo apto" dan variabel sosio-lingkungan (komunitas, kawasan lindung). <strong>Ketersediaan air tidak disebut eksplisit</strong> dalam deskripsi alat ini. Langkah 3 adalah pedoman SEA di atas. Langkah 4 adalah <strong>Acuerdo de Producción Limpia</strong>, yang oleh dokumen itu sendiri disebut "un convenio voluntario", dengan target pengurangan air pendingin yang belum ditetapkan (<span class="st k">terkonfirmasi</span>, PDF rencana). Pada November 2026 pemerintah membentuk <em>Mesa Permanente de Data Centers</em> untuk mempercepat perizinan. Kementerian Lingkungan belum menjadi anggota (<span class="st">pers</span>, Pauta 10 November 2026).</p>
+<p><strong>(c) Energi dan karbon.</strong> Tidak ada kewajiban energi terbarukan atau PUE. Yang ada hanya arah kebijakan dan APL sukarela (<span class="st k">terkonfirmasi</span>). Desain ulang Cerrillos memakai 63 <em>chiller</em> berpendingin udara dan gardu 120 MW. Menurut peneliti yang dikutip pers, konsumsi listrik efektifnya naik (<span class="st">pers</span>, El Desconcierto 25 Oktober 2026).</p>
+<p><strong>(d) Genset dan limbah.</strong> Pengadilan menolak dalil bahwa emisi genset tidak dievaluasi, dan emisi itu dihitung untuk kompensasi menurut art. 64 PPDA RM. Namun <strong>detail teknis genset diberi perlakuan rahasia</strong> atas dasar art. 21 No. 2 Ley 20.285 (hak komersial), lewat Res. Ex. 198 tanggal 12 April 2019 (<span class="st k">terkonfirmasi</span>, putusan, konsiderans 51–54). Desain baru memakai <strong>44 genset diesel</strong> dengan stok sekitar 700 ton diesel, di bawah ambang baru 1.000 ton (<span class="st">pers</span>).</p>
+<p><strong>(e) Beban kumulatif.</strong> Satu-satunya instrumen kumulatif yang efektif adalah penetapan zona pembatasan dan larangan akuifer oleh DGA. Tidak ditemukan kajian kumulatif khusus DC.</p>
+<p><strong>(f) Keterbukaan.</strong> Tidak ada kewajiban publikasi air atau energi. Rahasia genset justru dilindungi.</p>
+<p><strong>(g) Beban pada warga.</strong> Tidak ditemukan tarif atau mekanisme alokasi biaya khusus DC.</p>
+<p><strong>(h) Penegakan dan partisipasi.</strong> Permohonan partisipasi warga dalam evaluasi 2019 <strong>ditolak karena terlambat</strong> (<span class="st k">terkonfirmasi</span>, putusan); jalur DIA memang membatasi partisipasi. Untuk desain berpendingin udara, Google memakai <strong>consulta de pertinencia</strong> (berkas PERTI-2026-7923) dan mendapat lampu hijau tanpa evaluasi SEIA. Mosacat dan OLCA menilai perubahan ambang dipakai untuk mengakali putusan pengadilan dan sedang menimbang langkah hukum (<span class="st">pers</span>, El Desconcierto). Google dilaporkan masih memegang hak guna air dari desain lama (<span class="st">pers</span>).</p>
+<p><strong>Kritik.</strong> Kemenangan di pengadilan pada 2024 terkikis oleh deregulasi pada 2026. Hukumnya berpihak pada konsumsi manusia, tetapi DC tidak punya tipologi AMDAL sendiri, dan instrumen keberlanjutannya sukarela.</p>
+<p>Sumber: putusan R-271-2020 (salinan PDF: media-front.elmostrador.cl/2024/02/2024.02.26_Sentencia_R-271-2020_Acum._R_N°_270-2020.pdf; verifikasi di tribunalambiental.cl); Ley 21.435 (bcn.cl/1kkawk; faolex.fao.org/docs/pdf/chi209228.pdf); SEA, Criterio DC (sea.gob.cl/sites/default/files/imce/archivos/2026/01/20/DT_Datacenter.pdf); Plan Nacional (minciencia.gob.cl/archivos/sharing/1733343018/3496); El Desconcierto 25 Oktober 2026; cuatrecasas.com (toma de razón RSEIA); Pauta 10 November 2026.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="2-uruguay">2. Uruguay</h2>
+<p><strong>(a) Air.</strong> <strong>Konstitusi art. 47</strong> (reformasi 2004): akses air minum dan sanitasi adalah "derechos humanos fundamentales". Dalam penetapan prioritas penggunaan air per wilayah atau DAS, "la primera prioridad el abastecimiento de agua potable a poblaciones" (angka 1 huruf c). Layanan air minum publik wajib diselenggarakan "exclusiva y directamente por personas jurídicas estatales" (angka 3) (<span class="st k">terkonfirmasi</span>, IMPO). Desain akhir Google (proyek "Teros", Parque de las Ciencias, Canelones) memakai <em>chiller</em> udara (<span class="st">pers</span>).</p>
+<p><strong>(b) Lahan dan izin.</strong> Autorización Ambiental Previa ditandatangani Menteri Lingkungan Robert Bouvier dan dilaporkan pada 25 Juli 2024. Syaratnya antara lain: rencana pengelolaan konstruksi diperbarui (limbah, lalu lintas, hubungan masyarakat, efluen), laporan pemantauan dalam 45 hari, rencana mitigasi bila risiko muncul, dan izin gugur bila syarat tidak dipenuhi dalam dua tahun (<span class="st">pers</span>, Montevideo Portal). Nomor resolusi tidak ditemukan. Dasar hukum EIA (Ley 16.466 dan reglamennya) serta apakah DC tercantum sebagai kegiatan wajib EIA: <span class="st w">belum terverifikasi</span>.</p>
+<p><strong>(c) Energi.</strong> Angka <strong>560 GWh/tahun</strong> di berbagai laporan adalah <em>konsumsi maksimum proyek</em>. Kontrak dengan UTE dilaporkan 420 atau 430 GWh/tahun; angkanya berbeda antarsumber (<span class="st">pers</span>). Apakah 560 GWh dicantumkan sebagai syarat mengikat dalam resolusi: <span class="st w">belum terverifikasi</span>. <code>preseden.md</code> menyebutnya "batas", sehingga perlu dikoreksi menjadi "plafon konsumsi dalam dokumen proyek".</p>
+<p><strong>(d) Genset.</strong> Investigasi Pulitzer Center (14 Mei 2026) melaporkan izin diberikan meski pemodelan menunjukkan <strong>27 genset diesel</strong> (sertifikasi Tier 2) dapat menghasilkan NO₂ sekitar <strong>17 kali batas legal</strong> saat pemadaman (puncak 3.439 µg/m³), dan rencana darurat belum selesai saat izin terbit (<span class="st">pers</span>; halaman diblokir 403 dan dibaca lewat cuplikan pencarian).</p>
+<p><strong>(e) Kumulatif.</strong> Tidak ditemukan.</p>
+<p><strong>(f) Keterbukaan.</strong> Seorang warga meminta data volume air minum yang dibutuhkan proyek. Kementerian menolak dengan alasan rahasia industri pemrakarsa (Eleanor Applications SRL). Juzgado Letrado en lo Contencioso Administrativo memerintahkan data dibuka, dan <strong>Tribunal de Apelaciones en lo Civil de 7° Turno</strong> menguatkannya (putusan 23 Februari 2023). Pengadilan menyebut air sebagai "bienes esenciales para la vida y del dominio público" (<span class="st">pers</span>, El Observador 12 Maret 2023).</p>
+<p><strong>(g) Beban warga.</strong> Tidak ditemukan.</p>
+<p><strong>(h)</strong> Protes saat kekeringan 2023, ditambah putusan akses informasi di atas.</p>
+<p><strong>Kritik.</strong> Kemenangan soal air (desain ulang dan keterbukaan) tidak diikuti standar udara. Izin terbit meski ada indikasi pelampauan NO₂.</p>
+<p>Sumber: impo.com.uy/bases/constitucion/1967-1967/47; montevideo.com.uy (25 Juli 2024); elobservador.com.uy (12 Maret 2023); pulitzercenter.org/node/36984 (tidak bisa dibuka); bnamericas.com (proyek Teros).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="3-amerika-serikat-konteks-federal">3. Amerika Serikat: konteks federal</h2>
+<ul>
+<li><strong>EO 14318</strong> (23 Juli 2025) mempercepat izin federal untuk proyek DC dengan beban baru &gt;100 MW dan memerintahkan identifikasi <em>categorical exclusion</em> NEPA (<span class="st">pers</span>; teks di govinfo.gov tidak dibuka).</li>
+<li><strong>FERC</strong> mengeluarkan perintah <em>show cause</em> kepada enam RTO/ISO (Order EL26-67 sampai EL26-72, 195 FERC ¶ 61,211–216, 18 Juni 2026) untuk mempercepat interkoneksi beban ≥20 MW, termasuk "preventing cost shifting and requiring transparency into transmission costs". Perintah ini menyusul ANOPR DOE tanggal 23 Oktober 2025 (<span class="st k">terkonfirmasi</span> sebagai kutipan dalam laporan resmi OPUC 2026).</li>
+<li>Tidak ditemukan aturan federal soal air DC.</li>
+</ul>
+<p>Arah federal adalah <em>percepatan</em>. Perlindungan lingkungan dan konsumen terjadi di tingkat negara bagian dan lokal.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="4-virginia">4. Virginia</h2>
+<p><strong>(a) Air.</strong> <strong>HB 496</strong> (2026, Acts c. 623, mengubah §62.1-44.38, berlaku 1 Januari 2027) mewajibkan <strong>operator air minum</strong>, bukan DC, melaporkan volume bulanan air minum dan air reklamasi yang dipasok ke "DC dengan izin udara DEQ" dan kategori lain. Data per fasilitas tetap dilindungi sebagai rahasia dagang, dan air yang diambil serta dipakai di lokasi yang sama tidak tercakup (<span class="st">pers</span>: WHRO 26 Juni 2026, BillTrack50, B&amp;D). <strong>EO 22</strong> (18 September 2026) menetapkan <strong>Eastern Virginia Groundwater Management Area</strong> sebagai "cooling water scarcity area" dan memerintahkan DEQ menyusun kriteria wilayah tempat penguapan air pendingin "could have detrimental reductions in the quality or quantity of water available" (<span class="st">pers</span>: B&amp;D, Holland &amp; Knight; teks EO tidak dibuka). JLARC (Desember 2024): sebagian besar DC memakai air setara gedung kantor besar, tetapi beberapa jauh lebih banyak; pengawasan pembagian air antarpengguna lokal lemah, terutama di wilayah pengelolaan air tanah (<span class="st k">terkonfirmasi</span>, halaman JLARC). SB 553 (estimasi konsumsi air saat rezoning): <span class="st w">belum terverifikasi</span>.</p>
+<p><strong>(b) Tata ruang.</strong> <strong>Va. Code §15.2-2209.5</strong> (2026, cc. 567 dan 568). Sebelum menyetujui rezoning, <em>special exception</em> atau <em>special use permit</em> untuk <em>high energy use facility</em> (≥100 MW), pemda <strong>wajib</strong> meminta kajian tapak tentang "sound profile" terhadap rumah dan sekolah dalam radius <strong>500 kaki</strong>. Pemda <strong>boleh</strong> meminta kajian dampak terhadap air tanah dan permukaan, pertanian, taman, situs bersejarah, dan hutan (<span class="st k">terkonfirmasi</span>, law.lis.virginia.gov). Pemakaian <em>by-right</em> tidak tercakup. <strong>Loudoun</strong> (18 Maret 2025) mengubah status DC dari <em>by-right</em> menjadi <em>special exception</em>. Permohonan yang diterima sebelum 12 Februari 2025 tetap memakai aturan lama (<em>grandfathering</em>) (<span class="st k">terkonfirmasi</span>, loudoun.gov). <strong>Prince William Digital Gateway</strong> (37 DC di dekat Manassas National Battlefield): Circuit Court membatalkan rezoning pada Agustus 2025 karena cacat pengumuman sidang publik (§15.2-2204(A)) (<span class="st">pers</span>). Court of Appeals menguatkannya pada 31 Maret 2026 (<span class="st">pers</span>), dan sejak perintah 29 Juli 2026 rezoning "void" serta peta zonasi dikembalikan (<span class="st k">terkonfirmasi</span>, pwcva.gov).</p>
+<p><strong>(c) Energi.</strong> <strong>SCC Final Order, Case PUR-2025-00058</strong> (25 November 2025) membentuk <strong>Rate Schedule GS-5</strong> yang berlaku 1 Januari 2027 untuk pelanggan ≥25 MW dengan faktor beban ≥75%. Kontraknya <strong>14 tahun</strong>, dengan masa <em>ramp</em> maksimal empat tahun (minimal 20% per tahun). Tagihan minimum: distribusi 85%, transmisi 85%, dan pembangkitan 60% dari daya kontrak (<span class="st k">terkonfirmasi</span>). Pada Agustus 2026 SCC memerintahkan DC menanggung biaya transmisi yang dibangun khusus untuk mereka (<span class="st k">terkonfirmasi</span> sebagai pernyataan Gubernur, 19 Agustus 2026). HB 1393 membebankan biaya kapasitas pembangkit kepada pelanggan ≥25 MW, dan HB 284 mewajibkan program fleksibilitas permintaan sukarela paling lambat 2029 (<span class="st">pers</span>, MultiState). Anggaran 2026–2028 (HB 30) memuat <strong>pajak konsumsi listrik DC $0,011/kWh</strong> (1 Juli 2026 sampai 30 Juni 2028) dengan potensi penerimaan hingga $600 juta per tahun (<span class="st">pers</span>, Whiteford). Pembatasan pembangkit gas di lokasi masih berupa usulan dalam <em>Data Center Accountability Framework</em>, belum menjadi hukum (<span class="st k">terkonfirmasi</span>, dokumen kerangka).</p>
+<p><strong>(d) Genset dan bising.</strong> <strong>Va. Code §10.1-1322.6(B)</strong> (2026, c. 397): untuk permohonan izin DC sejak 1 Juli 2026, DEQ "shall not issue such permit" kecuali batas emisi setiap genset setara Tier 4, yakni dilengkapi SCR untuk NOx, oksidasi katalitik untuk CO, dan filter partikulat (<span class="st k">terkonfirmasi</span>). Peraturan pelaksananya berlaku 4 November 2026 (<span class="st">pers</span>). Genset Tier 2 yang sudah ada tidak terkena; EO 22 hanya memerintahkan kajian <em>retrofit</em> dan kajian dampak kumulatif dalam 180 hari (<span class="st">pers</span>). Kewajiban DEQ menyusun peraturan kebisingan pertama di Virginia sudah ditandatangani (<span class="st k">terkonfirmasi</span> sebagai pernyataan Gubernur; nomor RUU <span class="st w">belum terverifikasi</span>). JLARC mencatat sanksi maksimal ordonansi bising lokal hanya $500 (<span class="st k">terkonfirmasi</span>). Limbah elektronik dan refrigeran: tidak ditemukan.</p>
+<p><strong>(e) Kumulatif.</strong> Proyeksi JLARC: permintaan listrik tanpa batasan <strong>naik dua kali lipat dalam 10 tahun</strong> (<span class="st k">terkonfirmasi</span>). Ada pula kajian kumulatif genset menurut EO 22 dan amandemen anggaran yang meminta SCC dan DEQ menghimpun data listrik, air, dan izin genset DC (<span class="st">pers</span>; status final belum dicek).</p>
+<p><strong>(f) Keterbukaan.</strong> Hanya data agregat (HB 496). EO 22 melarang lembaga eksekutif membuat NDA baru tentang DC; NDA lama tetap berlaku (<span class="st">pers</span>).</p>
+<p><strong>(g) Beban warga.</strong> Pembebasan pajak penjualan bernilai <strong>$928 juta (FY23)</strong> (<span class="st k">terkonfirmasi</span>, JLARC), dengan fiscal note sekitar <span class="math inline">1, 6<em>m</em><em>i</em><em>l</em><em>i</em><em>a</em><em>r</em><em>p</em><em>e</em><em>r</em><em>t</em><em>a</em><em>h</em><em>u</em><em>n</em><em>p</em><em>a</em><em>d</em><em>a</em>2026(**<em>p</em><em>e</em><em>r</em><em>s</em>**).<em>S</em><em>e</em><em>n</em><em>a</em><em>t</em><em>i</em><em>n</em><em>g</em><em>i</em><em>n</em><em>m</em><em>e</em><em>n</em><em>g</em><em>h</em><em>a</em><em>p</em><em>u</em><em>s</em><em>n</em><em>y</em><em>a</em>, <em>t</em><em>e</em><em>t</em><em>a</em><em>p</em><em>i</em><em>a</em><em>k</em><em>h</em><em>i</em><em>r</em><em>n</em><em>y</em><em>a</em><em>p</em><em>e</em><em>m</em><em>b</em><em>e</em><em>b</em><em>a</em><em>s</em><em>a</em><em>n</em> *  * <em>d</em><em>i</em><em>p</em><em>e</em><em>r</em><em>t</em><em>a</em><em>h</em><em>a</em><em>n</em><em>k</em><em>a</em><em>n</em> *  * (**<em>p</em><em>e</em><em>r</em><em>s</em>**).<em>T</em><em>a</em><em>g</em><em>i</em><em>h</em><em>a</em><em>n</em><em>l</em><em>i</em><em>s</em><em>t</em><em>r</em><em>i</em><em>k</em><em>r</em><em>u</em><em>m</em><em>a</em><em>h</em><em>t</em><em>a</em><em>n</em><em>g</em><em>g</em><em>a</em><em>D</em><em>o</em><em>m</em><em>i</em><em>n</em><em>i</em><em>o</em><em>n</em><em>b</em><em>i</em><em>s</em><em>a</em><em>n</em><em>a</em><em>i</em><em>k</em> * *</span>14–37 per bulan pada 2040** (harga konstan) (<span class="st k">terkonfirmasi</span>, JLARC).</p>
+<p><strong>(h)</strong> Perkara Digital Gateway menunjukkan bahwa cacat prosedur partisipasi bisa membatalkan proyek raksasa.</p>
+<p><strong>Kritik.</strong> Paket 2026 adalah yang terlengkap di AS, tetapi standar air dan bising masih dalam tahap perumusan, data air tetap rahasia, pembebasan pajak dipertahankan, dan DCAF serta EO 22 hanya kebijakan eksekutif. Usul moratorium (SB 843) belum disahkan (<span class="st k">terkonfirmasi</span>, dokumen DCAF di pwcva.gov).</p>
+<p>Sumber: scc.virginia.gov (PUR-2025-00058; salinan npr.brightspotcdn.com/…/20251125-virginiascc-dominionenergyruling.pdf); law.lis.virginia.gov §15.2-2209.5 dan §10.1-1322.6; loudoun.gov/5990; pwcva.gov PW Digital Gateway; pwcva.gov/assets/2026-10/Virginia Data Center Accountability Framework.pdf; jlarc.virginia.gov/landing-2024-data-centers-in-virginia.asp; governor.virginia.gov (19 Agustus 2026; 30 Juni 2026); multistate.us (30 Maret 2026); bdlaw.com; whro.org (26 Juni 2026); whitefordlaw.com.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="5-texas">5. Texas</h2>
+<p><strong>(a) Air.</strong> Sejak 2020, fasilitas wajib mengisi survei pemakaian air TWDB. Hanya sekitar <strong>28%</strong> DC yang merespons dalam tiga tahun terakhir (<span class="st">pers</span>: TPR, Bloomberg). Pada <strong>14 September 2026</strong> Gubernur Abbott memerintahkan TWDB menindak ketidakpatuhan: tidak mengisi survei adalah tindak pidana, pelanggarnya <strong>tidak berhak atas izin TCEQ menurut Chapter 11</strong>, dan kasusnya dirujuk ke jaksa (<span class="st k">terkonfirmasi</span>, gov.texas.gov). Di wilayah tanpa <em>groundwater conservation district</em>, tidak ada lembaga yang mengatur pemompaan air tanah DC (<span class="st">pers</span>, kesaksian PUC di DPR negara bagian, Juni 2026). Usul pelarangan pendinginan evaporatif dan pelaporan bulanan baru dibahas untuk sesi ke-90 tahun 2027 (<span class="st">pers</span>). <strong>SB 6 sama sekali tidak mengatur air DC</strong> (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(b) Tata ruang.</strong> Tidak ada kerangka zonasi negara bagian. Abbott menuntut DC mematuhi "setback requirements" (<span class="st k">terkonfirmasi</span>). Rincian kewenangan zonasi county: <span class="st w">belum terverifikasi</span>.</p>
+<p><strong>(c) Energi.</strong> <strong>SB 6</strong> (89R, enrolled) (<span class="st k">terkonfirmasi</span>):</p>
+<ul>
+<li>Standar interkoneksi untuk beban ≥<strong>75 MW</strong> (Utilities Code §37.0561).</li>
+<li>Kewajiban mengungkapkan permohonan paralel di lokasi lain.</li>
+<li>Kewajiban melaporkan genset cadangan yang mampu menanggung ≥50% beban. ERCOT boleh memerintahkan DC <strong>menyalakan genset atau memangkas beban</strong> saat darurat energi, tetapi ketentuan ini "does not authorize or require a violation of any emissions limitation".</li>
+<li>Biaya studi minimal $100.000, bukti penguasaan lahan, dan jaminan finansial.</li>
+<li>Protokol pemutusan beban saat <em>load shed</em> untuk beban yang tersambung setelah 31 Desember 2025 (§39.170).</li>
+<li>PUC wajib mengevaluasi metode 4CP agar semua beban ikut menanggung biaya transmisi (Sec. 6).</li>
+</ul>
+<p>Aturan pelaksana PUCT (Project 58481) ditetapkan 18 September 2026 (<span class="st">pers</span>). Pada 3 Agustus 2026 Abbott memerintahkan PUCT dan ERCOT mengaudit seluruh DC dalam antrean interkoneksi; proyek yang tidak menyelesaikan audit harus ditolak (<span class="st k">terkonfirmasi</span>, siaran 14 September 2026).</p>
+<p><strong>(d) Genset dan izin.</strong> Pada <strong>21 September 2026</strong> Abbott memerintahkan TCEQ menghentikan <strong>semua izin DC</strong> sampai audit ERCOT selesai, dan "no state agency shall move forward with regulatory approvals related to data center development" (<span class="st k">terkonfirmasi</span>). Izin kembali berjalan sekitar 18 November 2026; temuan audit belum dipublikasikan (<span class="st">pers</span>, Fox 4).</p>
+<p><strong>(e) Kumulatif.</strong> Audit ERCOT dan TWDB atas seluruh antrean. Kriteria peramalan beban besar ditangani di Project 58480; angka GW-nya <span class="st w">belum terverifikasi</span>.</p>
+<p><strong>(f) Keterbukaan.</strong> Informasi pelanggan dalam SB 6 bersifat rahasia dan "not subject to disclosure under Chapter 552" (UU keterbukaan informasi Texas) (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(g) Beban warga.</strong> SB 6 Sec. 1 mewajibkan beban besar ikut menanggung biaya interkoneksi (<span class="st k">terkonfirmasi</span>). Abbott berjanji menghapus insentif finansial DC pada sesi 2027 (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(h)</strong> Jaksa Agung Paxton menyelidiki DC di 18 county yang tidak melapor (<span class="st">pers</span>).</p>
+<p><strong>Kritik.</strong> Pembekuan izin adalah tindakan administratif sementara tanpa dasar undang-undang khusus. Sanksi survei air dinilai ringan (<span class="st">pers</span>, Newsweek dan Planetizen). SB 6 berorientasi pada keandalan jaringan, bukan lingkungan, dan bisa mendorong pemakaian genset saat darurat.</p>
+<p>Sumber: capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm; gov.texas.gov (14 dan 21 September 2026); tpr.org (26 Juni 2026); utilitydive.com (aturan PUCT); fox4news.com (November 2026).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="6-arizona">6. Arizona</h2>
+<p><strong>(a) Air.</strong> <strong>A.R.S. §45-576(A)</strong> mewajibkan sertifikat <em>assured water supply</em> bagi orang yang menawarkan "subdivided lands… for sale or lease" di AMA (<span class="st k">terkonfirmasi</span>). Artinya, program jaminan pasokan 100 tahun dirancang untuk kavling perumahan, bukan untuk pengguna industri seperti DC. Pengembang di Buckeye berencana mengebor sumur sendiri di lokasi; pers menyebutnya celah, dan kota membatasi 2.000 acre-feet per tahun (<span class="st">pers</span>, Circle of Blue). ADWR tidak melacak pemakaian air sebagian besar DC (<span class="st">pers</span>, WRRC University of Arizona). <strong>Tucson</strong>: Dewan Kota menolak Project Blue (AWS/Beale) secara bulat pada Agustus 2025. Dua minggu kemudian kota mengesahkan <em>Large Quantity Water Users Ordinance</em>: pengguna di atas sekitar 7,4–7,8 juta galon per bulan wajib mendapat persetujuan dewan, menyerahkan rencana konservasi, dan berkasnya menjadi arsip publik. Ordonansi ini meniru aturan Phoenix (Maret 2024) (<span class="st">pers</span>, KJZZ, KOLD; ambang persisnya berbeda antarsumber). Usul iuran air DC dari Gubernur Hobbs ($0,1 per galon) gugur dalam anggaran 2026 (<span class="st">pers</span>).</p>
+<p><strong>(b) Tata ruang.</strong> Aturan DC Tucson (5 Agustus 2026, suara 6–1) untuk DC &gt;25.000 kaki persegi atau &gt;20 MW: jarak <strong>½ mil dari permukiman</strong>, 1.000 kaki dari kantor, tutupan bangunan maksimal 40%, menghindari habitat alami, dan persetujuan dewan. Dewan menyatakan pelarangan total kemungkinan terhalang <strong>Prop. 207</strong> (ganti rugi atas penurunan nilai properti) (<span class="st">pers</span>, KJZZ). Project Blue pindah ke lahan Pima County dengan pendinginan udara. Status 2026 bertentangan: konstruksi dilaporkan dimulai April 2026, tetapi ada juga laporan AWS mundur (<span class="st w">belum terverifikasi</span>).</p>
+<p><strong>(c) Energi.</strong> ACC (komisi utilitas) sudah menyetujui tarif beban besar. RUU pembebanan biaya ke beban besar tidak mendapat sidang. UU pelaporan utilitas yang menyambung DC disahkan (Laws 2026, Ch. 111) (<span class="st">pers</span>). Tucson mewajibkan baterai atau cadangan rendah emisi sebelum diesel (<span class="st">pers</span>).</p>
+<p><strong>(d)–(f)</strong> Tucson mewajibkan studi kebisingan independen (<span class="st">pers</span>). Kajian kumulatif dan kewajiban keterbukaan di tingkat negara bagian: tidak ditemukan.</p>
+<p><strong>(g)</strong> Insentif pajak penjualan DC <strong>dibekukan</strong> untuk permohonan baru dari 1 Juli 2026 sampai 30 Juni 2029, bukan dihapus (<span class="st">pers</span>: Bloomberg Law, Arizona Capitol Times; nomor HB 4168/Ch. 140 <span class="st w">belum terverifikasi</span>).</p>
+<p><strong>(h)</strong> Penolakan Project Blue oleh kota. Hobbs memveto HB 2873 (soal penarikan referendum, terkait sengketa DC Marana) (<span class="st">pers</span>).</p>
+<p><strong>Kritik.</strong> Negara bagian dengan hukum air tanah paling maju di AS tidak memasukkan DC ke dalam sistem jaminan pasokan. Pengaturan terjadi di tingkat kota dan terhambat Prop. 207.</p>
+<p>Sumber: azleg.gov/ars/45/00576.htm; kjzz.org (21 Agustus 2025; 6 Agustus 2026); circleofblue.org (2025); azcapitoltimes.com (28 Februari dan 9 Juli 2026).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="7-oregon">7. Oregon</h2>
+<p><strong>(a) Air.</strong> Tidak ada aturan air DC di tingkat negara bagian. Komite Penasihat DC bentukan Gubernur Kotek akan membahas dampak air pada musim gugur 2026 (<span class="st k">terkonfirmasi</span>, laporan OPUC). Kota The Dalles menggugat <em>The Oregonian</em> agar data air Google tetap rahasia, lalu berdamai pada Desember 2022 dan membuka data 2012–2021 (<span class="st">pers</span>, RCFP dan AP).</p>
+<p><strong>(b) Tata ruang.</strong> Moratorium kota: <strong>Hillsboro</strong> (27 Juli 2026, 120 hari) dan <strong>Salem</strong> (3 Agustus 2026). Woodburn dan Clackamas County sudah mengirim pemberitahuan 45 hari ke DLCD (<span class="st k">terkonfirmasi</span>, laporan OPUC).</p>
+<p><strong>(c) Energi.</strong> <strong>POWER Act (HB 3546, 2025)</strong> mewajibkan kelas tarif tersendiri bagi <em>large energy use facility</em> ≥20 MW, pembebanan biaya langsung, pencegahan <em>cost shifting</em>, dan kontrak minimal <strong>10 tahun</strong> (<span class="st k">terkonfirmasi</span>, laporan OPUC; ditandatangani 16 Juni 2025, <span class="st">pers</span>). <strong>OPUC Order No. 26-239</strong> (10 Juli 2026, UM 2377, PGE): tarif rumah tangga <strong>turun 1,3%</strong>, komersial turun 2,1%, industri turun 1,4%, sedangkan DC <strong>naik rata-rata 29%</strong> (<span class="st k">terkonfirmasi</span>). DC kini sekitar 15% beban utilitas swasta (IOU) dan diproyeksikan 25% pada 2030 (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(d)</strong> Tidak ditemukan aturan genset atau bising khusus DC di tingkat negara bagian (tidak diteliti mendalam).</p>
+<p><strong>(e)</strong> OPUC mengakui "lacks visibility into data center impacts outside of IOU service territories", padahal sebagian besar pertumbuhan regional dilayani utilitas milik konsumen dan BPA (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(f)–(h)</strong> Lihat kasus The Dalles dan moratorium di atas.</p>
+<p><strong>Kritik.</strong> Kebijakan biaya yang terbukti menurunkan tagihan warga ini hanya berlaku di wilayah IOU. Air diserahkan kepada komite penasihat.</p>
+<p>Sumber: oregon.gov/puc/forms/Forms and Reports/2026 POWER Act Legislative Report.pdf; rcfp.org (penyelesaian The Dalles).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="8-georgia">8. Georgia</h2>
+<p><strong>(c) Energi.</strong> <strong>Aturan PSC, 23 Januari 2025</strong> (dari docket IRP 55378): pelanggan baru <strong>&gt;100 MW</strong> dapat dikenai syarat di luar syarat standar, menanggung biaya pembangkitan, transmisi, dan distribusi hulu sejak masa konstruksi, dengan kontrak hingga <strong>15 tahun</strong> (sebelumnya 5 tahun) dan tagihan minimum. Setiap kontrak Georgia Power dengan pelanggan kategori ini wajib diserahkan ke PSC (<span class="st k">terkonfirmasi</span>, siaran PSC). Pada Desember 2025 PSC menyetujui sekitar 9.885 MW pembangkit baru, sebagian besar gas, untuk melayani beban besar (<span class="st">pers</span>).</p>
+<p><strong>(g)</strong> Pembebasan pajak DC bertahan dalam sesi 2026 (<span class="st">pers</span>, Bloomberg Law 3 April 2026). SB 436 (larangan NDA soal listrik dan air serta penangguhan sertifikat pembebasan pajak) tidak jelas statusnya (<span class="st w">belum terverifikasi</span>).</p>
+<p><strong>(h)</strong> Pemilih menjadikan tagihan listrik dan DC isu pemilu. Pada November 2025 dua kandidat Demokrat merebut kursi PSC, dan pada <strong>4 November 2026</strong> Demokrat meraih mayoritas 3–2 (<span class="st">pers</span>, Inside Climate News, Axios).</p>
+<p><strong>(a), (b), (d), (e), (f)</strong>: tidak ditemukan aturan negara bagian khusus DC.</p>
+<p><strong>Kritik.</strong> Perlindungan tarif ada, tetapi ekspansi gas tetap disetujui. Air dan tata ruang tidak diatur di tingkat negara bagian.</p>
+<p>Sumber: psc.ga.gov/site/assets/files/8617/media_advisory_data_centers_rule_1-23-2025.pdf; insideclimatenews.org (4 November 2026).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="9-minnesota-pendalaman-ch-12-2025-1st-spec-sess-ditandatangani-14-juni-2025">9. Minnesota (pendalaman Ch. 12, 2025 1st Spec. Sess., ditandatangani 14 Juni 2025)</h2>
+<p>Semua butir di bawah <span class="st k">terkonfirmasi</span> (revisor.mn.gov).</p>
+<ul>
+<li><strong>Definisi:</strong> DC adalah fasilitas yang dirancang untuk beban ≥100 MW (§216B.02 subd. 11).</li>
+<li><strong>(a) Air:</strong> Untuk konsumsi &gt;100 juta galon per tahun, DNR wajib memastikan kesehatan publik terlindungi dan bahwa air reklamasi, sistem <em>closed-loop</em>, daur ulang, dan pemulihan DAS "reasonably considered". Konflik penggunaan air diselesaikan menurut Minn. R. 6115.0740, dan uji akuifer dapat diwajibkan (§103G.287). Kata kuncinya hanya "dipertimbangkan", bukan diwajibkan.</li>
+<li><strong>(c) Energi:</strong> PUC wajib menetapkan kelas pelanggan sangat besar paling lambat <strong>15 Desember 2026</strong> (§216B.1622). Semua biaya dibebankan ke kelas itu, ada perlindungan dari biaya terbengkalai (<em>stranded cost</em>), dan listrik untuk pelanggan ini harus memenuhi standar listrik bersih §216B.1691 <strong>tanpa meminta penundaan</strong>. Ada pula tarif "clean energy and capacity" yang melarang <em>cost shifting</em> (§216B.1623).</li>
+<li><strong>(g) Iuran dan pajak:</strong> Iuran tahunan **$2 juta (100–250 MW) sampai <span class="math inline">$5 juta (≥750 MW)** masuk ke rekening konservasi energi (§216B.72). Imbalannya, pembayar iuran dibebaskan dari kontribusi program konservasi, dan **data iuran nonpublik**. Pembebasan pajak penjualan untuk "qualified large-scale DC" (investasi ≥$</span>250 juta) <strong>diperpanjang dari 20 menjadi 35 tahun</strong>, tetapi pembebasan pajak listrik tidak diberikan kepada kategori ini. Syaratnya upah layak (<em>prevailing wage</em>) dan sertifikasi bangunan hijau dalam tiga tahun; bila tidak terpenuhi, pembebasan harus dikembalikan. DC skala besar dikeluarkan dari perhitungan standar surya bagi utilitas dengan &lt;200.000 pelanggan.</li>
+<li><strong>(b), (d), (e), (h):</strong> tidak ditemukan dalam undang-undang ini.</li>
+</ul>
+<p><strong>Kritik.</strong> Kerangka energinya kuat (standar bersih tanpa penundaan), tetapi air hanya "dipertimbangkan", dua jenis data dinyatakan nonpublik, dan insentif pajak justru diperpanjang.</p>
+<p>Sumber: revisor.mn.gov/laws/2025/1/Session+Law/Chapter/12/.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="10-meksiko-querétaro-dan-brasil-singkat">10. Meksiko (Querétaro) dan Brasil: singkat</h2>
+<p><strong>Querétaro.</strong> Tidak ditemukan aturan mengikat khusus DC. Pemerintah negara bagian (SEDESU) berencana mempublikasikan konsumsi air DC mulai 2027, tetapi hanya untuk pengukuran, karena alokasi air adalah wewenang CONAGUA. Tujuh dari 11 akuifer Querétaro defisit. CONAGUA menyatakan kepada seorang peneliti bahwa mereka "no estamos facultados para solicitarlos" (data air DC) (<span class="st">pers</span>: DCD, Publimetro, Ecoosfera).</p>
+<p><strong>Brasil.</strong> <strong>MP 1.318</strong> (17 September 2025, Redata) mengubah Lei 11.196 art. 11-B §1º. Syarat insentif pajak: <strong>seluruh</strong> kebutuhan listrik dari sumber bersih atau terbarukan, <strong>indeks efisiensi air ≤0,05 L/kWh</strong> diukur tahunan, 10% kapasitas untuk pasar domestik, dan investasi R&amp;D 2% (<span class="st k">terkonfirmasi</span>, planalto.gov.br). MP gugur pada 25 Februari 2026 (<span class="st">pers</span>). Penggantinya, <strong>PL 278/2026</strong>, disahkan Senat pada <strong>1 September 2026</strong> dengan syarat air yang sama dan kewajiban laporan keberlanjutan; kata "limpa" diganti "de baixa emissão" (<span class="st k">terkonfirmasi</span>, Agência Senado). Sanksi Presiden 15 September 2026 hanya dilaporkan satu sumber (<span class="st">pers</span>), dan nomor undang-undangnya <span class="st w">belum terverifikasi</span>. Ini syarat insentif, bukan syarat izin lingkungan.</p>
+<hr />
+</section>
+
+<section>
+<h2 id="11-respons-investasi">11. Respons investasi</h2>
+<p>Operator menyesuaikan diri, tidak hengkang. Google tetap di Cerrillos dengan desain udara, dan rencana nasional Chile mencatat 30 proyek senilai sekitar US<span class="math inline">4, 18<em>m</em><em>i</em><em>l</em><em>i</em><em>a</em><em>r</em>(**<em>p</em><em>e</em><em>r</em><em>s</em>**).<em>K</em><em>o</em><em>n</em><em>s</em><em>t</em><em>r</em><em>u</em><em>k</em><em>s</em><em>i</em><em>T</em><em>e</em><em>r</em><em>o</em><em>s</em><em>d</em><em>i</em><em>U</em><em>r</em><em>u</em><em>g</em><em>u</em><em>a</em><em>y</em>(<em>U</em><em>S</em></span>850 juta) berjalan setelah desain ulang (<span class="st">pers</span>). Di Oregon, setelah tarif DC naik 29%, beban DC tetap diproyeksikan tumbuh sekitar 14% per tahun hingga 2030 (<span class="st k">terkonfirmasi</span>, OPUC). Di Texas, izin besar langsung terbit lagi begitu pembekuan dicabut (<span class="st">pers</span>). IRP Dominion 2026 di Virginia masih merencanakan 9 GW gas baru (<span class="st k">terkonfirmasi</span>, ringkasan dalam dokumen DCAF). Polanya sama dengan Johor dan Singapura (<code>preseden.md</code>).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="12-penilaian-kritis">12. Penilaian kritis</h2>
+<ol type="1">
+<li><strong>Air adalah dimensi paling lemah dan rahasia dagang dipakai di mana-mana.</strong> Tidak ada yurisdiksi AS yang mewajibkan publikasi air per fasilitas. California AB 93 diveto. Rahasia melindungi detail genset (Chile), informasi pelanggan dalam SB 6 Texas, data iuran Minnesota, dan data per fasilitas dalam HB 496 Virginia. Terobosan datang dari pengadilan (Uruguay, The Dalles).</li>
+<li><strong>Deregulasi bisa menghapus kemenangan pengadilan:</strong> DS 17/2025 Chile, juga EO 14318 di tingkat federal AS.</li>
+<li><strong>Insentif pajak bertahan meski biayanya terbukti besar:</strong> dipertahankan di Virginia dan Georgia, diperpanjang di Minnesota, hanya dibekukan di Arizona.</li>
+<li><strong>Banyak aturan bersifat sukarela atau eksekutif:</strong> APL Chile, DCAF dan EO 22 Virginia, serta pembekuan izin Texas bisa dicabut kapan saja.</li>
+<li><strong>Biaya listrik adalah dimensi paling maju</strong>, tetapi ekspansi gas tetap disetujui (Georgia, Virginia). Peralihan ke pendinginan udara memindahkan beban dari air ke listrik dan genset, dan tidak ada yurisdiksi yang menilai keduanya secara terpadu.</li>
+</ol>
+<hr />
+</section>
+
+<section>
+<h2 id="13-relevansi-untuk-indonesia-batam-dan-jawa-barat">13. Relevansi untuk Indonesia (Batam dan Jawa Barat)</h2>
+<ol type="1">
+<li><strong>Jadikan DC jenis kegiatan wajib AMDAL tersendiri, dengan analisis daya dukung akuifer dan skenario iklim.</strong> Chile menunjukkan bahaya bila DC hanya masuk evaluasi lewat komponennya (diesel, transmisi). Begitu ambangnya dinaikkan, DC 120 MW lolos lewat surat "pertinencia". Draf RPerpres mewajibkan DC ≥3 MW berada di KEK atau kawasan industri (<code>rperpres.md</code>). Perlu dicek apakah tenant kawasan cukup menumpang AMDAL kawasan; bila ya, celahnya serupa dengan Chile. Putusan Cerrillos, yang mewajibkan akuifer rentan dinilai pada skenario terburuk dan memperhitungkan perubahan iklim meski tidak diwajibkan peraturan, bisa dikutip langsung untuk Batam yang bergantung pada waduk dan untuk cekungan air tanah Bekasi–Karawang.</li>
+<li><strong>Hentikan subsidi listrik DC dan pakai kelas tarif khusus.</strong> Ada model yang terbukti: GS-5 Virginia (≥25 MW, kontrak 14 tahun, tagihan minimum 60–85%), POWER Act Oregon (DC +29%, rumah tangga −1,3%), aturan PSC Georgia (kontrak 15 tahun, kontrak ditinjau regulator), dan Minnesota (iuran $2–5 juta per tahun serta kewajiban memenuhi standar listrik bersih tanpa penundaan). Ini berbanding terbalik dengan subsidi PLN sekitar Rp8 triliun pada 2026. Perpres sebaiknya memerintahkan ESDM menetapkan golongan tarif DC dengan biaya penyambungan dan jaringan ditanggung DC, serta melarang tambahan pembangkit gas untuk DC dibebankan ke pelanggan lain.</li>
+<li><strong>Data air dan energi per fasilitas wajib terbuka, tanpa pengecualian rahasia dagang.</strong> Pengalaman AS (agregat, nonpublik, tingkat respons 28%) adalah contoh yang harus dihindari. Putusan Uruguay dan kasus The Dalles adalah argumen bahwa volume air dari sumber publik adalah informasi publik. Ini sejalan dengan UU Keterbukaan Informasi Publik. Bandingkan dengan EnEfG Jerman di <code>preseden.md</code>.</li>
+<li><strong>Tetapkan zona langka air pendingin dan standar emisi genset.</strong> EO 22 Virginia (zona <em>cooling water scarcity</em>), aturan Tucson (DC di luar ordonansi pengguna air besar dilarang memakai air minum, <span class="st">pers</span>), dan prioritas konsumsi manusia dalam art. 5 bis Chile dapat diterjemahkan menjadi larangan pendinginan evaporatif berbasis air baku atau air tanah di zona kritis, misalnya Batam dan cekungan air tanah kritis Jawa Barat. Untuk genset di jaringan yang didominasi gas, kewajiban setara Tier 4 bagi izin baru (§10.1-1322.6 Virginia) dan kajian kumulatif kualitas udara mencegah kasus seperti Uruguay (dugaan NO₂ 17× batas).</li>
+</ol>
+<hr />
+</section>
+
+<section>
+<h2 id="belum-terverifikasi--tidak-bisa-dibuka">Belum terverifikasi / tidak bisa dibuka</h2>
+<ul>
+<li>Teks EO 22 Virginia, nomor RUU peraturan kebisingan DEQ, status final SB 553 dan amandemen anggaran data DC.</li>
+<li>Nomor resolusi izin Google di Uruguay; apakah 560 GWh merupakan syarat mengikat; artikel Pulitzer Center (403).</li>
+<li>Teks DS 17/2025 di Diario Oficial (403); angka 1.000 ton bersumber dari firma hukum.</li>
+<li>Status Project Blue pada 2026 (konstruksi atau AWS mundur); nomor HB 4168/Ch. 140 Arizona.</li>
+<li>Status SB 436 Georgia; nomor undang-undang Redata Brasil.</li>
+<li>Angka prakiraan beban besar ERCOT dan PJM; halaman ADWR (403).</li>
+</ul>
+</section>
+
+<footer>Versi 1, 2 Desember 2026. Disusun dari riset dengan sumber primer sejauh bisa dibuka. Klaim berstatus pers atau belum terverifikasi jangan dikutip di brief atau surat resmi sebelum dicek ke teks aslinya. Berkas sumber: riset/brief/regulasi-amerika.md.</footer>
+</div>

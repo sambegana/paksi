@@ -1,0 +1,323 @@
+<title>Perbandingan Regulasi Pusat Data</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: riset regulasi R0: 24 yurisdiksi, tujuh dimensi */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+
+<style>
+.days{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.days a{border-bottom:1px solid var(--line)}
+.days a[aria-current="page"]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--ink)}
+.st.w{border-color:var(--warn);color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.88rem;color:var(--muted)}
+section ul,section ol{padding-left:22px;display:flex;flex-direction:column;gap:6px;margin:0}
+section p{margin:0}
+td,th{min-width:120px}
+hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+section,.note-skip,footer{overflow-wrap:anywhere}
+section code{white-space:normal}
+.note-skip{display:flex;flex-direction:column;gap:8px}
+.note-skip ul{padding-left:20px;margin:0}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Riset regulasi R0 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Perbandingan Regulasi Pusat Data</h1>
+  <p class="lead">Sintesis dari empat riset kawasan: apa yang benar-benar diatur negara lain soal air, lahan, energi, limbah, dan beban kumulatif pusat data, apa yang gagal, dan apa artinya bagi framing daya dukung ekologis WALHI.</p>
+  <div class="meta"><span>Versi 1 · 2 Desember 2026</span><span>Cakupan: 24 yurisdiksi, tujuh dimensi</span><span>Sumber: riset/brief/analisis-regulasi-negara.md</span></div>
+  <div class="legend"><span>Status klaim:</span><span class="st k">terkonfirmasi</span><span>teks primer dibaca</span><span class="st">pers</span><span>media atau firma hukum</span><span class="st w">belum terverifikasi</span><span>sumber tunggal atau bertentangan</span></div>
+  <nav class="days" aria-label="Seri riset regulasi">
+    <a href="riset-r0-perbandingan-regulasi.html" aria-current="page"><span class="n">R0</span><b>Perbandingan</b><span>24 yurisdiksi, tujuh dimensi</span></a>
+    <a href="riset-r1-regulasi-eropa.html"><span class="n">R1</span><b>Eropa</b><span>UE, Belanda, Jerman, Irlandia</span></a>
+    <a href="riset-r2-regulasi-asia.html"><span class="n">R2</span><b>Asia</b><span>Singapura, Malaysia, Tiongkok, Korea, Jepang</span></a>
+    <a href="riset-r3-regulasi-amerika.html"><span class="n">R3</span><b>Amerika</b><span>Chile, Uruguay, AS, Meksiko, Brasil</span></a>
+    <a href="riset-r4-regulasi-inggris-nordik.html"><span class="n">R4</span><b>Inggris &amp; Nordik</b><span>Inggris, Norwegia, Swedia, Denmark, Finlandia</span></a>
+  </nav>
+  <div class="note-skip"><p>Disusun 2 Desember 2026. Cakupan: 24 yurisdiksi di empat kawasan, yaitu Uni Eropa, Belanda, Jerman, Irlandia, Inggris, Norwegia, Swedia, Denmark, Finlandia, Singapura, Malaysia dan Johor, Tiongkok, Korea Selatan, Jepang, Chile, Uruguay, enam negara bagian AS (Virginia, Texas, Arizona, Oregon, Georgia, Minnesota), serta Meksiko dan Brasil secara singkat.</p>
+<p>Setiap yurisdiksi dibedah dengan kerangka daya dukung dan daya tampung ekologis yang sama: air (termasuk air tanah dan pesisir), lahan dan habitat, energi dan karbon, limbah dan material, beban kumulatif, keterbukaan data, beban pada warga, serta penegakan. Rincian per negara, berikut status setiap klaim (terkonfirmasi, pers, atau belum terverifikasi) dan sumbernya, ada di empat berkas riset: <a href="riset-r1-regulasi-eropa.html">regulasi-eropa</a>, <a href="riset-r2-regulasi-asia.html">regulasi-asia</a>, <a href="riset-r3-regulasi-amerika.html">regulasi-amerika</a>, dan <a href="riset-r4-regulasi-inggris-nordik.html">regulasi-inggris-nordik</a>. Tiga klaim yang paling mungkin dikutip (putusan Irlandia, tarif Oregon, kewajiban panas Denmark) sudah dicek ulang langsung ke teks aslinya.</p>
+</div>
+</header>
+
+<section>
+<h2 id="tujuh-temuan-utama">Tujuh temuan utama</h2>
+<ol type="1">
+<li><strong>Air adalah titik buta di hampir semua negara.</strong> Tidak satu pun dari 24 yurisdiksi menetapkan batas pemakaian air (WUE) yang mengikat semua pusat data, atau uji daya dukung akuifer yang wajib. Yang ada hanya target, pedoman, syarat insentif, atau kewajiban melapor. Air garam dari penyulingan air laut tidak diatur khusus di mana pun. Tuntutan daya dukung air yang kita ajukan lebih maju daripada praktik negara-negara itu, bukan tertinggal.</li>
+<li><strong>Yang benar-benar menahan laju pusat data adalah kapasitas, bukan standar lingkungan.</strong> Irlandia menolak sambungan di Dublin yang jaringannya penuh, Singapura membagi kuota MW lewat seleksi, Belanda menetapkan zona larangan hyperscale nasional, dan Korea mewajibkan uji dampak jaringan. Pelajarannya: daya dukung harus dihitung sebagai kapasitas dan dibagi sebagai kuota, bukan dinilai proyek demi proyek.</li>
+<li><strong>Beban yang dibatasi di satu sisi berpindah ke sisi lain.</strong> Google beralih ke pendinginan udara di Chile dan Uruguay, sehingga beban berpindah dari air ke listrik. Irlandia mewajibkan pembangkit sendiri di lokasi, sehingga genset gas bertambah. Biaya jaringan dibebankan ke rumah tangga, sampai Oregon membaliknya. Tidak ada negara yang menilai air, energi, emisi, dan limbah secara terpadu. Inilah alasan kuat untuk kajian daya dukung dan daya tampung yang menyeluruh.</li>
+<li><strong>Emisi sudah dipakai sebagai alasan menolak izin.</strong> Di Irlandia, badan perencanaan menolak pusat data Vantage (2025) dan Killala (2026). Alasannya: tidak ada sambungan listrik yang pasti, pusat data "islanded" berbahan bakar fosil bertentangan dengan kebijakan nasional, dan dampak emisinya signifikan terhadap batas emisi sektor listrik (terkonfirmasi, teks putusan).</li>
+<li><strong>Data per fasilitas selalu dirahasiakan, kecuali dipaksa.</strong> Basis data UE hanya agregat, Jerman sedang membahas RUU yang mempersempit publikasi, dan Texas, Virginia, serta Minnesota merahasiakan data per fasilitas. Terobosan datang dari pengadilan: Uruguay (2023) memerintahkan data air Google dibuka.</li>
+<li><strong>Pemerintah pusat cenderung melonggarkan aturan demi daya saing.</strong> Menteri Irlandia membatalkan larangan pusat data di South Dublin (2022). Jerman membahas pelonggaran EnEfG (2026). Chile menaikkan ambang wajib AMDAL. Inggris memberi "praduga persetujuan" lewat jalur proyek strategis nasional. Korea memberi persetujuan otomatis lewat UU pusat data AI. Polanya sama dengan rancangan Perpres peta jalan di Indonesia.</li>
+<li><strong>Investasi tetap datang setelah aturan diperketat.</strong> Google tetap di Chile dan Uruguay dengan desain baru. Beban pusat data di Oregon tetap diproyeksikan tumbuh sekitar 14% per tahun setelah tarifnya naik 29%. Johor tetap menyetujui puluhan proyek. Google mengumumkan investasi €13 miliar di Finlandia setelah keringanan pajak dicabut (pers).</li>
+</ol>
+</section>
+
+<section>
+<h2 id="perbandingan-per-dimensi">Perbandingan per dimensi</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Dimensi</th>
+<th>Instrumen terkuat yang ditemukan</th>
+<th>Pola umum</th>
+<th>Celah</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Air: prioritas warga</td>
+<td>Chile, Código de Aguas art. 5 bis (konsumsi manusia didahulukan); Uruguay, Konstitusi art. 47; Inggris, Water Industry Act 1991 s.55(3) (perusahaan air boleh menolak pasokan non-domestik); Belanda, air pendingin di kategori 4 <em>verdringingsreeks</em> (dipotong paling awal saat kekeringan)</td>
+<td>Prioritas air rumah tangga sering sudah ada dalam hukum umum, tetapi jarang diterapkan khusus ke pusat data</td>
+<td>Diterapkan kasus per kasus, tanpa neraca air yang dibuka</td>
+</tr>
+<tr class="even">
+<td>Air tanah dan akuifer</td>
+<td>Chile, putusan Segundo Tribunal Ambiental (26 Februari 2024) membatalkan sebagian izin Google karena akuifer Santiago; Amsterdam, larangan air tanah dalam kontrak Waternet; Malaysia dan Johor, larangan lokasi di kawasan sensitif termasuk "sumber air bawah tanah"; Minnesota, uji akuifer oleh DNR</td>
+<td>Air tanah diatur lewat izin pengambilan umum, bukan aturan pusat data</td>
+<td>Tidak ada uji daya dukung akuifer yang wajib</td>
+</tr>
+<tr class="odd">
+<td>Pesisir dan laut</td>
+<td>Belanda, izin buangan brine (umum)</td>
+<td>Hampir tidak diatur</td>
+<td>Tidak ada baku mutu air garam khusus pusat data di mana pun</td>
+</tr>
+<tr class="even">
+<td>Lahan, habitat, tata ruang</td>
+<td>Belanda, zona larangan hyperscale nasional (Staatsblad 2023, 492); Finlandia, regulator menghentikan pekerjaan tapak Google dan mensyaratkan izin air; Inggris, sabuk hijau dan situs habitat dikecualikan dari praduga persetujuan</td>
+<td>Zonasi kota atau provinsi; pusat data sering tidak masuk daftar wajib AMDAL (Malaysia, Chile, mungkin juga Indonesia)</td>
+<td>Taksonomi UE menulis uji biodiversitas pusat data "N/A"; jalur cepat melemahkan kajian lokal</td>
+</tr>
+<tr class="odd">
+<td>Energi dan karbon</td>
+<td>Irlandia, putusan perencanaan berbasis emisi; Tiongkok, porsi listrik hijau &gt;80% untuk pusat data baru di simpul nasional; Jerman, 100% energi terbarukan sejak 2027</td>
+<td>Syarat energi terbarukan dan efisiensi (PUE)</td>
+<td>Definisi "hijau" longgar (Singapura menghitung hidrogen "rendah karbon"); kewajiban pembangkit di lokasi menambah fosil (Irlandia); ekspansi gas tetap disetujui (Virginia, Georgia)</td>
+</tr>
+<tr class="even">
+<td>Limbah dan material</td>
+<td>Denmark, wajib memanfaatkan panas buang (BEK 1167/2025 § 6); UE, larangan refrigeran GWP tinggi pada chiller dan kewajiban data kobalt-neodimium pada server; Singapura, ambil-kembali server gratis; Virginia, genset baru wajib setara Tier 4; Irlandia, lisensi EPA untuk kumpulan genset</td>
+<td>Diatur lewat aturan umum, jarang khusus pusat data</td>
+<td>Pengecualian 500 jam untuk genset darurat (UE); limbah elektronik pusat data tidak dilaporkan</td>
+</tr>
+<tr class="odd">
+<td>Beban kumulatif</td>
+<td>Singapura, kuota MW nasional; Irlandia, Greater Dublin "fully constrained"; Tiongkok, larangan klaster baru di kota dengan okupansi &lt;50%; Korea, uji dampak jaringan ≥10 MW; usulan UE (Cloud and AI Development Act), KLHS gabungan untuk zona percepatan</td>
+<td>Diukur dari jaringan listrik</td>
+<td>Air dan ekosistem jarang dihitung kumulatif; izin kawasan bisa menggantikan AMDAL proyek</td>
+</tr>
+<tr class="even">
+<td>Keterbukaan data</td>
+<td>Jerman, publikasi per fasilitas termasuk WUE (EnEfG § 13, kini terancam RUU); Jepang, rencana publikasi per fasilitas; Uruguay, putusan pengadilan</td>
+<td>Agregat atau rahasia dagang</td>
+<td>Data per fasilitas jarang dibuka</td>
+</tr>
+<tr class="odd">
+<td>Beban pada warga</td>
+<td>Oregon, tarif pusat data +29% dan rumah tangga −1,3% (terkonfirmasi, laporan OPUC); Virginia, kelas tarif GS-5; Minnesota, iuran $2–5 juta per tahun; Malaysia, tarif air khusus pusat data; Swedia dan Finlandia, keringanan pajak listrik dicabut</td>
+<td>Gerakan menghentikan subsidi silang</td>
+<td>Insentif pajak bertahan (Virginia, Georgia, Minnesota)</td>
+</tr>
+<tr class="even">
+<td>Penegakan dan pengadilan</td>
+<td>Chile (akuifer, asas kehati-hatian); Irlandia (iklim, jaringan); Belanda (Zeewolde dibatalkan, 2023); Uruguay (keterbukaan)</td>
+<td>Pengadilan dan badan perencanaan lebih tegas daripada regulator</td>
+<td>Deregulasi bisa menghapus kemenangan pengadilan (Chile)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+<section>
+<h2 id="apa-artinya-bagi-framing-walhi">Apa artinya bagi framing WALHI</h2>
+<p><strong>Daya dukung dan daya tampung harus dibaca sebagai sistem ekologis utuh, dan bukti internasional mendukungnya.</strong> Negara-negara itu gagal justru karena membatasi satu dimensi saja, sehingga bebannya pindah ke dimensi lain. Kajian yang menyeluruh dan kumulatif adalah jawaban atas kegagalan itu.</p>
+<ol type="1">
+<li><strong>Air: prioritas warga dan larangan untuk pendinginan.</strong> Prioritas air rumah tangga di Chile, Uruguay, Inggris, dan Belanda setara dengan UU 17/2019 Pasal 8 ayat (3) yang kita kutip. Tuntutan yang bisa dipertegas: air pendingin selalu di urutan terakhir, larangan memakai air waduk dan air tanah untuk pendinginan di wilayah kritis, serta uji akuifer sebelum izin.</li>
+<li><strong>Pesisir: Indonesia bisa menjadi yang pertama.</strong> Tidak ada negara yang punya baku mutu air garam khusus pusat data. Tuntutan baku mutu sebelum instalasi Kabil beroperasi bukan meniru, melainkan memimpin.</li>
+<li><strong>Lahan dan habitat: pusat data wajib AMDAL dan kajian habitat.</strong> Pelajaran Chile dan Malaysia: bila pusat data tidak punya kategori wajib AMDAL sendiri, ia lolos lewat celah ambang. Pelajaran Finlandia: penegak harus berwenang menghentikan pekerjaan tapak sebelum kajian selesai. Kemudahan di KEK tidak boleh menggantikan AMDAL proyek.</li>
+<li><strong>Energi dan karbon: uji emisi sebagai alasan penolakan.</strong> Putusan Irlandia menunjukkan bahwa dampak emisi terhadap target nasional bisa menjadi dasar menolak izin. Untuk Indonesia: tidak ada pembangkit fosil captive, energi terbarukan baru yang ketat definisinya, dan uji emisi terhadap RUPTL dan NDC. Jangan meniru kewajiban pembangkit di lokasi ala Irlandia.</li>
+<li><strong>Limbah dan material: tidak hanya air garam.</strong> Genset diesel (standar emisi, batas jam operasi), refrigeran, limbah elektronik dan baterai (tanggung jawab produsen), serta panas buang (Denmark).</li>
+<li><strong>Beban kumulatif: kuota berbasis neraca.</strong> Neraca air dan listrik per pulau atau DAS dibuka, lalu kapasitas yang tersisa dibagi sebagai kuota. Ini menggabungkan model Singapura, Irlandia, dan Korea, dengan air dan ekosistem ikut dihitung.</li>
+<li><strong>Keterbukaan per fasilitas sejak izin</strong>, mengikuti versi EnEfG § 13 yang berlaku sekarang, bukan versi agregat UE.</li>
+<li><strong>Beban pada warga: hentikan subsidi.</strong> Oregon membuktikan biaya bisa dipindahkan kembali ke pusat data tanpa menghentikan pertumbuhannya.</li>
+</ol>
+</section>
+
+<section>
+<h2 id="yang-jangan-ditiru">Yang jangan ditiru</h2>
+<ul>
+<li>Kewajiban pembangkit sendiri di lokasi (Irlandia): di jaringan bergantung gas seperti Batam, aturan ini menambah pembangkit gas.</li>
+<li>Definisi "energi hijau" yang longgar (Singapura).</li>
+<li>Syarat lingkungan yang hanya berlaku bagi penerima insentif, atau berbentuk pedoman tak mengikat (Malaysia).</li>
+<li>"Praduga persetujuan" (Inggris) dan persetujuan otomatis (Korea).</li>
+<li>Izin kawasan yang menggantikan AMDAL proyek (usulan UE) dan ambang wajib AMDAL yang bisa dinaikkan (Chile).</li>
+<li>Pengecualian rahasia dagang untuk data air dan energi (UE, AS).</li>
+</ul>
+</section>
+
+<section>
+<h2 id="efek-limpahan-batam-di-garis-depan">Efek limpahan: Batam di garis depan</h2>
+<p>Jeda Singapura (2019–2022) mendorong pusat data ke Johor. Johor kemudian menghentikan persetujuan pusat data Tier 1 dan 2 (November 2025) dan mematok WUE di bawah 1,8 (Januari 2026). Proyek yang boros air kini mencari lokasi dengan aturan paling longgar, dan Batam berada tepat di seberangnya. Syarat di Batam setidaknya harus setara Johor sejak awal.</p>
+</section>
+
+<section>
+<h2 id="catatan-verifikasi">Catatan verifikasi</h2>
+<ul>
+<li>Dicek ulang ke teks asli: putusan ABP-317446-23 dan ABP-322575-25 (Irlandia), BEK nr. 1167/2025 § 6 (Denmark), laporan POWER Act OPUC dan Order No. 26-239 (Oregon).</li>
+<li>Koreksi untuk <code>preseden.md</code>: putusan Chile ditandatangani 26 Februari 2024, bukan tanggal 27; angka 560 GWh di Uruguay adalah konsumsi maksimum dalam dokumen proyek, statusnya sebagai syarat izin belum terverifikasi.</li>
+<li>Belum terverifikasi dan jangan dikutip di brief sebelum dicek: teks pedoman SPAN Malaysia, status RUU EnEfG Jerman, teks putusan Zeewolde, teks EO 22 Virginia, status Project Blue Arizona, dan nomor undang-undang Brasil.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="langkah-berikutnya">Langkah berikutnya</h2>
+<ol type="1">
+<li>Bahan ini masuk ke Kertas Kebijakan sebagai bab perbandingan internasional.</li>
+<li>Untuk brief, cukup satu atau dua kalimat yang paling kuat. Kandidatnya: Malaysia (sudah ada), putusan Irlandia (emisi sebagai alasan penolakan), dan Oregon (beban biaya dikembalikan ke pusat data).</li>
+<li>Kerangka tujuh dimensi di atas menjadi dasar penulisan ulang framing daya dukung ekologis yang diminta senior.</li>
+</ol>
+</section>
+
+<footer>Versi 1, 2 Desember 2026. Disusun dari riset dengan sumber primer sejauh bisa dibuka. Klaim berstatus pers atau belum terverifikasi jangan dikutip di brief atau surat resmi sebelum dicek ke teks aslinya. Berkas sumber: riset/brief/analisis-regulasi-negara.md.</footer>
+</div>

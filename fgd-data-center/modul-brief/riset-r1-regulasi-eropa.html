@@ -1,0 +1,456 @@
+<title>Regulasi Pusat Data di Eropa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: modul tiga hari: riset regulasi R1: UE, Belanda, Jerman, Irlandia */
+:root{
+  --paper:#f2f5f2; --surface:#ffffff; --ink:#18221e; --muted:#56635c; --line:#cdd6d0; --soft:#e6ece8;
+  --z-ungu:#7d4fae; --z-biru:#2a74a8; --z-hijau:#367d46; --z-kuning:#b98608; --warn:#a3402a; --ok:#2f7a45;
+  --l1:#7d4fae; --l2:#2a74a8; --l3:#b98608; --l4:#56635c;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111714; --surface:#18201c; --ink:#e3ebe6; --muted:#9daaa3; --line:#2e3a34; --soft:#1f2924;
+  --z-ungu:#b391dc; --z-biru:#6fb0dd; --z-hijau:#79c088; --z-kuning:#e2b84a; --warn:#e4846c; --ok:#7cc792;
+  --l1:#b391dc; --l2:#6fb0dd; --l3:#e2b84a; --l4:#9daaa3; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 72px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:82%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.12rem;font-weight:700;font-stretch:88%}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--z-biru);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}
+.days a{padding:14px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.days a:last-child{border-right:0}
+.days a:hover{background:var(--soft)}
+.days .n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.days b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.days span:last-child{font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days a{border-right:0;border-bottom:1px solid var(--line)}.days a:last-child{border-bottom:0}}
+.note-skip{background:var(--soft);border-left:3px solid var(--z-kuning);padding:12px 16px;font-size:.92rem}
+
+.dayhead{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ink);padding-top:14px}
+.dayhead .eyebrow{color:var(--ink)}
+
+.big{font-family:var(--f-display);font-stretch:85%;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;border-left:4px solid var(--z-kuning);padding-left:16px;max-width:46ch}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--surface);min-width:0}
+.layer .lh{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--l1)}
+.layer.b .lh{border-left-color:var(--l2)} .layer.c .lh{border-left-color:var(--l3)} .layer.d .lh{border-left-color:var(--l4)}
+.layer .lh b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.layer .lh span{font-size:.82rem;color:var(--muted)}
+.layer .chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.86rem;display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.chip b{font-weight:700}
+.chip span{font-size:.78rem;color:var(--muted)}
+@media (max-width:620px){.layer{grid-template-columns:1fr}.layer .lh{border-right:0;border-bottom:1px solid var(--line)}}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.u{font-weight:600;width:20%}
+td.n{font-family:var(--f-mono);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ownership bar */
+.own{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.own .bar{display:flex;height:30px;border:1px solid var(--line);overflow:hidden}
+.own .bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:var(--paper);white-space:nowrap;overflow:hidden}
+.own .s1{background:var(--l1)} .own .s2{background:var(--l2)} .own .s3{background:var(--l3)} .own .s4{background:var(--z-hijau)} .own .s5{background:var(--soft);color:var(--ink)!important}
+.own .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted)}
+.own .lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+
+/* push pull */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp .col{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.94rem}
+.pp .col.push{border-top:3px solid var(--warn)} .pp .col.pull{border-top:3px solid var(--z-biru)}
+.pp ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.pp{grid-template-columns:1fr}}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface)}
+.ledger .side{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.93rem}
+.ledger .side:first-child{border-right:1px solid var(--line)}
+.ledger h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ledger h3 span{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
+.ledger .gain h3 span{color:var(--ok)} .ledger .cost h3 span{color:var(--warn)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.ledger{grid-template-columns:1fr}.ledger .side:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+
+.calc{font-family:var(--f-mono);font-size:.85rem;background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.6;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);padding:14px 18px;font-size:.95rem;border-left:3px solid var(--z-biru)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok{border-left-color:var(--ok)}
+.assume{font-size:.86rem;color:var(--muted)}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.concepts div{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.concepts b{font-family:var(--f-display);font-stretch:85%;font-size:1.05rem}
+.concepts .who{font-size:.8rem;color:var(--muted)}
+
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.qz p.qt{font-size:.98rem}
+.qz .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-family:var(--f-mono);font-size:.8rem;color:var(--z-biru)}
+details .ans{padding-top:8px;font-size:.94rem;display:flex;flex-direction:column;gap:8px}
+
+.task{background:var(--surface);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.task ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.86rem;columns:2 300px;column-gap:28px;padding-left:18px}
+.refs li{break-inside:avoid;margin-bottom:5px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<style>
+.st{font-family:var(--f-mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.st.k{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+blockquote{margin:0;border-left:4px solid var(--ink);padding:8px 16px;background:var(--surface);font-size:.95rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);font-style:normal;margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{border:2px solid var(--ink);background:var(--surface);padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.flow div b{font-family:var(--f-display);font-stretch:85%;font-size:1rem}
+.flow div.core{background:var(--z-kuning)}
+.para{background:var(--surface);border:2px solid var(--ink);padding:16px 18px;font-size:.98rem;display:flex;flex-direction:column;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:2px solid var(--ink);padding:12px 14px;background:var(--surface);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.cmp>div.bad{border-style:dashed}
+.cmp>div b.l{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+
+<style>
+.days{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.days a{border-bottom:1px solid var(--line)}
+.days a[aria-current="page"]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--ink)}
+.st.w{border-color:var(--warn);color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.88rem;color:var(--muted)}
+section ul,section ol{padding-left:22px;display:flex;flex-direction:column;gap:6px;margin:0}
+section p{margin:0}
+td,th{min-width:120px}
+hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+section,.note-skip,footer{overflow-wrap:anywhere}
+section code{white-space:normal}
+.note-skip{display:flex;flex-direction:column;gap:8px}
+.note-skip ul{padding-left:20px;margin:0}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Riset regulasi R1 · Pengkampanye Urban &amp; Tata Ruang Berkeadilan</span>
+  <h1>Regulasi Pusat Data di Eropa</h1>
+  <p class="lead">Uni Eropa, Belanda, Jerman, dan Irlandia dibedah per dimensi daya dukung: dari zona larangan hyperscale dan urutan prioritas air saat kekeringan sampai putusan perencanaan yang menolak pusat data karena emisi.</p>
+  <div class="meta"><span>Versi 1 · 2 Desember 2026</span><span>Cakupan: UE, Belanda, Jerman, Irlandia</span><span>Sumber: riset/brief/regulasi-eropa.md</span></div>
+  <div class="legend"><span>Status klaim:</span><span class="st k">terkonfirmasi</span><span>teks primer dibaca</span><span class="st">pers</span><span>media atau firma hukum</span><span class="st w">belum terverifikasi</span><span>sumber tunggal atau bertentangan</span></div>
+  <nav class="days" aria-label="Seri riset regulasi">
+    <a href="riset-r0-perbandingan-regulasi.html"><span class="n">R0</span><b>Perbandingan</b><span>24 yurisdiksi, tujuh dimensi</span></a>
+    <a href="riset-r1-regulasi-eropa.html" aria-current="page"><span class="n">R1</span><b>Eropa</b><span>UE, Belanda, Jerman, Irlandia</span></a>
+    <a href="riset-r2-regulasi-asia.html"><span class="n">R2</span><b>Asia</b><span>Singapura, Malaysia, Tiongkok, Korea, Jepang</span></a>
+    <a href="riset-r3-regulasi-amerika.html"><span class="n">R3</span><b>Amerika</b><span>Chile, Uruguay, AS, Meksiko, Brasil</span></a>
+    <a href="riset-r4-regulasi-inggris-nordik.html"><span class="n">R4</span><b>Inggris &amp; Nordik</b><span>Inggris, Norwegia, Swedia, Denmark, Finlandia</span></a>
+  </nav>
+  <div class="note-skip"><p>Disusun 2 Desember 2026. Dokumen ini melengkapi <code>preseden.md</code> dan tidak mengulang butir yang sudah ada di sana (EED Pasal 12 dan Annex VII, Delegated Reg. 2024/1364, EnEfG §11–13, Staatsblad 2023/492, kebijakan Amsterdam, CRU/21/124, dan kebijakan LEU CRU 12 Desember 2025).</p>
+<p>Label status:</p>
+<ul>
+<li><span class="st k">terkonfirmasi</span>: teks primer sudah dibaca langsung (regulasi, putusan, dokumen regulator atau pemerintah daerah).</li>
+<li><span class="st">pers</span>: sumbernya media atau firma hukum yang kredibel, tetapi teks primernya belum dibuka.</li>
+<li><span class="st w">belum terverifikasi</span>: sumbernya tunggal, saling bertentangan, atau hanya potongan hasil pencarian.</li>
+</ul>
+<p>"Tidak ditemukan" berarti riset ini tidak menemukan aturan khusus. Bukan berarti aturannya pasti tidak ada.</p>
+</div>
+</header>
+
+<section>
+<h2 id="ringkasan-dimensi--yurisdiksi">Ringkasan: dimensi × yurisdiksi</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Dimensi</th>
+<th>Uni Eropa</th>
+<th>Belanda</th>
+<th>Jerman</th>
+<th>Irlandia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(a) Air</td>
+<td>Kontrol pengambilan air WFD Pasal 11(3)(e) bersifat umum. Usulan CADA mewajibkan kajian badan air di zona percepatan</td>
+<td>Air minum hanya untuk kebutuhan kantor. Pendinginan masuk kategori 4 <em>verdringingsreeks</em> (dipotong paling awal)</td>
+<td>Izin umum WHG §8–9. WUE wajib dipublikasikan. Tidak ada aturan air khusus pusat data</td>
+<td>Registrasi pengambilan air ≥25 m³/hari, lisensi ≥2.000 m³/hari. Rencana tata ruang mensyaratkan kapasitas air</td>
+</tr>
+<tr class="even">
+<td>(b) Lahan dan tata ruang</td>
+<td>Pusat data tidak disebut eksplisit di Annex EIA. DNSH biodiversitas Taksonomi "N/A"</td>
+<td>Klaster provinsi. Tidak ada hyperscale baru di Noord-Holland 2025–2027</td>
+<td>Konsep tiga zona Frankfurt (tidak mengikat langsung)</td>
+<td>Menteri membatalkan larangan pusat data South Dublin (2022)</td>
+</tr>
+<tr class="odd">
+<td>(c) Energi dan karbon</td>
+<td>Kriteria Taksonomi berbasis Code of Conduct. Belum ada standar kinerja minimum</td>
+<td>Netcongestie. Pusat data tidak masuk kategori prioritas ACM</td>
+<td>EnEfG: RE 50%/100% "bilanziell". Ada RUU pelonggaran</td>
+<td>Lokasi <em>constrained</em> tidak bisa diproses. Pusat data "islanded" berbahan bakar fosil bertentangan dengan kebijakan nasional</td>
+</tr>
+<tr class="even">
+<td>(d) Limbah dan material</td>
+<td>Ecodesign server (kobalt, neodimium), larangan F-gas pada chiller, pengecualian 500 jam MCPD, paspor baterai</td>
+<td>Izin pembuangan brine. 120–150 genset di kampus baru Microsoft</td>
+<td>Kewajiban ERF 10–20%. Emisi uji genset jadi keluhan utama warga</td>
+<td>Lisensi IE EPA untuk kumpulan genset &gt;50 MWth, batas 72 jam/tahun, izin ETS</td>
+</tr>
+<tr class="odd">
+<td>(e) Beban kumulatif</td>
+<td>Usulan zona percepatan dan "aggregated baseline permit"</td>
+<td>Zona eksklusi nasional, klaster provinsi, kapasitas kota habis</td>
+<td>Zonasi kota, pembatasan alokasi oleh operator jaringan</td>
+<td>Seluruh Greater Dublin "fully constrained", heat map 2027, plafon karbon sektoral dipakai dalam EIA</td>
+</tr>
+<tr class="even">
+<td>(f) Keterbukaan data</td>
+<td>Basis data UE hanya agregat. Label A–G mulai 2027</td>
+<td>Data air per perusahaan tidak dibuka PWN</td>
+<td>Publikasi per fasilitas (§13), terancam dipersempit RUU</td>
+<td>CSO hanya agregat. Berkas lisensi EPA per lokasi terbuka</td>
+</tr>
+<tr class="odd">
+<td>(g) Beban pada pihak lain</td>
+<td>Usulan CADA: alokasi sumber daya FRAND, anti-spekulasi</td>
+<td>Air pendingin dipotong lebih dulu saat kekeringan. Pertanyaan DPR soal antrean sambungan</td>
+<td>BKZ umum, tanpa skema khusus pusat data</td>
+<td>Gangguan <em>fault ride-through</em> oleh pusat data, larangan selang air 2026</td>
+</tr>
+<tr class="even">
+<td>(h) Penegakan dan pengadilan</td>
+<td>Tidak ditemukan putusan CJEU khusus pusat data</td>
+<td>Zeewolde dibatalkan RvS (2023)</td>
+<td>Tidak ditemukan putusan khusus</td>
+<td>ACP/ABP menolak Vantage (2025) dan Killala (2026) dengan alasan iklim dan jaringan</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+</section>
+
+<section>
+<h2 id="1-uni-eropa">1. Uni Eropa</h2>
+<p><strong>(a) Air.</strong> Water Framework Directive 2000/60/EC Pasal 11(3)(e) mewajibkan negara anggota punya "controls over the abstraction of fresh surface water and groundwater… including a register… and a requirement of prior authorisation", dengan pengecualian untuk pengambilan yang "no significant impact on water status" (<span class="st k">terkonfirmasi</span>, teks konsolidasi 20/11/2014). Aturan ini berlaku untuk semua pengguna dan tidak menyebut pusat data. Kriteria DNSH air dalam Taksonomi (Delegated Reg. (EU) 2021/2139, Annex I, Appendix B) hanya meminta risiko kualitas air dan <em>water stress</em> "identified and addressed" lewat rencana pengelolaan air, dan cukup dipenuhi oleh EIA yang sudah menilai dampak air (<span class="st k">terkonfirmasi</span>, teks C(2021) 2800; amandemen setelahnya belum dicek). European Water Resilience Strategy (4 Juni 2025) dilaporkan memuat rencana standar kinerja air dan pandangan bahwa lokasi pusat data berpendingin air harus bergantung pada ketersediaan air di daerah aliran sungai (<span class="st">pers</span>: Bloomberg, EESC). Tidak ditemukan aturan UE soal pembuangan ke laut atau prioritas air minum yang khusus untuk pusat data.</p>
+<p><strong>(b) Lahan dan tata ruang.</strong> Pusat data <strong>tidak disebut</strong> di Annex I maupun II EIA Directive 2011/92/EU. Proyek pusat data hanya tersaring lewat kategori Annex II seperti "Industrial estate development projects", "Urban development projects", "Industrial installations for the production of electricity…" (genset), atau "Groundwater abstraction…". Annex I hanya mewajibkan EIA untuk pengambilan air tanah ≥10 juta m³/tahun (<span class="st k">terkonfirmasi</span>). Dalam Taksonomi, DNSH "Protection and restoration of biodiversity and ecosystems" untuk aktivitas 8.1 tertulis <strong>"N/A"</strong> (<span class="st k">terkonfirmasi</span>). Artinya, pusat data bisa dicap "hijau" tanpa uji biodiversitas.</p>
+<p><strong>(c) Energi dan karbon.</strong> Kriteria kontribusi substansial Taksonomi 8.1 terdiri dari tiga hal: penerapan seluruh "expected practices" European Code of Conduct on Data Centre Energy Efficiency yang diaudit pihak ketiga minimal tiga tahun sekali, penjelasan bila ada praktik yang tidak diterapkan, dan GWP refrigeran ≤675 (<span class="st k">terkonfirmasi</span>). <strong>Tidak ada syarat PUE, energi terbarukan, atau air.</strong> EED Pasal 26(6) mewajibkan pusat data dengan input energi &gt;1 MW memanfaatkan panas buang kecuali terbukti tidak layak secara teknis atau ekonomis (<span class="st k">terkonfirmasi</span>). Pada 21 September 2026 Komisi membuka konsultasi standar kinerja minimum (<em>minimum performance standards</em>) dan mengajukan skema pemeringkatan untuk pusat data &gt;500 kW (<span class="st k">terkonfirmasi</span>, halaman Komisi). Status tindakan delegasinya belum pasti: masa sanggah dua bulan berlaku, sementara Baker McKenzie menyebutnya sudah diadopsi (<span class="st">pers</span>). Tidak ditemukan aturan UE tentang additionality energi terbarukan atau larangan genset fosil khusus pusat data.</p>
+<p><strong>(d) Limbah dan material.</strong> Regulation (EU) 2019/424 (Ecodesign server):</p>
+<ul>
+<li>sejak 1 Maret 2020 server harus bisa dibongkar untuk perbaikan/pemakaian ulang dan punya fungsi penghapusan data yang aman (Annex II 1.2.1–1.2.2);</li>
+<li>firmware terbaru tersedia hingga delapan tahun (1.2.3);</li>
+<li>produsen wajib memberi pihak perbaikan dan daur ulang informasi "indicative weight range" <strong>kobalt dalam baterai dan neodimium dalam HDD</strong> (Annex II 3.3);</li>
+<li>pertimbangan regulasi meminta peninjauan untuk menambah tantalum, galium, disprosium, dan paladium (<span class="st k">terkonfirmasi</span>).</li>
+</ul>
+<p>F-gas Regulation (EU) 2024/573, Annex IV butir 7(d): sejak 1 Januari 2027 dilarang memasarkan chiller &gt;12 kW "with a GWP of 750" (sesuai teks), kecuali untuk alasan keselamatan (<span class="st k">terkonfirmasi</span>). Medium Combustion Plant Directive 2015/2193 Pasal 6(3) dan 6(8) membolehkan negara anggota membebaskan pembakaran yang beroperasi ≤500 jam/tahun dari batas emisi (<span class="st k">terkonfirmasi</span>). Inilah celah utama genset cadangan. Batteries Regulation (EU) 2023/1542 Pasal 77 mewajibkan paspor baterai untuk baterai industri &gt;2 kWh mulai 18 Februari 2027 (<span class="st k">terkonfirmasi</span> untuk teks asli; perubahan Omnibus belum dicek). DNSH ekonomi sirkular Taksonomi mensyaratkan kepatuhan Ecodesign, RoHS, rencana pengelolaan limbah, dan pengolahan sesuai WEEE Directive 2012/19/EU Annex VII (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(e) Beban kumulatif.</strong> Usulan <strong>Cloud and AI Development Act</strong> (COM(2026) 502, 3 Juni 2026, prosedur 2026/0138(COD)) adalah instrumen UE pertama yang menilai pusat data per kawasan (<span class="st k">terkonfirmasi</span>):</p>
+<ul>
+<li>Pasal 10 mewajibkan negara anggota menetapkan "acceleration zone" dengan mempertimbangkan kapasitas jaringan, pemanfaatan panas, prioritas <em>brownfield</em>, dan dampak lingkungan.</li>
+<li>Kebutuhan energi dan dampak GRK zona itu harus dianalisis minimal tiga tahun sekali.</li>
+<li>Rencana tata ruang yang dikenai SEA (2001/42/EC) dan penilaian Pasal 6 Habitats Directive harus menggabungkan kedua penilaian itu dan "address the impact on potentially affected water bodies" (Pasal 10(3)).</li>
+<li>Pasal 13 mewajibkan satu "aggregated baseline permit" per zona, membatasi perizinan paling lama 12 bulan, dan memberi status "highest national significance possible".</li>
+</ul>
+<p>Tujuan yang dinyatakan: melipatgandakan kapasitas pusat data UE dalam 5–7 tahun.</p>
+<p><strong>(f) Keterbukaan data.</strong> Basis data UE "publicly available on an aggregated level" (EED Pasal 12(3), <span class="st k">terkonfirmasi</span>). Label A–G per fasilitas dijadwalkan tampil mulai 2027 (<span class="st">pers</span>). Label ini menjadi jalan tengah: peringkat per fasilitas dibuka, angka mentahnya tetap tidak.</p>
+<p><strong>(g) Beban pada pengguna lain.</strong> CADA Pasal 11(2) mewajibkan alokasi sumber daya di zona percepatan "on fair, reasonable and non-discriminatory terms" dan mencegah "speculative reservation" (<span class="st k">terkonfirmasi</span>, usulan). Tidak ditemukan aturan UE soal alokasi biaya jaringan atau prioritas air rumah tangga yang khusus untuk pusat data.</p>
+<p><strong>(h) Penegakan dan pengadilan.</strong> Tidak ditemukan putusan CJEU khusus pusat data.</p>
+<p><strong>Kritik.</strong> Standar UE untuk pusat data hampir seluruhnya berbasis pelaporan dan praktik terbaik sukarela, dan Taksonomi tidak menguji biodiversitas. CADA membawa logika daya dukung (analisis energi, badan air, Natura 2000) ke tingkat zona, tetapi sekaligus membuka jalan deregulasi: izin proyek dipersingkat dan status "kepentingan nasional tertinggi". Lobi industri (CCIA Europe) meminta perizinan cepat dan satu pintu (<span class="st">pers</span>).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="2-belanda">2. Belanda</h2>
+<p><strong>(a) Air.</strong> Datacenterstrategie Noord-Holland 2025–2027 (Januari 2025) mencatat bahwa PWN memasok 0,6% airnya ke pusat data. Kebutuhan itu terpusat pada hari panas di atas 25°C, saat "veelal geen overschot is aan (drink)water" (sering tidak ada kelebihan air minum). Dalam praktik, PWN hanya memberi sambungan air minum untuk kantor (toilet, dapur), sementara pendinginan harus beralih ke teknik lain atau air permukaan yang diolah. Saat kekeringan, air pendingin masuk <strong>kategori 4 verdringingsreeks</strong> dan "als een van de eerste functies worden gekort" (termasuk yang pertama dipotong). Pembuangan brine wajib berizin dari <em>waterschap</em> (ke air permukaan) atau dari gemeente (ke tanah atau riool) (<span class="st k">terkonfirmasi</span>, PDF strategi provinsi).</p>
+<p>Izin pengambilan air tanah industri &gt;150.000 m³/tahun ada di tangan provinsi (Bal Pasal 16.x jo. Omgevingsbesluit Pasal 4.3) (<span class="st w">belum terverifikasi</span>; sumbernya halaman IPLO dan nomor pasalnya tidak konsisten). Dua pusat data Equinix di Amsterdam-Zuidoost dilaporkan memakai sekitar 1,1 miliar liter air minum per tahun karena di lokasi itu tidak ada jaringan air industri (<span class="st">pers</span>). Pada 2022 terungkap pusat data Microsoft di Middenmeer memakai sekitar 84 juta liter air, jauh di atas angka yang dijanjikan (<span class="st">pers</span>, DCD).</p>
+<p><strong>(b) Lahan dan tata ruang.</strong> Omgevingsverordening NH2022 memuat <em>clusterbepaling</em>: pusat data hanya boleh di Amsterdam, Haarlemmermeer, dan Hollands Kroon, dan "gedurende de looptijd van deze Datacenterstrategie staan we geen nieuwe initiatieven voor hyperscale-datacenters toe" (<span class="st k">terkonfirmasi</span>). Penyimpangan untuk pusat data tunggal di luar klaster hanya diizinkan bila memperkuat jaringan listrik melebihi kebutuhannya sendiri (misalnya membangun gardu induk), memanfaatkan panas buang secara nyata, atau ikut dalam <em>energyhub</em> (<span class="st k">terkonfirmasi</span>). Untuk pusat data &gt;50 MW, provinsi menjadi otoritas yang berwenang (<span class="st k">terkonfirmasi</span>).</p>
+<p>Soal nitrogen: Raad van State membatalkan <em>bouwvrijstelling</em> stikstof dalam putusan Porthos (2 November 2022), sehingga emisi nitrogen fase konstruksi kembali harus dihitung per proyek (<span class="st">pers</span>, NOS, RvS). Riset ini tidak menemukan putusan nitrogen yang khusus menyangkut pusat data. Dalam perkara Agriport A7 (RvS 19 Juni 2024), dalil nitrogen dicabut pemohon saat sidang (<span class="st">pers</span>). Perluasan Microsoft di Middenmeer (enam pusat data baru) wajib MER. Commissie m.e.r. (25 Maret 2026) meminta laporan itu menjelaskan total konsumsi listrik, panas yang dapat dipakai ulang, porsi energi yang dibangkitkan sendiri, serta dampak air, kebisingan, lanskap, dan alam (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(c) Energi dan karbon.</strong> Pemicu utama di sini adalah netcongestie. Draf kerangka prioritas ACM (Juli 2024) tidak memasukkan pusat data ke kategori prioritas. CBb membatalkan kerangka itu pada 11 Maret 2025 karena motivasinya kurang. ACM lalu mempertahankan tiga kategori prioritas, dan riset ini belum memastikan apakah pusat data masuk (<span class="st">pers</span>). Amsterdam hanya mengalokasikan separuh ruang yang tersedia untuk pusat data hingga 2030 (<span class="st k">terkonfirmasi</span>, strategi NH). Tidak ditemukan aturan additionality energi terbarukan di tingkat nasional.</p>
+<p><strong>(d) Limbah dan material.</strong> Kampus baru Microsoft akan memakai 120–150 genset (<span class="st k">terkonfirmasi</span>, Commissie m.e.r.). RvS mengabulkan sebagian banding Stichting Red de Wieringermeer hanya soal aturan genset diesel dalam rencana tata ruang (<span class="st">pers</span>). Strategi NH menyebut RUU Wet collectieve warmte akan memberi perusahaan panas hak "ophaalrecht", yaitu hak meminta panas buang dari produsen bila praktis layak (<span class="st k">terkonfirmasi</span> bahwa provinsi menyebutnya; status undang-undangnya belum dicek).</p>
+<p><strong>(e) Beban kumulatif.</strong> Belanda mengendalikan beban kumulatif secara berlapis. Di tingkat nasional ada zona eksklusi hyperscale, di tingkat provinsi ada klaster, dan di tingkat kota ada kuota ruang. Ruang di Haarlemmermeer "volledig benut", dan di Hollands Kroon "alle beschikbare planologische ruimte… benut" (<span class="st k">terkonfirmasi</span>). Datanya: 88 pusat data &gt;5 MVA pada awal 2024 (naik dari 57 pada Januari 2022), dan 21 berkas permohonan baru &gt;50 MW (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(f) Keterbukaan data.</strong> PWN tidak membuka pemakaian air per perusahaan, dan angka publik pemakaian air Microsoft Middenmeer berkisar 3–228 juta liter per tahun tergantung sumbernya (<span class="st">pers</span>, kajian WUR). Tidak ditemukan register publik nasional per fasilitas di luar kewajiban EED.</p>
+<p><strong>(g) Beban pada pengguna lain.</strong> Saat kekeringan, rumah tangga terlindungi karena air pendingin dipotong lebih dulu (<span class="st k">terkonfirmasi</span>). Pertanyaan tertulis di parlemen tahun 2026 menyoal mengapa hyperscale tetap disambung sementara warga dan usaha mengantre (<span class="st">pers</span>). Tidak ditemukan skema alokasi biaya penguatan jaringan yang khusus untuk pusat data.</p>
+<p><strong>(h) Penegakan dan pengadilan.</strong> RvS membatalkan bestemmingsplan Trekkersveld IV di Zeewolde (lokasi rencana Meta) pada 20 September 2023 (202201810/1/R1) karena kelayakan pelaksanaannya tidak terjamin. Meta sendiri sudah mundur pada Juni 2022 (<span class="st">pers</span>; situs RvS tidak bisa diakses karena pemeriksaan bot).</p>
+<p><strong>Kritik.</strong> Pembatasan Belanda kuat di sisi ruang dan listrik, tetapi lemah di sisi air. Data air per fasilitas tidak terbuka, dan prioritas air minum bergantung pada praktik perusahaan air dan <em>verdringingsreeks</em>, bukan izin yang mengikat. Industri (Dutch Data Center Association) menggugat kerangka prioritas ACM dan menyebut angka pemakaian air yang beredar "unnecessary panic" (<span class="st">pers</span>).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="3-jerman">3. Jerman</h2>
+<p><strong>(a) Air.</strong> WHG §8(1): "Die Benutzung eines Gewässers bedarf der Erlaubnis oder der Bewilligung". §9(1) Nr. 5 memasukkan pengambilan air tanah sebagai "Benutzung" (<span class="st k">terkonfirmasi</span>). WHG §50(2) hanya mengatur bahwa air publik dipasok dari sumber lokal. Riset ini tidak menemukan aturan prioritas air minum atas pusat data. EnEfG Anlage 3 butir 2(i) mewajibkan publikasi "Effizienzkennzahl der Wassernutzung nach DIN EN 50600-9" (WUE) per fasilitas (<span class="st k">terkonfirmasi</span>). Panduan Kementerian Digital Hessen untuk pemerintah daerah (September 2025) mencatat tekanan publik untuk "auf den Einsatz von Trinkwasser zu verzichten", tetapi tidak menetapkan batas apa pun (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(b) Lahan dan tata ruang.</strong> Panduan Hessen mengutip Frankfurt: "Die Gewerbegebiete… werden zukünftig in Eignungsgebiete, eingeschränkte Eignungsgebiete und Ausschlussgebiete für unternehmensunabhängige Rechenzentren eingeteilt", dan untuk penerapan yang berkekuatan hukum perlu perubahan Bebauungsplan (<span class="st k">terkonfirmasi</span>). Konsep ini tidak mengikat warga secara langsung (<span class="st">pers</span>, presentasi kota). Hanau (2022) menetapkan empat lokasi dan mengecualikan lokasi lain. Offenbach memilih lahan berdasarkan kedekatan dengan jaringan panas (<span class="st k">terkonfirmasi</span>, panduan Hessen). Tidak ditemukan putusan OVG atau BVerwG terbaru tentang rencana tata ruang pusat data.</p>
+<p><strong>(c) Energi dan karbon.</strong> EnEfG §11(5) mewajibkan 50% (sejak 2024) dan 100% (2030) listrik terbarukan, tetapi "bilanziell" (secara neraca). Kewajiban ini bisa dipenuhi dengan sertifikat, tanpa additionality (<span class="st k">terkonfirmasi</span>). Operator jaringan di Frankfurt tidak memberi alokasi kapasitas baru selama beberapa tahun, kemungkinan hingga sekitar 2030 atau pertengahan 2030-an (<span class="st">pers</span>, Latham, Mainova lewat media).</p>
+<p><strong>RUU pelonggaran.</strong> Drucksache 388/26 (Kabinett, Bundesrat 25 Juni 2026) mengubah EnEfG sebagai berikut (<span class="st k">terkonfirmasi</span>, teks RUU):</p>
+<ul>
+<li>PUE pusat data lama dilonggarkan dari 1,5→<strong>1,6</strong> (2027) dan 1,3→<strong>1,4</strong> (2030);</li>
+<li>tenggat pemenuhan pusat data baru diperpanjang dari dua menjadi <strong>empat tahun</strong>;</li>
+<li>kewajiban umum "Vermeidung und Verwendung von Abwärme" dalam §16 diganti dengan analisis biaya-manfaat;</li>
+<li>kewajiban ERF 10/15/20% tetap ada, tetapi ditambah pengecualian, termasuk bila operator jaringan panas tidak menerima tawaran dalam enam bulan.</li>
+</ul>
+<p>Riset ini tidak menemukan bukti RUU itu sudah disahkan Bundestag per Desember 2026.</p>
+<p><strong>(d) Limbah dan material.</strong> Panduan Hessen menyebut emisi polutan dan kebisingan dari uji genset diesel sebagai kritik warga yang paling sering, dan menilai pengganti sepenuhnya belum layak secara ekonomi (<span class="st k">terkonfirmasi</span>). Ambang izin BImSchG untuk kumpulan genset tidak berhasil dibuka (<span class="st w">belum terverifikasi</span>). Pemanfaatan panas: ERF §11(2) EnEfG (sudah diketahui).</p>
+<p><strong>(e) Beban kumulatif.</strong> Bentuknya zonasi kota dan pembatasan alokasi oleh operator jaringan. Syna dilaporkan baru mempertimbangkan perluasan bila pelanggan sudah memakai 75% daya kontraknya, dan menyiapkan sistem poin (<span class="st">pers</span>). Riset ini tidak menemukan batas MW atau SEA tingkat negara bagian.</p>
+<p><strong>(f) Keterbukaan data.</strong> §13(1) EnEfG yang berlaku: operator "verpflichtet… Informationen… zu veröffentlichen" setiap 31 Maret, mencakup PUE, ERF, porsi energi terbarukan, panas yang dibuang ke udara atau air, dan WUE (<span class="st k">terkonfirmasi</span>). RUU 388/26 menambahkan pengecualian rahasia dagang dan menyatakan data di register "vertraulich zu behandeln", hanya dibuka "in aggregierter und anonymisierter Form" (<span class="st k">terkonfirmasi</span>, teks RUU). Ini kemunduran langsung dari keterbukaan per fasilitas.</p>
+<p><strong>(g) Beban pada pengguna lain.</strong> Biaya sambungan ditanggung lewat Baukostenzuschuss menurut "Leistungspreismodell" BNetzA (makalah posisi November 2024). Tidak ada skema khusus pusat data (<span class="st">pers</span>). Tidak ditemukan aturan prioritas air rumah tangga yang khusus.</p>
+<p><strong>(h) Penegakan dan partisipasi.</strong> Bundesrat (10 Juli 2026) mendukung persyaratan efisiensi tetapi meminta definisi pemanfaatan panas diperluas ke solusi kawasan dan pasokan langsung (<span class="st k">terkonfirmasi</span>). Tidak ditemukan putusan pengadilan khusus pusat data.</p>
+<p><strong>Kritik.</strong> Jerman punya standar kinerja paling keras di Eropa, tetapi tanpa kendali lokasi berbasis air, dan kewajiban energi terbarukannya cukup dipenuhi di atas kertas. Pelonggaran 2026 lahir dari lobi yang terdokumentasi. Bitkom menyambut perpanjangan tenggat PUE, sementara asosiasi pemanas distrik menilai RUU itu "Fortschritte… wieder zunichte" macht (<span class="st">pers</span>, Bitkom dan dokumen Lobbyregister).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="4-irlandia">4. Irlandia</h2>
+<p><strong>(a) Air.</strong> Water Environment (Abstractions and Associated Impoundments) Act 2022 berlaku sejak 28 Agustus 2024 (<span class="st">pers</span>, entri statute book lewat hasil pencarian). EPA menetapkan "registration threshold is 25 cubic metres or more in any 24-hour period" dan "licensing threshold is 2,000 cubic metres or more"; pengambilan 25–1.999 m³/hari dinilai kasus per kasus (<span class="st k">terkonfirmasi</span>, epa.ie). South Dublin County Development Plan 2022–2028, EDE7 Objective 2 dan §12.9.4, mensyaratkan pemohon menunjukkan "sufficient capacity within the relevant water, wastewater and electricity network" (<span class="st k">terkonfirmasi</span>). Data Uisce Éireann menunjukkan 57 pusat data yang tersambung ke air publik memakai hampir 17 juta liter per hari pada Mei–Juli 2026, saat larangan selang air berlaku (<span class="st">pers</span>, TheJournal, Dublin People). Utilitas itu tidak punya data sumur bor pribadi (<span class="st">pers</span>). Tidak ditemukan aturan prioritas air rumah tangga yang khusus.</p>
+<p><strong>(b) Lahan dan tata ruang.</strong> Dewan South Dublin sempat menjadikan pusat data "not permitted" di semua zona. Menteri lalu membatalkannya lewat <strong>Section 31 Direction 18 November 2022</strong> dan mengembalikan statusnya menjadi "open for consideration", dengan alasan amandemen itu bertentangan dengan RSES dan "lacks an appropriate evidential basis" (<span class="st k">terkonfirmasi</span>). Permohonan Equinix di Profile Park disertai Natura Impact Statement (<span class="st k">terkonfirmasi</span>, laporan inspektur ABP-317936-23). Pusat data besar kini rutin disertai EIAR.</p>
+<p><strong>(c) Energi dan karbon.</strong> Mekanisme "fixed connection agreement" menjadi uji perencanaan (lihat (h)). DCCOPP v3 EirGrid (20 Mei 2026) menegaskan "a data centre application cannot be progressed if it is in a constrained area". Bila target 80% energi terbarukan tidak tercapai setelah masa transisi enam tahun, EirGrid "may reduce the data centre's MIC… and/or terminate the Connection Agreement" (<span class="st k">terkonfirmasi</span>). Plafon emisi sektor listrik untuk 2021–2025 adalah 40 MtCO₂e (<span class="st">pers</span>). EPA (26/27 Mei 2026) memproyeksikan anggaran karbon kedua (2026–2030) terlampaui 53–82 Mt (<span class="st k">terkonfirmasi</span>). Porsi pusat data dalam konsumsi listrik: 22% pada 2024 dan 23% pada 2025 (<span class="st">pers</span>, CSO lewat media).</p>
+<p><strong>(d) Limbah dan material.</strong> Kumpulan genset pusat data wajib lisensi Industrial Emissions EPA. Contoh: Amazon Grange Castle (P1170-01) dengan 70 genset @6,49 MWth, total 460,87 MWth, melebihi ambang 50 MWth Kelas 2.1 EPA Act 1992. Draf keputusannya membatasi operasi "72 hours per year at no more than 90% load" dan mengatur uji mingguan dan kuartalan. Medium Combustion Plant Regulations (S.I. 595/2017) dipakai sebagai BAT (<span class="st k">terkonfirmasi</span>). Kampus Amazon juga memegang izin GRK EU ETS (IE-GHG200-03, DUB 62 Drogheda) (<span class="st k">terkonfirmasi</span>). EDE7 mensyaratkan langkah untuk memfasilitasi jaringan panas distrik (<span class="st k">terkonfirmasi</span>). Transposisi EED Pasal 26(6) belum dicek.</p>
+<p><strong>(e) Beban kumulatif.</strong> EirGrid, <em>Data Centre Constrained Area Overview</em> (Mei 2026) (<span class="st k">terkonfirmasi</span>):</p>
+<ul>
+<li>"The greater Dublin region is considered fully constrained";</li>
+<li>pusat data yang sudah dikontrak mencapai 2 GW, atau "nearly a third of the entire demand" bila beroperasi penuh;</li>
+<li>minat pasar masih 6 GW lagi, cukup untuk menggandakan beban puncak;</li>
+<li>hanya 150–300 MW yang mungkin ditampung di Galway, Limerick, dan Cork, dan banyak gardu baru siap "from the mid-2030s";</li>
+<li><em>heat map</em> permanen akan terbit dalam TYTFS 2027.</li>
+</ul>
+<p>Dalam perkara Killala, Commission menyatakan EIAR "relies to a large extent on the electricity sectoral ceilings be met". Artinya, plafon karbon nasional dipakai sebagai tolok ukur kumulatif (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(f) Keterbukaan data.</strong> Data CSO tersedia dalam bentuk agregat. Berkas lisensi EPA per lokasi (jumlah genset, MWth, batas jam, keberatan publik) terbuka di epawebapp.epa.ie (<span class="st k">terkonfirmasi</span>). Laporan kepatuhan energi terbarukan diserahkan ke EirGrid, dan riset ini tidak memastikan apakah laporan per fasilitas itu dipublikasikan.</p>
+<p><strong>(g) Beban pada pengguna lain.</strong> Penawaran sambungan memuat biaya "per standard charging methodology" dan kebutuhan "upstream reinforcements" (<span class="st k">terkonfirmasi</span>, DCCOPP v3). Riset ini tidak menemukan aturan yang membebankan penguatan bersama (<em>shared reinforcement</em>) ke pusat data. EirGrid mencatat pusat data yang tiba-tiba menurunkan beban saat tegangan berfluktuasi menimbulkan deviasi frekuensi "experienced by the whole power system", dan pemadaman untuk proyek PR6 harus diatur bagi semua pengguna (<span class="st k">terkonfirmasi</span>).</p>
+<p><strong>(h) Penegakan dan pengadilan.</strong></p>
+<ul>
+<li><strong>ABP-317446-23 (Vantage DUB13, 2025)</strong>: ditolak karena tidak ada "fixed connection agreement". Pemohon gagal menunjukkan bahwa genset gas di lokasi tidak akan menjadi sumber utama. Penolakan merujuk prinsip Government Statement Juli 2022 bahwa pusat data "'islanded'… powered mainly by on-site fossil fuel generation, would not be in line with national policy". EIAR dinilai tidak menilai skenario tanpa jaringan. Board mengesampingkan rekomendasi inspektur dan merujuk kewajiban s.15 Climate Act (<span class="st k">terkonfirmasi</span>).</li>
+<li><strong>ABP-322575-25 (Killala, Mayo; 2026)</strong>: izin Mayo County Council dibatalkan. Alasannya: tidak ada sambungan pasti, tidak ada energi terbarukan signifikan di lokasi, tidak ada bukti CPPA, dan proyek "premature". Kesimpulan EIA: "likely to have significant effects relating to emissions of GHG" (<span class="st k">terkonfirmasi</span>).</li>
+<li>Equinix Profile Park (pusat data bertenaga gas sambil menunggu jaringan) ditolak dewan pada 2023 dan ABP pada banding (<span class="st">pers</span>). Google Grange Castle ditolak SDCC pada Agustus 2024 (<span class="st">pers</span>). Gugatan iklim terhadap pusat data Ennis (Doyle) ditolak High Court (<span class="st">pers</span>).</li>
+</ul>
+<p><strong>Kritik.</strong> Irlandia membatasi pusat data hampir semata karena jaringan listrik, bukan air atau habitat. Kewajiban membawa pembangkit <em>dispatchable</em> sendiri setara MIC berisiko mengunci pembangkit gas di lokasi pusat data. Pemerintah pusat juga membatalkan upaya larangan dari tingkat lokal. Para operator (Equinix, EdgeConneX, CyrusOne) mengajukan keberatan berbekal opini hukum terhadap amandemen rencana South Dublin (<span class="st">pers</span>, dokumen konsultasi SDCC lewat hasil pencarian).</p>
+<hr />
+</section>
+
+<section>
+<h2 id="5-respons-investasi">5. Respons investasi</h2>
+<ul>
+<li><strong>Irlandia</strong>: setelah pembatasan Dublin, minat tetap 6 GW dan pengembang beralih ke barat (Killala dipilih karena Dublin terkendala), tetapi proyek tanpa jaminan jaringan ditolak (<span class="st k">terkonfirmasi</span>, EirGrid dan putusan ACP).</li>
+<li><strong>Belanda</strong>: jumlah pusat data &gt;5 MVA di Noord-Holland naik dari 57 menjadi 88 dalam dua tahun, meski ada pembatasan klaster. Microsoft justru memperluas kampusnya di zona hyperscale yang diizinkan (<span class="st k">terkonfirmasi</span>).</li>
+<li><strong>Jerman</strong>: permintaan tambahan sekitar 800 MW pada Syna dalam setengah tahun. Mainova dan TenneT merencanakan sekitar 1.000 MW (<span class="st">pers</span>).</li>
+<li><strong>UE</strong>: target CADA melipatgandakan kapasitas menunjukkan arah politik bergeser dari membatasi menjadi mempercepat (<span class="st k">terkonfirmasi</span>).</li>
+</ul>
+<p>Pola yang sama dengan <code>preseden.md</code>: syarat ketat menggeser lokasi dan desain, bukan menghentikan investasi.</p>
+</section>
+
+<section>
+<h2 id="6-penilaian-kritis-lintas-yurisdiksi">6. Penilaian kritis lintas yurisdiksi</h2>
+<ol type="1">
+<li><strong>Air adalah dimensi paling lemah.</strong> Tidak ada yurisdiksi yang menetapkan batas WUE atau uji daya dukung akuifer yang mengikat untuk pusat data. Yang ada hanya pelaporan (EED, EnEfG), praktik perusahaan air (PWN, Waternet), dan ambang izin umum.</li>
+<li><strong>Kerahasiaan merambat.</strong> Pola ini muncul di Delegated Reg. 2024/1364, RUU EnEfG 388/26, dan ketiadaan data per perusahaan dari PWN.</li>
+<li><strong>Biodiversitas hampir absen.</strong> DNSH biodiversitas Taksonomi bertuliskan "N/A". Nitrogen hanya relevan secara umum (Porthos).</li>
+<li><strong>Pengendali yang efektif ternyata infrastruktur.</strong> Yang berhasil menahan pusat data adalah kapasitas jaringan yang diuji lewat perencanaan (Irlandia) dan kuota ruang (Belanda), bukan standar lingkungan.</li>
+<li><strong>Celah genset fosil.</strong> Pengecualian 500 jam MCPD, kewajiban pembangkit <em>dispatchable</em> di Irlandia, dan 120–150 genset di Middenmeer menunjukkan bahwa keandalan dijadikan alasan untuk membangun kapasitas fosil paralel.</li>
+<li><strong>Pembalikan dari pusat.</strong> Section 31 Irlandia, pelonggaran EnEfG, dan CADA memperlihatkan pemerintah pusat dan UE melunakkan pembatasan lokal demi daya saing.</li>
+</ol>
+</section>
+
+<section>
+<h2 id="7-relevansi-untuk-indonesia">7. Relevansi untuk Indonesia</h2>
+<ol type="1">
+<li><strong>Sambungan listrik dan air yang pasti sebagai syarat sebelum izin, dan larangan beroperasi "islanded" dengan energi fosil.</strong> Rancangan Perpres peta jalan bisa mensyaratkan surat ketersediaan daya dari PLN atau Bright PLN Batam dan surat ketersediaan air dari BP Batam atau PDAM/BBWS sebelum PKKPR dan persetujuan lingkungan terbit, mengikuti logika ABP-317446-23 dan EDE7. Indonesia sebaiknya <strong>tidak meniru</strong> kewajiban pembangkit <em>dispatchable</em> di lokasi ala CRU. Di sistem yang didominasi gas seperti Batam dan Jawa-Bali, aturan semacam itu akan menambah PLTG/genset di lokasi pusat data.</li>
+<li><strong>Kajian daya dukung per kawasan (KLHS), bukan per proyek.</strong> Bila Perpres menetapkan "kawasan pusat data" (padanan zona percepatan CADA), KLHS-nya harus menggabungkan neraca air per DAS (Citarum, waduk Batam), kapasitas jaringan, dan emisi terhadap NDC/RUPTL, seperti CADA Pasal 10(3). Celah CADA perlu dihindari: izin dasar kawasan tidak boleh menghapus AMDAL proyek. Putusan Killala menunjukkan AMDAL bisa menilai emisi GRK terhadap plafon nasional.</li>
+<li><strong>Air pendingin di urutan prioritas terakhir.</strong> Pola PWN (air minum hanya untuk kantor) dan <em>verdringingsreeks</em> kategori 4 bisa diadopsi dalam SIPA/SIPPA dan kontrak PDAM: pendinginan dipotong lebih dulu saat defisit, ada larangan air tanah di CAT kritis Jawa Barat dan Batam (seperti larangan Waternet Amsterdam), dan registrasi pengambilan dengan ambang m³/hari yang rendah seperti Irlandia (25 m³/hari).</li>
+<li><strong>Publikasi per fasilitas sejak awal.</strong> Indonesia sebaiknya mengambil versi EnEfG §13 yang berlaku (PUE, WUE, porsi energi terbarukan, panas buang per fasilitas), bukan versi agregat 2024/1364 atau RUU 388/26. Dokumen izin genset dan emisi juga perlu dibuka seperti berkas lisensi EPA Irlandia.</li>
+</ol>
+<hr />
+</section>
+
+<section>
+<h2 id="yang-belum-terverifikasi">Yang belum terverifikasi</h2>
+<ul>
+<li>Status final RUU EnEfG 388/26 di Bundestag.</li>
+<li>Status adopsi dan isi rinci label A–G pusat data UE.</li>
+<li>Teks putusan RvS (Zeewolde 2023, Agriport 2024), karena situs RvS memblokir akses otomatis.</li>
+<li>Alasan resmi ABP untuk Equinix: order ABP-317936-23 berupa hasil pindaian dan belum bisa dibaca.</li>
+<li>Pasal Bal tentang izin air tanah provinsi.</li>
+<li>Ambang izin BImSchG untuk genset.</li>
+<li>Tanggal pasti putusan ABP-317446-23 (tertulis "2025"; tanggalnya tidak terbaca).</li>
+<li>Plafon sektor listrik Irlandia untuk 2026–2030.</li>
+<li>Isi final Konsep Rechenzentren Frankfurt; halaman stadtplanungsamt sedang dibangun ulang.</li>
+<li>Perubahan Taksonomi dan Batteries Regulation lewat paket Omnibus 2025–2026.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="sumber">Sumber</h2>
+<p><strong>UE</strong></p>
+<ul>
+<li>WFD 2000/60/EC (konsolidasi 20/11/2014), EIA 2011/92/EU, MCPD 2015/2193, Ecodesign 2019/424, EED 2023/1791, Batteries 2023/1542, F-gas 2024/573: dibaca lewat publications.europa.eu/resource/celex/{nomor CELEX}.</li>
+<li>Taxonomy Climate Delegated Act, Annex I: <a href="https://ec.europa.eu/finance/docs/level-2-measures/taxonomy-regulation-delegated-act-2021-2800-annex-1_en.pdf">https://ec.europa.eu/finance/docs/level-2-measures/taxonomy-regulation-delegated-act-2021-2800-annex-1_en.pdf</a></li>
+<li>COM(2026) 502 (CADA): <a href="https://www.eerstekamer.nl/nonav/bijlage/20260609/com_2026_502_proposal_for_a/document3/f=/vmy8optarooc.pdf">https://www.eerstekamer.nl/nonav/bijlage/20260609/com_2026_502_proposal_for_a/document3/f=/vmy8optarooc.pdf</a></li>
+<li>Komisi Eropa, skema pemeringkatan (21 September 2026): <a href="https://commission.europa.eu/news-and-media/news/making-data-centres-energy-efficient-thanks-new-eu-rating-system-2026-09-21_en">https://commission.europa.eu/news-and-media/news/making-data-centres-energy-efficient-thanks-new-eu-rating-system-2026-09-21_en</a></li>
+<li>Baker McKenzie (Oktober 2026): <a href="https://www.bakermckenzie.com/en/insight/publications/2026/10/european-union-sustainability-rating-scheme-for-data-centres">https://www.bakermckenzie.com/en/insight/publications/2026/10/european-union-sustainability-rating-scheme-for-data-centres</a></li>
+<li>Bloomberg tentang Water Resilience Strategy (4 Juni 2025): <a href="https://www.bloomberg.com/news/articles/2025-06-04/eu-unveils-plan-to-ease-water-shortages-and-curb-data-center-use">https://www.bloomberg.com/news/articles/2025-06-04/eu-unveils-plan-to-ease-water-shortages-and-curb-data-center-use</a></li>
+</ul>
+<p><strong>Belanda</strong></p>
+<ul>
+<li>Datacenterstrategie Noord-Holland 2025–2027: <a href="https://www.noord-holland.nl/bestanden/pdf/Economie_Werk/Datacenterstrategie%20NH%202025-2027.pdf">https://www.noord-holland.nl/bestanden/pdf/Economie_Werk/Datacenterstrategie%20NH%202025-2027.pdf</a></li>
+<li>Siaran pers Commissie m.e.r. (25 Maret 2026): <a href="https://pas.commissiemer.nl/files/nl/4021/persbericht_4021rd.pdf">https://pas.commissiemer.nl/files/nl/4021/persbericht_4021rd.pdf</a></li>
+<li>RvS, Zeewolde: <a href="https://www.raadvanstate.nl/uitspraken/@139351/202201810-1-r1/">https://www.raadvanstate.nl/uitspraken/@139351/202201810-1-r1/</a></li>
+<li>RvS, Agriport: <a href="https://www.raadvanstate.nl/@144124/202207134-1-r1/">https://www.raadvanstate.nl/@144124/202207134-1-r1/</a></li>
+<li>RvS, Porthos: <a href="https://www.raadvanstate.nl/uitspraken/@133608/bouwvrijstelling-stikstof-van-tafel/">https://www.raadvanstate.nl/uitspraken/@133608/bouwvrijstelling-stikstof-van-tafel/</a></li>
+<li>CBb tentang kerangka prioritas ACM: <a href="https://www.rechtspraak.nl/organisatie-en-contact/organisatie/college-van-beroep-voor-het-bedrijfsleven/nieuws/2025/03/prioriteringskader-van-acm-voor-transportverzoeken-elektriciteit-houdt-geen-stand">https://www.rechtspraak.nl/organisatie-en-contact/organisatie/college-van-beroep-voor-het-bedrijfsleven/nieuws/2025/03/prioriteringskader-van-acm-voor-transportverzoeken-elektriciteit-houdt-geen-stand</a></li>
+<li>DCD tentang air Microsoft: <a href="https://datacenterdynamics.com/en/news/drought-stricken-holland-discovers-microsoft-data-center-slurped-84m-liters-of-drinking-water-last-year">https://datacenterdynamics.com/en/news/drought-stricken-holland-discovers-microsoft-data-center-slurped-84m-liters-of-drinking-water-last-year</a></li>
+</ul>
+<p><strong>Jerman</strong></p>
+<ul>
+<li>EnEfG yang berlaku: <a href="https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html">https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html</a></li>
+<li>WHG §8, §9, §50: <a href="https://www.gesetze-im-internet.de/whg_2009/">https://www.gesetze-im-internet.de/whg_2009/</a></li>
+<li>BR-Drs. 388/26: <a href="https://dserver.bundestag.de/brd/2026/0388-26.pdf">https://dserver.bundestag.de/brd/2026/0388-26.pdf</a></li>
+<li>Pendapat Bundesrat (388/26 Beschluss): <a href="https://dserver.bundestag.de/brd/2026/0388-26B.pdf">https://dserver.bundestag.de/brd/2026/0388-26B.pdf</a></li>
+<li>Panduan Hessen untuk pemerintah daerah (2025): <a href="https://digitales.hessen.de/sites/digitales.hessen.de/files/2025-09/rechenzentrum_leitfaden_barrierefrei.pdf">https://digitales.hessen.de/sites/digitales.hessen.de/files/2025-09/rechenzentrum_leitfaden_barrierefrei.pdf</a></li>
+<li>CMS tentang EnEfG-Novelle: <a href="https://cms.law/de/deu/legal-updates/enefg-novelle-bringt-entlastung-fuer-rechenzentren">https://cms.law/de/deu/legal-updates/enefg-novelle-bringt-entlastung-fuer-rechenzentren</a></li>
+<li>Latham &amp; Watkins tentang Frankfurt: <a href="https://www.lw.com/de/insights/energy-infrastructure-insights-data-centres-in-frankfurt-a-city-fit-for-the-future">https://www.lw.com/de/insights/energy-infrastructure-insights-data-centres-in-frankfurt-a-city-fit-for-the-future</a></li>
+</ul>
+<p><strong>Irlandia</strong></p>
+<ul>
+<li>Order ABP-317446-23: <a href="https://www.pleanala.ie/anbordpleanala/media/abp/cases/orders/317/d317446.pdf">https://www.pleanala.ie/anbordpleanala/media/abp/cases/orders/317/d317446.pdf</a></li>
+<li>Order ABP-322575-25: <a href="https://www.pleanala.ie/anbordpleanala/media/abp/cases/orders/322/d322575.pdf">https://www.pleanala.ie/anbordpleanala/media/abp/cases/orders/322/d322575.pdf</a></li>
+<li>Laporan inspektur ABP-317936-23: <a href="https://www.pleanala.ie/anbordpleanala/media/abp/cases/reports/317/r317936.pdf">https://www.pleanala.ie/anbordpleanala/media/abp/cases/reports/317/r317936.pdf</a></li>
+<li>SDCC Development Plan, Bab 9 dan Bab 12: <a href="https://www.sdcc.ie/en/devplan2022/adopted-plan/">https://www.sdcc.ie/en/devplan2022/adopted-plan/</a></li>
+<li>Section 31 Direction (18 November 2022): <a href="https://www.sdcc.ie/en/devplan2022/adopted-plan/final-minister&#39;s-direction/section-31-final-direction.pdf">https://www.sdcc.ie/en/devplan2022/adopted-plan/final-minister's-direction/section-31-final-direction.pdf</a></li>
+<li>EirGrid, Data Centre Constrained Area Overview dan DCCOPP v3 (Mei 2026): <a href="https://cms.eirgrid.ie/sites/default/files/publications/">https://cms.eirgrid.ie/sites/default/files/publications/</a></li>
+<li>Ambang pengambilan air EPA: <a href="https://www.epa.ie/our-services/licensing/freshwater--marine/water-abstraction/do-i-need-to-register-or-apply-for-a-licence/">https://www.epa.ie/our-services/licensing/freshwater--marine/water-abstraction/do-i-need-to-register-or-apply-for-a-licence/</a></li>
+<li>Laporan inspektur EPA P1170-01: <a href="https://epawebapp.epa.ie/licences/lic_eDMS/090151b280879452.pdf">https://epawebapp.epa.ie/licences/lic_eDMS/090151b280879452.pdf</a></li>
+<li>Izin GRK EPA IE-GHG200-03: <a href="https://epawebapp.epa.ie/licences/lic_eDMS/090151b2809591cf.pdf">https://epawebapp.epa.ie/licences/lic_eDMS/090151b2809591cf.pdf</a></li>
+<li>Proyeksi EPA (Mei 2026): <a href="https://www.epa.ie/news-releases/news-releases-2026/epa-projections-show-ireland-remains-off-track-for-2030-climate-.php">https://www.epa.ie/news-releases/news-releases-2026/epa-projections-show-ireland-remains-off-track-for-2030-climate-.php</a></li>
+<li>TheJournal tentang air pusat data (Agustus 2026): <a href="https://www.thejournal.ie/ireland-data-centre-water-use-7137959-Aug2026/">https://www.thejournal.ie/ireland-data-centre-water-use-7137959-Aug2026/</a></li>
+<li>Irish Times tentang Google (27 Agustus 2024): <a href="https://www.irishtimes.com/business/2024/08/27/council-refuses-permission-for-new-google-data-centre-amid-electricity-pinch">https://www.irishtimes.com/business/2024/08/27/council-refuses-permission-for-new-google-data-centre-amid-electricity-pinch</a></li>
+<li>Irish Examiner tentang Equinix: <a href="https://www.irishexaminer.com/news/arid-41582371.html">https://www.irishexaminer.com/news/arid-41582371.html</a></li>
+</ul>
+</section>
+
+<footer>Versi 1, 2 Desember 2026. Disusun dari riset dengan sumber primer sejauh bisa dibuka. Klaim berstatus pers atau belum terverifikasi jangan dikutip di brief atau surat resmi sebelum dicek ke teks aslinya. Berkas sumber: riset/brief/regulasi-eropa.md.</footer>
+</div>
