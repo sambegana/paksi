@@ -1,0 +1,69 @@
+{
+ "setokok": {
+  "poly_area_ha": 176.38,
+  "worldcover2021": {
+   "pohon": 78.44,
+   "rumput": 75.76,
+   "pertanian/sawah": 0.01,
+   "terbangun": 0.59,
+   "lahan terbuka": 15.93,
+   "air": 0.27,
+   "mangrove": 5.43
+  },
+  "worldcover2020": {
+   "pohon": 70.12,
+   "semak": 0.09,
+   "rumput": 55.44,
+   "pertanian/sawah": 0.22,
+   "terbangun": 3.58,
+   "lahan terbuka": 39.67,
+   "air": 0.24,
+   "lahan basah herba": 0.3,
+   "mangrove": 6.77
+  },
+  "hansen_tc2000_ge30_ha": 146.38,
+  "hansen_loss_2001_2024_ha": 127.07,
+  "hansen_loss_by_year": {
+   "2001": 1.62,
+   "2002": 31.92,
+   "2004": 23.31,
+   "2005": 25.92,
+   "2006": 0.46,
+   "2008": 3.46,
+   "2009": 1.92,
+   "2010": 0.08,
+   "2011": 7.69,
+   "2012": 5.92,
+   "2013": 4.92,
+   "2014": 5.38,
+   "2015": 2.69,
+   "2016": 6.54,
+   "2017": 0.23,
+   "2018": 0.15,
+   "2019": 0.62,
+   "2020": 0.15,
+   "2021": 1.23,
+   "2022": 0.15,
+   "2023": 0.23,
+   "2024": 2.46
+  }
+ },
+ "bdx": {
+  "poly_area_ha": 5.47,
+  "worldcover2021": {
+   "pohon": 1.29,
+   "rumput": 0.61,
+   "pertanian/sawah": 0.03,
+   "terbangun": 3.57
+  },
+  "worldcover2020": {
+   "pohon": 1.67,
+   "rumput": 0.71,
+   "pertanian/sawah": 0.03,
+   "terbangun": 3.08
+  },
+  "hansen_tc2000_ge30_ha": 0.0,
+  "hansen_loss_2001_2024_ha": 0.0,
+  "hansen_loss_by_year": {}
+ }
+}

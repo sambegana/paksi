@@ -4,7 +4,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const dir = __dirname;
-const md = fs.readFileSync(path.join(dir, 'brief.md'), 'utf8');
+const md = fs.readFileSync(path.join(dir, process.argv[3] || 'brief.md'), 'utf8');
 const logo = 'data:image/webp;base64,' + fs.readFileSync(path.join(dir, 'logo.webp')).toString('base64');
 const outName = process.argv[2] || 'Policy-Brief-WALHI-Pusat-Data.pdf';
 
@@ -27,15 +27,16 @@ const iLead = find((l) => l.startsWith('Pada 5 Oktober'));
 const ringkasan = lines[find((l) => l.length > 0 && !l.startsWith('#') && !l.startsWith('Pada 5 Oktober'), iLead + 1)].trim();
 let pesan = lines[find((l) => l.startsWith('**Pesan utama'))].trim()
   .replace(/^\*\*Pesan utama:\s*/, '**').replace(/\*\* \*\*/g, ' ').replace(/^\*\*(\w)/, (m, c) => '**' + c.toUpperCase());
-const iUntuk = find((l) => l.startsWith('Untuk itu,'));
-const untuk = lines[iUntuk].trim();
+const iUntuk = find((l) => l.startsWith('Untuk itu,') || l === '**Rekomendasi utama**');
+const untuk = lines[iUntuk].trim().startsWith('Untuk itu,') ? lines[iUntuk].trim() : '';
+const sideLabel = untuk ? 'YANG DIMINTA WALHI' : 'REKOMENDASI UTAMA';
 const pillars = []; for (let k = iUntuk + 1; pillars.length < 3; k++) if (/^\d\. /.test(lines[k])) pillars.push(lines[k].replace(/^\d\. /, '').trim());
 
 // ---------- body blocks ----------
 // Each block is either {kind:'cols', html} (flows in two columns) or {kind:'full', html} (spans the page).
 const blocks = []; let buf = [];
 const flush = () => { if (buf.length) { blocks.push({ kind: 'cols', html: buf.join('\n') }); buf = []; } };
-let i = find((l) => l.startsWith('## Kebutuhan Air'));
+let i = find((l) => l.startsWith('## ') && l !== '## Ringkasan', iUntuk);
 let tableN = 0, inList = false, inItem = false, inRefs = false;
 const closeList = () => { if (inItem) { buf.push('</li>'); inItem = false; } if (inList) { buf.push('</ol>'); inList = false; } };
 while (i < lines.length) {
@@ -155,8 +156,8 @@ ol.rek p.item { color: var(--ink); break-after: avoid; }
   <aside>
     <p class="k">PESAN UTAMA</p>
     <p class="pesan">${inline(pesan)}</p>
-    <p class="k">YANG DIMINTA WALHI</p>
-    <p>${inline(untuk)}</p>
+    <p class="k">${sideLabel}</p>
+    ${untuk ? `<p>${inline(untuk)}</p>` : ''}
     <ol>${pillars.map((p) => `<li>${inline(p)}</li>`).join('')}</ol>
   </aside>
   <main><h2 class="ring">Ringkasan</h2><p class="lead">${inline(lead)}</p><p>${inline(ringkasan)}</p>
@@ -164,8 +165,9 @@ ol.rek p.item { color: var(--ink); break-after: avoid; }
     <div class="stats">
       <div><b>80 l/detik</b><span>sisa air waduk bagi kota Batam (BP Batam)</span></div>
       <div><b>1.000 l/detik</b><span>perkiraan kebutuhan air pusat data yang direncanakan di Batam</span></div>
-      <div><b>143 MW</b><span>cadangan listrik Batam saat ini (PLN Batam)</span></div>
-      <div><b>1.152 MW</b><span>proyeksi kebutuhan listrik pusat data Batam mulai 2031 (PLN Batam)</span></div>
+      <div><b>1,5–2,1 juta t CO₂</b><span>perkiraan emisi per tahun sembilan pusat data di Nongsa pada kapasitas penuh (hitungan WALHI)</span></div>
+      <div><b>Rp8 triliun</b><span>subsidi listrik ke pusat data tahun ini, menurut Dirut PLN</span></div>
+    </div>
     </div></main>
 </div>
 <div class="first-body">${bodyHtml}</div>

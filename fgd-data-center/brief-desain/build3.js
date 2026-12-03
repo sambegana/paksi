@@ -8,7 +8,7 @@ const {
 } = require('docx');
 
 const dir = __dirname;
-const md = fs.readFileSync(path.join(dir, 'brief.md'), 'utf8');
+const md = fs.readFileSync(path.join(dir, process.argv[3] || 'brief.md'), 'utf8');
 const logo = fs.readFileSync(path.join(dir, 'logo.png'));
 const outName = process.argv[2] || 'Policy-Brief-WALHI-Pusat-Data.docx';
 
@@ -18,7 +18,7 @@ const BRAND = '1BA84B';     // logo green, for bars and accents
 const INK_GREEN = '137A37'; // darker green for text (contrast on white)
 const TINT = 'EAF6EE';      // sidebar fill
 const GREY = '555555';
-const BODY = 21, SMALL = 17, REF = 16;
+const BODY = 20, SMALL = 17, REF = 16;
 const PAGE_W = 11906, PAGE_H = 16838, MARGIN = 1134;
 const TEXT_W = PAGE_W - 2 * MARGIN;
 const COL_GAP = 454;
@@ -39,7 +39,7 @@ function inline(text, base = {}) {
   if (last < text.length) out.push(new TextRun({ text: text.slice(last), font: FONT, ...base }));
   return out;
 }
-const P = (text, opts = {}, base = {}) => new Paragraph({ children: inline(text, { size: BODY, ...base }), spacing: { after: 100, line: 252 }, ...opts });
+const P = (text, opts = {}, base = {}) => new Paragraph({ children: inline(text, { size: BODY, ...base }), spacing: { after: 80, line: 246 }, ...opts });
 const heading = (text) => new Paragraph({
   children: [new TextRun({ text, bold: true, color: INK_GREEN, size: 24, font: FONT })],
   spacing: { before: 200, after: 80 }, keepNext: true, keepLines: true,
@@ -87,10 +87,11 @@ const iRing = find((l) => l === '## Ringkasan');
 const iLead = find((l) => l.startsWith('Pada 5 Oktober'));
 const ringkasan = lines[find((l) => l.length > 0 && !l.startsWith('#') && !l.startsWith('Pada 5 Oktober'), iLead + 1)].trim();
 const pesan = lines[find((l) => l.startsWith('**Pesan utama'))].trim();
-const iUntuk = find((l) => l.startsWith('Untuk itu,'));
-const untuk = lines[iUntuk].trim();
+const iUntuk = find((l) => l.startsWith('Untuk itu,') || l === '**Rekomendasi utama**');
+const untuk = lines[iUntuk].trim().startsWith('Untuk itu,') ? lines[iUntuk].trim() : '';
+const SIDE_LABEL = untuk ? 'YANG DIMINTA WALHI' : 'REKOMENDASI UTAMA';
 const pillars = []; for (let k = iUntuk + 1; k < lines.length && pillars.length < 3; k++) if (/^\d\. /.test(lines[k])) pillars.push(lines[k].replace(/^\d\. /, '').trim());
-const bodyStart = find((l) => l.startsWith('## Kebutuhan Air'));
+const bodyStart = find((l) => l.startsWith('## ') && l !== '## Ringkasan', iUntuk);
 
 // ---------- page 1 ----------
 const p1 = [];
@@ -118,16 +119,16 @@ const sideList = newList(INK_GREEN);
 const sideKids = [
   new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'PESAN UTAMA', bold: true, size: 17, color: INK_GREEN, font: FONT, characterSpacing: 30 })] }),
   new Paragraph({ spacing: { after: 140, line: 240 }, children: inline(pesan.replace(/^\*\*Pesan utama:\s*/, '**').replace(/\*\* \*\*/g, ' ').replace(/^\*\*(\w)/, (m, c) => '**' + c.toUpperCase()), { size: 20, color: '111111' }) }),
-  new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'YANG DIMINTA WALHI', bold: true, size: 17, color: INK_GREEN, font: FONT, characterSpacing: 30 })] }),
-  new Paragraph({ spacing: { after: 100, line: 232 }, children: inline(untuk, { size: 17 }) }),
+  new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: SIDE_LABEL, bold: true, size: 17, color: INK_GREEN, font: FONT, characterSpacing: 30 })] }),
+  ...(untuk ? [new Paragraph({ spacing: { after: 100, line: 232 }, children: inline(untuk, { size: 17 }) })] : []),
   ...pillars.map((t) => new Paragraph({ numbering: { reference: sideList, level: 0 }, spacing: { after: 90, line: 232 }, children: inline(t, { size: 17 }) })),
 ];
 // Capitalise the first letter of the pesan utama once the label is removed.
 const STATS = [
   ['80 l/detik', 'sisa air waduk bagi kota Batam (BP Batam)'],
   ['1.000 l/detik', 'perkiraan kebutuhan air pusat data yang direncanakan di Batam'],
-  ['143 MW', 'cadangan listrik Batam saat ini (PLN Batam)'],
-  ['1.152 MW', 'proyeksi kebutuhan listrik pusat data Batam mulai 2031 (PLN Batam)'],
+  ['1,5–2,1 juta t CO₂', 'perkiraan emisi per tahun sembilan pusat data di Nongsa pada kapasitas penuh (hitungan WALHI)'],
+  ['Rp8 triliun', 'subsidi listrik ke pusat data tahun ini, menurut Dirut PLN'],
 ];
 const statCell = ([n, t], w) => new TableCell({
   width: { size: w, type: WidthType.DXA }, shading: { fill: TINT, type: ShadingType.CLEAR, color: 'auto' },
@@ -176,7 +177,7 @@ for (let i = bodyStart; i < lines.length;) {
     while (i < lines.length) { const t = lines[i].trim(); if (t.startsWith('|')) { if (!/^\|\s*-/.test(t)) rows.push(parseRow(t)); i++; } else if (!t && !rows.length) i++; else break; }
     let src = null; let j = i; while (j < lines.length && !lines[j].trim()) j++;
     if (lines[j] && lines[j].trim().startsWith('*Sumber:')) { src = lines[j].trim(); i = j + 1; }
-    add(dataTable(rows, tableCount === 1 ? [1900, 3700, 4038] : [2900, 1900, 2200, 2638], src));
+    add(dataTable(rows, tableCount === 1 ? [1500, 5638, 2500] : [3300, 1500, 2300, 2538], src));
     add(new Paragraph({ spacing: { after: 120 }, children: [] }));
     if (src) start(2);
     continue;
@@ -185,10 +186,10 @@ for (let i = bodyStart; i < lines.length;) {
   if (l.startsWith('WALHI mengusulkan pilihan ketiga')) start(2);
   if (/^\d\. /.test(l)) {
     if (!currentList) currentList = newList();
-    add(new Paragraph({ numbering: { reference: currentList, level: 0 }, keepNext: /\*\*$/.test(l), spacing: { before: 60, after: 80, line: 252 }, children: inline(l.replace(/^\d\. /, ''), { size: BODY, color: INK_GREEN }) }));
+    add(new Paragraph({ numbering: { reference: currentList, level: 0 }, keepNext: /\*\*$/.test(l), spacing: { before: 60, after: 80, line: 246 }, children: inline(l.replace(/^\d\. /, ''), { size: BODY, color: INK_GREEN }) }));
     i++; continue;
   }
-  if (raw.startsWith('   ') && currentList) { add(P(l, { indent: { left: 300 }, spacing: { after: 80, line: 252 } })); i++; continue; }
+  if (raw.startsWith('   ') && currentList) { add(P(l, { indent: { left: 300 }, spacing: { after: 80, line: 246 } })); i++; continue; }
   currentList = null;
   if (l.startsWith('**Catatan metode')) { start(1); add(new Paragraph({ spacing: { before: 240, after: 0 }, border: { top: { style: BorderStyle.SINGLE, size: 8, color: BRAND, space: 1 } }, children: [] })); start(2); add(P(l, { spacing: { before: 60, after: 120, line: 240 } }, { size: SMALL, color: GREY })); i++; continue; }
   if (l === '**Rujukan**') { inRefs = true; add(new Paragraph({ keepNext: true, spacing: { before: 120, after: 60 }, children: [new TextRun({ text: 'Rujukan', bold: true, size: 20, color: INK_GREEN, font: FONT })] })); i++; continue; }
@@ -197,7 +198,7 @@ for (let i = bodyStart; i < lines.length;) {
     add(new Paragraph({ keepNext: true, spacing: { after: 60 }, children: [new TextRun({ text: 'Tentang WALHI', bold: true, size: 20, color: INK_GREEN, font: FONT })] }));
     i++; continue;
   }
-  if (inRefs) { add(P(l, { indent: { left: 284, hanging: 284 }, spacing: { after: 20, line: 216 } }, { size: REF })); i++; continue; }
+  if (inRefs) { add(P(l, { indent: { left: 284, hanging: 284 }, spacing: { after: 10, line: 206 } }, { size: REF })); i++; continue; }
   add(P(l));
   i++;
 }
