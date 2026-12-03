@@ -1,0 +1,310 @@
+<title>Modul B7 Praktik Ditiru</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase B Identitas dan Format · Modul B7</span>
+  <h1>Praktik yang bisa ditiru, tanpa jebakan individualisasi</h1>
+  <p class="prose" style="font-size:1.1rem">Video biogas dan maggot menumbuhkan rasa "aku bisa". Masalahnya, video yang sama bisa diam-diam mengajarkan bahwa sampah kota selesai di halaman rumah. Pegangannya: <mark>yang ditiru adalah praktiknya, yang dipertanyakan adalah keputusan kotanya</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Naskah proses + ekor</b></div>
+    <div><span class="eyebrow">Pilar</span><b>Yakin bisa</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Menjelaskan kenapa video praktik bisa menurunkan dukungan pada kebijakan, dan kapan itu terjadi.</li>
+    <li>Memilih praktik di tingkat kelompok, bukan hanya rumah tangga.</li>
+    <li>Menulis naskah proses 60 detik dengan kegagalan yang jujur dan ekor struktural 8 detik.</li>
+    <li>Memasang daftar cek keselamatan sebelum sebuah praktik direkam.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Dua risiko yang berlawanan arah</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p><b>Risiko pertama: individualisasi.</b> Membingkai masalah lingkungan sebagai urusan perilaku pribadi menyisakan sedikit ruang untuk memeriksa institusi dan kuasa (Maniates 2001). Di isu sampah, bingkai ini dipakai dengan sadar: "persoalan utama ada pada budaya dan kebiasaan kita" (Menteri LH, 2026), kampanye pilah plastik merek besar, kantong plastik berbayar.</p>
+    <p>Ada bukti eksperimen bahwa tindakan kecil bisa menggeser dukungan kebijakan. Orang yang diberi tahu tentang <i>nudge</i> energi hijau menjadi kurang mendukung pajak karbon; efeknya hilang ketika mereka diberi tahu bahwa dampak <i>nudge</i> itu kecil (Hagmann, Ho & Loewenstein 2019, <i>Nature Climate Change</i>). Rumah tangga di Jepang yang ditanya soal tindakan hemat energinya menjadi kurang mendukung pajak karbon, terutama bila merasa sudah cukup berbuat (Werfel 2017, <i>Nature Climate Change</i>) <span class="ev">SEDANG</span>. Keduanya soal iklim, bukan sampah, jadi pakai sebagai peringatan, bukan angka.</p>
+    <p>Gejala yang dicari: <b>rasa "sudah cukup"</b>. Video praktik yang ditutup dengan "selamat, masalah selesai" justru menanam rasa itu.</p>
+    <p><b>Risiko kedua: meremehkan tindakan warga.</b> Kota <i>zero waste</i> yang berhasil, seperti San Fernando dan Kamikatsu, bergantung pada pemilahan di rumah yang didukung struktur: jadwal angkut terpilah, petugas, pengolahan organik. Mengejek orang yang memilah juga melukai orang yang paling mungkin ikut bergerak. Efek limpahan dari satu perilaku ke perilaku lain rata-rata kecil dan arahnya tidak konsisten (Maki dkk. 2019, <i>Nature Sustainability</i>) <span class="ev l">DIPERSOALKAN</span>, jadi klaim "memilah itu sia-sia" sama lemahnya dengan "memilah menyelamatkan bumi".</p>
+  </div>
+  <div class="callout">
+    <b>Posisi yang dipegang vault</b>
+    <p>Tanggung jawab struktural dan individual saling melengkapi, tetapi <b>besarnya berbeda menurut kuasa</b>. Warga bisa memilah dan mengompos; hanya pemerintah dan produsen yang bisa memutuskan volume kemasan, jadwal angkut terpilah, dan siapa yang dibayar untuk mengolah.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Kenapa mesin Tapi–Jadi menumbuhkan rasa bisa</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Bandura menyebut empat sumber efikasi diri: pengalaman berhasil sendiri, <b>melihat orang lain berhasil</b>, bujukan verbal, dan keadaan tubuh. Video bekerja di sumber kedua. Satu temuan penting: penonton belajar lebih banyak dari <b>model yang bergulat</b> (mencoba, gagal, membetulkan) daripada model yang langsung mahir (Schunk, Hanson & Cox 1987) <span class="ev">SEDANG</span>.</p>
+    <p>Setiap "Tapi" di mesin Tapi–Jadi adalah pergulatan semacam itu: bak kebanjiran, maggot kabur, panen melelahkan. Itu sebabnya format ini terasa bisa ditiru. Jangan hapus kegagalannya demi tampilan rapi. Kegagalan yang jujur adalah bahan efikasinya.</p>
+    <p><b>Naikkan dari "aku bisa" ke "kita bisa".</b> Efikasi kolektif, keyakinan bahwa kelompok bisa mengubah keadaan, termasuk prediktor kuat aksi kolektif selain rasa ketidakadilan dan identitas kelompok (van Zomeren, Postmes & Spears 2008, meta-analisis SIMCA, <i>Psychological Bulletin</i>) <span class="ev k">KUAT</span>. Praktik yang dikerjakan bersama satu gang lebih dekat ke tahap Bergabung daripada praktik yang dikerjakan sendirian di halaman.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Memilih praktik: tiga tingkat, dua jenis</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tingkat</th><th>Praktik fisik</th><th>Praktik warga</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Rumah</b></td><td>Memilah organik, komposter ember, maggot skala kecil</td><td>Mencatat jadwal angkut yang tidak datang</td><td>Paling mudah ditiru, paling dekat ke jebakan "sudah cukup"</td></tr>
+        <tr><td><b>Kelompok</b> (gang, RT, kos)</td><td>Bak maggot bersama, komposter komunal, kebun gang</td><td>Permohonan informasi publik (UU KIP), surat keberatan, hadir di konsultasi publik RDTR</td><td><b>Bawaan Meowlawan.</b> Efikasi kolektif dan ekor struktural muncul dengan sendirinya</td></tr>
+        <tr><td><b>Kota</b></td><td>TPS3R, pengumpulan terpilah</td><td>Menagih dana operasional TPS3R, menolak kontrak yang mengunci pasokan</td><td>Tujuan ekor struktural</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Praktik warga juga praktik.</b> Cara mengirim permohonan informasi atau keberatan bisa dibuat dengan mesin Tapi–Jadi yang sama ("Kalau kamu kirim surat ke dinas, kamu udah punya bukti. Tapi suratnya nggak dibalas. Jadi…"). Jenis ini menjadi jembatan langsung ke tahap Bertindak (<i>tangga keterlibatan</i>).</p>
+    <p><b>Hierarki sisa pangan</b> menjadi kompas pemilihan: cegah → selamatkan → pakan (termasuk maggot) → olah (kompos, biodigester) → buang. Video maggot dan biogas berada di tingkat tengah. Pembakaran melompati empat tingkat sebelumnya, dan itulah ekornya.</p>
+  </div>
+  <div class="callout">
+    <b>Uji inklusi</b>
+    <p>Bisakah praktik ini dilakukan orang tanpa halaman, penghuni kos, atau pekerja dengan jam kerja panjang? Kalau tidak, video yang menyiratkan "semua orang seharusnya begini" menyalahkan orang yang tidak punya ruang dan waktu (MacBride 2011 tentang "kesibukan" yang dikira aksi). Pilih versi kelompok, atau katakan terus terang siapa yang bisa melakukannya.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Ekor struktural 8 detik</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Ekor adalah ±20 kata setelah praktik selesai, yang memutar kamera dari halaman ke balai kota. Bentuknya bukan perintah. Ia membalik keberhasilan warga menjadi pertanyaan untuk pengambil keputusan, sehingga rasa "sudah cukup" tidak sempat tumbuh.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Bentuk</th><th>Contoh</th><th>Kapan dipakai</th></tr></thead>
+      <tbody>
+        <tr><td><b>Pertanyaan</b></td><td>"Kalau satu gang bisa, kenapa kota memilih tungku?"</td><td>Bawaan; paling ringan</td></tr>
+        <tr><td><b>Perbandingan</b></td><td>"Listrik tungku dijamin dibeli. Kompos gang ini, siapa yang jamin?"</td><td>Saat ada ketimpangan insentif yang bisa dicek</td></tr>
+        <tr><td><b>Angka</b></td><td>"Bank sampah se-Indonesia cuma menangani 1,7 sampai 2,7 persen sampah. Sisanya urusan siapa?"</td><td>Hanya angka berstatus terverifikasi; sebut tahun dan sumbernya di kartu fakta</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="compare">
+    <div class="bad"><b>Ekor yang menanam "sudah cukup"</b><p>"Selamat, kamu udah bantu selamatkan bumi!"</p></div>
+    <div class="good"><b>Ekor yang menunjuk ke atas</b><p>"Satu gang bisa. Tanpa dibayar. Di kota ini, yang pendapatannya dijamin justru tungkunya."</p></div>
+  </div>
+  <p class="prose muted">Subjek kalimat terakhir menentukan siapa yang dianggap bertanggung jawab. Kalau subjeknya "kamu", ekornya belum selesai.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Daftar cek keselamatan</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Video praktik ditiru tanpa membaca keterangan. Kesalahan di video lelucon hanya memalukan; kesalahan di video praktik bisa melukai orang. Prosedur dicek ke sumber teknis atau praktisi <b>sebelum</b> naskah dikunci.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Praktik</th><th>Bahaya utama</th><th>Wajib di video</th></tr></thead>
+      <tbody>
+        <tr><td><b>Biogas</b></td><td>Metana mudah meledak pada kadar ±5–15% di udara. Biogas juga mengandung hidrogen sulfida yang beracun; pada kadar tinggi baunya justru tidak tercium. Masuk ke dalam tangki atau lubang tertutup bisa menyebabkan sesak napas sampai kematian.</td><td>"Jangan ada api di dekat tangki", "jangan pernah masuk ke dalam tangki", ventilasi di dapur, rujukan ke pemasang berpengalaman</td></tr>
+        <tr><td><b>Maggot</b></td><td>Kotoran hewan dan sisa makanan basi membawa kuman. Bak yang terlalu basah berbau dan mengundang lalat rumah, yang memicu konflik dengan tetangga.</td><td>Sarung tangan, cuci tangan, bak beratap, campuran bahan kering, tidak memakai sampah medis atau bahan kimia</td></tr>
+        <tr><td><b>Kompos</b></td><td>Risikonya rendah. Daging dan minyak mengundang tikus.</td><td>Apa yang boleh dan tidak boleh masuk</td></tr>
+        <tr><td><b>Praktik warga</b></td><td>Identitas pengirim surat terekspos; data pendukung bocor</td><td>Rujuk ke protokol keamanan (modul C2); jangan tampilkan nama dan alamat asli</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Tiga kebiasaan tetap: (1) peringatan keselamatan diucapkan narator, bukan hanya ditulis di layar; (2) komentar tersemat berisi daftar lengkap dan rujukan teknis; (3) kartu pembuka untuk video praktik di dunia fabel berbunyi <b>"Kotanya fiktif. Caranya nyata."</b>, sehingga penonton tahu bagian mana yang boleh ditiru.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Naskah contoh</h2><span class="t">±15 menit</span></div>
+  <div class="example">
+    <span class="eyebrow">Naskah · "Bak maggot ujung gang" · ±60 detik + ekor 8 detik · ±165 kata</span>
+    <dl>
+      <dt>Kartu 0 dtk</dt><dd>"Kotanya fiktif. Caranya nyata."</dd>
+      <dt>Pembuka</dt><dd>"Di kota ini, sampah dapur satu gang diangkut jauh ke tungku di ujung kota. Meowlawan punya rencana yang lebih dekat."</dd>
+      <dt>Mesin</dt><dd>"Kalau kamu taruh sisa dapur di bak, terus lalat tentara hitam bertelur di situ, kamu udah punya bak maggot.<br>
+      Tapi sisa dapur satu rumah nggak cukup buat satu bak.<br>
+      Jadi satu gang patungan. Tiap pintu dua ember: sisa dapur, dan sisanya.<br>
+      Tapi ada yang iseng buang plastik ke ember sisa dapur.<br>
+      Jadi embernya dikasih gambar, bukan tulisan. Ternyata semua kucing paham gambar.<br>
+      Tapi baknya kebasahan, bau, dan Kucing Tetangga mulai protes.<br>
+      Jadi dicampur ampas kering, dan baknya dikasih atap.<br>
+      Tapi yang ngurus cuma Meowlawan, dan dia capek.<br>
+      Jadi piket. Tiga rumah seminggu.<br>
+      Maggot yang udah tua nyari tempat kering sendiri, manjat ke ember panen. Jadi pakan lele. Ampasnya jadi pupuk kebun gang."</dd>
+      <dt>Peringatan</dt><dd>"Pakai sarung tangan, dan jangan masukin sampah medis. Daftar lengkapnya di komentar."</dd>
+      <dt>Ekor 8 dtk</dt><dd>"Satu gang bisa ngurus sampah dapurnya sendiri. Tanpa dibayar. Di kota ini, yang pendapatannya dijamin justru tungkunya."</dd>
+      <dt>Struk</dt><dd>UNTUNG: pemilik tungku · TANGGUNG: gang yang piket tanpa dana operasional · CATATAN: pengolahan organik tidak diberi jaminan seperti pembakaran · BISA DICEK: Perpres PSEL (kewajiban beli listrik), data TPS3R di SIPSN</dd>
+    </dl>
+  </div>
+  <div class="prose">
+    <p><b>Yang sengaja dibuat berbeda dari video rujukan.</b> Video maggot rujukan berurutan hujan → atap → panen yang melelahkan. Di sini "Tapi"-nya bersifat sosial (patungan, salah buang, tetangga protes, piket), karena itulah bagian yang mengubah praktik rumah menjadi praktik kelompok. Penutup "Selamat, kamu udah punya…" juga tidak dipakai. Templat itu sudah dipakai banyak akun dan menanam rasa "sudah selesai".</p>
+    <p class="muted">Catatan akurasi: lalat tentara hitam dewasa tidak makan dan tidak mencari makanan manusia, dan larva tuanya memang bermigrasi ke tempat kering sebelum menjadi kepompong. Kalau maggot dijadikan pakan ternak atau ikan untuk dijual, ada pertanyaan keamanan pakan yang perlu dicek ke aturan pakan; video ini tidak membuat klaim soal itu.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Naskah proses dan ekor</h2><span class="t">±45 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-e1">1. Praktik dan tingkatnya</label><span class="hint">Praktik apa, di tingkat rumah, kelompok, atau kota? Fisik atau praktik warga? Siapa yang bisa melakukannya (uji inklusi)?</span><textarea id="f-e1"></textarea></div>
+    <div class="field"><label for="f-e2">2. Rantai Tapi–Jadi</label><span class="hint">Minimal empat "Tapi", dan setidaknya satu kegagalan sosial atau kelompok. ±140–155 kata untuk 60 detik.</span><textarea id="f-e2" style="min-height:160px"></textarea></div>
+    <div class="field"><label for="f-e3">3. Daftar cek keselamatan</label><span class="hint">Bahaya utama, kalimat peringatan yang diucapkan narator, dan sumber teknis yang dicek.</span><textarea id="f-e3"></textarea></div>
+    <div class="field"><label for="f-e4">4. Tiga ekor struktural</label><span class="hint">Pertanyaan, perbandingan, angka. Masing-masing ≤20 kata; subjek kalimat terakhir bukan "kamu".</span><textarea id="f-e4"></textarea></div>
+    <div class="field"><label for="f-e5">5. Uji individualisasi</label><span class="hint">Kalau penonton hanya ingat video ini, apakah ia mengira masalahnya selesai di rumah? Siapa subjek kalimat terakhir? Apakah ada yang tersirat disalahkan karena tidak mampu meniru?</span><textarea id="f-e5"></textarea></div>
+    <div class="field"><label for="f-e6">6. Struk</label><span class="hint">UNTUNG / TANGGUNG / CATATAN / BISA DICEK.</span><textarea id="f-e6"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Tingkat praktik</td><td>Rumah saja, tanpa uji inklusi</td><td>Rumah, dengan uji inklusi</td><td>Kelompok atau praktik warga</td></tr>
+        <tr><td>Pergulatan</td><td>Langsung berhasil</td><td>Kegagalan teknis saja</td><td>Kegagalan teknis dan sosial yang jujur</td></tr>
+        <tr><td>Keselamatan</td><td>Tidak ada</td><td>Teks di layar</td><td>Diucapkan narator, daftar di komentar, sumber dicek</td></tr>
+        <tr><td>Ekor</td><td>Tidak ada atau "selamatkan bumi"</td><td>Ada, tapi subjeknya "kamu"</td><td>Menunjuk keputusan yang bisa dicek, ≤8 detik</td></tr>
+        <tr><td>Nada</td><td>Menggurui atau mengejek yang tidak mampu</td><td>Netral</td><td>Hangat ke warga, tajam ke atas</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja B7</h2>
+  <ol class="goals">
+    <li><b>Templat praktik:</b> kartu "Kotanya fiktif. Caranya nyata." → pembuka "Di kota ini" → rantai Tapi–Jadi dengan minimal satu kegagalan sosial → peringatan keselamatan diucapkan → ekor struktural ≤8 detik → struk.</li>
+    <li>Praktik bawaan di tingkat kelompok. Praktik rumah tangga harus lolos uji inklusi.</li>
+    <li>Praktik warga (permohonan informasi, keberatan, konsultasi publik) setara dengan praktik fisik dan memakai mesin yang sama.</li>
+    <li>Tidak ada penutup "selamat, bumi terselamatkan" atau "masalah selesai". Subjek kalimat terakhir adalah pengambil keputusan atau pertanyaan untuk mereka.</li>
+    <li>Prosedur dicek ke sumber teknis sebelum naskah dikunci; daftar cek keselamatan di komentar tersemat.</li>
+    <li>Tidak mengejek orang yang memilah atau mengompos. Yang dikritik adalah bingkai "ini cukup", bukan tindakannya.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul B7 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: individualisasi-tanggung-jawab, ancaman-dan-efikasi, tangga-keterlibatan, hierarki-sisa-pangan, ketimpangan-insentif-psel-tps3r, mesin-tapi-jadi, norma-deskriptif-bumerang; rujukan video-rujukan-cara-kerja (biogas, maggot).</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/Sj1nxB78Ppz8daxFzWshFH">B6 Tur tandingan</a>. Berikutnya: B8 Penutup, seri, dan jalan ke aksi.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-b7-latihan";
+  var ids = ["f-e1","f-e2","f-e3","f-e4","f-e5","f-e6"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL B7", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>

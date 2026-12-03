@@ -1,0 +1,301 @@
+<title>Peta Belajar Video Kampanye</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch; corong sebagai pita 5 tahap; modul sebagai daftar berkode per fase; tabel dalam wadah gulir sendiri. Kuning = warna caption kata kunci di video rujukan. */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D;
+  --s1:#C9D9D2; --s2:#9FC6B8; --s3:#6FB09B; --s4:#3E957D; --s5:#0D6A5B;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457;
+  --s1:#22332C; --s2:#25473C; --s3:#2A5E4E; --s4:#2F7964; --s5:#3D9A80; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457;
+  --s1:#22332C; --s2:#25473C; --s3:#2A5E4E; --s4:#2F7964; --s5:#3D9A80; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 64px}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:56px}
+.prose{max-width:70ch}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.tc{font:500 .78rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+section{display:grid;gap:20px}
+.lead{font-size:1.12rem;color:var(--ink)}
+.muted{color:var(--muted)}
+/* hero */
+.hero{padding-top:48px;display:grid;gap:18px;border-bottom:1px solid var(--line);padding-bottom:36px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.4rem var(--display)}
+/* two-col */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cols > div{min-width:0;display:grid;gap:8px;align-content:start}
+ul.tight{margin:0;padding-left:1.1em;display:grid;gap:6px}
+/* funnel */
+.funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.stage{padding:14px 12px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.stage:nth-child(1){background:var(--s1)} .stage:nth-child(2){background:var(--s2)}
+.stage:nth-child(3){background:var(--s3)} .stage:nth-child(4){background:var(--s4);color:#F2F4EF}
+.stage:nth-child(5){background:var(--s5);color:#F2F4EF}
+.stage .n{font:500 .72rem var(--mono);letter-spacing:.06em;opacity:.8}
+.stage h3{font-size:1.2rem}
+.stage p{font-size:.86rem;line-height:1.45}
+.stage .kpi{font:500 .72rem/1.4 var(--mono);opacity:.85}
+@media (max-width:760px){.funnel{grid-template-columns:1fr}}
+/* tables */
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td b{font-weight:600}
+.pill{display:inline-block;font:500 .7rem var(--mono);padding:2px 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.pill.warn{color:var(--warn);border-color:var(--warn);background:transparent}
+/* modules */
+.phase{display:grid;gap:14px}
+.phase-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.phase-head .tc{margin-left:auto}
+.mods{display:grid;gap:0}
+.mod{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.mod .code{font:800 1.5rem var(--display);color:var(--accent)}
+.mod .body{display:grid;gap:8px;min-width:0}
+.mod .q{font-style:italic}
+.mod dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;margin:0;font-size:.9rem}
+.mod dt{font:500 .72rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.mod dd{margin:0}
+@media (max-width:560px){.mod{grid-template-columns:1fr;gap:6px}.mod dl{grid-template-columns:1fr}.mod dt{padding-top:6px}}
+/* steps */
+ol.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start}
+ol.steps li::before{content:counter(s);font:800 1.3rem var(--display);color:var(--accent)}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px}
+.principles{margin:0;padding-left:1.4em;display:grid;gap:8px;max-width:75ch}
+footer{border-top:1px solid var(--line);padding-top:18px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+@media (prefers-reduced-motion:no-preference){.stage{transition:transform .2s}.stage:hover{transform:translateY(-2px)}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · akun independen · isu keadilan ruang · revisi 29 Nov 2026</span>
+  <h1>Peta Belajar Video Kampanye</h1>
+  <p class="lead prose">Belajar membuat video pendek yang ditonton, dipahami, dan menggerakkan orang. Bahannya: satire Dunia Ngonten, video "cara kerja" dan praktik dari akun lain, enam riset paralel, dan pengetahuan kampanye yang sudah ada di vault. Setiap modul juga menghasilkan aturan kerja di vault yang nanti dipakai Claude untuk membuatkan video. Tujuan akhirnya bukan sekadar viral, tapi <mark>dari tontonan ke gerakan</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Modul</span><b>21</b></div>
+    <div><span class="eyebrow">Fase</span><b>5</b></div>
+    <div><span class="eyebrow">Per modul</span><b>±2–3 jam</b></div>
+    <div><span class="eyebrow">Video rujukan</span><b>8</b></div>
+    <div><span class="eyebrow">Mulai dari</span><b>A1</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Analisis kebutuhan</span>
+  <h2>Apa yang sudah kamu punya, apa yang belum</h2>
+  <div class="cols">
+    <div>
+      <h3>Sudah punya</h3>
+      <ul class="tight">
+        <li>Latar komunikasi dan pengalaman kampanye isu sampah, iklim, hutan, data center.</li>
+        <li>Vault berisi ±460 angka bersumber dengan status verifikasi, plus daftar klaim yang jangan dipakai.</li>
+        <li>Kerangka advokasi: Hariadi, Bacchi, Kingdon, teori perubahan, gaya rilis WALHI.</li>
+        <li>Selera format: kamu sudah memilih contoh yang memang bekerja.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Belum punya</h3>
+      <ul class="tight">
+        <li>Kerajinan naskah video pendek: pembuka, mesin eskalasi, penutup, ritme bahasa Indonesia.</li>
+        <li>Dasar bukti: mana teori yang tahan uji, mana mitos "neuro" dan klaim guru konten.</li>
+        <li>Peta risiko hukum dan keamanan untuk akun pribadi tanpa payung lembaga.</li>
+        <li>Cara mengukur dampak di luar jumlah tayangan, dan jalan dari penonton ke aksi.</li>
+        <li>Alur produksi (karakter, suara, render) dengan Claude.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout prose">
+    <b>Satu hal yang perlu diingat sejak awal.</b>
+    <p>Riset menunjukkan satu video hampir tidak mengubah perilaku: efek humor pada persuasi r=0,13, efek nudge di lapangan ±1,4 poin persen. Kekuatan video adalah membuka pintu, membangun pemahaman lewat seri, dan menjadi pemicu aksi yang sudah disiapkan. Kurikulum ini dirancang di atas fakta itu.</p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Kerangka</span>
+  <h2>Corong lima tahap dan pilar kontennya</h2>
+  <p class="prose muted">AIDA diubah untuk gerakan sosial. "Desire" diganti keyakinan bahwa perubahan mungkin, dan ada satu tahap setelah aksi: bergabung. Tiap tahap punya pilar, format, dan ukuran sukses sendiri. Konten di tahap Lihat boleh mengejar tayangan dan pengikut.</p>
+  <div class="funnel" role="list">
+    <div class="stage" role="listitem"><span class="n">TAHAP 1</span><h3>Lihat</h3><p>Satire "Kalau kamu…", tutorial ironis, isu hangat. Format "kedengarannya gampang".</p><span class="kpi">viewed vs swiped · share · pengikut</span></div>
+    <div class="stage" role="listitem"><span class="n">TAHAP 2</span><h3>Paham</h3><p>Cara kerja + sisi kritis. Bongkar dalih. Tur tandingan.</p><span class="kpi">retensi · save · komentar paham</span></div>
+    <div class="stage" role="listitem"><span class="n">TAHAP 3</span><h3>Yakin bisa</h3><p>Praktik yang bisa ditiru. Kisah warga yang menang.</p><span class="kpi">share · "di tempatku gimana?"</span></div>
+    <div class="stage" role="listitem"><span class="n">TAHAP 4</span><h3>Bertindak</h3><p>Cara ikut: cek RDTR, keberatan AMDAL, permohonan informasi.</p><span class="kpi">klik · templat diunduh · aksi</span></div>
+    <div class="stage" role="listitem"><span class="n">TAHAP 5</span><h3>Bergabung</h3><p>Komunitas, koalisi, konsultasi publik. Video sebagai undangan.</p><span class="kpi">anggota · kehadiran</span></div>
+  </div>
+  <p class="prose">Benang pengikat semua isu: <mark>siapa untung, siapa menanggung</mark>. Utang politik, PSEL, karhutla, banjir, data center memakai pertanyaan yang sama.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Bahan bedah</span>
+  <h2>Video rujukan</h2>
+  <p class="prose muted">Semua ditonton penuh: transkrip per kata dengan Whisper dan pembacaan bingkai. Temuan terpenting: tujuh dari delapan video memakai mesin yang sama, yaitu "Kalau kamu [tindakan] → Tapi [masalah] → Jadi kamu [komponen baru] → … → Selamat, kamu udah punya X sendiri." Mesin ini dipakai untuk satire politik, tutorial maggot, tambak udang, bahkan penjelas insinerator berbahasa Inggris ("If you… but… so you…"). Setiap "Tapi" adalah kegagalan yang menjelaskan kenapa komponen berikutnya ada. Satu mesin naskah bisa melayani beberapa pilar, dan bisa juga dipakai lawan.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Video</th><th>Gaya</th><th>Mesin</th><th>Tahap</th><th>Pelajaran utama</th><th>Hati-hati</th></tr></thead>
+      <tbody>
+        <tr><td><b>Sawit</b> <span class="tc">87 dtk</span><br><span class="muted">Dunia Ngonten</span></td><td>3D Blender</td><td>"Kalau kamu…" satire, tangga 1 → 100 pohon → 9,5 juta ha</td><td><span class="pill">Lihat</span></td><td>Satuan tunggal yang dekat ("token listrik"), angka asli bersumber di layar, ironi "apartemen lantai 40"</td><td><span class="pill warn">area terbakar ≠ luas sawit</span></td></tr>
+        <tr><td><b>Tambang emas</b> <span class="tc">57 dtk</span><br><span class="muted">Dunia Ngonten</span></td><td>3D Blender</td><td>"Kalau kamu…" satire</td><td><span class="pill">Lihat</span> <span class="pill">Paham</span></td><td>Menamai dalih "demi keselamatan badak" sebagai pola: prebunking</td><td><span class="pill warn">petunjuk ke orang nyata</span></td></tr>
+        <tr><td><b>Pejabat korup</b> <span class="tc">63 dtk</span><br><span class="muted">Dunia Ngonten</span></td><td>3D Blender, potongan cepat</td><td>"Kalau kamu…" satire</td><td><span class="pill">Lihat</span></td><td>Pembuka terkuat; membongkar "konten sedih supaya iba"</td><td><span class="pill warn">menyindir pemilih miskin</span></td></tr>
+        <tr><td><b>Rumah tua Belanda</b> <span class="tc">95 dtk</span></td><td>2.5D isometrik, label penjelas</td><td>"Kok lebih adem? Ternyata…", kontras rumah modern "copy-paste"</td><td><span class="pill">Paham</span></td><td>Penjelas mekanisme (dinding bata penyimpan panas, atap curam, ventilasi, teras), penutup menunjuk "video sebelah"</td><td><span class="pill">dekat isu panas kota & hunian</span></td></tr>
+        <tr><td><b>Where does your trash go</b> <span class="tc">55 dtk</span></td><td>3D, langkah bernomor 1–6, bahasa Inggris 3,1 kata/dtk</td><td>"If you… but… so you…": setiap masalah "diselesaikan" satu komponen tungku</td><td><span class="pill">Paham</span></td><td>Mesin yang sama membuat insinerator tampak sebagai rangkaian solusi. Yang dilewati: ke mana bubuk racun di filter pergi, CO₂ di cerobong ("mostly steam"), logam berat di abu yang jadi "kerikil jalan"</td><td><span class="pill warn">narasi lawan: bahan tur tandingan</span></td></tr>
+        <tr><td><b>Biogas</b> Part 4 <span class="tc">90 dtk</span></td><td>2D datar</td><td>"Kalau kamu gali lubang…", siklus masalah → perbaikan</td><td><span class="pill">Yakin bisa</span> <span class="pill">Bertindak</span></td><td>Praktik bisa ditiru, ada peringatan keselamatan, seri bernomor, "Habis ini mau kita bikin apa lagi?"</td><td><span class="pill">jebakan individualisasi</span></td></tr>
+        <tr><td><b>Maggot</b> Part 7 <span class="tc">91 dtk</span></td><td>2D datar</td><td>Siklus masalah → perbaikan, "Selamat,"</td><td><span class="pill">Yakin bisa</span></td><td>Satu masalah per beat (hujan, lalat, panen), sistem tertutup</td><td><span class="pill">jebakan individualisasi</span></td></tr>
+        <tr><td><b>Fabel psikologi</b> <span class="tc">5 video</span><br><span class="muted">mindtrap.id, ±1 juta tayangan ke atas menurut pengguna</span></td><td>2D gelap minimal, hewan garis tipis</td><td>Fabel → "Dalam psikologi…" → "Dan kita/sebuah negeri juga begitu" → kalimat kutipan; 1,7–2,3 kata/dtk, banyak jeda</td><td><span class="pill">Lihat</span> <span class="pill">Paham</span></td><td><b>Paling dekat dengan Meowlawan.</b> Singa–hyena (laporan "selalu baik-baik saja") dan pipa–anak rusa ("anggaran… tidak pernah dicuri, hanya diminum") adalah satire sistem tanpa tokoh yang bisa dikenali</td><td><span class="pill warn">label konsep sering meleset; fabel disajikan sebagai fakta</span></td></tr>
+        <tr><td><b>"Di kota ini…"</b> <span class="tc">6 video</span><br><span class="muted">Roblox EN dan versi Indonesia; ramai menurut pengguna</span></td><td>Roblox/pixel 3D</td><td>Satu aturan dunia ganjil → tiga contoh cepat → tokoh → konflik → twist yang lahir dari aturan</td><td><span class="pill">Lihat</span></td><td><b>Dipakai langsung: Meowlawan membuka dunianya dengan "Di kota ini…", kota tanpa nama.</b> "Angka di atas kepala": Pak Lurah selalu 0 karena menyuruh orang lain, alegori celah akuntabilitas tanpa orang nyata</td><td><span class="pill warn">iklan terselip wajib diungkapkan</span></td></tr>
+        <tr><td><b>Kontrafaktual</b> <span class="tc">2 video</span></td><td>3D kartun, 2D</td><td>"Bagaimana kalau semua pejabat ahli dan jujur?" / "doa Pak Darto dikabulkan, semua semut lenyap"</td><td><span class="pill">Yakin bisa</span> <span class="pill">Paham</span></td><td>Harapan tanpa menggurui; fakta nyata sebagai pembanding; lelucon penutup</td><td><span class="pill">angka bisa usang; solusi "pilih orang jujur" masih individual</span></td></tr>
+        <tr><td><b>Simulasi sawit</b> <span class="tc">126 dtk</span><br><span class="muted">@hfidz.dev</span></td><td>Simulasi data 3D dengan penghitung berjalan</td><td>Mengutip pernyataan publik → 1 pohon → 16,8 juta ha → seluruh hutan; sumber di setiap anak tangga</td><td><span class="pill">Paham</span></td><td><b>Model pilar Paham.</b> Tangga skala + bongkar dalih + jajak pendapat A/B/C di komentar</td><td><span class="pill">beberapa angka perlu dicek ulang</span></td></tr>
+        <tr><td><b>Kaya makin kaya</b> <span class="tc">114 dtk</span></td><td>2D kartun</td><td>"Cerita satu ayam"</td><td><span class="pill">Paham</span></td><td>Perumpamaan ekonomi yang sangat jelas</td><td><span class="pill warn">menyalahkan yang miskin: bahan tur tandingan</span></td></tr>
+        <tr><td><b>Kos-kosan, melon, bawang</b> <span class="tc">64–110 dtk</span></td><td>3D isometrik, 2D kartun</td><td>Mesin "Kalau kamu… Tapi… Jadi… Selamat!"; melon dengan tokoh bernama dan twist lucu</td><td><span class="pill">Paham</span> <span class="pill">Yakin bisa</span></td><td>Hitungan di layar (omzet, biaya, balik modal); sains sebagai pembalik ejekan</td><td><span class="pill">mesin sudah jadi templat: naskah biogas identik di dua akun</span></td></tr>
+        <tr><td><b>Motion Format</b> <span class="tc">±76 Shorts</span><br><span class="muted">contoh dari halaman kursus, belum ditonton penuh</span></td><td>Motion graphic sinematik, kartu judul tipografis, gaya dijaga skill</td><td>Seri "Dibongkar" (AC, MCB, PLTA, isi rumah), berita dijelaskan ("Penjara rasa vila?"), seri bernomor (Tubuh Manusia #1–9)</td><td><span class="pill">Paham</span></td><td>Potongan penampang (cutaway) untuk menjelaskan mesin dan sistem; kartu judul yang sekaligus jadi sampul; satu sistem gaya untuk semua video</td><td><span class="pill warn">dikesampingkan: tidak ramai; hanya gagasan "Dibongkar" yang dipakai</span></td></tr>
+        <tr><td><b>Kolam udang</b> <span class="tc">108 dtk</span></td><td>3D, karakter maskot</td><td>"Kalo kamu gali kolam… kamu udah punya tambak", enam jebakan berturut-turut, istilah teknis diberi nama ("central drain", "anco")</td><td><span class="pill">Lihat</span> <span class="pill">Paham</span></td><td>Kerumitan di balik yang tampak mudah; menamai istilah teknis setelah penonton paham fungsinya; penutup "Tulis di komentar"</td><td><span class="pill">sisi pesisir & mangrove tidak dibahas</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Identitas</span>
+  <h2>Meowlawan: satu persona, audiens berbeda per pilar</h2>
+  <p class="prose">Akun bernama <mark>Meowlawan</mark> dengan karakter kucing, bukan manusia. Arahnya kucing kampung yang belel, sinis, dan bergaya tongkrongan, bukan kucing imut berwarna pastel. Fabel memberi jarak yang membuat sindiran aman ditertawakan, dan kucing tidak bisa dikenali sebagai pejabat tertentu. Personanya satu; yang berbeda per pilar adalah audiens dan peran si kucing. Semua kolom audiens di bawah masih dugaan dan diuji di A4 dan E1.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tahap</th><th>Audiens utama (dugaan)</th><th>Peran kucing</th><th>Nada</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill">Lihat</span></td><td>18–34, kota, humor tongkrongan</td><td>Kucing kampung yang menyindir "kucing gendut" penguasa</td><td>Sinis, cepat</td></tr>
+        <tr><td><span class="pill">Paham</span></td><td>Penonton yang penasaran, termasuk 35+ di Facebook; video teknis seperti udang, maggot, biogas diduga digemari bapak-bapak</td><td>Pemandu yang menjelaskan</td><td>Informatif, sisi kritis di akhir</td></tr>
+        <tr><td><span class="pill">Yakin bisa</span></td><td>Pemilik rumah, pengurus RT/RW</td><td>Tetangga yang mencoba sendiri</td><td>Hangat, praktis</td></tr>
+        <tr><td><span class="pill">Bertindak</span></td><td>Warga di lokasi terdampak, disasar per wilayah</td><td>Pemberi panduan</td><td>Jelas, langkah demi langkah</td></tr>
+        <tr><td><span class="pill">Bergabung</span></td><td>Anak muda, mahasiswa, jaringan</td><td>Pengajak</td><td>Ajakan, bukan perintah</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">Dua risiko yang dipantau: banjir video kucing buatan AI sejak 2025 (pembeda kita gaya gambar sendiri, narator manusia, isi bersumber), dan nama "melawan" yang langsung terbaca sebagai akun aktivis, sehingga pilar Paham harus terasa informatif dulu.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Kurikulum</span>
+  <h2>Dua puluh satu modul dalam lima fase</h2>
+  <p class="prose muted">Teori sengaja di depan supaya fondasinya kuat. Setiap modul punya dua keluaran: pemahamanmu, dan satu catatan <b>aturan kerja</b> di vault yang nanti dipakai Claude saat membuatkan video untuk Meowlawan. Kerangka produksi Sekolah Ngonten tetap menjadi tulang punggung fase B dan D.</p>
+
+  <div class="phase">
+    <div class="phase-head"><span class="eyebrow">Fase A</span><h3>Fondasi: kenapa, untuk apa, untuk siapa</h3><span class="tc">4 modul</span></div>
+    <div class="mods">
+      <div class="mod"><span class="code">A1</span><div class="body"><h3>Video di dalam gerakan sosial</h3><p class="q">Kenapa video viral jarang mengubah kebijakan, dan kapan video benar-benar berguna?</p><dl><dt>Kamu bisa</dt><dd>Menulis kartu strategi akun: tujuan perilaku, sasaran vs audiens, tangga keterlibatan, siapa menindaklanjuti dalam 48 jam.</dd><dt>Bahan</dt><dd>Efek kecil intervensi informasi, sinyal kapasitas (Tufekci, Han), pemasaran sosial hulu, COM-B. Kasus: Sexy Killers, Rang-tan, gugatan udara Jakarta.</dd><dt>Latihan</dt><dd>Kartu strategi Meowlawan untuk isu PSEL.</dd><dt>Aturan kerja</dt><dd>Setiap video punya tujuan tahap corong dan anak tangga berikutnya.</dd></dl></div></div>
+      <div class="mod"><span class="code">A2</span><div class="body"><h3>Perhatian, rasa ingin tahu, dan berbagi</h3><p class="q">Apa yang terjadi di tiga detik pertama, dan klaim "neuro" mana yang palsu?</p><dl><dt>Kamu bisa</dt><dd>Merancang pembuka dengan celah rasa ingin tahu yang pas dan membedakan bukti kuat dari mitos.</dd><dt>Bahan</dt><dd>Loewenstein, Berger & Milkman dan uji ulangnya, Rathje (permusuhan kelompok luar), satuan pembanding, mitos 8 detik dan oksitosin.</dd><dt>Latihan</dt><dd>Bandingkan tiga detik pertama delapan video; lacak 3 klaim mitos ke sumber primer.</dd><dt>Aturan kerja</dt><dd>Daftar pembuka yang boleh dan klaim yang dilarang.</dd></dl></div></div>
+      <div class="mod"><span class="code">A3</span><div class="body"><h3>Persuasi, framing, dan humor</h3><p class="q">Kenapa satire bisa dibaca terbalik, dan kapan cerita satu tokoh malah menyalahkan individu?</p><dl><dt>Kamu bisa</dt><dd>Membaca naskah lewat ELM, reaktansi, bingkai episodik vs tematik, ancaman vs efikasi, norma deskriptif.</dd><dt>Bahan</dt><dd>Meta-analisis humor (Walter 2018), LaMarre (Colbert), Iyengar, Tannenbaum (EPPM), Cialdini, Borum Chattoo & Feldman.</dd><dt>Latihan</dt><dd>Petakan video sawit ke empat fungsi bingkai Entman; tandai di mana ia menyalahkan individu.</dd><dt>Aturan kerja</dt><dd>Daftar periksa persuasi untuk setiap naskah.</dd></dl></div></div>
+      <div class="mod"><span class="code">A4</span><div class="body"><h3>Audiens Indonesia dan persona per pilar</h3><p class="q">Siapa yang menonton di platform mana, dan bagaimana tahu dugaan kita salah?</p><dl><dt>Kamu bisa</dt><dd>Menyusun profil audiens per pilar dari data APJII, Reuters, DataReportal, dan menyiapkan uji pra-unggah.</dd><dt>Bahan</dt><dd>Sepuluh angka audiens Indonesia, pintu kesehatan dan dompet, kreator sebagai pintu berita, segmentasi audiens iklim.</dd><dt>Latihan</dt><dd>Uji dua sketsa kucing (imut vs kampung belel) dengan tiga detik pembuka yang sama ke 10 bapak-bapak di jaringanmu.</dd><dt>Aturan kerja</dt><dd>Tabel audiens per pilar yang diperbarui dari analitik.</dd></dl></div></div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="eyebrow">Fase B</span><h3>Identitas, format, dan naskah</h3><span class="tc">9 modul</span></div>
+    <div class="mods">
+      <div class="mod"><span class="code">B1</span><div class="body"><h3>Identitas Meowlawan: kucing, suara, fabel</h3><p class="q">Apa yang membuat penonton mengenali Meowlawan dalam sekejap, dan kapan alegori hewan justru membingungkan?</p><dl><dt>Kamu bisa</dt><dd>Membuat lembar karakter (siluet, dua warna, satu kebiasaan), pemeran pendukung, dunia berulang, dan penutup khas "struk untung–tanggung".</dd><dt>Bahan</dt><dd>Tradisi fabel (Kancil, <i>Animal Farm</i>), aset khas (Romaniuk), perbandingan gaya delapan video.</dd><dt>Latihan</dt><dd>Lembar karakter Meowlawan dan tiga "kucing gendut" penguasa yang tidak menyerupai orang nyata.</dd><dt>Aturan kerja</dt><dd>Panduan persona: suara, kosakata, hal yang tidak pernah dilakukan si kucing.</dd></dl></div></div>
+      <div class="mod"><span class="code">B2</span><div class="body"><h3>Pemantauan isu dan jangkar fakta</h3><p class="q">Isu hangat basi dalam 48–72 jam, verifikasi butuh waktu. Bagaimana cepat tanpa ceroboh?</p><dl><dt>Kamu bisa</dt><dd>Memantau isu (Google Trends, TikTok Creative Center, berita), menyaring dengan uji tiga pertanyaan dan uji empat pertanyaan tuntutan, memilih satu angka terverifikasi.</dd><dt>Bahan</dt><dd>Angka kunci vault, daftar klaim terlarang, jendela kebijakan, satuan pembanding.</dd><dt>Latihan</dt><dd>Bank isu untuk tiga isu; daftar lima video penjelas siap pakai untuk merespons cepat.</dd><dt>Aturan kerja</dt><dd>Protokol cepat: apa yang boleh tayang dalam 24 jam, apa yang menunggu verifikasi.</dd></dl></div></div>
+      <div class="mod"><span class="code">B3</span><div class="body"><h3>Mesin "Kalau kamu… Tapi… Jadi…"</h3><p class="q">Kenapa satu mesin naskah bekerja untuk satire politik, tutorial maggot, dan penjelas insinerator sekaligus?</p><dl><dt>Kamu bisa</dt><dd>Merumuskan "game" satu kalimat dan membangun tangga eskalasi lima anak tangga.</dd><dt>Bahan</dt><dd>UCB heightening, rule of three, benign violation; pengukuran beat di tujuh video.</dd><dt>Latihan</dt><dd>Satu game, dua genre: tangga satire dan tangga tutorial untuk isu yang sama.</dd><dt>Aturan kerja</dt><dd>Templat mesin dengan slot dan batas jumlah beat.</dd></dl></div></div>
+      <div class="mod"><span class="code">B4</span><div class="body"><h3>Satire dan fabel yang menyindir ke atas</h3><p class="q">Bagaimana membuat orang tertawa pada pemegang kuasa tanpa menertawakan korban?</p><dl><dt>Kamu bisa</dt><dd>Menulis satire 60 detik dengan satu jangkar fakta dan garis fakta–fiksi yang terlihat.</dd><dt>Bahan</dt><dd>Templat naskah satire kampanye, jangkar fakta, norma bumerang, menyindir ke atas, alegori yang jelas vs kabur. Rumus fabel mindtrap.id: fabel → konsep bernama → "sebuah negeri juga begitu" → kalimat kutipan (singa–hyena, pipa–anak rusa). Format "Di kota ini…": satu aturan dunia sebagai mesin cerita ("angka di atas kepala").</dd><dt>Latihan</dt><dd>Tulis ulang klimaks video sawit dengan angka yang setara; tulis ulang video pejabat korup detik 32–60 dengan sasaran pembeli suara, dalam dunia kucing.</dd><dt>Aturan kerja</dt><dd>Templat satire Meowlawan.</dd></dl></div></div>
+      <div class="mod"><span class="code">B5</span><div class="body"><h3>Cara kerja dan sisi kritisnya</h3><p class="q">Bagaimana menjelaskan mekanisme dengan satu analogi, lalu menariknya ke siapa yang memutuskan?</p><dl><dt>Kamu bisa</dt><dd>Menulis penjelas 60–90 detik: pertanyaan pengalaman, mekanisme bertahap, istilah diberi nama setelah fungsinya dipahami, zoom out, efikasi.</dd><dt>Bahan</dt><dd>Video rumah Belanda dan tambak udang; gagasan format "Dibongkar" (penampang); pivot "You see," dari riset gaya skill; konsep panas kota dan hunian layak. Calon seri: PSEL dibongkar, data center dibongkar, saluran kota dibongkar, gambut dibongkar. Simulasi data bertangga (video sawit @hfidz.dev) dan kontrafaktual ekologis (semut).</dd><dt>Latihan</dt><dd>Naskah "Cara kerja PSEL dan kenapa itu solusi palsu", atau "Cara kerja gambut".</dd><dt>Aturan kerja</dt><dd>Templat penjelas Meowlawan.</dd></dl></div></div>
+      <div class="mod"><span class="code">B6</span><div class="body"><h3>Tur tandingan dan bongkar dalih</h3><p class="q">Apa yang sengaja dilewati penjelas industri yang tampak netral?</p><dl><dt>Kamu bisa</dt><dd>Membedah penjelas pihak lawan dan menulis versi tandingan yang menamai tekniknya.</dd><dt>Bahan</dt><dd>Video "Where does your trash go", prebunking (Roozenbeek 2022), abu insinerator, nilai kalor sampah, kontrak tonase.</dd><dt>Latihan</dt><dd>Daftar "yang dilewati tur ini"; naskah 45 detik yang meneruskan tangga "Tapi…" sampai ke "Tapi" tanpa "Jadi". Kedua: tandingan untuk video "Kaya makin kaya" (kenapa kelompok pertama memotong ayamnya?).</dd><dt>Aturan kerja</dt><dd>Templat tur tandingan.</dd></dl></div></div>
+      <div class="mod"><span class="code">B7</span><div class="body"><h3>Praktik yang bisa ditiru, tanpa jebakan individualisasi</h3><p class="q">Bagaimana video biogas atau maggot membangun rasa "aku bisa" tanpa menyiratkan masalah sampah selesai di rumah?</p><dl><dt>Kamu bisa</dt><dd>Menulis video proses dengan peringatan keselamatan dan ekor struktural.</dd><dt>Bahan</dt><dd>Video biogas dan maggot, efikasi kolektif, individualisasi tanggung jawab, hierarki sisa pangan, TPS3R.</dd><dt>Latihan</dt><dd>Naskah proses 60 detik + ekor 8 detik ("kalau satu rumah bisa, kenapa kota memilih tungku?").</dd><dt>Aturan kerja</dt><dd>Templat praktik + daftar cek keselamatan.</dd></dl></div></div>
+      <div class="mod"><span class="code">B8</span><div class="body"><h3>Penutup, seri, dan jalan ke aksi</h3><p class="q">Akhir video mana yang menghasilkan komentar, mana yang menghasilkan tindakan?</p><dl><dt>Kamu bisa</dt><dd>Memilih penutup sesuai tahap corong, merancang seri bernomor, menyiapkan anak tangga aksi.</dd><dt>Bahan</dt><dd>"Selanjutnya kamu mau jadi apa?", "Part 7", "video sebelah", "Tulis di komentar"; hero-hub-help, tangga keterlibatan, dukungan publik vs privat.</dd><dt>Latihan</dt><dd>Tiga penutup alternatif ≤5 detik; kalender 6 minggu dengan pilar dan jendela kebijakan.</dd><dt>Aturan kerja</dt><dd>Tabel penutup per tahap.</dd></dl></div></div>
+      <div class="mod"><span class="code">B9</span><div class="body"><h3>Distribusi per platform, judul, dan pencarian</h3><p class="q">Kenapa video yang sama berperilaku beda di TikTok, Reels, Facebook, Shorts, dan grup WhatsApp?</p><dl><dt>Kamu bisa</dt><dd>Menyesuaikan versi per platform, menulis judul dan deskripsi yang ramah pencarian, membuat versi WhatsApp hemat kuota yang tetap terbaca sebagai satire.</dd><dt>Bahan</dt><dd>Data APJII dan Reuters 2026, penjelasan rekomendasi resmi platform, distribusi WhatsApp, larangan unggah ulang bertanda air.</dd><dt>Latihan</dt><dd>Paket distribusi satu video untuk lima kanal.</dd><dt>Aturan kerja</dt><dd>Daftar periksa distribusi.</dd></dl></div></div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="eyebrow">Fase C</span><h3>Etika, hukum, keamanan</h3><span class="tc">3 modul</span></div>
+    <div class="mods">
+      <div class="mod"><span class="code">C1</span><div class="body"><h3>Peta pasal 2026 dan garis fakta–fiksi</h3><p class="q">Setelah Putusan MK 105/2024, siapa yang masih bisa memidanakan satire, dan untuk apa?</p><dl><dt>Kamu bisa</dt><dd>Membedakan kritik, penghinaan, pencemaran, fitnah; menjalankan uji tetangga dan uji TARES.</dd><dt>Bahan</dt><dd>MK 105, 115, 170, 275, 282; KUHP 433, 218, 263; UU ITE; UU PDP; hak cipta Pasal 44; anti-SLAPP Pasal 66 UU PPLH.</dd><dt>Latihan</dt><dd>Tulis ulang video tambang emas dalam versi risiko tinggi dan rendah; uji tetangga ke 5 orang.</dd><dt>Aturan kerja</dt><dd>Daftar periksa hukum sebelum unggah.</dd></dl></div></div>
+      <div class="mod"><span class="code">C2</span><div class="body"><h3>Keamanan akun dan kreator</h3><p class="q">Siapa yang mungkin menyerang, apa yang mereka incar, dan apa yang disiapkan sebelum video pertama?</p><dl><dt>Kamu bisa</dt><dd>Menyusun model ancaman, memisahkan identitas akun dari identitas pribadi, mengamankan login dan pemulihan akun.</dd><dt>Bahan</dt><dd>Data SAFEnet 2025, EFF "Your Security Plan", Google Advanced Protection, pengaturan "temukan saya lewat nomor" dan Accounts Center Meta.</dd><dt>Latihan</dt><dd>Rencana keamanan Meowlawan dan simulasi akun diambil alih.</dd><dt>Aturan kerja</dt><dd>Protokol keamanan akun.</dd></dl></div></div>
+      <div class="mod"><span class="code">C3</span><div class="body"><h3>Buzzer, krisis, koreksi, dan aturan platform</h3><p class="q">Apa yang dilakukan saat diserang, dan saat kita sendiri salah?</p><dl><dt>Kamu bisa</dt><dd>Menyusun protokol moderasi, kebijakan koreksi publik, dan mengisi label AI dengan benar.</dd><dt>Bahan</dt><dd>Kasus Bintang Emon, riset pasukan siber (OII, ISEAS), kebijakan YouTube, TikTok, Meta soal konten sintetis dan monetisasi. Contoh koreksi dari sesi kita sendiri: salah baca "lantai empat" dan angka 9,5 juta hektar.</dd><dt>Latihan</dt><dd>Simulasi 20 komentar serangan; satu video koreksi 20 detik.</dd><dt>Aturan kerja</dt><dd>Kebijakan koreksi dan protokol krisis.</dd></dl></div></div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="eyebrow">Fase D</span><h3>Produksi</h3><span class="tc">2 modul</span></div>
+    <div class="mods">
+      <div class="mod"><span class="code">D1</span><div class="body"><h3>Suara, ritme, caption</h3><p class="q">Berapa kata per detik untuk bahasa Indonesia, dan suara siapa yang menghidupkan si kucing?</p><dl><dt>Kamu bisa</dt><dd>Menulis di 2,3–2,6 kata/detik, master audio −14 LUFS, caption sebagai penanda kata kunci, memilih suara narator.</dd><dt>Bahan</dt><dd>Pengukuran delapan video, studi laju tutur Indonesia, prinsip multimedia Mayer, aturan pengungkapan suara AI. Suara asli adalah penanda identitas yang kuat.</dd><dt>Latihan</dt><dd>Rekam naskah 60 detik, ukur kata/detik dan LUFS, tonton tanpa suara.</dd><dt>Aturan kerja</dt><dd>Spesifikasi audio dan caption.</dd></dl></div></div>
+      <div class="mod"><span class="code">D2</span><div class="body"><h3>Alur produksi dengan Claude</h3><p class="q">Jalur mana yang realistis: HP, PC ringan, atau 3D penuh?</p><dl><dt>Kamu bisa</dt><dd>Memproduksi video 30 detik ujung ke ujung dan mencatat waktu serta biaya.</dd><dt>Bahan</dt><dd>Skill mromidev dan turunannya, Remotion (gratis untuk perorangan), HyperFrames, Blender MCP dan peringatan keamanannya. Alur Motion Format sebagai pembanding: brief 5 hal → pilih 1 dari 3 konsep → naskah per adegan → suara → animasi dan render.</dd><dt>Latihan</dt><dd>Satu video Meowlawan 30 detik + log waktu dan biaya.</dd><dt>Aturan kerja</dt><dd>Spesifikasi produksi.</dd></dl></div></div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="eyebrow">Fase E</span><h3>Pilot, ukur, dan bertahan</h3><span class="tc">3 modul</span></div>
+    <div class="mods">
+      <div class="mod"><span class="code">E1</span><div class="body"><h3>Pilot pasangan dan pengukuran</h3><p class="q">Apa yang benar-benar terjadi saat satire dan penjelasnya diunggah berpasangan?</p><dl><dt>Kamu bisa</dt><dd>Mengunggah satire PSEL + cara kerja PSEL, mengukur empat lapis, mengodekan 100 komentar, membaca usia dan gender penonton.</dd><dt>Bahan</dt><dd>Metrik empat lapis (AMEC), uji Trial Reels, data audiens Indonesia.</dd><dt>Latihan</dt><dd>Pilot nyata; dasbor sederhana; apa yang berubah dari dugaan audiens A4.</dd><dt>Aturan kerja</dt><dd>Dasbor dan cara membaca hasil.</dd></dl></div></div>
+      <div class="mod"><span class="code">E2</span><div class="body"><h3>Keberlanjutan dan kolaborasi</h3><p class="q">Bagaimana akun perorangan bertahan setahun tanpa kehabisan tenaga, uang, dan kredibilitas?</p><dl><dt>Kamu bisa</dt><dd>Menetapkan ritme unggah yang bisa dipertahankan, anggaran waktu dan biaya, sikap soal dana (tolak dana politik), dan rencana kerja sama dengan kreator serta organisasi tujuan aksi.</dd><dt>Bahan</dt><dd>Temuan Reuters soal kreator, sinyal kapasitas, kebijakan monetisasi YouTube.</dd><dt>Latihan</dt><dd>Rencana 6 bulan: ritme, anggaran, tiga calon kolaborator, satu organisasi tujuan aksi.</dd><dt>Aturan kerja</dt><dd>Batas etika pendanaan dan kolaborasi.</dd></dl></div></div>
+      <div class="mod"><span class="code">E3</span><div class="body"><h3>Memilih pilar dan strategi</h3><p class="q">Untuk isu dan momen tertentu, pilar, format, audiens, dan penutup mana yang dipilih, dan kenapa?</p><dl><dt>Kamu bisa</dt><dd>Menyusun tabel keputusan isu × tahap × format × audiens dari data pilot sendiri.</dd><dt>Bahan</dt><dd>Semua aturan kerja dari modul sebelumnya, hasil E1, analisis kontribusi (Mayne).</dd><dt>Latihan</dt><dd>Tabel keputusan lengkap.</dd><dt>Aturan kerja</dt><dd>Tabel ini menjadi inti skill <code>video-kampanye</code>: Claude memilih pilar dan strategi, lalu menulis naskah sesuai aturan kerja di vault.</dd></dl></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Cara belajar</span>
+  <h2>Alur tiap modul</h2>
+  <ol class="steps">
+    <li><b>Baca</b><span class="muted">Halaman modul HTML: konsep inti, bukti, contoh.</span></li>
+    <li><b>Bedah</b><span class="muted">Video rujukan dengan transkrip dan detik kunci.</span></li>
+    <li><b>Latihan</b><span class="muted">Satu tugas yang menghasilkan sesuatu yang bisa dipakai.</span></li>
+    <li><b>Umpan balik</b><span class="muted">Kamu kirim hasil, aku menilai dengan rubrik tertulis di halaman modul.</span></li>
+    <li><b>Aturan kerja</b><span class="muted">Hasil disaring menjadi catatan vault yang nanti dipakai Claude membuat video.</span></li>
+  </ol>
+  <p class="prose muted">Di akhir tiap fase ada tes tertutup singkat. Bukti riset di modul sebagian besar dari Amerika Serikat; di setiap modul ditulis terang mana yang sudah diuji di Indonesia dan mana belum. Pilot Meowlawan sendiri akan menjadi bukti lokal pertama.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Sebelum mulai</span>
+  <h2>Keputusan</h2>
+  <ul class="tight prose">
+    <li><b>Sudah diputuskan:</b> akun independen bernama Meowlawan, karakter kucing kampung; teori di depan.</li>
+    <li><b>Masih terbuka: siapa di balik akun.</b> Jalan tengah yang aku sarankan: anonim ke publik, tapi terbuka ke atasanmu di lembaga, supaya tidak ada kesan akun terselubung bila suatu saat ketahuan.</li>
+    <li><b>Masih terbuka:</b> ke mana orang diarahkan saat Bertindak dan Bergabung (dibahas di E2).</li>
+    <li><b>Sebelum video pertama:</b> akun dibuat dengan protokol keamanan C2, meskipun modulnya baru dipelajari nanti.</li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">Pegangan</span>
+  <h2>Sepuluh prinsip dari riset</h2>
+  <ol class="principles">
+    <li>Satu video jarang mengubah perilaku; seri, aksi yang dibuat mudah, dan organisasi yang bisa.</li>
+    <li>Viral bukan kekuatan. Pengambil keputusan membaca kapasitas.</li>
+    <li>Sasaran adalah orang yang memutuskan; audiens adalah yang bisa menekannya.</li>
+    <li>Tiga detik pertama menentukan. Celah rasa ingin tahu harus spesifik dan dijawab.</li>
+    <li>Satu angka bersumber, setara dengan klaim fiksinya, terlihat di layar.</li>
+    <li>Menyindir ke atas. Jangan menormalkan perilaku buruk sebagai kebiasaan umum.</li>
+    <li>Tarik cerita satu orang ke aktor sistem.</li>
+    <li>Ancaman selalu disertai efikasi kolektif.</li>
+    <li>Masuk lewat pintu kesehatan dan dompet.</li>
+    <li>Sindir sistem, bukan orang yang bisa dikenali. Siapkan keamanan akun sejak video pertama.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Sumber lengkap di vault: <a href="https://github.com/sambegana/paksi/blob/claude/laughing-pasteur-zx0zy6/pengkampanye-urban-tata-ruang/peta-jalan-video-kampanye.md">peta-jalan-video-kampanye.md</a>, hub <a href="https://github.com/sambegana/paksi/blob/claude/laughing-pasteur-zx0zy6/pengkampanye-urban-tata-ruang/isu/isu-komunikasi-kampanye.md">isu-komunikasi-kampanye</a>, dan transkrip di <a href="https://github.com/sambegana/paksi/tree/claude/laughing-pasteur-zx0zy6/pengkampanye-urban-tata-ruang/rujukan">rujukan/</a>.</span>
+  <span>Label bukti di modul: KUAT, SEDANG, LEMAH, MITOS. Angka platform ditandai sebagai data platform. Ini bukan nasihat hukum.</span>
+</footer>
+
+</div>

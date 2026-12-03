@@ -1,0 +1,318 @@
+<title>Modul B2 Pemantauan Isu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase B Identitas dan Format · Modul B2</span>
+  <h1>Pemantauan isu dan jangkar fakta</h1>
+  <p class="prose" style="font-size:1.1rem">Isu hangat cepat basi, verifikasi butuh waktu. Modul ini membangun sistem dua kecepatan: <mark>bank penjelas yang sudah terverifikasi untuk merespons cepat</mark>, dan produksi baru yang tidak pernah memotong jalur verifikasi.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Bank isu & protokol</b></div>
+    <div><span class="eyebrow">Keluaran</span><b>Rutinitas mingguan</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Menjalankan pemindaian isu mingguan dalam 30–45 menit.</li>
+    <li>Menyaring isu dengan uji isu Meowlawan, termasuk empat pertanyaan tuntutan.</li>
+    <li>Memilih jangkar fakta dari sumber yang tepat, dengan status verifikasi yang jelas dan arsip.</li>
+    <li>Menerapkan protokol 24 jam: apa yang boleh tayang cepat, apa yang harus menunggu.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Ketegangan cepat vs benar</h2><span class="t">±15 menit</span></div>
+  <div class="prose">
+    <p>Di feed, isu hangat biasanya hanya ramai beberapa hari. Ini pengamatan praktisi, bukan hasil riset yang terukur untuk Indonesia <span class="ev l">LEMAH</span>, tapi arahnya cukup jelas untuk dijadikan pegangan. Akun yang menunggu semua terverifikasi akan selalu terlambat. Akun yang tidak menunggu akan suatu saat salah, dan untuk akun yang hidup dari kepercayaan, satu kesalahan besar lebih mahal daripada sepuluh momen yang terlewat.</p>
+    <p>Jalan keluarnya bukan memilih salah satu, tapi membangun <b>dua kecepatan</b>:</p>
+  </div>
+  <div class="compare">
+    <div class="good"><b>Kecepatan cepat (≤24 jam)</b><p>Memakai yang <i>sudah</i> terverifikasi: video dari bank penjelas, satire tanpa angka baru, bongkar dalih atas pernyataan publik yang terekam.</p></div>
+    <div class="good"><b>Kecepatan normal (3–7 hari)</b><p>Produksi baru dengan angka baru, kasus baru, atau sasaran level 3. Melewati verifikasi lengkap dan daftar periksa hukum.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Pemindaian mingguan</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Sumber</th><th>Yang dicari</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td>Google Trends (Indonesia, tren harian dan "naik")</td><td>Kata kunci isu kita yang melonjak: banjir, sampah, PSEL, PDAM, karhutla, data center</td><td>Mengukur pencarian, bukan sikap</td></tr>
+        <tr><td>TikTok Creative Center (tagar, lagu, kreator yang naik)</td><td>Tagar dan suara yang sedang dipakai, untuk menumpang momen</td><td><span class="ev l">DATA PLATFORM</span></td></tr>
+        <tr><td>Kolom komentar akun sendiri dan akun rujukan</td><td>Pertanyaan berulang, salah paham, usulan "selanjutnya jadi apa"</td><td>Bank ide paling murah</td></tr>
+        <tr><td>Berita nasional dan lokal</td><td>Pernyataan pejabat yang bisa dibongkar dalihnya; angka baru dari sumber resmi</td><td>Kutip dengan sumber dan tanggal</td></tr>
+        <tr><td><b>Kalender kebijakan</b></td><td>Jadwal konsultasi publik RDTR, sidang, Musrenbang, pembahasan APBD, tenggat AMDAL</td><td>Ini jendela kebijakan: isu yang bisa diarahkan ke aksi</td></tr>
+        <tr><td>Vault (hub isu, angka kunci, pertanyaan terbuka)</td><td>Apa yang sudah kita punya buktinya</td><td>Titik awal semua naskah</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">Rutinitas yang diusulkan: <b>satu sesi pemindaian per minggu</b>, 30–45 menit, hasilnya tiga baris di bank isu. Di luar itu, pantau hanya untuk momen besar (bencana, keputusan besar, pernyataan pejabat yang viral).</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Uji isu Meowlawan</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Gabungan uji tiga pertanyaan Sekolah Ngonten, uji empat pertanyaan tuntutan yang sudah ada di vault, dan aturan yang kita sepakati. Isu lolos kalau semua pertanyaan wajib terjawab "ya".</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pertanyaan</th><th>Asal</th><th>Wajib?</th></tr></thead>
+      <tbody>
+        <tr><td>1. Apakah sedang ramai, atau ada jendela kebijakan dalam 4–6 minggu?</td><td>Sekolah Ngonten; Kingdon</td><td>Salah satu</td></tr>
+        <tr><td>2. Apakah dekat dengan hidup penonton lewat pintu kesehatan, dompet, atau ketimpangan?</td><td>Sekolah Ngonten; A4</td><td>Ya</td></tr>
+        <tr><td>3. Bisakah diceritakan di tingkat sistem atau jabatan, tanpa menunjuk orang tertentu?</td><td>Sekolah Ngonten; takaran keberanian</td><td>Ya (atau keputusan sadar level 3)</td></tr>
+        <tr><td>4. Adakah satu jangkar fakta terverifikasi di vault, atau bisa diverifikasi dalam waktu produksi?</td><td>A2, A3</td><td>Ya</td></tr>
+        <tr><td>5. Siapa untung, siapa menanggung? Bisakah ditulis di struk?</td><td>B1</td><td>Ya</td></tr>
+        <tr><td>6. Kalau video ini mendorong satu tuntutan: siapa yang akhirnya membayar, siapa yang bisa membelokkannya, apa urutannya, dan apa garis merahnya?</td><td>Uji empat pertanyaan tuntutan (vault)</td><td>Hanya untuk pilar Bertindak</td></tr>
+        <tr><td>7. Pilar dan persona apa?</td><td>A4</td><td>Ya</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Kenapa pertanyaan 6 penting walau tidak selalu wajib</b>
+    <p>Video yang mendorong tuntutan bisa melahirkan masalah baru. Contoh di vault: larangan saset di Sri Lanka diakali dengan ukuran kemasan baru; skema setor botol di Ekuador menggusur pemulung. Meowlawan tidak boleh viral dengan tuntutan yang biayanya jatuh ke warga miskin.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Jangkar fakta</h2><span class="t">±35 menit</span></div>
+  <div class="prose">
+    <p><b>Urutan sumber.</b> Untuk satu angka di layar, pilih dari atas:</p>
+  </div>
+  <ol class="goals">
+    <li><b>Data dan dokumen resmi pemerintah</b>: SIPSN, BPS, dokumen AMDAL, peraturan, laporan kementerian. Ini senjata terkuat karena lawan sulit membantah datanya sendiri (prinsip <i>bingkai kritis, senjata empiris</i> di vault).</li>
+    <li><b>Putusan pengadilan dan dokumen hukum.</b></li>
+    <li><b>Riset akademik yang ditelaah sejawat.</b></li>
+    <li><b>Laporan lembaga riset dan masyarakat sipil</b> dengan metode terbuka.</li>
+    <li><b>Berita kredibel</b> yang mengutip sumber pertama; cari sumber pertamanya.</li>
+    <li><b>Data vendor atau agensi</b>: hanya untuk peringkat relatif, jangan untuk angka absolut.</li>
+  </ol>
+  <div class="prose">
+    <p><b>Status di vault.</b> Setiap angka di <code>angka-kunci.md</code> punya status. Yang boleh tampil di layar hanya <b>diverifikasi</b>. Yang <b>belum diverifikasi</b> harus dicek ke sumber pertama dulu. Yang <b>dikoreksi</b> tidak pernah dipakai dalam bentuk lamanya.</p>
+    <p><b>Arsipkan.</b> Simpan tautan sumber di Wayback Machine (web.archive.org) saat naskah ditulis. Halaman pemerintah dan berita sering berubah atau hilang, dan arsip adalah bukti dasar fakta bila video dilaporkan.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Contoh jangkar dari vault</th><th>Sumber</th><th>Status</th><th>Siap tampil?</th></tr></thead>
+      <tbody>
+        <tr><td>Sampah Kota Makassar yang tercatat sampai TPA ±707 ton/hari</td><td>SIPSN 2025</td><td>diverifikasi di sesi</td><td>Ya</td></tr>
+        <tr><td>Kapasitas PSEL Makassar 1.000 ton/hari, 800 ton dari kota</td><td>Pemberitaan RRI mengutip pemerintah</td><td>belum diverifikasi</td><td>Belum; cari dokumen resmi</td></tr>
+        <tr><td>Laju penurunan tanah 1–10 cm/tahun (pemodelan ITB)</td><td>Jurnal, ditautkan di vault</td><td>diverifikasi di sesi</td><td>Ya, dengan rentangnya</td></tr>
+        <tr><td>Kebutuhan air 9 data center KEK Nongsa 2032 ±29 juta liter/hari, 8,4% pasokan Batam</td><td>Kompas, Batam Pos</td><td>diverifikasi di sesi lewat berita</td><td>Ya; lebih kuat bila dokumen BP Batam ditemukan</td></tr>
+        <tr><td>"38,6% sampah masuk sungai"</td><td>Salah kutip</td><td>dikoreksi: yang benar 38,6% tidak tercatat tujuannya</td><td>Tidak pernah</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">Daftar klaim yang jangan dipakai ada di bagian akhir <code>benang-merah.md</code>: data center mengancam sawah Karawang, bakar sampah memicu karhutla, data center menyebabkan penurunan tanah Bekasi, data center di Rempang, "38,6% masuk sungai", e-waste data center Indonesia, kutipan "seindah mall".</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Protokol 24 jam</h2><span class="t">±20 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Boleh tayang ≤24 jam</th><th>Harus menunggu verifikasi</th></tr></thead>
+      <tbody>
+        <tr><td>Video dari bank penjelas, diberi keterangan yang menautkan ke momen</td><td>Angka baru yang belum ada di vault</td></tr>
+        <tr><td>Satire level 1 (sistem) tanpa angka baru</td><td>Tuduhan perbuatan terhadap tokoh yang bisa dikenali (level 3)</td></tr>
+        <tr><td>Bongkar dalih atas pernyataan publik yang terekam, dengan sumber dan tanggal</td><td>Klaim sebab-akibat baru ("X menyebabkan banjir")</td></tr>
+        <tr><td>Komentar tersemat yang menautkan ke penjelas lama</td><td>Ajakan aksi ke lokasi atau orang tertentu</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Saat momen bencana</b>
+    <p>Banjir besar atau kebakaran adalah momen paling ramai dan paling berisiko. Aturannya: jangan menertawakan korban, jangan klaim sebab tunggal, pakai "padahal" bukan "karena", dan utamakan penjelas mekanisme dari bank (misalnya cara kerja resapan dan RDTR) di atas satire.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Bank penjelas siap pakai</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Lima penjelas yang bisa disiapkan sekarang karena jangkarnya sudah ada di vault. Begitu momen datang, video ini tinggal diunggah atau dipotong ulang.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Penjelas</th><th>Momen yang cocok</th><th>Jangkar di vault</th></tr></thead>
+      <tbody>
+        <tr><td>Cara kerja PSEL dan kenapa itu solusi palsu</td><td>Peresmian atau kontrak PSEL baru; asap dari tungku</td><td>Nilai kalor sampah, kontrak tonase, abu insinerator</td></tr>
+        <tr><td>Cara kerja RDTR → KKPR: izin yang keluar sebelum kamu tahu</td><td>Banjir di kawasan baru; konsultasi publik RDTR</td><td>Catatan RDTR, KKPR, pemutihan tata ruang</td></tr>
+        <tr><td>Cara kerja air tanah → tanah turun → rob</td><td>Rob di pesisir utara Jawa; krisis air PDAM</td><td>Laju penurunan tanah, kasus Pekalongan dan Semarang</td></tr>
+        <tr><td>Cara kerja pendingin data center: listrik dan air satu masalah</td><td>Pengumuman data center baru; krisis air Batam</td><td>WUE, kebutuhan air Nongsa, Jatiluhur</td></tr>
+        <tr><td>Ke mana sampahmu pergi: 38,6% tidak tercatat</td><td>Krisis TPA, longsor sampah</td><td>SIPSN 2025 (dengan definisi yang benar)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Bank isu dan protokol</h2><span class="t">±40 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-b1">1. Rutinitas pemindaianmu</label><span class="hint">Hari dan jam, sumber yang dibuka, berapa lama, di mana hasilnya dicatat.</span><textarea id="f-b1"></textarea></div>
+    <div class="field"><label for="f-b2">2. Tiga isu yang sedang ramai minggu ini, diuji</label><span class="hint">Untuk tiap isu: jawab pertanyaan 1–5 dan 7 uji isu. Mana yang lolos?</span><textarea id="f-b2" style="min-height:140px"></textarea></div>
+    <div class="field"><label for="f-b3">3. Jangkar fakta untuk isu yang lolos</label><span class="hint">Angka, sumber pertama, status, dan tautan arsip (atau rencana mengarsipkan).</span><textarea id="f-b3"></textarea></div>
+    <div class="field"><label for="f-b4">4. Satu penjelas tambahan untuk bank</label><span class="hint">Judul, momen yang cocok, dan jangkar faktanya. Boleh isu gambut atau biaya politik bila kamu punya sumbernya.</span><textarea id="f-b4"></textarea></div>
+    <div class="field"><label for="f-b5">5. Skenario: besok banjir besar di kotamu</label><span class="hint">Apa yang kamu unggah dalam 24 jam, apa yang tidak, dan kenapa?</span><textarea id="f-b5"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Rutinitas</td><td>Tidak realistis atau kabur</td><td>Realistis, tanpa tempat mencatat</td><td>Realistis, berbatas waktu, tercatat</td></tr>
+        <tr><td>Uji isu</td><td>Isu diloloskan tanpa jangkar</td><td>Uji dijalankan sebagian</td><td>Semua pertanyaan wajib dijawab jujur</td></tr>
+        <tr><td>Jangkar fakta</td><td>Sumber sekunder atau vendor untuk angka absolut</td><td>Sumber baik, tanpa status atau arsip</td><td>Sumber pertama, status, arsip</td></tr>
+        <tr><td>Penjelas tambahan</td><td>Tanpa jangkar</td><td>Jangkar ada, momen kabur</td><td>Jangkar dan momen jelas</td></tr>
+        <tr><td>Skenario banjir</td><td>Satire korban atau klaim sebab tunggal</td><td>Aman, tapi lambat</td><td>Cepat dari bank, aman, menghormati korban</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja B2</h2>
+  <ol class="goals">
+    <li>Pemindaian isu satu kali seminggu; hasilnya tiga baris di bank isu.</li>
+    <li>Isu masuk produksi hanya bila lolos uji isu Meowlawan (pertanyaan 2, 3, 4, 5, 7 wajib).</li>
+    <li>Angka di layar hanya yang berstatus diverifikasi; sumber pertama diarsipkan di Wayback Machine.</li>
+    <li>Respons ≤24 jam hanya dari bank penjelas, satire level 1 tanpa angka baru, atau bongkar dalih atas pernyataan terekam.</li>
+    <li>Saat bencana: tanpa satire korban, tanpa sebab tunggal, utamakan penjelas mekanisme.</li>
+    <li>Bank penjelas diisi minimal lima video dan diperbarui setiap bulan.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul B2 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: uji-empat-pertanyaan-tuntutan, jendela-kebijakan, bingkai-kritis-senjata-empiris, satuan-pembanding, garis-fakta-fiksi, takaran-keberanian-satire, hero-hub-help. Angka di angka-kunci; daftar jangan dipakai di benang-merah.</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/Qzn9xqFvixjauoFAooSZGo">B1 Identitas Meowlawan</a>. Berikutnya: B3 Mesin "Kalau kamu… Tapi… Jadi…".</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-b2-latihan";
+  var ids = ["f-b1","f-b2","f-b3","f-b4","f-b5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL B2", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>

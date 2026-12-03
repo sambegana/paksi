@@ -1,0 +1,351 @@
+<title>Modul A1 Video dan Gerakan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase A Fondasi · Modul A1</span>
+  <h1>Video di dalam gerakan sosial</h1>
+  <p class="prose" style="font-size:1.1rem">Kenapa video viral jarang mengubah kebijakan, dan kapan video benar-benar berguna? Modul ini memasang fondasi untuk semua modul berikutnya: <mark>video adalah pintu dan pemicu, bukan kampanyenya</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Kartu strategi</b></div>
+    <div><span class="eyebrow">Cek paham</span><b>6 soal</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Menjelaskan dengan angka kenapa satu video jarang mengubah sikap atau perilaku, dan lima jalur di mana video tetap berguna.</li>
+    <li>Membedakan jangkauan dari kapasitas, dan membaca kasus Indonesia dengan kacamata itu.</li>
+    <li>Merumuskan tujuan perilaku hulu (siapa melakukan apa, kapan) dan memisahkan sasaran dari audiens.</li>
+    <li>Menulis kartu strategi Meowlawan untuk satu isu.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Seberapa besar efek satu video?</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Sebelum belajar membuat video yang menarik, kita perlu jujur soal batasnya. Riset terbaik tentang persuasi lewat media menunjukkan efek yang <b>kecil</b>. Kecil tidak sama dengan nol, dan efek kecil dikali jutaan penonton bisa berarti. Tapi strategi yang mengandalkan satu video untuk "membalik" sikap orang hampir pasti kecewa.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Temuan</th><th>Besar efek</th><th>Sumber</th><th>Bukti</th></tr></thead>
+      <tbody>
+        <tr><td>Humor terhadap persuasi; bentuknya U terbalik (lucu sedang paling efektif)</td><td class="num">r = 0,13</td><td>Walter dkk. 2018, <i>Human Communication Research</i>, 89 studi</td><td><span class="ev k">KUAT</span></td></tr>
+        <tr><td>Cerita terhadap keyakinan dan sikap</td><td class="num">r ≈ 0,17–0,23</td><td>Braddock & Dillard 2016, <i>Communication Monographs</i></td><td><span class="ev k">KUAT</span></td></tr>
+        <tr><td>Nudge di lapangan vs yang terbit di jurnal</td><td class="num">1,4 vs 8,7 poin %</td><td>DellaVigna & Linos 2022, <i>Econometrica</i>, 126 RCT, 23 juta orang</td><td><span class="ev k">KUAT</span></td></tr>
+        <tr><td>Iklan politik terhadap penilaian kandidat; terhadap pilihan</td><td class="num">0,05 poin (skala 5); 0,7 poin %</td><td>Coppock, Hill & Vavreck 2020, <i>Science Advances</i>, 59 eksperimen</td><td><span class="ev k">KUAT</span></td></tr>
+        <tr><td>Video pendek "prebunking" di iklan YouTube: kemampuan mengenali teknik manipulasi</td><td class="num">±5% naik</td><td>Roozenbeek dkk. 2022, <i>Science Advances</i></td><td><span class="ev">SEDANG–KUAT</span></td></tr>
+        <tr><td>Blue Planet II: pengetahuan soal plastik naik, pilihan kemasan tidak berubah</td><td class="num">—</td><td>Dunn, Mills & Veríssimo 2020, n=150</td><td><span class="ev l">SEDANG–LEMAH</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Pegangan</b>
+    <p>Satu video memindahkan orang sedikit sekali. Yang memindahkan banyak adalah <b>pengulangan</b> (seri), <b>kemudahan</b> (aksi yang sudah disiapkan), dan <b>organisasi</b> (orang yang menindaklanjuti). Semua bukti di tabel berasal dari Amerika Serikat dan Eropa. Untuk Indonesia, pilot Meowlawan sendiri nanti menjadi bukti pertama.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Lima jalur video tetap bekerja</h2><span class="t">±25 menit</span></div>
+  <p class="prose">Kalau membujuk langsung lemah, lewat mana video berguna? Lima jalur ini punya dukungan riset yang berbeda kekuatannya. Setiap video Meowlawan sebaiknya tahu sedang bekerja di jalur mana.</p>
+  <div class="paths">
+    <div class="path"><span class="n">1</span><h3>Agenda</h3><p>Membuat isu dibicarakan, bukan membuat orang setuju. Teori agenda-setting (McCombs & Shaw 1972) kuat untuk media berita; untuk video pendek belum diuji langsung.</p><p class="muted">Contoh: satire PSEL yang membuat orang bertanya "emang kota kita mau bakar sampah?"</p></div>
+    <div class="path"><span class="n">2</span><h3>Norma</h3><p>Menggeser persepsi "orang lain peduli dan menolak". Sinetron radio di Rwanda tidak banyak mengubah keyakinan pribadi, tapi menggeser persepsi norma dan perilaku (Paluck 2009).</p><p class="muted">Bahaya: menggambarkan perilaku buruk sebagai kebiasaan umum malah menormalkannya.</p></div>
+    <div class="path"><span class="n">3</span><h3>Mobilisasi basis</h3><p>Menggerakkan yang sudah setuju tapi diam. Karena efek bujukan kecil di semua kelompok (Coppock 2020), investasi ke basis lebih masuk akal daripada memenangkan lawan.</p><p class="muted">Ukuran: berapa yang naik ke anak tangga berikutnya.</p></div>
+    <div class="path"><span class="n">4</span><h3>Rekrutmen</h3><p>Menjadi pintu masuk ke organisasi. Organisasi yang membina orang menghasilkan aktivis jangka panjang (Han 2014).</p><p class="muted">Syarat: ada yang menyambut di balik pintu.</p></div>
+    <div class="path"><span class="n">5</span><h3>Inokulasi</h3><p>Menamai dalih sebelum penonton mendengarnya dari pihak lain: "demi kepentingan umum", "energi hijau". Efeknya ada, kecil, dan pudar dalam ±2 minggu, jadi perlu diulang (Banas & Rains 2010).</p><p class="muted">Contoh: tur tandingan insinerator.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Viral bukan kekuatan</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Zeynep Tufekci (<i>Twitter and Tear Gas</i>, 2017) meneliti gerakan yang tumbuh cepat lewat media sosial. Temuannya: pengambil keputusan tidak membaca jumlah penonton atau peserta. Mereka membaca <b>sinyal kapasitas</b>, yaitu kemampuan gerakan untuk:</p>
+  </div>
+  <ul class="tight">
+    <li><b>Kapasitas naratif:</b> membingkai isu dan membuat publik mendengar.</li>
+    <li><b>Kapasitas disruptif:</b> mengganggu jalannya bisnis atau pemerintahan seperti biasa.</li>
+    <li><b>Kapasitas elektoral atau institusional:</b> memengaruhi pemilihan, gugatan, anggaran, atau keputusan formal.</li>
+  </ul>
+  <div class="prose">
+    <p>Gerakan yang viral tanpa membangun kapasitas mudah macet setelah gelombang pertama. Hahrie Han (<i>How Organizations Develop Activists</i>, 2014) menambahkan pembeda <b>memobilisasi</b> (mengumpulkan banyak orang untuk satu aksi) dan <b>mengorganisasi</b> (membina orang menjadi pemimpin). Organisasi yang paling kuat melakukan keduanya.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kasus</th><th>Yang terjadi</th><th>Kapasitas yang terlihat</th><th>Pelajaran</th></tr></thead>
+      <tbody>
+        <tr><td><b>Sexy Killers</b><br><span class="muted">Watchdoc, 2019</span></td><td>Lebih dari 470 nobar sebelum diunggah; &gt;6,5 juta tayangan dalam dua hari; koalisi #BersihkanIndonesia membawa warga terdampak PLTU ke posko kedua capres dan mendapat janji.</td><td>Naratif sangat kuat. Kebijakan batu bara yang bisa diatribusikan ke film: tidak ditemukan.</td><td>Nobar membangun jaringan sebelum viral. Jangkauan bukan pengaruh kebijakan.</td></tr>
+        <tr><td><b>Gugatan udara Jakarta</b><br><span class="muted">Koalisi IBUKOTA, 2019–2026</span></td><td>32 warga menggugat 7 pejabat; menang sampai kasasi MA (2560 K/PDT/2023). Per September 2026 penggugat menyatakan putusan belum dilaksanakan penuh.</td><td>Institusional (pengadilan) ditambah naratif (perayaan ulang tahun putusan, petisi).</td><td>Menang di atas kertas belum tentu dilaksanakan. Konten bertugas menjaga isu tetap hidup setelah menang.</td></tr>
+        <tr><td><b>Rang-tan</b><br><span class="muted">Greenpeace & Iceland, 2018</span></td><td>Petisi &gt;1 juta; klaim tayangan dari agensi. Wilmar menerbitkan rencana aksi Oktober 2018, bersamaan dengan laporan riset dan aksi langsung.</td><td>Naratif + disruptif (aksi di kilang) + tekanan merek.</td><td>Video adalah lapisan penyebar dari paket riset, aksi, dan tekanan. Tidak ada evaluasi independen atas videonya sendiri.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Pertanyaan yang menggantikan "berapa yang nonton?"</b>
+    <p>Setelah video ini, <mark>kapasitas apa yang bertambah</mark>, dan siapa yang memegangnya? Untuk akun independen seperti Meowlawan, jawaban jujurnya sering "kapasitas naratif saja". Itu sah, asalkan kita tahu kapasitas lain dipegang pihak mana dan bagaimana penonton bisa sampai ke sana.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Tujuan perilaku hulu</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Pemasaran sosial (Kotler & Zaltman 1971; Andreasen 2002) memakai alat pemasaran untuk tujuan sosial: riset audiens, segmentasi, <b>pertukaran</b> (apa untungnya bagi penonton), dan <b>persaingan</b> (perilaku yang bersaing dengan yang kita minta). Versi lamanya menyuruh individu berubah: "jangan buang sampah". Versi <b>hulu</b> (Wymer 2011; Gordon 2013) menyasar perilaku warga <i>terhadap kebijakan</i>: ikut konsultasi publik, mengirim keberatan, meminta dokumen, menekan wakilnya.</p>
+    <p>Model COM-B (Michie dkk. 2011) yang sudah ada di vault menjelaskan kenapa: perilaku butuh <b>kemampuan</b> (tahu caranya), <b>kesempatan</b> (ada jadwal, templat, saluran), dan <b>motivasi</b>. Video menyentuh motivasi dan sebagian kemampuan. Kesempatan harus disiapkan di luar video.</p>
+  </div>
+  <div class="compare">
+    <div class="bad"><b>Rumusan lemah</b><p>"Meningkatkan kesadaran warga tentang bahaya PSEL."</p><p class="muted">Tidak ada pelaku, tindakan, atau waktu. Tidak bisa diukur, tidak bisa gagal.</p></div>
+    <div class="good"><b>Rumusan hulu</b><p>"Warga Makassar yang mengikuti Meowlawan mengirim permohonan informasi dokumen lingkungan PSEL ke pemerintah kota sebelum tanggal X."</p><p class="muted">Siapa, melakukan apa, kapan. Bisa dihitung, bisa gagal. (Contoh; saluran dan tanggal perlu dicek.)</p></div>
+  </div>
+  <div class="prose">
+    <p>Untuk merancang aksinya, pakai EAST (Behavioural Insights Team 2014): <b>Easy</b> (templat siap kirim), <b>Attractive</b> (jelas untungnya), <b>Social</b> (tunjukkan yang sudah ikut, hanya bila angkanya benar), <b>Timely</b> (dekat dengan jendela kebijakan). Dan isi kolom <b>persaingan</b>: perilaku yang bersaing biasanya "scroll terus", "nanti saja", atau "percuma, sudah diputuskan".</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Sasaran, audiens, dan tangga</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Bagan strategi Midwest Academy (Bobo, Kendall & Max, <i>Organizing for Social Change</i>) membedakan tiga hal yang sering tercampur:</p>
+  </div>
+  <ul class="tight">
+    <li><b>Sasaran primer</b> selalu <i>orang</i> yang bisa memberi yang kita minta, bukan lembaga. "Pemkot" bukan sasaran; Wali Kota atau Kepala Dinas tertentu adalah sasaran.</li>
+    <li><b>Sasaran sekunder</b>: orang yang punya pengaruh atas sasaran primer (anggota DPRD, tokoh, media lokal).</li>
+    <li><b>Konstituen atau audiens</b>: orang yang kita gerakkan karena punya daya tekan atas sasaran (pemilih di dapil, pelanggan, warga terdampak).</li>
+  </ul>
+  <div class="prose">
+    <p>Video Meowlawan hampir tidak pernah ditonton sasaran primer. Video bekerja pada <b>audiens</b>. Karena itu kalimat yang perlu dijawab: <mark>audiens mana yang punya daya tekan atas siapa</mark>?</p>
+    <p>Lalu tangga keterlibatan (Mobilisation Lab). Untuk tiap anak tangga, tulis apa yang diminta dan <b>siapa yang menindaklanjuti dalam 48 jam</b>. Hati-hati: dukungan simbolis yang <i>publik</i> (like, share) bisa memuaskan kebutuhan citra dan menurunkan aksi berikutnya, sedangkan dukungan <i>privat</i> justru menaikkannya (Kristofferson, White & Peloza 2014; temuan ini masih diperdebatkan).</p>
+  </div>
+  <div class="ladder">
+    <div class="rung"><b>Lihat</b><span>Menonton sampai habis, mengikuti akun. Penindak lanjut: algoritma dan seri berikutnya.</span></div>
+    <div class="rung"><b>Paham</b><span>Menonton video "cara kerja", menyimpan. Penindak lanjut: video berpasangan, komentar tersemat.</span></div>
+    <div class="rung"><b>Yakin bisa</b><span>Melihat kasus warga yang menang. Penindak lanjut: tautan ke kisah lengkap.</span></div>
+    <div class="rung"><b>Bertindak</b><span>Mengirim permohonan informasi, keberatan, hadir di konsultasi. Penindak lanjut: templat dan jadwal yang nyata.</span></div>
+    <div class="rung"><b>Bergabung</b><span>Masuk komunitas atau koalisi. Penindak lanjut: <b>belum ada untuk Meowlawan</b>. Ini keputusan terbuka.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Latihan: kartu strategi Meowlawan</h2><span class="t">±45 menit</span></div>
+  <div class="prose">
+    <p>Pilih satu kasus PSEL atau insinerator yang kamu kenal. Isi kartu di bawah, tekan <b>Salin kartu</b>, lalu tempel ke chat. Aku menilainya dengan rubrik di bawah formulir. Isianmu tersimpan otomatis di peramban ini.</p>
+    <p>Sebagai patokan, ini contoh yang sudah terisi. Angkanya dari vault; yang bertanda perlu dicek.</p>
+  </div>
+  <div class="example">
+    <span class="eyebrow">Contoh terisi · PSEL Makassar</span>
+    <dl>
+      <dt>Isu & momen</dt><dd>PSEL Makassar kapasitas 1.000 t/hari, 800 t dari kota (diberitakan, belum diverifikasi), padahal sampah kota yang tercatat sampai TPA ±707 t/hari (SIPSN 2025). Risiko kontrak mengunci tonase dan mematikan pengurangan sampah.</dd>
+      <dt>Tahap corong</dt><dd>6 minggu: Lihat → Paham. Aksi hanya di minggu 5–6.</dd>
+      <dt>Tujuan perilaku</dt><dd>Penonton di Makassar mengirim permohonan informasi dokumen lingkungan dan kontrak pasokan PSEL ke pemerintah kota sebelum tanggal konsultasi berikutnya.</dd>
+      <dt>Sasaran primer</dt><dd>Wali Kota Makassar (komitmen pasokan dan lahan). Perlu dicek siapa penanda tangan kontrak.</dd>
+      <dt>Sasaran sekunder</dt><dd>Anggota DPRD Kota komisi lingkungan; media lokal.</dd>
+      <dt>Audiens</dt><dd>Warga Makassar 18–35 di TikTok; pengurus RT/RW di Facebook.</dd>
+      <dt>Persaingan</dt><dd>"Kan bagus, sampah jadi listrik." "Percuma, sudah diputuskan."</dd>
+      <dt>Jalur kerja</dt><dd>Agenda, inokulasi ("energi hijau"), mobilisasi basis.</dd>
+      <dt>Penindak lanjut 48 jam</dt><dd>Belum ada. Calon: jaringan zero waste lokal. Tanpa itu, minggu 5–6 hanya sampai "Paham".</dd>
+      <dt>Ukuran</dt><dd>Keluaran: retensi, share. Serapan: % komentar yang menyebut kontrak tonase. Hasil: jumlah permohonan informasi terkirim.</dd>
+      <dt>Asumsi & tandingan</dt><dd>Asumsi: warga mau mengirim surat bila templat ada. Penjelasan tandingan bila PSEL ditunda: masalah pembiayaan, bukan tekanan warga.</dd>
+    </dl>
+  </div>
+
+  <form id="kartu">
+    <div class="field"><label for="f-isu">1. Isu dan momen</label><span class="hint">Kasus apa, di mana, kenapa sekarang. Satu angka terverifikasi bila ada.</span><textarea id="f-isu"></textarea></div>
+    <div class="field"><label for="f-tahap">2. Tahap corong selama 6 minggu</label><span class="hint">Lihat, Paham, Yakin bisa, Bertindak, Bergabung. Boleh lebih dari satu, sebut urutannya.</span><textarea id="f-tahap"></textarea></div>
+    <div class="field"><label for="f-perilaku">3. Tujuan perilaku</label><span class="hint">Siapa melakukan apa, kapan. Hindari "meningkatkan kesadaran".</span><textarea id="f-perilaku"></textarea></div>
+    <div class="field"><label for="f-primer">4. Sasaran primer</label><span class="hint">Orang, bukan lembaga. Apa yang bisa ia berikan?</span><textarea id="f-primer"></textarea></div>
+    <div class="field"><label for="f-sekunder">5. Sasaran sekunder</label><textarea id="f-sekunder"></textarea></div>
+    <div class="field"><label for="f-audiens">6. Audiens dan daya tekannya</label><span class="hint">Siapa yang menonton, di platform apa, dan kenapa sasaran peduli pada mereka.</span><textarea id="f-audiens"></textarea></div>
+    <div class="field"><label for="f-saing">7. Persaingan</label><span class="hint">Perilaku atau keyakinan yang bersaing dengan yang kamu minta.</span><textarea id="f-saing"></textarea></div>
+    <div class="field"><label for="f-jalur">8. Jalur kerja video</label><span class="hint">Agenda, norma, mobilisasi basis, rekrutmen, inokulasi.</span><textarea id="f-jalur"></textarea></div>
+    <div class="field"><label for="f-48">9. Penindak lanjut 48 jam</label><span class="hint">Siapa yang menyambut orang yang tergerak? Kalau belum ada, tulis "belum ada".</span><textarea id="f-48"></textarea></div>
+    <div class="field"><label for="f-ukur">10. Ukuran per lapis</label><span class="hint">Keluaran, serapan, hasil. Dampak opsional.</span><textarea id="f-ukur"></textarea></div>
+    <div class="field"><label for="f-asumsi">11. Asumsi dan penjelasan tandingan</label><span class="hint">Apa yang harus benar supaya strategi ini jalan? Kalau berhasil, apa penjelasan lain selain kampanyemu?</span><textarea id="f-asumsi"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin kartu</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks kartu untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Tujuan perilaku</td><td>"Kesadaran" atau kabur</td><td>Ada tindakan, tanpa pelaku atau waktu</td><td>Siapa, tindakan teramati, tenggat</td></tr>
+        <tr><td>Sasaran</td><td>Lembaga</td><td>Orang, tanpa apa yang bisa ia berikan</td><td>Orang + yang bisa ia berikan + sasaran sekunder</td></tr>
+        <tr><td>Audiens</td><td>"Masyarakat umum"</td><td>Segmen tanpa alasan daya tekan</td><td>Segmen + platform + daya tekan atas sasaran</td></tr>
+        <tr><td>Realisme akun independen</td><td>Menjanjikan perubahan kebijakan dari video</td><td>Realistis tapi tanpa penindak lanjut</td><td>Jujur soal kapasitas; penindak lanjut jelas atau tahap dibatasi</td></tr>
+        <tr><td>Ukuran</td><td>Tayangan saja</td><td>Dua lapis</td><td>Tiga lapis, masing-masing bisa dihitung</td></tr>
+        <tr><td>Asumsi</td><td>Tidak ada</td><td>Asumsi tanpa tandingan</td><td>Asumsi + penjelasan tandingan</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">Skor 9 dari 12 ke atas berarti kartu siap dipakai sebagai dasar naskah di fase B.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Cek paham</span>
+  <h2>Enam soal</h2>
+  <p class="prose muted">Jawab dulu di kepala, lalu buka jawabannya.</p>
+  <div class="prose">
+    <details><summary>1. Video satire PSEL ditonton 2 juta kali. Apa yang bisa dan tidak bisa kamu klaim?</summary><p>Bisa: jangkauan, dan kalau datanya ada, berapa yang menonton sampai habis dan membagikan. Tidak bisa: bahwa sikap 2 juta orang berubah, apalagi bahwa kebijakan bergeser. Klaim dampak butuh lapis hasil (aksi yang terhitung) dan analisis kontribusi dengan penjelasan tandingan.</p></details>
+    <details><summary>2. Kenapa "meningkatkan kesadaran" bukan tujuan yang baik?</summary><p>Tidak menyebut siapa melakukan apa dan kapan, sehingga tidak bisa diukur dan tidak bisa gagal. Kesadaran juga hanya menyentuh motivasi dan kemampuan dalam COM-B; kesempatannya tidak dirancang.</p></details>
+    <details><summary>3. Dinas Lingkungan Hidup Kota adalah sasaran primer. Benar atau salah?</summary><p>Salah menurut Midwest Academy. Sasaran selalu orang: Kepala Dinas tertentu, atau Wali Kota bila dia yang memutuskan. Lembaga tidak bisa merasa tertekan; orang di dalamnya bisa.</p></details>
+    <details><summary>4. Sexy Killers ditonton jutaan kali. Kapasitas apa yang terlihat, dan apa yang tidak?</summary><p>Kapasitas naratif sangat kuat, dibangun lewat ratusan nobar sebelum diunggah. Kapasitas elektoral dan institusional yang mengubah kebijakan batu bara tidak terlihat dari film itu sendiri.</p></details>
+    <details><summary>5. Kenapa penutup "share kalau setuju!" bisa merugikan aksi berikutnya?</summary><p>Dukungan simbolis yang publik bisa memenuhi kebutuhan citra ("aku sudah peduli") sehingga orang kurang terdorong melakukan aksi yang lebih berat. Ajakan privat yang menegaskan nilai cenderung lebih baik. Temuan ini masih diperdebatkan, jadi uji sendiri.</p></details>
+    <details><summary>6. Meowlawan belum punya organisasi penampung. Apa konsekuensinya untuk konten aksi?</summary><p>Jangan meminta aksi "Bergabung" yang tidak ada penyambutnya. Batasi ke tahap yang bisa dilayani (Lihat sampai Bertindak dengan templat dan saluran resmi), atau arahkan ke koalisi yang sudah ada setelah ada kesepakatan dengan mereka.</p></details>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja A1</h2>
+  <ol class="goals">
+    <li>Setiap video punya satu tahap corong tertulis dan satu anak tangga berikutnya.</li>
+    <li>Tidak ada tujuan "meningkatkan kesadaran". Tulis siapa melakukan apa, kapan.</li>
+    <li>Sasaran adalah orang; audiens dipilih karena daya tekannya atas sasaran.</li>
+    <li>Jangan menjanjikan perubahan sikap atau kebijakan dari satu video. Ukur di lapis yang sesuai.</li>
+    <li>Aksi hanya diminta bila ada saluran nyata dan penindak lanjut.</li>
+    <li>Klaim dampak memakai analisis kontribusi, lengkap dengan penjelasan tandingan.</li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">Bacaan</span>
+  <h2>Untuk memperdalam</h2>
+  <ul class="tight">
+    <li>Tufekci, Z. (2017). <i>Twitter and Tear Gas</i>. Yale UP. Gratis di <a href="https://www.twitterandteargas.org/">twitterandteargas.org</a>; baca bagian tentang sinyal kapasitas.</li>
+    <li>Han, H. (2014). <i>How Organizations Develop Activists</i>. Oxford UP, bab pembuka tentang memobilisasi vs mengorganisasi.</li>
+    <li>DellaVigna, S. & Linos, E. (2022). RCTs to Scale. <i>Econometrica</i> 90(1). Versi kerja: NBER w27594.</li>
+    <li>Coppock, A., Hill, S. & Vavreck, L. (2020). The small effects of political advertising are small regardless of context, message, sender, or receiver. <i>Science Advances</i>.</li>
+    <li>Behavioural Insights Team (2014). <i>EAST: Four Simple Ways to Apply Behavioural Insights</i>.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Modul A1 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: efek-kecil-intervensi-informasi, sinyal-kapasitas, tangga-keterlibatan, sasaran-vs-audiens, pemasaran-sosial-hulu, com-b, analisis-kontribusi.</span>
+  <span>Berikutnya: A2 Perhatian, rasa ingin tahu, dan berbagi.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-a1-kartu";
+  var ids = ["f-isu","f-tahap","f-perilaku","f-primer","f-sekunder","f-audiens","f-saing","f-jalur","f-48","f-ukur","f-asumsi"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["KARTU STRATEGI MEOWLAWAN · MODUL A1", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Kartu dikosongkan.";
+  });
+})();
+</script>

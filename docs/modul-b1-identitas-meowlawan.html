@@ -1,0 +1,302 @@
+<title>Modul B1 Identitas Meowlawan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase B Identitas dan Format · Modul B1</span>
+  <h1>Identitas Meowlawan: kucing, suara, fabel</h1>
+  <p class="prose" style="font-size:1.1rem">Apa yang membuat penonton mengenali Meowlawan dalam sekejap, dan kapan alegori hewan justru membingungkan. Keluaran modul ini adalah <mark>kitab persona</mark>: lembar karakter, pemeran, dunia, suara, dan hal yang tidak pernah dilakukan si kucing. Setiap naskah nanti dicek terhadap kitab ini.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Lembar karakter</b></div>
+    <div><span class="eyebrow">Keluaran</span><b>Kitab persona</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Menjelaskan kenapa identitas yang konsisten adalah aset kepercayaan, bukan sekadar gaya.</li>
+    <li>Membangun dunia fabel yang petanya jelas, dan mengenali kapan alegori menjadi kabur.</li>
+    <li>Merancang Meowlawan dan pemeran pendukungnya yang dikenali lewat peran dan properti, bukan ciri fisik.</li>
+    <li>Menetapkan suara, kosakata, dan penutup khas yang membedakan Meowlawan dari banjir video kucing.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Kenapa identitas adalah aset</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p><b>Dikenali dalam sekejap.</b> Riset pemasaran tentang aset khas (Romaniuk 2018, <i>Building Distinctive Brand Assets</i>) menunjukkan warna, karakter, frasa, dan bunyi yang konsisten membuat merek dikenali tanpa harus membaca namanya <span class="ev">SEDANG, untuk merek</span>. Di feed, pengenalan itu terjadi di detik pertama: "oh, ini si kucing itu".</p>
+    <p><b>Persona lebih dipercaya daripada lembaga.</b> Di Indonesia, 44% rutin memperhatikan kreator berita, hanya 25% memperhatikan merek berita (Reuters 2025). Kepercayaan menempel pada tokoh yang dikenal.</p>
+    <p><b>Tokoh yang berulang membangun ikatan.</b> Interaksi parasosial, yaitu hubungan satu arah penonton dengan tokoh yang sering muncul, adalah salah satu jalan hiburan menembus perlawanan (Moyer-Gusé 2008). Itu hanya terjadi kalau tokohnya sama dari video ke video.</p>
+  </div>
+  <div class="callout">
+    <b>Risiko yang harus dijawab identitas ini</b>
+    <p>Sejak 2025 feed dibanjiri video kucing buatan AI. Kalau Meowlawan terlihat seperti itu, akun ini dianggap ikut tren dan berisiko terbaca sebagai konten bertemplat. Pembedanya: <b>gaya gambar sendiri yang konsisten, narator manusia, dan isi yang bersumber</b>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Fabel: tradisi dan aturannya</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Hewan sebagai cermin kekuasaan punya tradisi panjang: dari Si Kancil yang licik dan Hikayat Panca Tanderan dalam sastra Melayu sampai <i>Animal Farm</i> (Orwell 1945). Di Indonesia, "tikus berdasi" sudah lama menjadi lambang koruptor dalam karikatur politik. Fabel bekerja karena tiga hal: <b>jarak</b> (pelanggaran terasa aman ditertawakan), <b>penyederhanaan</b> (satu hewan satu sifat), dan <b>keterbacaan</b> (penonton langsung paham petanya).</p>
+    <p>Rujukan terkuat kita, mindtrap.id, memakai peta yang jelas: singa = raja, hyena = penjilat, rusa = rakyat kecil, berang-berang dan musang = penjaga di setiap sambungan anggaran. Penonton tidak perlu diberi tahu siapa siapa.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Alegori jelas</th><th>Alegori kabur</th></tr></thead>
+      <tbody>
+        <tr><td>Satu hewan, satu peran yang konsisten di semua episode</td><td>Hewan yang sama berganti peran dari video ke video</td></tr>
+        <tr><td>Peran ditandai properti jabatan: stempel, helm tambang, kunci gudang</td><td>Peran hanya bisa ditebak dari dialog</td></tr>
+        <tr><td>Satu konsep per video, dinamai dengan tepat</td><td>Tiga konsep ditumpuk, atau label akademik yang meleset</td></tr>
+        <tr><td>Jembatan ke dunia nyata di tingkat sistem: "sebuah kota juga begitu"</td><td>Jembatan ke orang tertentu, atau tanpa jembatan sama sekali</td></tr>
+        <tr><td>Fabel jelas fiksi; fakta ditandai terpisah</td><td>Fabel disajikan sebagai fakta ("cara menangkap monyet ternyata…")</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Dunia kucing Meowlawan</h2><span class="t">±35 menit</span></div>
+  <div class="prose">
+    <p>Usulan awal, untuk kamu ubah di latihan. Dunia yang paling kaya untuk isu kita adalah <b>kucing dan tikus</b>. Kucing seharusnya menjaga lumbung dari tikus; tapi kucing yang gemuk dan nyaman berteman dengan tikus. Ini alegori siap pakai untuk penegakan aturan yang tumpul, pemberi izin yang akrab dengan pemohon, dan pengawas yang ikut makan.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tokoh</th><th>Peran alegoris</th><th>Dikenali lewat</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Meowlawan</b></td><td>Kucing kampung pengamat; narator yang sinis</td><td>Telinga robek satu, ekor bengkok, kalung tali rafia, tatapan datar</td><td>Bukan pahlawan; ia mengamati dan menyindir</td></tr>
+        <tr><td><b>Kucing Gendut Kantor</b></td><td>Pemegang kewenangan: pemberi izin, kepala dinas, penguasa kota</td><td>Stempel, kursi empuk, papan nama jabatan</td><td>Selalu jabatan, tidak pernah orang tertentu</td></tr>
+        <tr><td><b>Juragan Tikus</b></td><td>Pemodal, pemegang konsesi, operator proyek</td><td>Helm proyek, koper, kontrak panjang</td><td>Klise "tikus = koruptor" dipakai sadar; jangan dipakai untuk warga</td></tr>
+        <tr><td><b>Kucing-kucing kampung</b></td><td>Warga yang menanggung</td><td>Ember air, masker, rumah di pinggir sungai</td><td>Tidak pernah ditertawakan; yang lucu adalah keadaan mereka</td></tr>
+        <tr><td><b>Burung Beo Istana</b></td><td>Juru bicara dan dalih resmi</td><td>Pengeras suara, papan "demi kepentingan umum"</td><td>Tempat untuk bongkar dalih</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Dunia berulang.</b> Satu kota tanpa nama yang selalu dibuka dengan "Di kota ini…" (sinyal genre yang sedang ramai, dan penonton membayangkan kotanya sendiri), dengan empat lokasi tetap: lumbung atau gudang, sungai, kantor dinas, dan tungku atau menara proyek. Penonton belajar petanya sekali, lalu tiap episode langsung dipahami.</p>
+  </div>
+  <div class="callout">
+    <b>Tiga aturan bentuk tubuh dan warna bulu</b>
+    <p>1. Tokoh jahat tidak pernah ditandai dengan bulu gelap atau hitam; itu jalan pintas ke colorism, dan "kucing hitam sial" adalah stereotip yang ikut terbawa. 2. Gemuk menandai <i>kenyamanan jabatan</i> lewat properti (kursi, piring penuh), bukan ejekan tubuh. 3. Ras kucing (kampung vs anggora atau persia) boleh menjadi metafora kelas, tapi tidak dipakai untuk menunjuk suku, daerah, atau agama.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Siapa yang bercerita</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pilihan narator</th><th>Contoh</th><th>Kekuatan</th><th>Kelemahan</th></tr></thead>
+      <tbody>
+        <tr><td>Orang ketiga, tenang</td><td>mindtrap.id: "Singa ini tidak pernah mendengar kabar buruk…"</td><td>Berwibawa, cocok untuk fabel politik</td><td>Dingin; persona narator tidak terasa</td></tr>
+        <tr><td>"Kamu" sebagai pelaku</td><td>Dunia Ngonten: "Kalau kamu suka menjilat, selamat!"</td><td>Relevansi diri, cepat</td><td>Episodik; sudah jadi templat</td></tr>
+        <tr><td><b>Meowlawan bercerita dengan sela sinis</b></td><td>"Di kota ini, sampah tidak dibuang. Sampah dibakar. Katanya jadi listrik. Meong."</td><td>Persona terasa; fabel dan komentar dalam satu suara</td><td>Butuh disiplin supaya selanya tidak menjadi ceramah</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Usulan: <b>Meowlawan bercerita di orang ketiga, dengan satu-dua sela pendek di orang pertama</b>. Format "kamu" disimpan untuk pilar praktik (biogas, cara cek RDTR), tempat mesin itu paling berguna.</p>
+    <p><b>Suara narator.</b> Narator manusia membedakan dari konten AI. Tapi suara asli adalah penanda identitas yang kuat (lihat protokol keamanan). Pilihannya: suaramu sendiri dengan risiko dikenali, narator lain yang dipercaya, atau suara sintetis yang dilabeli. Ini keputusanmu; aku mencatat pilihan apa pun di kitab persona.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Kosakata dan larangan</h2><span class="t">±20 menit</span></div>
+  <div class="compare">
+    <div class="good"><b>Boleh dan khas</b><p>Bahasa Indonesia santai yang dipahami nasional; satu-dua kata khas yang diulang ("Meong." sebagai titik); istilah teknis diberi nama setelah fungsinya dipahami; satu kalimat kutipan di akhir.</p></div>
+    <div class="bad"><b>Tidak pernah</b><p>Ejekan wajah, tubuh, warna kulit, asal daerah, agama; nama atau samaran orang nyata; "kamu harus", "yuk kita", "jangan lupa" di pilar Lihat; salam pembuka dan logo di detik pertama; label akademik yang belum dicek.</p></div>
+  </div>
+  <div class="prose">
+    <p>Bahasa daerah dan logat menarik, tapi membatasi jangkauan dan berisiko terbaca menertawakan daerah tertentu. Pakai hanya kalau tokohnya memang dari dunia itu dan tidak dijadikan bahan tawa.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Penutup khas: struk</h2><span class="t">±15 menit</span></div>
+  <div class="prose">
+    <p>Penutup bertanda tangan adalah aset khas yang paling mudah diingat. Usulan: <b>struk kasir</b> yang tercetak di akhir video, dengan cap telapak kucing:</p>
+  </div>
+  <div class="example">
+    <span class="eyebrow">Contoh struk · episode PSEL</span>
+    <dl>
+      <dt>UNTUNG</dt><dd>Operator tungku, kontrak 30 tahun</dd>
+      <dt>TANGGUNG</dt><dd>Warga sekitar tungku, kas kota</dd>
+      <dt>CATATAN</dt><dd>Sampah tidak hilang. Ia pindah ke paru-paru.</dd>
+    </dl>
+  </div>
+  <p class="prose">Struk mewujudkan benang pengikat semua isu, <mark>siapa untung, siapa menanggung</mark>, dan cocok untuk pilar mana pun: satire, cara kerja, sampai praktik. Struk juga tempat alami untuk efikasi tingkat seri tanpa menggurui, misalnya baris "BISA DICEK: dokumen AMDAL, Dinas LH".</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Lembar karakter dan kitab persona</h2><span class="t">±45 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-k1">1. Meowlawan: siluet, dua warna, satu kebiasaan</label><span class="hint">Apa yang membuatnya dikenali dalam bayangan hitam saja? Dua warna dominan apa? Satu gerak atau ucapan yang selalu ia lakukan?</span><textarea id="f-k1"></textarea></div>
+    <div class="field"><label for="f-k2">2. Sifat dan batas Meowlawan</label><span class="hint">Tiga kata sifat, dan tiga hal yang tidak pernah ia lakukan.</span><textarea id="f-k2"></textarea></div>
+    <div class="field"><label for="f-k3">3. Tiga pemeran pendukung</label><span class="hint">Untuk masing-masing: peran alegoris (jabatan atau posisi dalam sistem), properti yang menandainya, dan kenapa tidak bisa dibaca sebagai orang tertentu.</span><textarea id="f-k3" style="min-height:110px"></textarea></div>
+    <div class="field"><label for="f-k4">4. Dunia</label><span class="hint">Empat lokasi tetap di "kota ini" (tanpa nama kota), dan tanda visual yang membuat dunianya dikenali.</span><textarea id="f-k4"></textarea></div>
+    <div class="field"><label for="f-k5">5. Narator dan suara</label><span class="hint">Siapa yang bercerita, dari sudut pandang apa, dan pilihan suaranya (sendiri, orang lain, sintetis berlabel).</span><textarea id="f-k5"></textarea></div>
+    <div class="field"><label for="f-k6">6. Lima kata atau frasa khas</label><span class="hint">Termasuk cara membuka dan menutup.</span><textarea id="f-k6"></textarea></div>
+    <div class="field"><label for="f-k7">7. Struk untuk satu isu</label><span class="hint">UNTUNG, TANGGUNG, CATATAN. Boleh tambah satu baris efikasi.</span><textarea id="f-k7"></textarea></div>
+    <div class="field"><label for="f-k8">8. Adegan contoh 15 detik</label><span class="hint">Pembuka fabel di dunia kucing untuk isu pilihanmu, dengan suara Meowlawan.</span><textarea id="f-k8"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin lembar</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks lembar karakter untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Keterkenalan</td><td>Kucing generik</td><td>Ada ciri, tapi tidak terbaca dalam siluet</td><td>Siluet, dua warna, satu kebiasaan yang khas</td></tr>
+        <tr><td>Peta alegori</td><td>Peran tumpang tindih</td><td>Peran jelas, ditandai lewat dialog</td><td>Satu tokoh satu peran, ditandai properti</td></tr>
+        <tr><td>Aman dari uji tetangga</td><td>Tokoh mirip orang nyata</td><td>Ada petunjuk yang terlalu spesifik</td><td>Jabatan dan sistem, bukan orang</td></tr>
+        <tr><td>Aturan tubuh dan warna</td><td>Jahat = bulu gelap atau tubuh diejek</td><td>Tanpa ejekan, tapi belum sadar aturan</td><td>Kelas dan kuasa ditandai properti</td></tr>
+        <tr><td>Suara</td><td>Ceramah atau generik</td><td>Khas tapi belum konsisten</td><td>Khas, konsisten, ada larangan yang jelas</td></tr>
+        <tr><td>Struk dan adegan</td><td>Tidak menjawab untung-tanggung</td><td>Menjawab, tidak lucu</td><td>Menjawab, lucu, siap dipakai</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja B1 (kitab persona)</h2>
+  <ol class="goals">
+    <li>Setiap naskah memakai tokoh, peran, dan properti dari kitab persona; tokoh baru ditambahkan ke kitab dulu.</li>
+    <li>Satu hewan satu peran, konsisten di semua episode; peran ditandai properti jabatan.</li>
+    <li>Tokoh jahat tidak pernah ditandai bulu gelap, ras kucing yang merujuk suku, atau ejekan tubuh.</li>
+    <li>Narator: Meowlawan, orang ketiga dengan sela pendek; format "kamu" untuk pilar praktik.</li>
+    <li>Setiap video ditutup struk untung–tanggung bercap telapak.</li>
+    <li>Kota tidak diberi nama; pembuka dunia selalu "Di kota ini…". Ciri khas datang dari kucing, dunia visual, dan struk.</li>
+    <li>Tidak ada logo atau salam di detik pertama; tanda tangan hanya di akhir.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul B1 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: aset-khas-akun, fabel-konsep-kita, takaran-keberanian-satire, menyindir-ke-atas, uji-tetangga, kreator-sebagai-pintu-berita, seri-dan-tokoh-berulang, keamanan-kreator.</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/1ESv2NoWNETaJvoxAtXGQt">Tes fase A</a>. Berikutnya: B2 Pemantauan isu dan jangkar fakta.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-b1-persona";
+  var ids = ["f-k1","f-k2","f-k3","f-k4","f-k5","f-k6","f-k7","f-k8"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LEMBAR KARAKTER MEOWLAWAN · MODUL B1", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Lembar dikosongkan.";
+  });
+})();
+</script>

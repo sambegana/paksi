@@ -1,0 +1,342 @@
+<title>Modul A2 Perhatian dan Berbagi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase A Fondasi · Modul A2</span>
+  <h1>Perhatian, rasa ingin tahu, dan berbagi</h1>
+  <p class="prose" style="font-size:1.1rem">Apa yang terjadi di tiga detik pertama, kenapa orang menonton sampai habis, kenapa sebagian video dibagikan, dan klaim "otak" mana yang palsu. Pegangan modul ini: <mark>perhatian itu keputusan, bukan kapasitas</mark>. Orang sanggup menonton berjam-jam; yang kita perebutkan adalah keputusan untuk tidak menggeser layar.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Pembuka & angka</b></div>
+    <div><span class="eyebrow">Cek paham</span><b>6 soal</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Menjelaskan apa yang menentukan keputusan bertahan di detik pertama, dan kenapa "rentang perhatian 8 detik" adalah mitos.</li>
+    <li>Menulis pembuka dengan celah rasa ingin tahu yang pas: spesifik, dekat, dan dijawab di video itu juga.</li>
+    <li>Memilih emosi yang membuat video dibagikan tanpa merusak tujuan gerakan.</li>
+    <li>Mengubah angka besar menjadi satuan pembanding yang setara definisinya.</li>
+    <li>Menyaring klaim "neuro" di materi kursus dan pemasaran.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Tiga detik pertama</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Di semua video rujukan berbahasa Indonesia, kata pertama keluar di detik <b>0,00</b>. Tidak ada intro, logo, atau salam. Premis lengkap selesai sebelum detik 5. Ini sebelas kalimat pembuka yang sudah kita transkrip:</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Video</th><th>Kalimat pembuka</th><th>Tipe</th></tr></thead>
+      <tbody>
+        <tr><td>Sawit</td><td>"Kalo kamu tanam 1 pohon sawit di pekaranganmu, 3 tahun lagi dia berbuah."</td><td>Kalau kamu + tindakan kecil</td></tr>
+        <tr><td>Pejabat korup</td><td>"Kalau kamu suka menjilat, selamat! Kamu bisa nyalon jadi pejabat."</td><td>Kalau kamu + pelanggaran langsung</td></tr>
+        <tr><td>Adik serakah</td><td>"Kalau bisnis keluargamu udah 20 tahun mandek dan kamu nggak punya jabatan apa-apa, gampang."</td><td>Kalau kamu + masalah + "gampang"</td></tr>
+        <tr><td>Blokir</td><td>"Kalau ada nomor asing nelpon kamu terus-terusan, kamu tinggal pencet blokir di HP."</td><td>Pengalaman sehari-hari, lalu dilompatkan ke kekuasaan</td></tr>
+        <tr><td>Raja Kokop</td><td>"Kalo kamu suka dengan kokopan, eh, ke-om… kekompakan wargamu…"</td><td>Salah ucap yang disengaja (plesetan)</td></tr>
+        <tr><td>Biogas</td><td>"Kalau kamu gali lubang di halaman, terus buang sisa dapur… kamu udah punya lubang kompos."</td><td>Kalau kamu + "kamu udah punya X"</td></tr>
+        <tr><td>Maggot</td><td>"Kalau kamu tampung kotoran ayam di bak… kamu udah punya peternakan maggot."</td><td>Kalau kamu + "kamu udah punya X"</td></tr>
+        <tr><td>Tambak udang</td><td>"Kalo kamu gali kolam di pinggir pantai, isi air laut, terus kamu sebar 400.000 bayi udang, kamu udah punya tambak udang."</td><td>Kalau kamu + angka konkret</td></tr>
+        <tr><td>Rumah Belanda</td><td>"Pernah nggak masuk rumah tua peninggalan Belanda? … Padahal nggak ada AC. Kok bisa sih?"</td><td>Pertanyaan pengalaman</td></tr>
+        <tr><td>Where does your trash go</td><td>"If you throw something away, it doesn't just disappear."</td><td>Pernyataan yang membantah anggapan</td></tr>
+        <tr><td>Gimli Glider</td><td>"In 1983, a passenger jet ran out of fuel at 41,000 feet above Canada."</td><td>Fakta ganjil</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Delapan dari sebelas memakai "kalau kamu". Ada dasar risetnya: pembaca yang diberi kata ganti "kamu" cenderung mengambil sudut pandang pelaku (Brunyé dkk. 2009, <i>Psychological Science</i>) <span class="ev">SEDANG</span>. Satu riset otak menemukan reaksi di <b>awal</b> video (naiknya aktivitas area antisipasi imbalan, turunnya area rasa tidak nyaman) meramalkan berapa banyak orang menonton video YouTube itu secara keseluruhan (Tong dkk. 2020, <i>PNAS</i>, n=36) <span class="ev">SEDANG</span>.</p>
+    <p>Data platform mendukung arah yang sama. TikTok menyarankan proposisi muncul di 3 detik pertama dan kail di 6 detik pertama, tapi itu panduan <b>iklan</b> dengan metode yang tidak dibuka <span class="ev l">DATA PLATFORM</span>. YouTube Studio punya metrik "Viewed vs swiped away" untuk Shorts, tanpa patokan resmi. Itulah angka yang dipakai untuk menguji pembuka, bukan jumlah tayangan.</p>
+  </div>
+  <div class="callout">
+    <b>Catatan hitungan tayangan</b>
+    <p>Sejak 31 Maret 2025, YouTube menghitung satu tayangan Shorts setiap kali video mulai atau diputar ulang, tanpa durasi minimum. Angka tayangan Shorts sekarang mengukur "tampil", bukan "ditonton". Untuk menilai pembuka, pakai <b>engaged views</b> dan <b>swiped away</b>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Mitos yang perlu dibuang</h2><span class="t">±15 menit</span></div>
+  <p class="prose">Kursus konten dan materi pemasaran sering memakai klaim "otak" yang terdengar ilmiah. Lima yang paling sering muncul:</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Klaim</th><th>Asal-usul</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>"Rentang perhatian manusia 8 detik, kalah dari ikan mas"</td><td>Dipinjam laporan Microsoft Canada (2015) dari situs Statistic Brain yang tidak bisa menunjukkan sumber. BBC (2017) melacaknya dan tidak menemukan studi asalnya.</td><td><span class="ev l">MITOS</span></td></tr>
+        <tr><td>"Cerita melepas oksitosin yang membuat orang percaya dan menyumbang"</td><td>Klaim Paul Zak. Replikasi terdaftar berdaya uji tinggi tidak menemukan efek oksitosin pada kepercayaan (Declerck dkk. 2020, <i>Nature Human Behaviour</i>).</td><td><span class="ev l">DIPERSOALKAN</span></td></tr>
+        <tr><td>"Dopamin membuat penonton ketagihan"</td><td>Penyederhanaan dari riset rasa ingin tahu. Rasa ingin tahu memang melibatkan sirkuit imbalan, tapi tidak ada bukti satu video membuat "ketagihan".</td><td><span class="ev l">DILEBIH-LEBIHKAN</span></td></tr>
+        <tr><td>"Orang otak kiri vs otak kanan"</td><td>Studi 1.011 subjek tidak menemukan tipe orang "otak kiri" atau "otak kanan" (Nielsen dkk. 2013, <i>PLoS ONE</i>).</td><td><span class="ev l">MITOS</span></td></tr>
+        <tr><td>"Orang ingat 10% yang dibaca, 20% yang didengar…"</td><td>Kerucut Pengalaman Edgar Dale tidak memuat angka; persentase itu tidak punya dasar riset (Subramony dkk. 2014).</td><td><span class="ev l">MITOS</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">Kalimat penggantinya: orang tidak kekurangan kapasitas perhatian; mereka punya terlalu banyak pilihan di feed. Video bersaing di keputusan bertahan, bukan melawan otak yang "rusak".</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Celah rasa ingin tahu yang pas</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>George Loewenstein (1994) merumuskan teori <b>celah informasi</b>: rasa ingin tahu muncul ketika orang sadar ada celah kecil dalam pengetahuannya. Celah yang terlalu besar ("rahasia alam semesta") atau terlalu kabur ("kamu nggak bakal percaya…") tidak memicu apa-apa <span class="ev k">KUAT sebagai teori</span>.</p>
+    <p>Riset otak menambahkan dua hal. Rasa ingin tahu mengaktifkan sirkuit antisipasi imbalan, dan <b>jawaban atas pertanyaan yang membuat penasaran lebih diingat</b> (Kang dkk. 2009; Gruber dkk. 2014) <span class="ev">SEDANG</span>. Klaim lanjutannya, bahwa apa pun yang tampil saat orang penasaran ikut diingat, gagal direplikasi untuk materi yang kompleks pada 2024 <span class="ev l">DIPERSOALKAN</span>.</p>
+    <p>Uji lapangan terbesar soal ini memakai 8.977 eksperimen judul di Upworthy (Aubin Le Quéré & Matias 2025, <i>Scientific Reports</i>) <span class="ev k">KUAT</span>. Hubungan antara seberapa konkret judul dan seberapa banyak diklik berbentuk lengkung: judul yang terlalu kabur kalah, judul yang terlalu lengkap juga kalah. Yang menang adalah celah yang <mark>pas</mark>.</p>
+  </div>
+  <div class="compare">
+    <div class="bad"><b>Terlalu kabur</b><p>"Kamu nggak bakal percaya apa yang terjadi sama sampahmu."</p></div>
+    <div class="bad"><b>Terlalu lengkap</b><p>"PSEL membakar sampah, menghasilkan abu beracun, dan dikunci kontrak 30 tahun."</p></div>
+    <div class="good"><b>Pas</b><p>"Kalau kamu buang sampah ke tungku raksasa, kotamu dibayar listrik. Tapi tungkunya minta jatah tiap hari."</p></div>
+  </div>
+  <div class="prose">
+    <p><b>Mesin "Tapi… Jadi…" adalah rangkaian celah mikro.</b> Setiap "Tapi" membuka celah baru, setiap "Jadi" menutupnya dan langsung membuka yang berikutnya. Contoh di video tambak udang: "Besok paginya, airnya tinggal setengah." Penonton bertanya kenapa, dan tiga detik kemudian dijawab: "Tanah pasirnya nyerap air kayak sponge." Letakkan fakta yang paling ingin kamu tanamkan <b>tepat setelah</b> celah tertutup, karena di situ ingatan paling kuat.</p>
+    <p><b>Syaratnya: celah harus dijawab di video itu juga.</b> Janji yang tidak ditepati, atau menggantung ke "part 2" tanpa jawaban sementara, merusak kepercayaan. Penutup berseri boleh membuka celah baru, asalkan celah utama video sudah tertutup.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Emosi dan berbagi</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Konten yang membangkitkan emosi lebih banyak dibagikan. Tapi riset terbarunya lebih bernuansa daripada nasihat "bikin marah, pasti viral".</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Temuan</th><th>Sumber</th><th>Bukti</th><th>Untuk Meowlawan</th></tr></thead>
+      <tbody>
+        <tr><td>Emosi yang membangkitkan (kagum, marah, cemas) lebih dibagikan; sedih menekan berbagi</td><td>Berger & Milkman 2012 (artikel NYT). Uji ulang 2024: keterbangkitan tubuh yang tidak terkait isi <b>tidak</b> menaikkan berbagi</td><td><span class="ev">SEDANG</span></td><td>Pola korelasinya tetap; jangan percaya "naikkan adrenalin, pasti share"</td></tr>
+        <tr><td>Tiap kata negatif di judul menaikkan klik ±2,3%; penggeraknya <b>sedih</b>, bukan marah</td><td>Robertson dkk. 2023, <i>Nature Human Behaviour</i>, 105.000 varian judul Upworthy</td><td><span class="ev k">KUAT</span></td><td>Akibat yang menyedihkan (anak batuk, desa disapu banjir) menarik, asal ada jalan keluar</td></tr>
+        <tr><td>Tiap kata moral-emosional menaikkan sebaran ±12%</td><td>Meta-analisis Brady dkk. 2025, <i>PNAS Nexus</i>, 27 studi</td><td><span class="ev k">KUAT, efek kecil</span></td><td>Satu-dua kata kuat cukup; jangan jejali naskah dengan kecaman</td></tr>
+        <tr><td>Rujukan ke kelompok lawan menaikkan sebaran ±67% per kata, lebih kuat dari emosi apa pun</td><td>Rathje, Van Bavel & van der Linden 2021, <i>PNAS</i>, 2,73 juta unggahan</td><td><span class="ev">SEDANG–KUAT</span></td><td>Ini sumber "ad hominem memantik". Arahkan ke pemegang kuasa, jangan ke kelompok warga (lihat takaran keberanian)</td></tr>
+        <tr><td>Publik sendiri menilai konten memecah-belah <b>seharusnya</b> tidak viral</td><td>Rathje dkk. 2024, <i>Perspectives on Psychological Science</i></td><td><span class="ev">SEDANG</span></td><td>Yang menyebar belum tentu yang dihormati</td></tr>
+        <tr><td>Iklan yang berfokus informasi, dan merek yang muncul di awal, menurunkan berbagi; kehangatan dan rasa geli menaikkannya</td><td>Tellis dkk. 2019, <i>Journal of Marketing</i></td><td><span class="ev">SEDANG</span></td><td>Jangan buka dengan logo atau "Halo, ini Meowlawan"; tanda tangan di akhir</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Racikan emosi Meowlawan</b>
+    <p><b>Geli</b> untuk membuka dan menjangkau yang belum sepakat. <b>Marah yang terarah</b> ke keputusan dan pemegang kuasa. <b>Sedih</b> secukupnya lewat akibat yang konkret. <b>Kagum atau lega</b> di akhir lewat efikasi. Ingat: berbagi bukan persuasi. Yang paling rajin membagikan biasanya yang sudah sepakat, dan itu cocok dengan jalur mobilisasi basis di A1.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Angka yang terasa, dan setara</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p><b>Mati rasa psikis.</b> Empati tidak naik seiring jumlah korban; sejak korban lebih dari satu, rasa iba bahkan bisa menurun (Slovic 2007; Västfjäll dkk. 2014) <span class="ev">SEDANG</span>. Tapi klaim populer "satu korban teridentifikasi selalu menang" ternyata lemah: meta-analisisnya hanya r=0,05, dan analisis ulang 2023 mendekati nol <span class="ev l">DIPERSOALKAN</span>.</p>
+    <p><b>Satuan pembanding</b> lebih kuat buktinya. Kalimat seperti "kira-kira seluas…" memperbaiki ingatan, perkiraan, dan kemampuan mendeteksi angka yang salah (Barrio, Goldstein & Hofman 2016, tiga eksperimen, &gt;3.200 orang) <span class="ev k">SEDANG–KUAT</span>. Polanya di video sawit: satuan tunggal yang dekat ("40 ribu, buat beli token listrik aja kurang"), naik bertahap, lalu angka besar diterjemahkan ("144 kali luas Jakarta").</p>
+    <p><b>Syarat yang tidak bisa ditawar: setara definisinya.</b> Video sawit gagal di sini, karena luas lahan <i>terbakar</i> disamakan dengan luas <i>kebun sawit</i>. Vault kita juga pernah mengalaminya: brief data center memakai 150 liter/orang/hari untuk Jatiluhur tapi 100 liter untuk Batam, sehingga "setara kebutuhan X ribu warga" tidak bisa dibandingkan.</p>
+  </div>
+  <div class="compare">
+    <div class="bad"><b>Tidak setara</b><p>"Sembilan data center di Nongsa minum air setara kebutuhan 290 ribu warga." (memakai 100 L/orang tanpa menyebutnya, sementara angka lain di brief memakai 150 L)</p></div>
+    <div class="good"><b>Setara dan bersumber</b><p>"Sembilan data center di KEK Nongsa diproyeksikan butuh ±29 juta liter sehari pada 2032. Itu 8,4% pasokan air Batam, dan ±4 kali sisa air kota." (angka vault, terverifikasi di sesi data center)</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Neurosains yang serius, tanpa pemindai otak</h2><span class="t">±15 menit</span></div>
+  <div class="prose">
+    <p>Ada riset otak tentang berbagi yang cukup kuat. Scholz dkk. (2017, <i>PNAS</i>) menemukan orang membagikan artikel ketika artikel itu terasa <b>relevan untuk dirinya</b> dan <b>berguna secara sosial</b> ("temanku perlu tahu ini"); dua hal itu bergabung menjadi penilaian "bernilai" <span class="ev">SEDANG</span>. Pelajarannya bisa dipakai tanpa alat apa pun: buat penonton merasa "ini soal aku" (kata "kamu", kotanya sendiri, tagihannya sendiri) dan "ini perlu diketahui orang lain".</p>
+    <p>Batasnya juga penting. Membaca "area X menyala berarti emosi Y" lemah, karena satu area otak melayani banyak fungsi (Poldrack 2006). Studi "kelompok fokus saraf" yang sering dikutip vendor hanya membandingkan tiga kampanye (Falk dkk. 2012). Jadi jasa "neuromarketing" tidak lebih bisa diandalkan daripada uji A/B murah di platform.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Lima pembuka dan dua angka</h2><span class="t">±40 menit</span></div>
+  <div class="prose">
+    <p>Topik: PSEL atau insinerator, boleh kasus yang sama dengan kartu A1. Isi, tekan <b>Salin latihan</b>, tempel ke chat. Isian tersimpan otomatis di peramban ini.</p>
+  </div>
+  <form id="kartu">
+    <div class="field"><label for="f-p1">1. Pembuka "Kalau kamu…" dengan tindakan kecil sehari-hari</label><span class="hint">Maksimal 20 kata. Selesai sebelum detik 5.</span><textarea id="f-p1"></textarea></div>
+    <div class="field"><label for="f-p2">2. Pembuka pertanyaan pengalaman ("Pernah nggak…")</label><textarea id="f-p2"></textarea></div>
+    <div class="field"><label for="f-p3">3. Pembuka pernyataan yang membantah anggapan umum</label><span class="hint">Contoh pola: "Sampah yang dibakar itu nggak hilang."</span><textarea id="f-p3"></textarea></div>
+    <div class="field"><label for="f-p4">4. Pembuka paling kabur yang bisa kamu tulis</label><span class="hint">Sengaja buat yang buruk, sebagai pembanding.</span><textarea id="f-p4"></textarea></div>
+    <div class="field"><label for="f-p5">5. Pembuka paling lengkap yang bisa kamu tulis</label><span class="hint">Sengaja buat yang menjawab semuanya di awal.</span><textarea id="f-p5"></textarea></div>
+    <div class="field"><label for="f-rank">6. Urutkan kelimanya dari celah paling pas ke paling buruk, dan beri alasan singkat</label><textarea id="f-rank"></textarea></div>
+    <div class="field"><label for="f-a1">7. Angka pertama → satuan pembanding</label><span class="hint">Ambil satu angka berstatus terverifikasi dari vault (mis. timbulan sampah Makassar ±1.034 t/hari, atau sampah yang sampai TPA ±707 t/hari). Tulis satuan pembandingnya dan cek apakah definisinya setara.</span><textarea id="f-a1"></textarea></div>
+    <div class="field"><label for="f-a2">8. Angka kedua → satuan pembanding</label><textarea id="f-a2"></textarea></div>
+    <div class="field"><label for="f-emosi">9. Racikan emosi untuk video ini</label><span class="hint">Emosi apa di pembuka, di tengah, di akhir? Siapa sasaran marahnya?</span><textarea id="f-emosi"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Pembuka 1–3: kecepatan</td><td>Premis lewat dari 5 detik</td><td>Sebagian ≤5 detik</td><td>Semua ≤20 kata, premis jelas sebelum detik 5</td></tr>
+        <tr><td>Pembuka 1–3: celah</td><td>Kabur atau sudah terjawab</td><td>Celah ada tapi umum</td><td>Celah spesifik yang bisa dijawab di video</td></tr>
+        <tr><td>Relevansi diri</td><td>Tidak menyentuh penonton</td><td>Menyentuh, tapi abstrak</td><td>Penonton merasa "ini soal aku": kota, tagihan, tindakan sehari-hari</td></tr>
+        <tr><td>Peringkat dan alasan</td><td>Tanpa alasan</td><td>Alasan intuitif</td><td>Alasan memakai konsep celah yang pas</td></tr>
+        <tr><td>Satuan pembanding</td><td>Angka belum terverifikasi atau tidak setara</td><td>Setara tapi tidak dekat dengan penonton</td><td>Terverifikasi, setara, dan dekat</td></tr>
+        <tr><td>Racikan emosi</td><td>Marah ke warga atau tanpa arah</td><td>Arah benar, tanpa jalan keluar</td><td>Geli/sedih/marah terarah, ditutup efikasi</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Cek paham</span>
+  <h2>Enam soal</h2>
+  <div class="prose">
+    <details><summary>1. Seorang mentor konten bilang "rentang perhatian Gen Z cuma 8 detik". Apa jawabanmu?</summary><p>Angka itu tidak punya sumber; asalnya situs yang tidak bisa menunjukkan studinya. Yang benar: orang membuat keputusan bertahan dengan cepat karena pilihannya banyak, bukan karena otaknya tidak mampu memperhatikan lama.</p></details>
+    <details><summary>2. Kenapa "kamu nggak bakal percaya…" adalah pembuka yang lemah?</summary><p>Celahnya terlalu kabur. Penonton tidak tahu apa yang tidak mereka ketahui, jadi rasa ingin tahu tidak terpicu. Uji lapangan Upworthy menunjukkan judul yang terlalu kabur kalah dari judul dengan celah yang pas.</p></details>
+    <details><summary>3. Di mana sebaiknya fakta paling penting diletakkan?</summary><p>Tepat setelah celah rasa ingin tahu tertutup. Jawaban atas pertanyaan yang membuat penasaran paling mudah diingat.</p></details>
+    <details><summary>4. Menyebut "kelompok lawan" menaikkan sebaran ±67% per kata. Kenapa tidak dipakai maksimal?</summary><p>Karena menaikkan polarisasi dan membuat yang belum sepakat menutup diri, sementara publik sendiri menilai konten memecah-belah tidak pantas viral. Untuk Meowlawan, energi itu diarahkan ke pemegang kuasa dan keputusannya, bukan ke kelompok warga.</p></details>
+    <details><summary>5. Kenapa membuka video dengan "Halo, ini Meowlawan!" merugikan?</summary><p>Riset iklan YouTube menemukan merek yang muncul di awal menurunkan berbagi, dan detik pertama adalah saat keputusan bertahan dibuat. Tanda tangan akun ditaruh di akhir.</p></details>
+    <details><summary>6. Video sawit bilang "kamu punya 9,5 juta hektar kebun sawit… segitulah hutan yang terbakar". Apa masalahnya, menurut konsep satuan pembanding?</summary><p>Definisinya tidak setara: luas area terbakar disamakan dengan luas kebun. Satuan pembanding hanya membantu kalau definisinya sama; kalau tidak, video mudah dibantah dan seluruh pesannya ikut jatuh.</p></details>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja A2</h2>
+  <ol class="goals">
+    <li>Kata pertama di detik 0; premis lengkap sebelum detik 5; tanpa intro, logo, atau salam.</li>
+    <li>Celah rasa ingin tahu spesifik dan dijawab di video itu juga; setiap "Tapi" membuka celah baru.</li>
+    <li>Fakta paling penting diletakkan tepat setelah celah tertutup.</li>
+    <li>Racikan emosi: geli untuk membuka, marah terarah ke pemegang kuasa, sedih lewat akibat konkret, lega lewat efikasi.</li>
+    <li>Satu angka besar diterjemahkan ke satuan pembanding yang setara definisinya, dengan sumber di layar.</li>
+    <li>Tidak memakai klaim "8 detik", oksitosin, "dopamin bikin ketagihan", otak kiri/kanan, atau "ingat 10%".</li>
+    <li>Pembuka diuji dengan "viewed vs swiped away" dan engaged views, bukan jumlah tayangan.</li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">Bacaan</span>
+  <h2>Untuk memperdalam</h2>
+  <ul class="tight">
+    <li>Loewenstein, G. (1994). The psychology of curiosity. <i>Psychological Bulletin</i> 116(1). Baca bersama Aubin Le Quéré & Matias (2025), <i>Scientific Reports</i>.</li>
+    <li>Berger, J. & Milkman, K. (2012). What makes online content viral? <i>Journal of Marketing Research</i> 49(2). Baca bersama uji ulang Prowten dkk. (2024), <i>Psychological Science</i>.</li>
+    <li>Rathje, S., Van Bavel, J. & van der Linden, S. (2021). Out-group animosity drives engagement on social media. <i>PNAS</i>.</li>
+    <li>Robertson, C. dkk. (2023). Negativity drives online news consumption. <i>Nature Human Behaviour</i>.</li>
+    <li>Barrio, P., Goldstein, D. & Hofman, J. (2016). Improving comprehension of numbers in the news. <i>CHI 2016</i>.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Modul A2 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: pembuka-tiga-detik, celah-rasa-ingin-tahu, emosi-moral-dan-berbagi, satuan-pembanding, mitos-perhatian-dan-neuro, takaran-keberanian-satire.</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/8YKyBsqFSdq25HF2bXSfWs">A1 Video di dalam gerakan sosial</a>. Berikutnya: A3 Persuasi, framing, dan humor.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-a2-latihan";
+  var ids = ["f-p1","f-p2","f-p3","f-p4","f-p5","f-rank","f-a1","f-a2","f-emosi"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL A2", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>

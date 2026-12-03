@@ -1,0 +1,326 @@
+<title>Modul A4 Audiens Indonesia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase A Fondasi · Modul A4</span>
+  <h1>Audiens Indonesia dan persona per pilar</h1>
+  <p class="prose" style="font-size:1.1rem">Siapa yang menonton di platform mana, apa yang mereka percayai, isu apa yang mereka pedulikan, dan bagaimana tahu dugaan kita salah. Pegangan modul ini: <mark>persona adalah hipotesis, analitik adalah hakimnya</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Matriks & uji</b></div>
+    <div><span class="eyebrow">Penutup</span><b>Fase A</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Membaca data audiens Indonesia dengan benar, termasuk membedakan survei, data iklan, dan klaim vendor.</li>
+    <li>Memilih kanal dan format per segmen, termasuk WhatsApp sebagai jalur sebaran kedua.</li>
+    <li>Membingkai isu lewat pintu yang memang diminati: kesehatan, dompet, ketimpangan.</li>
+    <li>Menyusun persona per pilar sebagai hipotesis, dan merancang cara mengujinya.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Siapa yang online, di mana</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Angka</th><th>Konteks</th><th>Sumber</th><th>Bukti</th></tr></thead>
+      <tbody>
+        <tr><td class="num">81,72%</td><td>Penetrasi internet (235,26 juta orang); 84,31% lewat HP</td><td>APJII 2026, 8.700 responden tatap muka, 38 provinsi</td><td><span class="ev">SEDANG–KUAT</span></td></tr>
+        <tr><td class="num">84,75% vs 78,18%</td><td>Penetrasi kota vs desa</td><td>APJII 2026</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td class="num">90% · 89% · 81%</td><td>Penetrasi milenial · Gen Z · Gen X</td><td>APJII 2026</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td class="num">31,8% · 29,4% · 27,7%</td><td>Media sosial yang paling sering diakses: TikTok · Facebook · Instagram</td><td>APJII 2026 (satu pilihan)</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td class="num">49,3%</td><td>YouTube sebagai platform video utama</td><td>APJII 2026</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td class="num">1–3 jam</td><td>Waktu bermedia sosial per hari bagi sebagian besar pengguna</td><td>APJII 2026 (laporan diri)</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td class="num">55% · 33%</td><td>Belanja kuota Rp50–100 ribu · di bawah Rp50 ribu per bulan</td><td>APJII 2026</td><td><span class="ev">SEDANG</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Yang perlu diingat:</b> penonton menonton di HP, termasuk di desa dan generasi tua. <b>Facebook hampir setara TikTok</b> secara nasional, dan penting untuk usia 35+ dan daerah. X kecil dan menyusut, cocok hanya untuk menjangkau jurnalis dan elite.</p>
+    <p><b>Jebakan data iklan.</b> Laporan DataReportal/We Are Social menyebut "TikTok 240 juta", lebih banyak dari total pengguna internet Indonesia. Itu jangkauan iklan, bukan jumlah orang. Pakai untuk peringkat relatif, jangan untuk ukuran absolut <span class="ev l">DATA VENDOR</span>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Siapa yang dipercaya</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Angka</th><th>Konteks</th><th>Sumber</th></tr></thead>
+      <tbody>
+        <tr><td class="num">32%</td><td>Percaya pada berita (turun 4 poin, di bawah rata-rata global 37%)</td><td>Reuters Institute, Digital News Report 2026 Indonesia</td></tr>
+        <tr><td class="num">64%</td><td>Mendapat berita dari media sosial</td><td>Reuters 2026</td></tr>
+        <tr><td class="num">56% (+13)</td><td>Mendapat berita lewat WhatsApp</td><td>Reuters 2026</td></tr>
+        <tr><td class="num">44% vs 25%</td><td>Rutin memperhatikan kreator/influencer berita vs merek berita; Indonesia peringkat 3 dari 24 negara untuk kreator</td><td>Reuters, News Creators & Influencers 2025</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Survei Reuters dilakukan daring dan condong ke kota <span class="ev">SEDANG</span>. Meski begitu, arahnya jelas dan menguntungkan Meowlawan:</p>
+  </div>
+  <ul class="tight">
+    <li><b>Kreator mengalahkan media.</b> Persona yang konsisten lebih dipercaya daripada logo lembaga. Anak muda menyukai kreator yang "seperti mereka, mencampur politik dengan komedi, atau menjelaskan berita secara sederhana" (Reuters 2025). Itu deskripsi Meowlawan.</li>
+    <li><b>WhatsApp adalah mesin sebaran kedua.</b> Siapkan potongan yang "layak diteruskan ke grup keluarga".</li>
+    <li><b>Kepercayaan rendah.</b> Sumber data di layar bukan hiasan, tapi syarat dipercaya. Reuters juga mencatat sebagian orang bingung membedakan media sungguhan dari akun berita tanpa redaksi.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Apa yang mereka pedulikan</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Temuan</th><th>Sumber</th><th>Bukti</th></tr></thead>
+      <tbody>
+        <tr><td>Minat berita: kesehatan/gaya hidup 20,3%, ekonomi 14,6%, olahraga 12,8%, infotainment 12,7%, politik/hukum/HAM 9,5%; lingkungan tidak muncul sebagai kategori</td><td>APJII 2026 (satu pilihan)</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td>Anak muda 17–35: sampah 62%, polusi udara 46%, pencemaran air 41%, perubahan iklim 39%, banjir 29%; 68% percaya iklim berubah karena manusia</td><td>Indikator Politik × Yayasan Indonesia Cerah, Sep 2021, sampel acak</td><td><span class="ev">SEDANG, usang</span></td></tr>
+        <tr><td>70% ingin perubahan iklim jadi prioritas tinggi pemerintah</td><td>Yale, <i>Climate Change and Energy in the Indonesian Mind</i>, 2025, n=2.000</td><td><span class="ev">SEDANG</span></td></tr>
+        <tr><td>Ketimpangan sosial-ekonomi jadi kekhawatiran utama Gen Z (60%); lingkungan peringkat 6 (25%)</td><td>IDN Research Institute, Gen Z Report 2024</td><td><span class="ev l">LEMAH–SEDANG</span></td></tr>
+        <tr><td>Perusahaan sawit dianggap paling diuntungkan krisis iklim (44%)</td><td>Kawula17, Mei 2026, 401 responden daring</td><td><span class="ev l">LEMAH</span></td></tr>
+        <tr><td>95,5% Gen Z Jakarta memahami krisis iklim sebatas cuaca ekstrem</td><td>Climate Rangers 2025, 382 responden</td><td><span class="ev l">LEMAH</span></td></tr>
+        <tr><td>Video pendek 47% dan komedi/hiburan ringan 45% sebagai tontonan favorit</td><td>YouGov, Nov–Des 2025</td><td><span class="ev l">DATA VENDOR</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Tiga pintu masuk</b>
+    <p><b>Kesehatan</b> (asap, air tercemar, banjir), <b>dompet</b> (tagihan, harga, pajak), dan <b>ketimpangan</b> (siapa untung, siapa menanggung). Kata "lingkungan" dan "iklim" bukan pintu yang ramai, tapi sampah, udara, dan air sudah dipedulikan. Pemahaman soal mekanisme masih dangkal, dan itu justru ruang untuk pilar Cara kerja.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Lanskap informasi yang keras</h2><span class="t">±15 menit</span></div>
+  <ul class="tight">
+    <li><b>Literasi digital turun.</b> Pilar Literasi Digital pada Indeks Masyarakat Digital Indonesia 2025: 49,28, turun 8,97 poin (Komdigi; penurunan bisa karena perubahan instrumen) <span class="ev k">KUAT, data resmi</span>. Ironi yang terlalu halus bisa dibaca harfiah lalu diteruskan sebagai fakta.</li>
+    <li><b>Hoaks didominasi deepfake dan penipuan.</b> Mafindo memetakan 1.593 hoaks dalam setahun sampai Oktober 2025 <span class="ev">SEDANG</span>. Video "berbasis fakta" bisa dicurigai sebagai hoaks, jadi sumber dan penanda fiksi harus jelas.</li>
+    <li><b>Industri pendengung nyata.</b> Studi Oxford Internet Institute dan ISEAS mendokumentasikan pasukan siber berbayar berbasis proyek <span class="ev">SEDANG</span>. Video yang menyentuh PSN, data center, atau insinerator bisa memancing kontra-narasi terorganisasi. Itu dibahas di C3.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Persona per pilar</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Persona adalah tokoh rekaan yang mewakili satu segmen. Gunanya untuk menulis: setiap naskah ditulis untuk satu orang, bukan untuk "masyarakat". Bahayanya: persona yang tidak pernah diuji berubah menjadi stereotip. Empat persona di bawah ini <mark>hipotesis awal</mark>, disusun dari data di atas, dan akan diganti oleh analitik.</p>
+  </div>
+  <div class="paths">
+    <div class="path"><span class="eyebrow">Pilar Lihat · TikTok</span><h3>Raka, 23</h3><p>Mahasiswa di Makassar. 2 jam sehari di TikTok, suka komedi politik, tidak membaca berita. Tahu PSEL dari sekilas lewat.</p><p class="muted">Pintu: lucu dan dekat ("kotamu mau bakar sampah?"). Peran kucing: kucing kampung yang sinis.</p></div>
+    <div class="path"><span class="eyebrow">Pilar Paham · Facebook & YouTube</span><h3>Pak Darto, 47</h3><p>Pengurus RT di pinggiran kota. Menonton video teknis dan "cara kerja" di Facebook dan YouTube. Meneruskan video ke grup WhatsApp warga.</p><p class="muted">Pintu: mekanisme yang masuk akal, bukan sindiran. Peran kucing: pemandu.</p></div>
+    <div class="path"><span class="eyebrow">Pilar Yakin bisa · Reels & WhatsApp</span><h3>Bu Sari, 38</h3><p>Pedagang dan ibu dua anak. Memikirkan tagihan, kesehatan anak, dan sampah dapur. Aktif di grup WhatsApp keluarga dan arisan.</p><p class="muted">Pintu: kesehatan dan dompet, praktik yang bisa dicoba. Peran kucing: tetangga.</p></div>
+    <div class="path"><span class="eyebrow">Pilar Bertindak & Bergabung · semua kanal</span><h3>Nadia, 29</h3><p>Pekerja kantoran di Jakarta, sudah peduli isu kota tapi tidak tahu harus berbuat apa. Ikut petisi sesekali.</p><p class="muted">Pintu: langkah konkret yang mudah. Peran kucing: pemberi panduan.</p></div>
+  </div>
+  <div class="prose">
+    <p><b>Dugaan soal bapak-bapak dan kucing.</b> Belum ada data Indonesia tentang selera konten kucing menurut gender atau usia. Dugaan kerja kita: gaya kucingnya (kampung, belel, sinis) lebih menentukan daripada jenis hewannya, dan video teknis seperti udang atau biogas menarik bagi bapak-bapak. Keduanya diuji, bukan diasumsikan.</p>
+    <p><b>Data yang belum ada untuk Indonesia:</b> berapa yang menonton tanpa suara, preferensi bahasa (Indonesia, daerah, campur), dan jam ramai. Klaim global "85% menonton tanpa suara" tidak punya dasar kuat; jangan dipakai. Pegangan aman: caption terbakar di video, dan audio yang tetap bermakna.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Cara tahu dugaan kita salah</h2><span class="t">±20 menit</span></div>
+  <ol class="goals">
+    <li><b>Uji sebelum unggah (murah).</b> Tunjukkan tiga detik pembuka ke 10 orang dari segmen yang dituju. Tanyakan satu hal: "lanjut nonton atau geser?". Lalu minta mereka menjelaskan isi video dalam satu kalimat, tanpa diarahkan.</li>
+    <li><b>Uji di platform.</b> Instagram Trial Reels menayangkan video ke non-pengikut dulu. Untuk YouTube Shorts, bandingkan "viewed vs swiped away" antarvideo. Mengunggah dua versi di jam berbeda tercampur faktor waktu, jadi anggap hasilnya petunjuk, bukan bukti.</li>
+    <li><b>Baca analitik penonton.</b> YouTube dan TikTok menampilkan usia, gender, dan wilayah penonton. Setelah 6–8 video, bandingkan dengan persona. Persona yang tidak muncul di analitik direvisi atau dibuang.</li>
+    <li><b>Ukur kualitas pengikut.</b> Pengikut dari satire belum tentu menonton video cara kerja. Lihat apakah penonton pilar Lihat juga muncul di pilar berikutnya.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Matriks kanal dan rencana uji</h2><span class="t">±40 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-m1">1. Matriks segmen × kanal untuk satu isu (PSEL atau isu pilihanmu)</label><span class="hint">Tiga segmen × empat kanal (TikTok, Facebook Reels, YouTube Shorts, WhatsApp). Untuk tiap sel: durasi, gaya pembuka, bentuk caption. Boleh pakai tabel teks sederhana.</span><textarea id="f-m1" style="min-height:140px"></textarea></div>
+    <div class="field"><label for="f-m2">2. Dua pembuka untuk dua segmen, isu yang sama</label><span class="hint">Satu untuk Raka (TikTok, satire), satu untuk Pak Darto (Facebook, cara kerja).</span><textarea id="f-m2"></textarea></div>
+    <div class="field"><label for="f-m3">3. Pintu masuk</label><span class="hint">Untuk isu yang sama, tulis satu kalimat lewat pintu kesehatan, satu lewat dompet, satu lewat ketimpangan.</span><textarea id="f-m3"></textarea></div>
+    <div class="field"><label for="f-m4">4. Rencana uji sketsa kucing</label><span class="hint">Siapa 10 orangnya, dua versi apa yang ditunjukkan, pertanyaan apa, dan hasil seperti apa yang membuatmu ganti arah.</span><textarea id="f-m4"></textarea></div>
+    <div class="field"><label for="f-m5">5. Persona utama Meowlawan</label><span class="hint">Kalau hanya boleh satu persona untuk tiga bulan pertama, siapa dan kenapa? Apa yang akan membuktikan pilihan itu salah?</span><textarea id="f-m5"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Matriks</td><td>Sama untuk semua kanal</td><td>Beda kanal, alasan tidak berbasis data</td><td>Beda kanal dan segmen, alasan dari data Bagian 1–3</td></tr>
+        <tr><td>Dua pembuka</td><td>Pembuka sama, hanya diganti kata</td><td>Beda nada, pintu sama</td><td>Beda nada, pintu, dan pilar, isu tetap sama</td></tr>
+        <tr><td>Pintu masuk</td><td>Kata "lingkungan/iklim" sebagai pintu</td><td>Dua dari tiga pintu tepat</td><td>Tiga pintu tepat dan konkret</td></tr>
+        <tr><td>Rencana uji</td><td>Tidak ada kriteria ganti arah</td><td>Ada kriteria, sampel tidak sesuai segmen</td><td>Sampel sesuai segmen, pertanyaan netral, kriteria ganti arah jelas</td></tr>
+        <tr><td>Persona utama</td><td>"Semua orang"</td><td>Satu persona tanpa cara membuktikan salah</td><td>Satu persona + bukti yang akan membatalkannya</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Cek paham</span>
+  <h2>Lima soal</h2>
+  <div class="prose">
+    <details><summary>1. Laporan agensi bilang "TikTok menjangkau 240 juta orang Indonesia". Kenapa angka itu tidak bisa dipakai apa adanya?</summary><p>Itu jangkauan iklan, bukan jumlah orang, dan bahkan melebihi total pengguna internet. Pakai untuk membandingkan platform, bukan untuk menghitung penonton.</p></details>
+    <details><summary>2. Kenapa Facebook tidak boleh diabaikan walaupun terasa "kuno"?</summary><p>Secara nasional Facebook hampir setara TikTok sebagai media sosial yang paling sering diakses, dan penting untuk usia 35+ dan daerah. Pilar Paham kemungkinan besar hidup di sana.</p></details>
+    <details><summary>3. Apa artinya untuk Meowlawan bahwa 44% memperhatikan kreator berita, sementara hanya 25% memperhatikan merek berita?</summary><p>Persona yang konsisten lebih dipercaya daripada lembaga. Si kucing dan suaranya adalah aset kepercayaan; jaga konsistensinya dan jaga akurasinya.</p></details>
+    <details><summary>4. Kenapa membuka video dengan "isu lingkungan" bukan pilihan yang baik?</summary><p>Lingkungan bahkan tidak muncul sebagai kategori minat berita, sedangkan kesehatan dan ekonomi ada di puncak. Masuk lewat asap, air, tagihan, dan ketimpangan, lalu tarik ke isu lingkungannya.</p></details>
+    <details><summary>5. Kapan persona harus dibuang?</summary><p>Ketika setelah 6–8 video, analitik penonton tidak memperlihatkan segmen itu, atau uji pra-unggah menunjukkan mereka menggeser layar. Persona adalah hipotesis, bukan identitas akun.</p></details>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja A4</h2>
+  <ol class="goals">
+    <li>Setiap naskah menyebut satu persona dan satu kanal utama.</li>
+    <li>Isu dibuka lewat pintu kesehatan, dompet, atau ketimpangan, bukan kata "lingkungan".</li>
+    <li>Setiap video punya versi WhatsApp hemat kuota (±10–16 MB; lihat B9), penanda fiksi di detik 0, sumber di layar, nama akun terbakar di video.</li>
+    <li>Facebook Reels diperlakukan sebagai kanal utama untuk pilar Paham sampai analitik membuktikan sebaliknya.</li>
+    <li>Data vendor dipakai untuk peringkat, bukan ukuran absolut.</li>
+    <li>Persona direvisi setiap 6–8 video berdasarkan analitik usia, gender, wilayah.</li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">Akhir fase A</span>
+  <h2>Tes singkat fase A</h2>
+  <p class="prose">Setelah A4, ada tes tertutup singkat untuk A1–A4 sebelum masuk fase B. Bilang "tes fase A" kalau siap. Latihan A1–A4 boleh dikirim sebelum atau sesudah tes.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Bacaan</span>
+  <h2>Untuk memperdalam</h2>
+  <ul class="tight">
+    <li>APJII, <i>Survei Penetrasi & Perilaku Internet Indonesia 2026</i> (survei.apjii.or.id).</li>
+    <li>Reuters Institute, <i>Digital News Report 2026: Indonesia</i>, dan <i>News Creators & Influencers 2025: Indonesia</i>.</li>
+    <li>DataReportal/Kepios, <i>Digital 2026: Indonesia</i>; baca catatan metodologi soal jangkauan iklan.</li>
+    <li>Indikator Politik Indonesia × Yayasan Indonesia Cerah (2021), survei pemilih muda dan isu iklim.</li>
+    <li>Sastramidjaja, Y. & Wijayanto (2022). <i>Cyber Troops, Online Manipulation of Public Opinion and Co-optation of Indonesia's Cybersphere</i>. ISEAS.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Modul A4 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: pintu-kesehatan-dan-dompet, kreator-sebagai-pintu-berita, distribusi-whatsapp, serangan-buzzer, sasaran-vs-audiens, metrik-empat-lapis. Angka audiens ada di angka-kunci (isu komunikasi).</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/8ukexcJa1fTtfn1B4tZzzS">A3 Persuasi, framing, dan humor</a>. Berikutnya: tes fase A, lalu B1 Identitas Meowlawan.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-a4-latihan";
+  var ids = ["f-m1","f-m2","f-m3","f-m4","f-m5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL A4", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>

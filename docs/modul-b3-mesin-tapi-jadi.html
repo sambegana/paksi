@@ -1,0 +1,306 @@
+<title>Modul B3 Mesin Tapi Jadi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase B Identitas dan Format · Modul B3</span>
+  <h1>Mesin "Kalau kamu… Tapi… Jadi…"</h1>
+  <p class="prose" style="font-size:1.1rem">Kenapa satu mesin naskah bekerja untuk satire politik, tutorial maggot, dan penjelas insinerator sekaligus. Modul ini membongkar mesinnya sampai ke baut: <mark>setiap "Tapi" adalah kegagalan yang menjelaskan kenapa langkah berikutnya ada</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Satu game, dua genre</b></div>
+    <div><span class="eyebrow">Dasar</span><b>13 video diukur</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Mengurai mesin ke bagian-bagiannya: pembuka, putaran Tapi–Jadi, klimaks, penutup.</li>
+    <li>Merumuskan "game" dalam satu kalimat dan menaikkannya bertahap.</li>
+    <li>Memakai mesin yang sama untuk satire, tutorial, dan tur tandingan.</li>
+    <li>Memasang mesin di dalam fabel Meowlawan tanpa terjebak templat.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Anatomi mesin</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Tiga belas video rujukan memakai bentuk yang sama: enam video Dunia Ngonten, biogas (dua versi), maggot, tambak udang, kos-kosan, bawang, dan penjelas insinerator berbahasa Inggris.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Bagian</th><th>Rumus</th><th>Contoh</th></tr></thead>
+      <tbody>
+        <tr><td>Pembuka</td><td>"Kalau kamu [tindakan kecil sehari-hari]… kamu udah punya X."</td><td>"Kalo kamu gali kolam di pinggir pantai, isi air laut, terus kamu sebar 400.000 bayi udang, kamu udah punya tambak udang."</td></tr>
+        <tr><td>Tapi</td><td>Satu masalah konkret, satu kalimat pendek</td><td>"Besok paginya, airnya tinggal setengah."</td></tr>
+        <tr><td>Penjelasan (opsional)</td><td>Sebab dalam satu analogi</td><td>"Tanah pasirnya nyerap air kayak sponge."</td></tr>
+        <tr><td>Jadi</td><td>Langkah atau komponen baru yang menjawab masalah</td><td>"Jadi kolamnya kamu lapisi plastik tebal."</td></tr>
+        <tr><td>Ulangi</td><td>3–6 putaran, tiap putaran sedikit lebih besar</td><td>Oksigen subuh → kincir; lumpur → pipa tengah; pakan sisa → anco; kepiting → pagar</td></tr>
+        <tr><td>Klimaks</td><td>Satire: pelanggaran terbesar. Tutorial: sistem utuh berjalan</td><td>"Lalu kamu bakar hutan itu." / "Putar kerannya, nyalain korek, dan apinya nyala biru."</td></tr>
+        <tr><td>Selamat</td><td>Ucapan selamat, tulus (tutorial) atau ironis (satire)</td><td>"Selamat! Kamu udah punya tambak udang sendiri." / "Selamat! Kamu udah jadi orang paling berdosa di muka bumi."</td></tr>
+        <tr><td>Penutup</td><td>Pertanyaan yang memancing komentar</td><td>"Selanjutnya kamu mau jadi apa?" / "Habis ini mau kita bikin apa lagi?"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Angka hasil ukur.</b> Video satire Dunia Ngonten punya 10–12 beat, kalimat rata-rata 6–8 kata, dan diselingi pukulan satu-dua kata ("Katanya.", "Selamat!"). "Tapi" pertama muncul di 11–17% durasi, putaran Tapi–Jadi memenuhi 10–65% durasi, dan "Selamat!" di 83–93%. Video tutorial punya 5–6 putaran. Laju bicaranya 2,2–2,6 kata/detik.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Kenapa mesin ini bekerja</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p><b>Rangkaian celah kecil.</b> Setiap "Tapi" membuka pertanyaan ("kenapa airnya hilang?"), setiap "Jadi" menutupnya dan langsung membuka yang berikutnya. Penonton tidak pernah lama tanpa pertanyaan (A2, celah rasa ingin tahu).</p>
+    <p><b>Sebab-akibat, bukan daftar.</b> Cerita yang disambung "lalu… lalu…" terasa datar; cerita yang disambung "tapi… jadi…" terasa bergerak karena tiap langkah punya alasan. Prinsip ini sering diatribusikan ke pembuat <i>South Park</i>, Trey Parker dan Matt Stone (atribusinya belum diverifikasi) <span class="ev l">PRAKTISI</span>.</p>
+    <p><b>Penjelasan fungsional.</b> Dalam tutorial, setiap kegagalan menjelaskan kenapa komponen ada: plastik karena pasir menyerap air, kincir karena oksigen tipis saat subuh. Penonton memahami sistem dengan merakitnya, bukan dengan menghafal bagian.</p>
+    <p><b>Game dan heightening.</b> Komedi improvisasi (<i>Upright Citizens Brigade Comedy Improvisation Manual</i>, 2013) menyebut pola janggal yang diulang dan dinaikkan sebagai <i>game</i>; menaikkannya disebut <i>heightening</i>: "kalau ini benar, apa lagi yang benar?" <span class="ev l">PRAKTISI</span>. Game video sawit: <mark>setiap kali uang kurang, kamu mengambil sesuatu yang lebih besar milik orang lain</mark>.</p>
+    <p><b>Rule of three.</b> Dua langkah wajar memasang pola, langkah ketiga mematahkannya (Vorhaus, <i>The Comic Toolbox</i>, 1994) <span class="ev l">PRAKTISI</span>. Satu pohon, sepuluh pohon, seratus pohon, lalu: bakar hutan. Teori pelanggaran yang tak berbahaya (McGraw & Warren 2010) menjelaskan kenapa lompatan itu lucu: pelanggaran yang terasa aman karena berjarak <span class="ev">SEDANG</span>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Satu mesin, tiga genre</h2><span class="t">±30 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th></th><th>Satire (sawit)</th><th>Tutorial (tambak udang)</th><th>Penjelas industri (insinerator)</th></tr></thead>
+      <tbody>
+        <tr><td>Yang naik tiap putaran</td><td>Pelanggaran dan skala keserakahan</td><td>Kecanggihan sistem</td><td>Kebersihan teknologi</td></tr>
+        <tr><td>Tapi</td><td>"Tapi kok rasanya tetap kurang ya?"</td><td>"Tapi menjelang subuh, udangmu naik ke pinggir."</td><td>"But the smoke is still full of poison."</td></tr>
+        <tr><td>Jadi</td><td>"Jadi kamu lihat ke belakang desa, ada hutan."</td><td>"Jadi kamu pasang kincir."</td><td>"So you blow in white lime powder."</td></tr>
+        <tr><td>Klimaks</td><td>"Lalu kamu bakar hutan itu."</td><td>"Satu kolam ini bisa ngasih 3 ton udang."</td><td>"…the rest becomes gravel for new roads."</td></tr>
+        <tr><td>Efek pada penonton</td><td>Marah dan tertawa pada "kamu"</td><td>"Aku bisa paham ini"</td><td>"Masalahnya sudah beres"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Mesin ini netral, dan karena itu bisa dipakai lawan</b>
+    <p>Penjelas insinerator memakai tangga yang sama untuk membuat setiap masalah tampak terselesaikan. Yang tidak ditanyakan adalah "Tapi" berikutnya: ke mana bubuk kapur beracun dari filter pergi? Penangkalnya adalah <b>tur tandingan</b>: teruskan tangga yang sama sampai ke "Tapi" yang tidak punya "Jadi". Dibahas lengkap di B6.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Mesin di dalam fabel Meowlawan</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Rumus fabel mindtrap.id dan mesin Tapi–Jadi bisa digabung: mesin menggerakkan bagian cerita, fabel memberi bingkai dan makna. Kerangka 60–75 detik:</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Detik</th><th>Bagian</th><th>Isi</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0–5</td><td>Pembuka fabel</td><td>Satu kalimat ganjil di dunia kucing</td></tr>
+        <tr><td class="num">5–35</td><td>Mesin Tapi–Jadi</td><td>3–4 putaran yang menaikkan game</td></tr>
+        <tr><td class="num">35–42</td><td>Titik balik</td><td>"Dan di sinilah jebakannya."</td></tr>
+        <tr><td class="num">42–50</td><td>Kartu konsep</td><td>"Di dunia manusia, ini disebut…" (konsep yang tepat)</td></tr>
+        <tr><td class="num">50–62</td><td>Jembatan</td><td>"Dan sebuah kota juga begitu…" dengan satu jangkar fakta</td></tr>
+        <tr><td class="num">62–70</td><td>Kalimat kutipan + struk</td><td>Satu kalimat yang membalik cerita; struk untung–tanggung</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example">
+    <span class="eyebrow">Contoh kerangka · isu PSEL (draf, untuk dikritik)</span>
+    <dl>
+      <dt>Pembuka</dt><dd>"Di kota ini, Kucing Gendut Kantor menemukan cara membuat sampah hilang: dibakar."</dd>
+      <dt>Tapi–Jadi</dt><dd>Tapi asapnya bikin kucing kampung batuk → jadi cerobongnya ditinggikan. Tapi tungkunya cuma jalan kalau sampahnya banyak → jadi Juragan Tikus minta jatah sampah tiap hari, tertulis di kontrak tiga puluh tahun. Tapi kucing kampung mulai memilah sampah dan tumpukannya berkurang → jadi Kucing Gendut Kantor melarang… memilah sampah.</dd>
+      <dt>Titik balik</dt><dd>"Dan di sinilah jebakannya: tungkunya tidak boleh lapar."</dd>
+      <dt>Kartu konsep</dt><dd>"Di dunia manusia, ini disebut penguncian kontrak (lock-in): kesepakatan yang membuat pilihan yang lebih baik jadi mahal untuk diambil." (cek definisi di catatan lock-in PSEL di vault)</dd>
+      <dt>Jembatan</dt><dd>Kota yang tungkunya butuh pasokan minimum tetap, padahal sampah yang tercatat sampai TPA lebih kecil dari jatah tungku (jangkar Makassar: ±707 ton/hari sampai TPA, SIPSN 2025).</dd>
+      <dt>Kalimat kutipan</dt><dd>"Di kota ini, sampah tidak boleh berkurang. Tungkunya bisa lapar."</dd>
+    </dl>
+  </div>
+  <p class="prose muted">Catatan: klaim "melarang memilah" adalah eksagerasi satire yang jelas absurd, bukan klaim fakta. Kapasitas PSEL Makassar 800–1.000 ton/hari masih berstatus belum diverifikasi, jadi tidak tampil sebagai angka di layar.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Kejenuhan: mesin yang sudah jadi templat</h2><span class="t">±15 menit</span></div>
+  <div class="prose">
+    <p>Naskah biogas muncul identik kata per kata di dua video dengan visual berbeda. "Eits, jangan salah paham dulu" muncul di video melon dan bawang. Mesin ini sudah menyebar sebagai templat, kemungkinan lewat kursus atau skill yang sama. Konsekuensinya: cepat jenuh, dan YouTube tidak memonetisasi konten AI bertemplat sejak Juli 2025.</p>
+    <p>Cara Meowlawan tidak terbaca sebagai templat:</p>
+  </div>
+  <ul class="tight">
+    <li>Mesin dipakai di <b>dalam</b> fabel, bukan sebagai bentuk utuh.</li>
+    <li>Tidak memakai "Selamat!" dan "Selanjutnya kamu mau jadi apa?" sebagai tanda tangan; tanda tangan kita adalah struk.</li>
+    <li>Variasikan jumlah putaran dan tempo: kadang cepat ala Dunia Ngonten, kadang lambat dengan jeda ala mindtrap.</li>
+    <li>Narator manusia dan gaya gambar sendiri.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Aturan menulis putaran</h2><span class="t">±10 menit</span></div>
+  <ol class="goals">
+    <li>Setiap "Tapi" dijawab "Jadi". "Tapi" tanpa "Jadi" hanya dipakai sengaja, di tur tandingan.</li>
+    <li>Satu putaran, satu masalah. Kalimat "Tapi" maksimal 10 kata.</li>
+    <li>Putaran naik: ukuran, risiko, atau absurditas harus lebih besar dari sebelumnya.</li>
+    <li>Rule of three untuk lompatan: dua langkah wajar, langkah ketiga melompat.</li>
+    <li>Satu pukulan satu-dua kata per 20 detik ("Katanya." "Meong.").</li>
+    <li>Fakta hanya di jembatan, setara definisinya, dengan sumber di layar. Di dalam fabel semuanya boleh absurd.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Satu game, dua genre</h2><span class="t">±45 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-g1">1. Game satu kalimat untuk satu isu</label><span class="hint">Pola janggal yang akan dinaikkan. Contoh bentuk: "setiap kali X, Y mengambil Z yang lebih besar".</span><textarea id="f-g1"></textarea></div>
+    <div class="field"><label for="f-g2">2. Tangga satire lima anak tangga</label><span class="hint">Lima pasang Tapi–Jadi. Tandai di mana rule of three melompat.</span><textarea id="f-g2" style="min-height:130px"></textarea></div>
+    <div class="field"><label for="f-g3">3. Tangga tutorial atau tur tandingan untuk isu yang sama</label><span class="hint">Lima pasang Tapi–Jadi yang menjelaskan cara kerja sistemnya. Untuk tur tandingan, akhiri dengan "Tapi" tanpa "Jadi".</span><textarea id="f-g3" style="min-height:130px"></textarea></div>
+    <div class="field"><label for="f-g4">4. Pasang tangga satire ke kerangka fabel Meowlawan</label><span class="hint">Pembuka fabel, titik balik, kartu konsep (nama + definisi yang tepat), jembatan dengan satu jangkar fakta, kalimat kutipan.</span><textarea id="f-g4" style="min-height:130px"></textarea></div>
+    <div class="field"><label for="f-g5">5. Cek templat</label><span class="hint">Apa yang membuat naskahmu tidak terbaca sebagai salinan Dunia Ngonten atau video biogas?</span><textarea id="f-g5"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Game</td><td>Tidak ada pola</td><td>Pola ada, tidak bisa dinaikkan</td><td>Pola satu kalimat yang bisa dinaikkan</td></tr>
+        <tr><td>Tangga satire</td><td>"Lalu… lalu…"</td><td>Tapi–Jadi, tanpa kenaikan</td><td>Tiap putaran naik, rule of three terlihat</td></tr>
+        <tr><td>Tangga tutorial/tandingan</td><td>Daftar bagian</td><td>Fungsional, tanpa sisi kritis</td><td>Fungsional; tandingan berakhir di "Tapi" tanpa "Jadi"</td></tr>
+        <tr><td>Fabel</td><td>Bingkai hilang</td><td>Ada bingkai, konsep meleset</td><td>Bingkai lengkap, konsep tepat, jangkar setara</td></tr>
+        <tr><td>Bukan templat</td><td>Salinan rumus orang</td><td>Satu pembeda</td><td>Pembeda di bentuk, tanda tangan, dan tempo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja B3</h2>
+  <ol class="goals">
+    <li>Sebelum menulis: game satu kalimat.</li>
+    <li>Mesin Tapi–Jadi dipakai di dalam fabel, 3–4 putaran untuk satire, 5–6 untuk tutorial.</li>
+    <li>Setiap putaran naik; rule of three untuk lompatan; satu pukulan pendek per 20 detik.</li>
+    <li>Fakta hanya di jembatan; di dalam fabel boleh absurd asal jelas fiksi.</li>
+    <li>Tanda tangan Meowlawan adalah struk, bukan "Selamat!" atau pertanyaan Dunia Ngonten.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul B3 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: mesin-tapi-jadi, fabel-konsep-kita, celah-rasa-ingin-tahu, templat-naskah-satire-kampanye, laju-tutur-indonesia. Transkrip di rujukan/ (Dunia Ngonten, cara kerja, fabel dan praktik).</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/YYc7GeeoUNgivzZUqmhYag">B2 Pemantauan isu</a>. Berikutnya: B4 Satire dan fabel yang menyindir ke atas.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-b3-latihan";
+  var ids = ["f-g1","f-g2","f-g3","f-g4","f-g5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL B3", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>

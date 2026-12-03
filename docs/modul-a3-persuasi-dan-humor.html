@@ -1,0 +1,327 @@
+<title>Modul A3 Persuasi dan Humor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase A Fondasi · Modul A3</span>
+  <h1>Persuasi, framing, dan humor</h1>
+  <p class="prose" style="font-size:1.1rem">Kenapa satire bisa dibaca terbalik, kapan cerita satu tokoh malah menyalahkan individu, dan kenapa video yang hanya menampilkan kehancuran membuat penonton menghindar. Pegangan modul ini: <mark>tawa membuka pintu, bingkai menentukan ke mana orang berjalan</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±3 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Bedah & tulis ulang</b></div>
+    <div><span class="eyebrow">Cek paham</span><b>6 soal</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Menjelaskan kenapa persuasi tersirat menembus perlawanan penonton, dan di mana batas etisnya.</li>
+    <li>Membedah naskah dengan empat fungsi bingkai Entman dan mengenali kapan cerita menyalahkan individu.</li>
+    <li>Menambahkan efikasi kolektif supaya ancaman tidak berujung penghindaran.</li>
+    <li>Memakai humor dan satire sesuai buktinya: takaran, ambiguitas, sinisme, dan prebunking.</li>
+    <li>Menghindari pesan "semua orang begini" yang justru menormalkan perilaku buruk.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Kenapa persuasi tersirat bekerja</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p><b>Dua jalur.</b> Model Kemungkinan Elaborasi (Petty & Cacioppo 1986) membedakan jalur <b>sentral</b> (argumen ditimbang sungguh-sungguh, perubahan sikap lebih tahan lama) dan jalur <b>periferal</b> (penonton mengikuti isyarat seperti humor, musik, wajah yang disukai; perubahannya rapuh). Video pendek di feed hampir selalu diproses lewat jalur periferal. Karena itu satire membutuhkan satu <b>jangkar sentral</b>: fakta bersumber yang membuat tawa ditimbang. "Angka ini asli loh… (Data: MapBiomas)" di video sawit adalah contohnya.</p>
+    <p><b>Reaktansi.</b> Pesan yang terasa mengekang kebebasan ("kamu harus…") memicu perlawanan: marah dan bantahan. Mekanisme ini kuat buktinya (meta-analisis Rains 2013, 20 studi, n=4.942) <span class="ev k">KUAT</span>.</p>
+    <p><b>Pengetahuan persuasi.</b> Begitu penonton sadar "ini sedang membujukku", pertahanannya naik (Friestad & Wright 1994). Cerita dan hiburan menurunkan kesadaran itu, sehingga reaktansi turun (Moyer-Gusé & Nabi 2010) <span class="ev">SEDANG</span>. Ini sebabnya satire dan cerita fiksi menembus orang yang menolak ceramah.</p>
+  </div>
+  <div class="callout">
+    <b>Batas etis persuasi tersirat</b>
+    <p>Menyembunyikan niat membujuk mudah bergeser menjadi manipulasi. Uji TARES (Baker & Martinson 2001) dipakai sebelum unggah: apakah klaimnya benar, apakah kita jujur soal siapa kita, apakah penonton dihormati, apakah caranya adil, dan apa akibatnya bagi masyarakat. Tersirat boleh; menyesatkan tidak.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Cerita, tokoh, dan seri</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Saat penonton hanyut dalam cerita, mereka berhenti membantah (Slater & Rouner 2002). Moyer-Gusé (2008) merinci tiga perlawanan yang ditembus hiburan: reaktansi, bantahan, dan rasa "itu tidak akan menimpaku". Jalannya lewat keterhanyutan, identifikasi dengan tokoh, dan hubungan satu arah dengan tokoh yang sering muncul (interaksi parasosial).</p>
+    <p>Tapi efeknya kecil per paparan: r ≈ 0,17–0,23 (Braddock & Dillard 2016) <span class="ev k">KUAT</span>. Program yang terbukti mengubah perilaku semuanya berupa <b>seri panjang</b>:</p>
+  </div>
+  <ul class="tight">
+    <li><b>MTV Shuga di Nigeria</b> (uji acak di 80 lokasi): penonton dua kali lebih mungkin tes HIV setelah 8 bulan (Banerjee, La Ferrara & Orozco 2019) <span class="ev">SEDANG–KUAT</span>.</li>
+    <li><b>Sinetron radio di Rwanda</b>: keyakinan pribadi hampir tidak berubah, tapi persepsi norma dan perilaku bergeser (Paluck 2009) <span class="ev">SEDANG</span>.</li>
+  </ul>
+  <p class="prose">Untuk Meowlawan: si kucing harus muncul berulang dengan dunia yang konsisten, seperti dunia "raja, adik, kacung, kokop" di Dunia Ngonten. Target per episode yang realistis adalah percakapan dan persepsi norma, bukan perubahan sikap instan.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Bingkai: dari satu tokoh ke sistem</h2><span class="t">±35 menit</span></div>
+  <div class="prose">
+    <p><b>Episodik dan tematik.</b> Shanto Iyengar (1991) menemukan berita tentang satu orang atau satu kejadian (episodik) membuat penonton menyalahkan individu, sedangkan berita tentang tren dan sistem (tematik) membuat penonton menuntut pemerintah dan masyarakat <span class="ev">SEDANG</span>. Bingkai episodik lebih menggugah emosi; bingkai tematik lebih persuasif secara keseluruhan (Gross 2008).</p>
+    <p>Ini masalah langsung untuk format "Kalau kamu…": formatnya episodik secara bawaan. Penawarnya terbukti: cerita satu tokoh yang <b>mengakui tanggung jawab individu tetapi menonjolkan penyebab sosial</b> memicu lebih sedikit bantahan dan lebih banyak empati (Niederdeppe dkk. 2015) <span class="ev">SEDANG</span>. Dalam praktik: mulai dari "kamu", lalu <mark>zoom out</mark> ke aktor sistem (izin, konsesi, kontrak, pembeli, bank) dalam 5 detik.</p>
+    <p><b>Empat fungsi bingkai</b> (Entman 1993). Bingkai yang lengkap menjawab empat hal: apa masalahnya, apa penyebabnya, siapa yang salah secara moral, dan apa jalan keluarnya. Video yang hanya menjawab dua yang pertama meninggalkan penonton dengan rasa tak berdaya.</p>
+    <p><b>Nilai dulu, lalu metafora penjelas.</b> FrameWorks Institute menyarankan membuka dengan nilai bersama (kesehatan anak, keadilan, kota yang layak) dan memakai satu metafora untuk sistem yang abstrak <span class="ev l">SEDANG–LEMAH, sebagian tidak ditelaah sejawat</span>. Di vault sudah ada prinsip <i>narasi pengganti</i> (Lakoff): jangan mengulang bingkai lawan untuk membantahnya, tapi tawarkan bingkai yang lebih lengkap.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Fungsi Entman</th><th>Video sawit Dunia Ngonten</th><th>Yang kurang</th></tr></thead>
+      <tbody>
+        <tr><td>Definisi masalah</td><td>Hutan dibakar demi sawit; asap, orangutan, banjir</td><td>Cukup jelas</td></tr>
+        <tr><td>Penyebab</td><td>Keserakahan "kamu" yang terus merasa kurang</td><td>Tidak ada izin, konsesi, pembeli, atau bank: <b>individualisasi</b></td></tr>
+        <tr><td>Penilaian moral</td><td>"Orang paling berdosa di muka bumi"</td><td>Kuat, tapi menimpa "kamu" yang bermula dari petani pekarangan</td></tr>
+        <tr><td>Jalan keluar</td><td>Tidak ada</td><td>Tanpa efikasi (lihat Bagian 4)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Ancaman butuh efikasi</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Model Proses Paralel yang Diperluas (EPPM, Witte 1992): pesan ancaman berhasil bila penonton juga yakin ada langkah yang bisa diambil dan langkah itu berguna. Ancaman tinggi tanpa efikasi memicu <b>kontrol rasa takut</b>: menghindar, menyangkal, atau marah pada pembawa pesan. Meta-analisis terbesarnya (Tannenbaum dkk. 2015, <i>Psychological Bulletin</i>) menemukan pesan takut umumnya efektif dan jarang berbalik arah, tapi lebih lemah tanpa pernyataan efikasi <span class="ev k">KUAT</span>.</p>
+    <p>Keenam video Dunia Ngonten berakhir di "paling berdosa", "paling hina", "paling serakah", "kacung", tanpa satu pun jalan keluar. Untuk menumbuhkan akun mungkin cukup. Untuk gerakan, ini menghabiskan rasa marah tanpa menyalurkannya.</p>
+    <p><b>Pilih efikasi kolektif, bukan individu.</b> "Belilah produk bebas sawit" adalah efikasi individu, dan menguatkan individualisasi. Efikasi kolektif berbentuk: warga lain berhasil ("Warga X menolak izin dan menang"), saluran yang ada ("dokumen ini bisa kamu minta"), atau angka yang menunjukkan perubahan mungkin.</p>
+  </div>
+  <div class="compare">
+    <div class="bad"><b>Tanpa efikasi</b><p>"Selamat! Kamu udah jadi orang paling berdosa di muka bumi. Selanjutnya kamu mau jadi apa?"</p></div>
+    <div class="good"><b>Dengan efikasi kolektif</b><p>"Selamat! Kamu orang paling berdosa di muka bumi. Untung warga di desa sebelah udah nolak izinmu duluan. Selanjutnya kamu mau jadi apa?"</p></div>
+  </div>
+  <div class="callout"><b>Efikasi di tingkat seri, bukan di setiap video</b><p>Video di pilar <b>Lihat</b> boleh hanya menunjukkan realitas. Memaksakan efikasi di sana membuat video terasa menggurui dan memicu reaktansi. Efikasi wajib di tingkat <b>seri dan feed</b>: kira-kira satu dari setiap 3–4 video berasal dari pilar Yakin bisa atau Cara ikut, atau efikasi ditaruh di komentar tersemat. Kalau efikasi muncul di video perhatian, ia muncul sebagai bagian cerita (tokoh yang diam-diam berhasil), bukan nasihat. Kalimat "kamu harus…", "yuk kita…", "jangan lupa…" tidak dipakai di pilar Lihat. Yang dijaga: feed yang isinya kehancuran semua akan mengajari penonton bahwa semuanya percuma. Kasus "berhasil" harus nyata dan terdokumentasi.</p></div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Humor dan satire: yang terbukti</h2><span class="t">±40 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Temuan</th><th>Sumber</th><th>Bukti</th><th>Artinya untuk Meowlawan</th></tr></thead>
+      <tbody>
+        <tr><td>Efek humor pada persuasi kecil, berbentuk U terbalik; humor yang terkait topik lebih efektif</td><td>Walter dkk. 2018, meta-analisis 89 studi</td><td><span class="ev k">KUAT</span></td><td>Lucu sedang, menempel pada mekanisme isu; bukan lelucon sampingan</td></tr>
+        <tr><td>Dokumenter komedi menaikkan kesadaran lebih besar daripada versi muram</td><td>Borum Chattoo & Feldman 2017, <i>Journal of Communication</i></td><td><span class="ev">SEDANG</span></td><td>Komedi menjangkau orang yang tidak mencari isu</td></tr>
+        <tr><td>Jangan bebani komedi dengan target perubahan perilaku; sasarannya perhatian, norma, identitas</td><td>Borum Chattoo & Feldman 2020, <i>A Comedian and an Activist Walk into a Bar</i></td><td><span class="ev">SEDANG</span></td><td>Satire = pilar Lihat; aksi di anak tangga berikutnya</td></tr>
+        <tr><td>Penonton yang tidak sepaham membaca satire sesuai keyakinannya sendiri</td><td>LaMarre, Landreville & Beam 2009 (Colbert)</td><td><span class="ev">SEDANG</span></td><td>Beri petunjuk sikap yang jelas dan satu "ketukan serius"</td></tr>
+        <tr><td>Pesan lucu sering "didiskon" sebagai cuma bercanda</td><td>Nabi, Moyer-Gusé & Byrne 2007; Young 2008</td><td><span class="ev">SEDANG</span></td><td>"Angka ini asli loh" menangkal diskon</td></tr>
+        <tr><td>Menonton satire politik menaikkan sinisme, sekaligus rasa mampu memahami politik</td><td>Baumgartner & Morris 2006 (sampel mahasiswa)</td><td><span class="ev">SEDANG</span></td><td>Sinisme mematikan mobilisasi; efikasi adalah penawarnya</td></tr>
+        <tr><td>Humor vs takut untuk aktivisme iklim: replikasi langsung gagal</td><td>Skurka dkk. 2018; replikasi 2022</td><td><span class="ev l">DIPERSOALKAN</span></td><td>Jangan klaim "humor lebih ampuh dari takut"</td></tr>
+        <tr><td>Humor yang merendahkan kelompok melonggarkan toleransi diskriminasi</td><td>Ford & Ferguson 2004</td><td><span class="ev">SEDANG</span></td><td>Dasar aturan "tidak pernah" di takaran keberanian</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Satire sebagai prebunking.</b> Inokulasi bekerja seperti vaksin: penonton diperlihatkan teknik manipulasi dalam dosis lemah, lalu dibantah. Efeknya nyata dan kecil, d ≈ 0,43, pudar setelah sekitar dua minggu (Banas & Rains 2010) <span class="ev k">KUAT</span>. Video pendek di iklan YouTube menaikkan kemampuan mengenali teknik manipulasi (Roozenbeek dkk. 2022) <span class="ev">SEDANG–KUAT</span>. Dua contoh terbaik di video rujukan:</p>
+  </div>
+  <ul class="tight">
+    <li><i>Tambang emas</i>: "Alasannya demi keselamatan badak… Pikirnya pasti banyak yang setuju kalo alasannya begitu." Menamai pola dalih.</li>
+    <li><i>Blokir</i>: "Kamu jawab, kita terbuka kok sama kritik. Cuma kritiknya udah nggak ada." Membalik dalih dengan akibatnya sendiri.</li>
+  </ul>
+  <p class="prose">Polanya: <b>peringatan</b> (ada yang akan membujukmu), <b>contoh lemah</b> (dalih ditampilkan), <b>sanggahan</b> (dalih dibalik). Untuk isu kita: "energi hijau" (PSEL), "demi kepentingan umum" (PSN), "sudah sesuai tata ruang".</p>
+  <p class="prose muted">Catatan Indonesia: satire politik punya sejarah panjang, dari <i>Republik Mimpi</i> di televisi sampai Bintang Emon. Bintang Emon (Juni 2020) menunjukkan dua sisi satire: videonya soal tuntutan kasus Novel Baswedan viral, lalu ia diserang akun pendengung dengan fitnah. Dampaknya terlihat pada percakapan publik, tapi dampak perilaku dan kebijakannya tidak pernah diukur.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Jebakan "semua orang begini"</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Di Taman Nasional Petrified Forest, papan bertuliskan "banyak pengunjung mengambil kayu fosil…" justru menaikkan pencurian. Papan larangan biasa menekannya (Cialdini 2003; Cialdini dkk. 2006) <span class="ev">SEDANG–KUAT</span>. Norma <b>deskriptif</b> (apa yang dilakukan kebanyakan orang) ikut membentuk perilaku. Mengeluhkan perilaku buruk sebagai kebiasaan umum diam-diam mengabarkan bahwa perilaku itu normal.</p>
+    <p>Contohnya di video <i>Pejabat korup</i>: "Kamu beli suaranya dengan harga Rp100.000. Mereka setuju, dan akhirnya kamu menang." Pesan tersiratnya: rakyat memang mau dibeli. Ditambah "rakyat-rakyat yang goblok", video ini sekaligus menormalkan politik uang dan menyindir ke bawah.</p>
+  </div>
+  <div class="compare">
+    <div class="bad"><b>Menormalkan</b><p>"Kamu beli suaranya seratus ribu. Mereka setuju, dan kamu menang."</p></div>
+    <div class="good"><b>Perilaku buruk sebagai minoritas berkuasa</b><p>"Kamu siapin seratus ribu per amplop. Tapi kebanyakan warga udah hafal triknya: amplopnya diambil, pilihannya tetap sendiri."</p></div>
+  </div>
+  <p class="prose muted">Versi kedua perlu didukung data kalau mau diklaim sebagai fakta. Sebagai fiksi, ia tetap lebih aman karena tidak mengabarkan bahwa menjual suara itu normal.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Bedah dan tulis ulang</h2><span class="t">±45 menit</span></div>
+  <div class="prose">
+    <p>Pakai transkrip di vault (<code>rujukan/video-rujukan-dunia-ngonten.md</code>). Isi, tekan <b>Salin latihan</b>, tempel ke chat. Isian tersimpan otomatis.</p>
+  </div>
+  <form id="kartu">
+    <div class="field"><label for="f-e1">1. Peta Entman untuk video Raja Kokop</label><span class="hint">Tulis empat fungsinya: masalah, penyebab, penilaian moral, jalan keluar. Bagian mana yang kosong?</span><textarea id="f-e1"></textarea></div>
+    <div class="field"><label for="f-e2">2. Zoom out untuk video sawit</label><span class="hint">Tambahkan maksimal dua kalimat (≤5 detik) yang menarik "kamu" ke aktor sistem, tanpa merusak ritme.</span><textarea id="f-e2"></textarea></div>
+    <div class="field"><label for="f-e3">3. Tiga penutup untuk video Tambang emas</label><span class="hint">Versi A tanpa efikasi (aslinya), versi B efikasi individu, versi C efikasi kolektif. Masing-masing ≤5 detik.</span><textarea id="f-e3"></textarea></div>
+    <div class="field"><label for="f-e4">4. Norma bumerang di video Pejabat korup</label><span class="hint">Kutip kalimat yang menormalkan perilaku buruk, lalu tulis ulang satu baris.</span><textarea id="f-e4"></textarea></div>
+    <div class="field"><label for="f-e5">5. Prebunking 15 detik untuk dalih "PSEL itu energi hijau"</label><span class="hint">Peringatan → contoh lemah → sanggahan. Pakai suara Meowlawan.</span><textarea id="f-e5"></textarea></div>
+    <div class="field"><label for="f-e6">6. Petunjuk sikap anti salah baca</label><span class="hint">Untuk video Blokir: kalimat atau gambar mana yang membuat penonton pro-pemerintah tetap menangkapnya sebagai sindiran, bukan dukungan?</span><textarea id="f-e6"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Peta Entman</td><td>Fungsi tertukar</td><td>Empat terisi, celah tak dikenali</td><td>Empat terisi, fungsi yang kosong ditunjuk tepat</td></tr>
+        <tr><td>Zoom out</td><td>Tanpa aktor sistem</td><td>Ada aktor sistem, merusak ritme</td><td>Aktor sistem konkret, ≤5 detik, tetap lucu</td></tr>
+        <tr><td>Efikasi kolektif</td><td>Versi C sama dengan B</td><td>Kolektif tapi kabur</td><td>Kolektif, konkret, bisa ditelusuri</td></tr>
+        <tr><td>Norma</td><td>Tidak mengenali kalimatnya</td><td>Mengenali, tulis ulang masih menormalkan</td><td>Perilaku buruk tampil sebagai minoritas berkuasa</td></tr>
+        <tr><td>Prebunking</td><td>Hanya membantah</td><td>Dua dari tiga unsur</td><td>Peringatan, contoh lemah, sanggahan; tidak mengulang bingkai lawan sebagai judul</td></tr>
+        <tr><td>Anti salah baca</td><td>Tidak ada petunjuk</td><td>Petunjuk ada tapi bisa dibaca dua arah</td><td>Petunjuk sikap jelas tanpa menjadi ceramah</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Cek paham</span>
+  <h2>Enam soal</h2>
+  <div class="prose">
+    <details><summary>1. Kenapa satire bisa menembus penonton yang menolak ceramah?</summary><p>Cerita dan humor menurunkan kesadaran "aku sedang dibujuk", sehingga reaktansi dan bantahan turun. Penonton hanyut dalam cerita dan tidak sedang mempertahankan diri.</p></details>
+    <details><summary>2. Format "Kalau kamu…" bersifat episodik. Apa risikonya dan bagaimana menangkalnya?</summary><p>Bingkai episodik membuat penonton menyalahkan individu. Penangkalnya: akui peran individu, lalu dalam beberapa detik tarik ke penyebab sosial dan aktor sistem.</p></details>
+    <details><summary>3. Feed kita isinya video kehancuran semua, berakhir "Selamat, kamu paling berdosa". Apa yang mungkin terjadi pada penonton yang peduli?</summary><p>Satu video seperti itu wajar untuk pilar Lihat. Tapi feed yang isinya kehancuran semua mendorong kontrol rasa takut menurut EPPM: menghindar, menyangkal, atau sinis. Atur di tingkat seri: sisipkan video Yakin bisa atau Cara ikut, atau taruh efikasi di komentar tersemat, tanpa membuat tiap video menggurui.</p></details>
+    <details><summary>4. Kenapa "Angka ini asli loh" penting di tengah video lucu?</summary><p>Humor membuat pesan mudah didiskon sebagai "cuma bercanda". Penanda fakta memberi jalur sentral: ada sesuatu yang perlu ditimbang, bukan sekadar ditertawakan.</p></details>
+    <details><summary>5. Bagaimana satire bisa menjadi prebunking?</summary><p>Dengan menamai dan memperlihatkan pola dalih (peringatan, contoh lemah, sanggahan), sehingga penonton mengenali dalih serupa di kasus lain. Efeknya kecil dan pudar, jadi diulang dalam seri.</p></details>
+    <details><summary>6. Apa yang salah dari "Mereka setuju (dibeli seratus ribu), dan akhirnya kamu menang"?</summary><p>Itu norma deskriptif: mengabarkan bahwa menjual suara itu biasa, yang bisa menormalkannya. Ditambah lagi menyindir pemilih, bukan pembeli suara.</p></details>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf aturan kerja A3</h2>
+  <ol class="goals">
+    <li>Setiap satire punya satu jangkar fakta yang ditandai jelas sebagai bukan fiksi.</li>
+    <li>Cerita "kamu" ditarik ke aktor sistem dalam ≤5 detik; naskah dicek dengan empat fungsi Entman.</li>
+    <li>Efikasi kolektif wajib di tingkat seri dan feed (±1 dari 3–4 video, atau komentar tersemat), tidak dipaksakan di setiap video. Di pilar Lihat, efikasi hanya muncul sebagai bagian cerita, bukan nasihat. Tidak pernah efikasi berupa "beli produk X".</li>
+    <li>Humor sedang dan terkait mekanisme isu; ada petunjuk sikap supaya tidak dibaca terbalik.</li>
+    <li>Perilaku buruk digambarkan sebagai ulah minoritas berkuasa, bukan kebiasaan umum.</li>
+    <li>Dalih lawan dibongkar dengan pola peringatan, contoh lemah, sanggahan, dan diulang dalam seri.</li>
+    <li>Sebelum unggah: uji TARES.</li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">Bacaan</span>
+  <h2>Untuk memperdalam</h2>
+  <ul class="tight">
+    <li>Borum Chattoo, C. & Feldman, L. (2020). <i>A Comedian and an Activist Walk into a Bar: The Serious Role of Comedy in Social Justice</i>. University of California Press.</li>
+    <li>Walter, N., Cody, M., Xu, L. & Murphy, S. (2018). A priest, a rabbi, and a minister walk into a bar: A meta-analysis of humor effects on persuasion. <i>Human Communication Research</i> 44(4).</li>
+    <li>Moyer-Gusé, E. (2008). Toward a theory of entertainment persuasion. <i>Communication Theory</i> 18(3).</li>
+    <li>Tannenbaum, M. dkk. (2015). Appealing to fear: A meta-analysis of fear appeal effectiveness. <i>Psychological Bulletin</i> 141(6).</li>
+    <li>Cialdini, R. (2003). Crafting normative messages to protect the environment. <i>Current Directions in Psychological Science</i> 12(4).</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Modul A3 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: humor-dan-persuasi, satire-ambigu-dibaca-sesuai-ideologi, jangkar-fakta-dalam-satire, zoom-out-episodik-ke-tematik, ancaman-dan-efikasi, satire-sebagai-prebunking, norma-deskriptif-bumerang, seri-dan-tokoh-berulang, uji-tares, narasi-pengganti.</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/Jz1wh5NXKBooeEKsxmcMpf">A2 Perhatian, rasa ingin tahu, dan berbagi</a>. Berikutnya: A4 Audiens Indonesia dan persona per pilar.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-a3-latihan";
+  var ids = ["f-e1","f-e2","f-e3","f-e4","f-e5","f-e6"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL A3", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>
