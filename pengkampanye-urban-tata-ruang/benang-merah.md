@@ -79,6 +79,12 @@ urban) sampai pada kesimpulan yang sama: advokasi RDTR adalah advokasi izin sebe
   rezim sektor yang memutuskan. Contoh paling tajam: [[teluk-kelabat-dalam]] (Babel) sudah
   ditetapkan zona larang tambang di Perda RZWP3K, **tetapi PKKPRL tambang tetap keluar.**
   Rencana tidak mengikat izin. → [[tata-ruang-lima-dimensi]]
+- **PSN:** tanggul laut, PSEL (bila ditetapkan PSN), dan kawasan industri PSN diduga bisa
+  memperoleh KKPR meski tidak sesuai RTRW daerah. Nelayan Kendal mengeluhkan RTRW dikesampingkan.
+  ✅ Di tingkat UU sudah terverifikasi (24 Nov 2026): **Pasal 34A UU 26/2007 jo. UU 6/2023**, kebijakan nasional strategis yang belum dimuat dalam RTR tetap boleh memanfaatkan ruang setelah rekomendasi KKPR dari pusat; turunannya untuk Jabodetabek-Punjur di Perpres 60/2020 Pasal 122 (lihat [[uu-penataan-ruang]], [[rtr-ksn]]). Rincian prosedurnya di PP 21/2021 masih **belum diverifikasi**. Ini celah prosedur yang memotong isu air,
+  sampah, dan data center sekaligus. Prioritas riset.
+  ⚠️ *Dua butir PSN di atas berasal dari dua sesi yang dicatat terpisah dan belum direkonsiliasi:
+  satu merujuk PP 21/2021, satu lagi melaporkan PP 21/2021 sudah diganti PP 34/2026.*
 - **Respons pejabat yang sama:** Pemkot Tangsel menjawab keluhan data center BSD dengan "sudah
   sesuai tata ruang". Kalimat itu justru menunjukkan bahwa dokumen tata ruang itulah yang harus
   dipersoalkan.
@@ -215,6 +221,7 @@ surat siap pakai ke PPID BP Batam (lihat [[daftar-modul]]).
    (Pasal 268–269?), dan partisipasi. Narasumber ahli sudah mengonfirmasi praktiknya; yang belum
    adalah pasalnya. Celah ini memotong tiga isu. Sekalian baca analisis Hukumonline "Revisi PP
    Penataan Ruang Permudah Ubah Tata Ruang".
+1b. Mekanisme PSN memperoleh KKPR tanpa kesesuaian RTRW. **Sebagian terjawab:** dasar UU = Pasal 34A UU 26/2007 jo. UU 6/2023 (rekomendasi KKPR pusat). Sisa: prosedur rinci di PP 21/2021 (⚠️ butir 1 melaporkan PP ini sudah diganti PP 34/2026). Celah ini memotong tiga isu.
 2. Sumber dan volume air data center di Bekasi, Batang, dan Purwakarta (permohonan KIP).
 3. Kebutuhan air PSEL (rilis WALHI Makassar menyebutnya, tapi rinciannya tidak ada di repo).
 4. Hubungan RIPS (rencana induk persampahan) dengan RTRW/RDTR, termasuk alokasi lahan TPS3R

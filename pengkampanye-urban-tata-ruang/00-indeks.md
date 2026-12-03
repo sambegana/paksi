@@ -51,6 +51,8 @@ klaim yang *jangan* dipakai.
   dan **pelajari teks resmi PP 34/2026** (Forum Penataan Ruang, KKPR untuk PSN).
   → [[2026-11-24-diskusi-tata-ruang-iap]]
 - **Tata ruang**: modul belajar tata ruang berikutnya. Mulai dari celah riset di [[benang-merah]].
+- **Tata ruang**: roadmap 14 modul sudah dibuat; empat keputusan pengguna belum dijawab, M0 dimulai setelah FGD.
+  → [[2026-11-24-peta-belajar-tata-ruang]]
 
 ## Konsep yang paling banyak menyambung
 [[partisipasi-bermakna]] · [[solusi-palsu]] · [[kerentanan-iklim]] · [[keadilan-lingkungan]] ·
@@ -60,6 +62,7 @@ klaim yang *jangan* dipakai.
 ## Log sesi
 - [[2026-11-29-peta-jalan-video-kampanye]]
 - [[2026-11-24-diskusi-tata-ruang-iap]] *(diskusi ahli, dari notulensi)*
+- [[2026-11-24-peta-belajar-tata-ruang]]
 - [[2026-11-21-sungai-jakarta-ruang-air]]
 - [[2026-11-17-roadmap-belajar-data-center-fgd]]
 - [[2026-11-17-hutan-kota-ui-sekolah-rakyat]]

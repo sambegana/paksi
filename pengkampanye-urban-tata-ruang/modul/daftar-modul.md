@@ -95,3 +95,11 @@ Status `[ ]` = belum diimpor.
 - [ ] Modul B7 · Praktik yang Bisa Ditiru tanpa Individualisasi (dua risiko berlawanan, model yang bergulat & efikasi kolektif, tiga tingkat praktik + praktik warga, uji inklusi, ekor struktural 8 detik, daftar cek keselamatan, naskah "Bak maggot ujung gang") — `docs/modul-b7-praktik.html` — https://claude.ai/artifact/2Eof18iW4nNBxkbSbxAxTf
 - [ ] Modul B8 · Penutup, Seri, dan Jalan ke Aksi (penutup di video rujukan, tabel penutup per tahap corong, jajak A/B/C yang jujur, seri bernomor & celah antarepisode, tangga aksi 6 anak tangga, kalender 6 minggu dengan slot Hero) — `docs/modul-b8-penutup-seri.html` — https://claude.ai/artifact/7xCvvoyB6Aipk4KKuS45Nd
 - [ ] Modul B9 · Distribusi per Platform, Judul, dan Pencarian (siapa di mana, sinyal tiap platform & aturan orisinalitas Instagram, kata orang untuk pencarian, versi WhatsApp hemat kuota — koreksi batas 16 MB, urutan unggah, larangan akun pendongkrak, ukuran per kanal) — `docs/modul-b9-distribusi.html` — https://claude.ai/artifact/Vjpc4QNfSJcvwaooffWLkb
+
+## [[2026-11-24-peta-belajar-tata-ruang]]
+
+- [ ] Peta Belajar Tata Ruang Berkeadilan (analisis kebutuhan, peta masalah, lensa 6 dimensi × Deklarasi Sumba, roadmap 14 modul + capstone, jalur cepat raker, daftar verifikasi) — https://claude.ai/artifact/2RybbPxhXxoSE8qu7tXeEc
+- [ ] M0 · Tes Awal Tata Ruang (15 soal diagnostik + tanda keyakinan, definisi awal, penilaian diri) — https://claude.ai/artifact/Y7Z7iamYxQy6XecDegTocp
+- [ ] M0 · Hasil Tes Awal (skor per klaster, umpan balik per soal & definisi, penyesuaian jalur cepat) — https://claude.ai/artifact/J5ZL3RkENpyJvPJPDEax7E
+- [ ] M2 · Sesi 1 · Membaca UU Penataan Ruang (5 perubahan Cipta Kerja dari teks primer, kartu pasal K1–K4, 3 latihan) — https://claude.ai/artifact/ApSmqbjsx6oFafhiTnt3og
+- [ ] Bacaan pendamping · Anatomi Masalah Tata Ruang (7 lapis, siklus rente ruang, perkara Sanusi/Meikarta/Bogor, teori, kesalahan umum) — https://claude.ai/artifact/KPFGgMrTQSexgjBoFpdXRu
