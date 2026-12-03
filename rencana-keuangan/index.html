@@ -1,14 +1,14 @@
-<title>Rencana Keuangan 23–28</title>
+<title>Rencana Keuangan 23–55</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: ringkasan (tiles) → grafik saldo 3 skenario → tabel tahunan; panel asumsi di kanan, menumpuk satu kolom di ponsel. Panduan di bawah. */
+/* Layout: pilihan (skenario, jalur S2, investasi, rentang) → tiles tonggak → grafik saldo 4 skenario → tabel; panel asumsi di kanan, satu kolom di ponsel. Investasi & panduan di bawah. */
 :root{
   --bg:#eef2f1; --surface:#ffffff; --fg:#16201e; --muted:#566663; --line:#d3dcda; --grid:#e6ecea;
   --accent:#2a7870; --accent-weak:#d6eae7; --warn:#9a4f17; --warn-weak:#f6e6d8; --good:#1f7a3a; --good-weak:#dcefe1;
-  --band:#f2ebe0;
+  --band:#f2ebe0; --band2:#e6eef4;
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -16,17 +16,17 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1514; --surface:#171f1e; --fg:#e2eae8; --muted:#93a39f; --line:#2a3634; --grid:#222c2a;
   --accent:#62b8ad; --accent-weak:#1c3330; --warn:#e3a16b; --warn-weak:#33261b; --good:#5cc27a; --good-weak:#183222;
-  --band:#2a2620; --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; color-scheme:dark}}
+  --band:#2a2620; --band2:#1c2630; --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1514; --surface:#171f1e; --fg:#e2eae8; --muted:#93a39f; --line:#2a3634; --grid:#222c2a;
   --accent:#62b8ad; --accent-weak:#1c3330; --warn:#e3a16b; --warn-weak:#33261b; --good:#5cc27a; --good-weak:#183222;
-  --band:#2a2620; --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; color-scheme:dark}
+  --band:#2a2620; --band2:#1c2630; --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5}
 .wrap{max-width:1320px;margin:0 auto;display:grid;gap:16px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
 header{display:grid;gap:4px}
 h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-.lede{margin:0;color:var(--muted);max-width:75ch}
+.lede{margin:0;color:var(--muted);max-width:80ch}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 @media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
 .main{display:grid;gap:16px;min-width:0}
@@ -34,21 +34,22 @@ h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;text-wrap:balan
 .card h2{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .card h3{margin:0;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{color:var(--muted);font-size:12.5px;min-width:86px}
 .chip{font:500 12px var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 10px;border-radius:6px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.chip:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.chip:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px;align-content:start}
-.tile .k{font-size:12px;color:var(--muted)} .tile .v{font:600 22px var(--mono);font-variant-numeric:tabular-nums}
+.tile .k{font-size:12px;color:var(--muted)} .tile .v{font:600 21px var(--mono);font-variant-numeric:tabular-nums}
 .tile .s{font-size:12px;color:var(--muted)}
-.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--sans);padding:2px 8px;border-radius:999px;justify-self:start}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--sans);padding:2px 8px;border-radius:999px;justify-self:start;margin-top:2px}
 .pill.ok{background:var(--good-weak);color:var(--good)} .pill.no{background:var(--warn-weak);color:var(--warn)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
 .chartbox{position:relative}
 .chartbox svg{display:block;width:100%;height:auto;overflow:visible}
-.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);min-width:180px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);min-width:190px}
 .tip b{font-family:var(--mono);font-weight:600}
 .tip .r{display:flex;justify-content:space-between;gap:12px} .tip .r span:first-child{display:inline-flex;align-items:center;gap:6px}
 .tip i{width:10px;height:3px;border-radius:2px;display:inline-block}
@@ -57,45 +58,56 @@ table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr.sel td{background:var(--accent-weak)} tr.foot td{font-weight:600;border-bottom:0}
 .neg{color:var(--warn)}
 .set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:13px}
 .set .grp{grid-column:1/-1;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
 .set .grp:first-child{margin-top:0;border-top:0;padding-top:0}
 .set label small{display:block;color:var(--muted);font-size:11.5px}
 input.num,input.mon{font:13px var(--mono);text-align:right;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
-input.num{width:84px} input.mon{width:156px}
+input.num{width:84px} input.mon{width:156px} input.sm{width:64px}
 .check{display:flex;gap:8px;align-items:center;grid-column:1/-1}
 .check input{accent-color:var(--accent);width:16px;height:16px}
 .btn{font:500 12px var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 10px;border-radius:6px;cursor:pointer;justify-self:start}
 .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .guide ul{margin:0;padding-left:18px;display:grid;gap:5px}
 .guide p{margin:0;max-width:70ch}
-.note{color:var(--muted);font-size:12.5px;margin:0;max-width:75ch}
+.note{color:var(--muted);font-size:12.5px;margin:0;max-width:80ch}
 .alert{border-left:3px solid var(--warn);background:var(--warn-weak);color:var(--fg);padding:8px 12px;border-radius:6px;font-size:13px}
+.risk{font:500 11px var(--sans);padding:1px 6px;border-radius:4px;background:var(--bg);color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
 <div class="wrap">
   <header>
-    <h1>Rencana Keuangan 23–28</h1>
-    <p class="lede">Simulasi tabungan dari Juni 2027 (setelah perabot rumah lengkap) sampai akhir 2032: target 100 jt, persiapan S2 di luar negeri, dan siap menikah di usia 28. Semua angka dalam juta rupiah, gaji bersih. Ubah asumsi di panel kanan.</p>
+    <h1>Rencana Keuangan 23–55</h1>
+    <p class="lede">Simulasi tabungan dari Juni 2027 (setelah perabot rumah lengkap): target 100 jt, S2 di luar negeri, menikah di 28, anak sampai kuliah, sampai usia 55. Juta rupiah, gaji bersih. Biaya "nilai sekarang" otomatis dinaikkan sesuai inflasi. Ubah asumsi di panel kanan.</p>
   </header>
 
   <div class="layout">
     <div class="main">
       <div class="card">
-        <h2>Skenario yang dirinci</h2>
-        <div class="row" role="group" aria-label="Skenario">
-          <button type="button" class="chip" data-scen="0" aria-pressed="true">Dasar</button>
-          <button type="button" class="chip" data-scen="1" aria-pressed="false">Karbon jalan, Sampan +2 jt</button>
-          <button type="button" class="chip" data-scen="2" aria-pressed="false">Konsultan karbon 10 jt</button>
-          <button type="button" class="chip" data-scen="3" aria-pressed="false">Konsultan + bisnis kopi</button>
+        <div class="row" role="group" aria-label="Skenario pemasukan"><span class="lbl">Pemasukan</span>
+          <button type="button" class="chip" data-scen="0">Dasar</button>
+          <button type="button" class="chip" data-scen="1">Karbon jalan, Sampan +2 jt</button>
+          <button type="button" class="chip" data-scen="2">Konsultan karbon 10 jt</button>
+          <button type="button" class="chip" data-scen="3">Konsultan + bisnis kopi</button>
         </div>
-        <div class="row" role="group" aria-label="Jalur S2">
-          <span class="note" style="margin-right:4px">Jalur S2:</span>
-          <button type="button" class="chip" data-s2="uk" aria-pressed="true">1 tahun, mulai Sep 2030</button>
-          <button type="button" class="chip" data-s2="au" aria-pressed="false">2 tahun, mulai Feb 2030</button>
-          <button type="button" class="chip" data-s2="eu" aria-pressed="false">2 tahun, mulai Sep 2030</button>
+        <div class="row" role="group" aria-label="Skema investasi"><span class="lbl">Investasi</span>
+          <button type="button" class="chip" data-inv="tabungan">Hanya tabungan</button>
+          <button type="button" class="chip" data-inv="konservatif">Konservatif</button>
+          <button type="button" class="chip" data-inv="moderat">Moderat</button>
+          <button type="button" class="chip" data-inv="agresif">Agresif</button>
+        </div>
+        <div class="row" role="group" aria-label="Jalur S2"><span class="lbl">Jalur S2</span>
+          <button type="button" class="chip" data-s2="uk">1 tahun, Sep 2030</button>
+          <button type="button" class="chip" data-s2="au">2 tahun, Feb 2030</button>
+          <button type="button" class="chip" data-s2="eu">2 tahun, Sep 2030</button>
+        </div>
+        <div class="row" role="group" aria-label="Rentang grafik"><span class="lbl">Rentang</span>
+          <button type="button" class="chip" data-view="29">Sampai usia 29</button>
+          <button type="button" class="chip" data-view="40">Sampai usia 40</button>
+          <button type="button" class="chip" data-view="55">Sampai usia 55</button>
         </div>
       </div>
 
@@ -103,10 +115,16 @@ input.num{width:84px} input.mon{width:156px}
       <div id="alerts" class="main"></div>
 
       <div class="card">
-        <h2>Saldo tabungan per bulan</h2>
+        <h2>Saldo tabungan & investasi per bulan</h2>
         <div class="legend" id="legend"></div>
-        <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-label="Grafik saldo tabungan empat skenario dari Juni 2027 sampai Desember 2032"></svg><div class="tip" id="tip" hidden></div></div>
-        <p class="note">Area berwarna = masa kuliah S2. Garis putus-putus = target tabungan. Garis tegak = usia 28.</p>
+        <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-label="Grafik saldo empat skenario pemasukan"></svg><div class="tip" id="tip" hidden></div></div>
+        <p class="note">Area cokelat = kuliah S2. Area biru = anak kuliah. Garis putus-putus = target tabungan. Garis tegak = menikah, anak lahir, beli rumah.</p>
+      </div>
+
+      <div class="card">
+        <h2>Bandingkan skema investasi · pemasukan terpilih</h2>
+        <div class="tbl"><table id="invcmp"></table></div>
+        <p class="note">Imbal hasil saham dan emas tidak pasti dan bisa minus di tahun tertentu. Angka di sini rata-rata jangka panjang, bukan janji.</p>
       </div>
 
       <div class="card">
@@ -123,105 +141,125 @@ input.num{width:84px} input.mon{width:156px}
     </aside>
   </div>
 
+  <div class="card">
+    <h2>Skema investasi: alokasi dan imbal hasil</h2>
+    <div class="tbl"><table id="invtable"></table></div>
+    <p class="note">Imbal hasil per tahun adalah perkiraan bersih pajak yang bisa kamu ubah. Kolom alokasi adalah porsi tabungan di tiap instrumen. Imbal hasil gabungan = jumlah (porsi × imbal hasil).</p>
+  </div>
+
   <section class="guide" aria-label="Panduan">
+    <div class="card">
+      <h3>Pilih skema sesuai jarak ke tujuan</h3>
+      <ul>
+        <li><b>Kurang dari 3 tahun</b> (dana darurat, dana S2, dana nikah menjelang 28): konservatif. Uang ini tidak boleh turun tepat saat dibutuhkan.</li>
+        <li><b>3–10 tahun</b> (DP rumah, cadangan setelah S2): moderat.</li>
+        <li><b>Lebih dari 10 tahun</b> (dana kuliah anak, pensiun): boleh agresif, lalu geser ke konservatif 2–3 tahun sebelum dipakai.</li>
+        <li>Simulasi ini memakai satu skema untuk seluruh saldo. Dalam praktik, pisahkan per tujuan.</li>
+      </ul>
+    </div>
     <div class="card">
       <h3>Cara membagi gaji</h3>
       <ul>
-        <li><b>Bayar diri sendiri dulu.</b> Hari gajian, langsung transfer tabungan sebelum belanja apa pun.</li>
-        <li><b>Hidup dari gaji utama, tabung semua penghasilan tambahan.</b> Sampan, kenaikan dari proyek karbon, dan laba bisnis langsung ke rekening tabungan.</li>
-        <li><b>Tiga rekening:</b> tagihan & kebutuhan, e-wallet mingguan untuk makan & keinginan, tabungan di bank lain tanpa kartu ATM.</li>
-        <li><b>Kenaikan gaji tidak menaikkan gaya hidup.</b> Kalau gaji naik, minimal separuh kenaikannya ikut ditabung.</li>
+        <li><b>Bayar diri sendiri dulu:</b> transfer tabungan di hari gajian, sebelum belanja.</li>
+        <li><b>Hidup dari gaji utama, tabung semua penghasilan tambahan:</b> Sampan, honor konsultan, laba bisnis.</li>
+        <li><b>Kenaikan gaji tidak menaikkan gaya hidup:</b> minimal separuh kenaikan ikut ditabung.</li>
+        <li>Rekening terpisah: tagihan, harian (e-wallet mingguan), tabungan tanpa kartu ATM.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>Taruh uangnya di mana</h3>
+      <h3>Setelah menikah dan punya anak</h3>
       <ul>
-        <li><b>Dana darurat (6× pengeluaran, ±21 jt):</b> tabungan terpisah + reksa dana pasar uang. Cair 1–2 hari kerja.</li>
-        <li><b>Dana S2 (dipakai ±2029–2030):</b> reksa dana pasar uang autodebet + SBN ritel (SR, ST, ORI, SBR) yang jatuh tempo atau bisa dicairkan sebelum berangkat. Jangan saham atau kripto untuk uang yang dipakai kurang dari 3 tahun lagi.</li>
-        <li><b>Dana nikah (dipakai ±2031–2032):</b> sebagian besar SBN/obligasi; setelah dana darurat penuh, porsi kecil reksa dana indeks saham boleh karena jangkanya ±5 tahun.</li>
-        <li>Cek semua produk terdaftar di OJK. Hindari yang menjanjikan imbal hasil tinggi dan pasti.</li>
+        <li><b>Asuransi jiwa berjangka (term life)</b> begitu ada yang bergantung padamu. Murah dan murni proteksi; hindari unit-link yang mencampur investasi dan asuransi.</li>
+        <li>BPJS Kesehatan untuk seluruh keluarga; tambah asuransi kesehatan swasta kalau perlu.</li>
+        <li><b>Dana pendidikan</b> dimulai sejak anak lahir; biaya pendidikan biasanya naik lebih cepat dari inflasi umum.</li>
+        <li>Dana darurat dinaikkan jadi 6–12× pengeluaran keluarga.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>Kalau karbon Sampan terjual (perkiraan akhir 2027)</h3>
+      <h3>Karbon Sampan dan bisnis kopi</h3>
       <ul>
-        <li><b>Anggap sebagai bonus, bukan rencana dasar.</b> Proyek karbon biasanya butuh bertahun-tahun dari registrasi, verifikasi, sampai kredit terjual. Jangan belanjakan sebelum uangnya masuk.</li>
-        <li><b>Peran sebagai konsultan/tenaga ahli dengan kontrak tertulis:</b> lingkup kerja, keluaran, honor per bulan atau per tahap. Honor dipotong PPh 21 bukan pegawai; simpan bukti potong untuk SPT.</li>
-        <li>Tahun pertama, 100% kenaikannya masuk tabungan.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Bisnis sampingan</h3>
-      <ul>
-        <li><b>Kopi dari kelompok warga</b> (lebih masuk akal daripada kelapa segar: nilai per kg tinggi, awet, ongkos kirim sebanding). Beli lewat koperasi/kelompok, harga beli dan margin terbuka.</li>
-        <li>Mulai dengan mitra roasting di Jakarta dan pre-order 20–50 kg ke jaringan sendiri. Urus NIB, PIRT, dan cek kewajiban halal sebelum jualan rutin.</li>
-        <li><b>Modal dari tabungan non-darurat, maksimal ±10% saldo.</b> Uji kecil dulu 3–6 bulan sebelum menambah modal.</li>
-        <li><b>Rekening bisnis terpisah</b> dan catat laba bersih bulanan, bukan omzet.</li>
-        <li><b>Cek kontrak WALHI:</b> larangan kerja lain dan konflik kepentingan. Klien dari sektor yang dikampanyekan WALHI jelas tidak boleh.</li>
-        <li>Jam luang terbaikmu tetap untuk persiapan beasiswa: beasiswa penuh nilainya jauh di atas 100 jt.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Siap nikah di 28, di luar angka</h3>
-      <ul>
-        <li>Dana nikah sesuai rencana kalian berdua; nikah di KUA pada jam kerja tidak dipungut biaya.</li>
-        <li>Dana darurat tetap utuh setelah biaya nikah.</li>
-        <li>Tidak ada utang konsumtif; BPJS Kesehatan aktif.</li>
-        <li>Rencana tempat tinggal setelah menikah: tetap di unit, sewa, atau menabung DP.</li>
+        <li>Karbon diasumsikan mulai terjual akhir 2027. Perlakukan sebagai bonus sampai uangnya benar-benar masuk.</li>
+        <li>Honor konsultan dengan kontrak tertulis; dipotong PPh 21 bukan pegawai, laporkan di SPT.</li>
+        <li>Kopi lewat koperasi/kelompok warga, harga beli dan margin terbuka. Mulai dengan mitra roasting dan pre-order 20–50 kg.</li>
       </ul>
     </div>
     <div class="card">
       <h3>Batasan simulasi ini</h3>
-      <p class="note">Gaji, biaya S2, dan biaya nikah adalah perkiraan. Beasiswa diasumsikan penuh (kuliah + biaya hidup di sana). Imbal hasil dihitung rata per bulan dan belum dipotong pajak. Biaya hidup naik sesuai inflasi tiap tahun. Perbarui angkanya setiap ada perubahan nyata.</p>
+      <p class="note">Semua angka adalah perkiraan: gaji, biaya S2, biaya nikah, biaya anak, harga rumah, inflasi, dan imbal hasil. Beasiswa diasumsikan penuh. Saldo negatif tidak dikenai bunga utang. Perbarui setiap ada angka nyata.</p>
     </div>
   </section>
 </div>
 
 <script>
 (function(){
-const START=5, END=71; // Jun 2027 .. Des 2032, indeks bulan dari Jan 2027
+const START=5; // Jun 2027; indeks bulan dari Jan 2027
 const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const mi=s=>{const [y,m]=String(s).split('-').map(Number);return (y-2027)*12+(m-1);};
 const lab=i=>BLN[((i%12)+12)%12]+' '+(2027+Math.floor(i/12));
-const DEF={saldo0:13.2,walhi:7,sampan:1.5,kontrak:'2029-11',jeda:5,karbonTambah:2,karbonMulai:'2027-12',konsultan:10,
-  bisnisLaba:2,bisnisModal:5,bisnisMulai:'2027-10',bisnisS2:50,gajiBaru:12,cariKerja:3,
-  konsumsi:2.5,keinginan:1,infl:4,s2Mulai:'2030-09',s2Durasi:12,sampanS2:false,biayaIndoS2:1,biayaPersiapan:10,biayaBerangkat:25,
-  usia28:'2031-12',danaNikah:75,target:100,ret:5};
+const INST=[['tabungan','Tabungan bank','rendah'],['deposito','Deposito','rendah'],['rdpu','Reksa dana pasar uang','rendah'],['sbn','SBN ritel (SR/ST/ORI/SBR)','rendah'],
+  ['rdpt','Reksa dana pendapatan tetap','sedang'],['emas','Emas','sedang'],['saham','Reksa dana indeks saham','tinggi']];
+const PRESET={tabungan:{n:'Hanya tabungan',a:{tabungan:100}},konservatif:{n:'Konservatif',a:{rdpu:40,sbn:45,emas:15}},
+  moderat:{n:'Moderat',a:{rdpu:20,sbn:30,rdpt:15,emas:10,saham:25}},agresif:{n:'Agresif',a:{rdpu:10,sbn:15,emas:15,saham:60}}};
+const DEF={saldo0:13.2,target:100,walhi:7,sampan:1.5,kontrak:'2029-11',jeda:5,
+  karbonMulai:'2027-12',karbonTambah:2,konsultan:10,sampanSampai:'2040-12',bisnisLaba:2,bisnisModal:5,bisnisMulai:'2027-10',bisnisS2:50,
+  konsumsi:2.5,keinginan:1,infl:4,
+  s2Mulai:'2030-09',s2Durasi:12,sampanS2:false,biayaIndoS2:1,biayaPersiapan:10,biayaBerangkat:25,
+  gajiBaru:12,naikGaji:5,cariKerja:3,
+  usia28:'2031-12',nikah:true,danaNikah:75,hidupNikah:6,pasangan:0,
+  anak:2,anak1Usia:30,jarakAnak:3,biayaLahir:10,biayaAnak:2,danaKuliah:150,inflPend:8,
+  rumah:false,rumahUsia:33,rumahHarga:750,naikRumah:5,dp:20,kprBunga:9,kprTenor:20,
+  rets:{tabungan:0.5,deposito:3.2,rdpu:4.5,sbn:5.6,rdpt:6,emas:7,saham:8}};
 const S2PRESET={uk:{s2Mulai:'2030-09',s2Durasi:12},au:{s2Mulai:'2030-02',s2Durasi:24},eu:{s2Mulai:'2030-09',s2Durasi:24}};
 const FIELDS=[
   ['g','Titik awal'],['saldo0','Saldo akhir Mei 2027','dari rencana pindahan','n'],['target','Target tabungan','','n'],
-  ['g','Pemasukan'],['walhi','Gaji WALHI / bulan','mulai Feb 2027','n'],['sampan','Sampan / bulan','','n'],['kontrak','Kontrak WALHI selesai','','m'],
-  ['jeda','Pemasukan setelah kontrak s.d. berangkat','perpanjangan / freelance','n'],['gajiBaru','Gaji NGO baru setelah S2','','n'],['cariKerja','Bulan mencari kerja setelah pulang','tanpa gaji','n'],
-  ['g','Proyek karbon Sampan'],['karbonMulai','Karbon mulai terjual','perkiraan akhir 2027','m'],['karbonTambah','Skenario kecil: tambahan Sampan / bulan','','n'],['konsultan','Skenario konsultan: total honor Sampan / bulan','tenaga ahli proyek karbon','n'],
-  ['g','Bisnis sampingan (kopi warga)'],['bisnisLaba','Laba bersih / bulan setelah stabil','naik bertahap 6 bulan','n'],['bisnisModal','Modal awal','sekali di bulan mulai','n'],['bisnisMulai','Mulai','','m'],['bisnisS2','Laba saat kuliah S2 (%)','','n'],
-  ['g','Pengeluaran'],['konsumsi','Konsumsi / bulan','setelah perabot lengkap','n'],['keinginan','Keinginan & sosial / bulan','','n'],['infl','Kenaikan biaya hidup / tahun (%)','','n'],
-  ['g','S2 di luar negeri'],['s2Mulai','Mulai kuliah','','m'],['s2Durasi','Lama kuliah (bulan)','','n'],['biayaPersiapan','Biaya persiapan','tes bahasa, aplikasi, legalisasi; dicicil 12 bulan','n'],
-  ['biayaBerangkat','Biaya berangkat','visa, tiket, deposit sewa, bulan pertama','n'],['biayaIndoS2','Biaya di Indonesia saat kuliah / bulan','porsi unit dll; hidup di sana ditanggung beasiswa','n'],['sampanS2','Sampan tetap jalan saat kuliah','','c'],
-  ['g','Siap nikah'],['usia28','Bulan kamu berusia 28','','m'],['danaNikah','Dana nikah','sederhana ±30 · menengah ±75 · besar ±150','n'],
-  ['g','Investasi'],['ret','Imbal hasil / tahun (%)','reksa dana pasar uang / SBN','n']];
-const KEY='rencana-keuangan-23-28-v2';
-let P=Object.assign({},DEF), scen=0;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.P)Object.assign(P,s.P);if(s&&typeof s.scen==='number')scen=s.scen;}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({P,scen}));}catch(e){}};
+  ['g','Pemasukan sekarang'],['walhi','Gaji WALHI / bulan','','n'],['sampan','Sampan / bulan','','n'],['kontrak','Kontrak WALHI selesai','','m'],['jeda','Pemasukan setelah kontrak s.d. berangkat','perpanjangan / freelance','n'],
+  ['g','Karbon Sampan & bisnis kopi'],['karbonMulai','Karbon mulai terjual','','m'],['karbonTambah','Skenario kecil: tambahan Sampan / bulan','','n'],['konsultan','Skenario konsultan: honor Sampan / bulan','','n'],['sampanSampai','Honor Sampan berhenti','','m'],
+  ['bisnisLaba','Laba bisnis / bulan setelah stabil','naik bertahap 6 bulan','n'],['bisnisModal','Modal awal bisnis','','n'],['bisnisMulai','Bisnis mulai','','m'],['bisnisS2','Laba bisnis saat S2 (%)','','n'],
+  ['g','Pengeluaran (nilai sekarang)'],['konsumsi','Konsumsi / bulan','','n'],['keinginan','Keinginan & sosial / bulan','','n'],['infl','Inflasi / tahun (%)','','n'],
+  ['g','S2 di luar negeri'],['s2Mulai','Mulai kuliah','','m'],['s2Durasi','Lama kuliah (bulan)','','n'],['biayaPersiapan','Biaya persiapan','dicicil 12 bulan sebelum berangkat','n'],['biayaBerangkat','Biaya berangkat','visa, tiket, deposit sewa','n'],
+  ['biayaIndoS2','Biaya di Indonesia saat kuliah / bulan','hidup di sana ditanggung beasiswa','n'],['sampanS2','Sampan tetap jalan saat kuliah','','c'],
+  ['g','Karier setelah S2'],['gajiBaru','Gaji NGO baru / bulan','','n'],['naikGaji','Kenaikan gaji / tahun (%)','','n'],['cariKerja','Bulan mencari kerja','tanpa gaji','n'],
+  ['g','Menikah'],['nikah','Menikah di usia 28','','c'],['usia28','Bulan kamu berusia 28','','m'],['danaNikah','Biaya nikah','dibayar saat itu','n'],['hidupNikah','Biaya hidup berdua / bulan','nilai sekarang','n'],['pasangan','Setoran pasangan ke rumah tangga / bulan','nilai sekarang; 0 kalau belum tahu','n'],
+  ['g','Anak'],['anak','Jumlah anak','0–3','n'],['anak1Usia','Usiamu saat anak pertama lahir','','n'],['jarakAnak','Jarak antar anak (tahun)','','n'],['biayaLahir','Biaya melahirkan','nilai sekarang','n'],
+  ['biayaAnak','Biaya anak / bulan sampai 18 th','nilai sekarang, termasuk sekolah','n'],['danaKuliah','Biaya kuliah S1 per anak','nilai sekarang, total 4 tahun','n'],['inflPend','Inflasi pendidikan / tahun (%)','','n'],
+  ['g','Rumah (opsional)'],['rumah','Beli rumah dengan KPR','','c'],['rumahUsia','Usia saat beli','','n'],['rumahHarga','Harga rumah','nilai sekarang','n'],['naikRumah','Kenaikan harga rumah / tahun (%)','','n'],
+  ['dp','Uang muka (%)','+5% biaya akad','n'],['kprBunga','Bunga KPR / tahun (%)','','n'],['kprTenor','Tenor KPR (tahun)','','n']];
+const KEY='rencana-keuangan-v3';
+let P=JSON.parse(JSON.stringify(DEF)), scen=0, inv='konservatif', view='29';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){if(s.P){Object.assign(P,s.P);P.rets=Object.assign({},DEF.rets,s.P.rets||{});}if(typeof s.scen==='number')scen=s.scen;if(s.inv&&PRESET[s.inv])inv=s.inv;if(s.view)view=s.view;}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({P,scen,inv,view}));}catch(e){}};
 const SCEN=[{n:'Dasar',karbon:0,bisnis:false,c:'--s1'},{n:'Sampan +2 jt',karbon:1,bisnis:false,c:'--s2'},{n:'Konsultan 10 jt',karbon:2,bisnis:false,c:'--s3'},{n:'Konsultan + kopi',karbon:2,bisnis:true,c:'--s4'}];
-const f=v=>(Math.round(v*10)/10).toLocaleString('id-ID',{minimumFractionDigits:0,maximumFractionDigits:1});
-const jt=v=>(v<0?'−':'')+f(Math.abs(v))+' jt';
+const f=v=>{const a=Math.abs(v);return (Math.round(v*(a>=1000?1:10))/(a>=1000?1:10)).toLocaleString('id-ID',{maximumFractionDigits:a>=1000?0:1});};
+const jt=v=>{const a=Math.abs(v);return (v<0?'−':'')+(a>=1000?(a/1000).toLocaleString('id-ID',{maximumFractionDigits:2})+' M':f(a)+' jt');};
 const age=i=>28-(mi(P.usia28)-i)/12;
+const ageM=a=>mi(P.usia28)+Math.round((a-28)*12);
+const blended=k=>{const a=PRESET[k].a;let s=0;for(const x in a)s+=a[x]/100*(+P.rets[x]||0);return s;};
+const END=()=>ageM(55);
 
-function sim(sc){const r=Math.pow(1+P.ret/100,1/12)-1;let b=+P.saldo0;const out=[];let hit=null;
-  const s2s=mi(P.s2Mulai), s2e=s2s+(+P.s2Durasi), kontrak=mi(P.kontrak), km=mi(P.karbonMulai), bs=mi(P.bisnisMulai);
-  for(let i=START;i<=END;i++){const inS2=i>=s2s&&i<s2e, after=i>=s2e, searching=after&&i<s2e+(+P.cariKerja);
-    let salary=0; if(i<s2s) salary=i<=kontrak?+P.walhi:+P.jeda; else if(after&&!searching) salary=+P.gajiBaru;
-    const sampanOn=!inS2||P.sampanS2; let sbase=+P.sampan; if(i>=km){if(sc.karbon===1)sbase+= +P.karbonTambah; else if(sc.karbon===2)sbase=Math.max(sbase,+P.konsultan);} const sampan=sampanOn?sbase:0;
-    let bisnis=0,modal=0; if(sc.bisnis&&i>=bs){const k=Math.min(1,(i-bs+1)/6);bisnis=(+P.bisnisLaba)*k*(inS2?(+P.bisnisS2)/100:1);} if(sc.bisnis&&i===bs)modal=+P.bisnisModal;
-    const infl=Math.pow(1+P.infl/100,Math.floor((i-START)/12)); const living=inS2?+P.biayaIndoS2:((+P.konsumsi)+(+P.keinginan))*infl;
-    let s2c=0; if(i>=s2s-12&&i<s2s)s2c+=(+P.biayaPersiapan)/12; if(i===s2s)s2c+=+P.biayaBerangkat;
-    const income=salary+sampan+bisnis, spend=living+s2c+modal; const interest=b>0?b*r:0; b=b+interest+income-spend;
+function sim(sc,retPct){const r=Math.pow(1+retPct/100,1/12)-1;let b=+P.saldo0;const out=[];let hit=null;
+  const s2s=mi(P.s2Mulai), s2e=s2s+(+P.s2Durasi), kontrak=mi(P.kontrak), km=mi(P.karbonMulai), bs=mi(P.bisnisMulai), sEnd=mi(P.sampanSampai);
+  const work0=s2e+(+P.cariKerja), ai=mi(P.usia28), nik=P.nikah?ai:null;
+  const kids=[];for(let k=0;k<Math.max(0,Math.min(3,Math.round(+P.anak)));k++)kids.push(ageM((+P.anak1Usia)+k*(+P.jarakAnak)));
+  let rm=null,price=0,pay=0,kEnd=null; if(P.rumah){rm=ageM(+P.rumahUsia);price=(+P.rumahHarga)*Math.pow(1+P.naikRumah/100,(rm-START)/12);
+    const loan=price*(1-P.dp/100), q=P.kprBunga/100/12, n=Math.max(1,Math.round(P.kprTenor*12)); pay=q>0?loan*q/(1-Math.pow(1+q,-n)):loan/n; kEnd=rm+n;}
+  const E=END();
+  for(let i=START;i<=E;i++){const lvl=Math.pow(1+P.infl/100,(i-START)/12);
+    const inS2=i>=s2s&&i<s2e, searching=i>=s2e&&i<work0;
+    let salary=0; if(i<s2s) salary=i<=kontrak?+P.walhi:+P.jeda; else if(i>=work0) salary=(+P.gajiBaru)*Math.pow(1+P.naikGaji/100,Math.floor((i-work0)/12));
+    const sampanOn=(!inS2||P.sampanS2)&&i<=sEnd; let sb=+P.sampan; if(i>=km){if(sc.karbon===1)sb+=+P.karbonTambah; else if(sc.karbon===2)sb=Math.max(sb,+P.konsultan);} const sampan=sampanOn?sb:0;
+    let bisnis=0,modal=0; if(sc.bisnis&&i>=bs){bisnis=(+P.bisnisLaba)*Math.min(1,(i-bs+1)/6)*(inS2?(+P.bisnisS2)/100:1);} if(sc.bisnis&&i===bs)modal=+P.bisnisModal;
+    const married=nik!==null&&i>=nik; const pas=married?(+P.pasangan)*lvl:0;
+    const living=inS2?(+P.biayaIndoS2)*lvl:(married?(+P.hidupNikah):((+P.konsumsi)+(+P.keinginan)))*lvl;
+    let ev=0; if(i>=s2s-12&&i<s2s)ev+=(+P.biayaPersiapan)/12; if(i===s2s)ev+=+P.biayaBerangkat; if(nik!==null&&i===nik)ev+=+P.danaNikah;
+    for(const kb of kids){if(i===kb)ev+=(+P.biayaLahir)*lvl; if(i>kb&&i<kb+216)ev+=(+P.biayaAnak)*lvl;
+      if(i>=kb+216&&i<kb+264)ev+=(+P.danaKuliah)*Math.pow(1+P.inflPend/100,(kb+216-START)/12)/48;}
+    if(rm!==null){if(i===rm)ev+=price*(P.dp/100+0.05); if(i>rm&&i<=kEnd)ev+=pay;}
+    const income=salary+sampan+bisnis+pas, spend=living+ev+modal, interest=b>0?b*r:0; b+=interest+income-spend;
     out.push({i,b,income,spend,interest,living}); if(hit===null&&b>=P.target)hit=i;}
-  return {out,hit,s2s,s2e};}
-const at=(res,i)=>res.out.find(o=>o.i===i);
+  return {out,hit,s2s,s2e,kids,nik,rm,pay,price};}
+const at=(R,i)=>R.out[Math.max(0,Math.min(R.out.length-1,i-START))];
 
-/* ---------- settings UI ---------- */
+/* ---------- settings ---------- */
 function buildSettings(){const el=document.getElementById('settings');el.innerHTML='';
   for(const [k,l,sub,t] of FIELDS){
     if(k==='g'){const d=document.createElement('div');d.className='grp';d.textContent=l;el.appendChild(d);continue;}
@@ -229,97 +267,118 @@ function buildSettings(){const el=document.getElementById('settings');el.innerHT
       i.addEventListener('change',()=>{P[k]=i.checked;save();render();});w.append(i,document.createTextNode(l));el.appendChild(w);continue;}
     const lb=document.createElement('label');lb.htmlFor='f-'+k;lb.textContent=l;if(sub){const s=document.createElement('small');s.textContent=sub;lb.appendChild(s);}
     const i=document.createElement('input');i.id='f-'+k;
-    if(t==='m'){i.type='month';i.className='mon';i.value=P[k];i.addEventListener('change',()=>{if(/^\d{4}-\d{2}$/.test(i.value)){P[k]=i.value;save();syncS2Chips();render();}});}
-    else{i.type='number';i.className='num';i.step='0.1';i.inputMode='decimal';i.value=P[k];i.addEventListener('input',()=>{const v=parseFloat(String(i.value).replace(',','.'));P[k]=isNaN(v)?0:v;save();syncS2Chips();render();});}
+    if(t==='m'){i.type='month';i.className='mon';i.value=P[k];i.addEventListener('change',()=>{if(/^\d{4}-\d{2}$/.test(i.value)){P[k]=i.value;save();syncChips();render();}});}
+    else{i.type='number';i.className='num';i.step='0.1';i.inputMode='decimal';i.value=P[k];i.addEventListener('input',()=>{const v=parseFloat(String(i.value).replace(',','.'));P[k]=isNaN(v)?0:v;save();syncChips();render();});}
     el.append(lb,i);}}
-function syncS2Chips(){document.querySelectorAll('[data-s2]').forEach(b=>{const p=S2PRESET[b.dataset.s2];b.setAttribute('aria-pressed',String(p.s2Mulai===P.s2Mulai&&+p.s2Durasi===+P.s2Durasi));});}
-document.querySelectorAll('[data-scen]').forEach(b=>b.addEventListener('click',()=>{scen=+b.dataset.scen;save();render();}));
-document.querySelectorAll('[data-s2]').forEach(b=>b.addEventListener('click',()=>{Object.assign(P,S2PRESET[b.dataset.s2]);save();buildSettings();syncS2Chips();render();}));
-document.getElementById('reset').addEventListener('click',()=>{P=Object.assign({},DEF);scen=0;try{localStorage.removeItem(KEY);}catch(e){}buildSettings();syncS2Chips();render();});
+function syncChips(){
+  document.querySelectorAll('[data-scen]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.scen===scen)));
+  document.querySelectorAll('[data-inv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inv===inv)));
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  document.querySelectorAll('[data-s2]').forEach(b=>{const p=S2PRESET[b.dataset.s2];b.setAttribute('aria-pressed',String(p.s2Mulai===P.s2Mulai&&+p.s2Durasi===+P.s2Durasi));});}
+document.querySelectorAll('[data-scen]').forEach(b=>b.addEventListener('click',()=>{scen=+b.dataset.scen;save();syncChips();render();}));
+document.querySelectorAll('[data-inv]').forEach(b=>b.addEventListener('click',()=>{inv=b.dataset.inv;save();syncChips();render();}));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;save();syncChips();render();}));
+document.querySelectorAll('[data-s2]').forEach(b=>b.addEventListener('click',()=>{Object.assign(P,S2PRESET[b.dataset.s2]);save();buildSettings();syncChips();render();}));
+document.getElementById('reset').addEventListener('click',()=>{P=JSON.parse(JSON.stringify(DEF));scen=0;inv='konservatif';view='29';try{localStorage.removeItem(KEY);}catch(e){}buildSettings();buildInv();syncChips();render();});
+
+/* ---------- investment table ---------- */
+const PK=Object.keys(PRESET);
+function buildInv(){const T=document.getElementById('invtable');
+  let h='<thead><tr><th>Instrumen</th><th>Risiko</th><th class="num">Imbal hasil / th (%)</th>'+PK.map(k=>'<th class="num">'+PRESET[k].n+'</th>').join('')+'</tr></thead><tbody>';
+  for(const [k,n,risk] of INST){h+='<tr><td>'+n+'</td><td><span class="risk">'+risk+'</span></td><td class="num"><input class="num sm" type="number" step="0.1" id="r-'+k+'" value="'+P.rets[k]+'"></td>'+
+    PK.map(p=>'<td class="num">'+(PRESET[p].a[k]?PRESET[p].a[k]+'%':'–')+'</td>').join('')+'</tr>';}
+  h+='</tbody><tfoot><tr class="foot"><td colspan="3">Imbal hasil gabungan / tahun</td>'+PK.map(p=>'<td class="num" data-bl="'+p+'"></td>').join('')+'</tr></tfoot>';
+  T.innerHTML=h;
+  INST.forEach(([k])=>document.getElementById('r-'+k).addEventListener('input',e=>{const v=parseFloat(String(e.target.value).replace(',','.'));P.rets[k]=isNaN(v)?0:v;save();render();}));}
 
 /* ---------- chart ---------- */
 const svg=document.getElementById('chart'), box=document.getElementById('chartbox'), tip=document.getElementById('tip');
 let RES=[];
-function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
-function drawChart(){const W=Math.max(320,box.clientWidth), H=Math.round(Math.min(380,Math.max(260,W*0.42)));
-  const m={l:52,r:W<520?14:118,t:14,b:30}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function vEnd(){return view==='29'?ageM(29):view==='40'?ageM(40):END();}
+function drawChart(){if(!RES.length)return;const W=Math.max(320,box.clientWidth), H=Math.round(Math.min(400,Math.max(270,W*0.44)));
+  const VE=vEnd(), m={l:58,r:W<560?14:124,t:30,b:30}, iw=W-m.l-m.r, ih=H-m.t-m.b;
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
-  const all=RES.flatMap(r=>r.out.map(o=>o.b)); let ymax=Math.max(P.target,...all), ymin=Math.min(0,...all);
-  const step=ymax>400?100:ymax>200?50:25; ymax=Math.ceil(ymax/step)*step; ymin=Math.floor(ymin/step)*step;
-  const x=i=>m.l+(i-START)/(END-START)*iw, y=v=>m.t+(ymax-v)/(ymax-ymin)*ih;
-  const NS='http://www.w3.org/2000/svg'; const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
-  svg.innerHTML='';
-  // S2 band
-  const r0=RES[0]; const bx0=x(Math.max(START,r0.s2s)), bx1=x(Math.min(END,r0.s2e-1)+0.999);
-  if(r0.s2e>START&&r0.s2s<=END){svg.appendChild(el('rect',{x:bx0,y:m.t,width:Math.max(0,bx1-bx0),height:ih,fill:css('--band')}));
-    const t=el('text',{x:bx0+6,y:m.t+14,fill:css('--muted'),'font-size':11,'font-family':'var(--sans)'});t.textContent='S2';svg.appendChild(t);}
-  // grid + y labels
-  for(let v=ymin;v<=ymax;v+=step){svg.appendChild(el('line',{x1:m.l,x2:m.l+iw,y1:y(v),y2:y(v),stroke:v===0?css('--line'):css('--grid'),'stroke-width':1}));
-    const t=el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end',fill:css('--muted'),'font-size':11,'font-family':'IBM Plex Mono, monospace'});t.textContent=f(v);svg.appendChild(t);}
-  // x labels: Jan each year
-  for(let i=START;i<=END;i++){if(i%12!==0&&i!==START)continue;const t=el('text',{x:x(i),y:m.t+ih+20,'text-anchor':i===START?'start':'middle',fill:css('--muted'),'font-size':11,'font-family':'var(--sans)'});
-    t.textContent=i===START?'Jun 2027':String(2027+i/12);svg.appendChild(t);}
-  // target line
+  const vals=RES.flatMap(R=>R.out.filter(o=>o.i<=VE).map(o=>o.b));let ymax=Math.max(P.target,...vals),ymin=Math.min(0,...vals);
+  const span=ymax-ymin, raw=span/5, mag=Math.pow(10,Math.floor(Math.log10(raw))), step=[1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=raw);
+  ymax=Math.ceil(ymax/step)*step; ymin=Math.floor(ymin/step)*step;
+  const x=i=>m.l+(i-START)/(VE-START)*iw, y=v=>m.t+(ymax-v)/(ymax-ymin)*ih;
+  const NS='http://www.w3.org/2000/svg', el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const txt=(s,a)=>{const t=el('text',Object.assign({fill:css('--muted'),'font-size':11,'font-family':'IBM Plex Sans, sans-serif'},a));t.textContent=s;svg.appendChild(t);return t;};
+  svg.innerHTML='';const R0=RES[scen];
+  const band=(a,b,fill,label,top)=>{const a1=Math.max(START,a),b1=Math.min(VE,b);if(b1<=a1)return;svg.appendChild(el('rect',{x:x(a1),y:m.t,width:x(b1)-x(a1),height:ih,fill}));if(label&&x(b1)-x(a1)>14)txt(label,{x:x(a1)+3,y:top?m.t+13:m.t+ih-6});};
+  band(R0.s2s,R0.s2e,css('--band'),'S2',true);
+  R0.kids.forEach((kb,j)=>band(kb+216,kb+264,css('--band2'),'Kuliah '+(j+1)));
+  for(let v=ymin;v<=ymax+1e-9;v+=step){svg.appendChild(el('line',{x1:m.l,x2:m.l+iw,y1:y(v),y2:y(v),stroke:Math.abs(v)<1e-9?css('--line'):css('--grid'),'stroke-width':1}));
+    txt(jt(v).replace(' jt',''),{x:m.l-8,y:y(v)+4,'text-anchor':'end','font-family':'IBM Plex Mono, monospace'});}
+  const yrs=(VE-START)/12, ys=yrs<=8?1:yrs<=16?2:5;
+  for(let i=START;i<=VE;i++){if(i%12!==0)continue;const yr=2027+i/12;if((yr-2027)%ys!==0)continue;txt(String(yr),{x:x(i),y:m.t+ih+20,'text-anchor':'middle'});}
   svg.appendChild(el('line',{x1:m.l,x2:m.l+iw,y1:y(P.target),y2:y(P.target),stroke:css('--muted'),'stroke-width':1,'stroke-dasharray':'4 4'}));
-  const tt=el('text',{x:m.l+4,y:y(P.target)-5,fill:css('--muted'),'font-size':11,'font-family':'var(--sans)'});tt.textContent='Target '+f(P.target)+' jt';svg.appendChild(tt);
-  // age 28 line
-  const ai=mi(P.usia28); if(ai>=START&&ai<=END){svg.appendChild(el('line',{x1:x(ai),x2:x(ai),y1:m.t,y2:m.t+ih,stroke:css('--fg'),'stroke-width':1,'stroke-opacity':.5}));
-    const t=el('text',{x:x(ai)-4,y:m.t+14,'text-anchor':'end',fill:css('--muted'),'font-size':11,'font-family':'var(--sans)'});t.textContent='Usia 28';svg.appendChild(t);}
-  // lines (selected drawn last)
-  const order=[0,1,2,3].filter(k=>k!==scen).concat([scen]); const ends=[];
-  for(const k of order){const r=RES[k];const d=r.out.map((o,j)=>(j?'L':'M')+x(o.i).toFixed(1)+','+y(o.b).toFixed(1)).join('');
-    svg.appendChild(el('path',{d,fill:'none',stroke:css(SCEN[k].c),'stroke-width':k===scen?2.5:2,'stroke-opacity':k===scen?1:.75,'stroke-linejoin':'round','stroke-linecap':'round'}));
-    const last=r.out[r.out.length-1];svg.appendChild(el('circle',{cx:x(last.i),cy:y(last.b),r:4,fill:css(SCEN[k].c),stroke:css('--surface'),'stroke-width':2}));
-    ends.push({k,yv:y(last.b),v:last.b});}
+  txt('Target '+f(P.target)+' jt',{x:m.l+4,y:y(P.target)-5});
+  const marks=[];if(R0.nik!==null)marks.push([R0.nik,'Nikah']);R0.kids.forEach((kb,j)=>marks.push([kb,'Anak '+(j+1)]));if(R0.rm!==null)marks.push([R0.rm,'Rumah']);
+  marks.filter(mk=>mk[0]>=START&&mk[0]<=VE).forEach((mk,j)=>{svg.appendChild(el('line',{x1:x(mk[0]),x2:x(mk[0]),y1:m.t,y2:m.t+ih,stroke:css('--fg'),'stroke-opacity':.35,'stroke-width':1}));
+    txt(mk[1],{x:x(mk[0]),y:m.t-(j%2?4:16),'text-anchor':'middle',fill:css('--fg')});});
+  const order=[0,1,2,3].filter(k=>k!==scen).concat([scen]);const ends=[];
+  for(const k of order){const pts=RES[k].out.filter(o=>o.i<=VE);const d=pts.map((o,j)=>(j?'L':'M')+x(o.i).toFixed(1)+','+y(o.b).toFixed(1)).join('');
+    svg.appendChild(el('path',{d,fill:'none',stroke:css(SCEN[k].c),'stroke-width':k===scen?2.5:2,'stroke-opacity':k===scen?1:.7,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    const last=pts[pts.length-1];svg.appendChild(el('circle',{cx:x(last.i),cy:y(last.b),r:4,fill:css(SCEN[k].c),stroke:css('--surface'),'stroke-width':2}));ends.push({k,yv:y(last.b),v:last.b});}
   if(m.r>60){ends.sort((a,b)=>a.yv-b.yv);for(let j=1;j<ends.length;j++)if(ends[j].yv-ends[j-1].yv<28)ends[j].yv=ends[j-1].yv+28;
-    for(const e of ends){const t=el('text',{x:m.l+iw+10,y:e.yv-2,fill:css('--fg'),'font-size':11.5,'font-weight':e.k===scen?600:400,'font-family':'var(--sans)'});t.textContent=SCEN[e.k].n;svg.appendChild(t);
-      const t2=el('text',{x:m.l+iw+10,y:e.yv+12,fill:css('--muted'),'font-size':11,'font-family':'IBM Plex Mono, monospace'});t2.textContent=f(e.v)+' jt';svg.appendChild(t2);}}
-  // hover
+    for(const e of ends){txt(SCEN[e.k].n,{x:m.l+iw+10,y:e.yv-2,fill:css('--fg'),'font-size':11.5,'font-weight':e.k===scen?600:400});
+      txt(jt(e.v),{x:m.l+iw+10,y:e.yv+12,'font-family':'IBM Plex Mono, monospace'});}}
   const cross=el('line',{y1:m.t,y2:m.t+ih,stroke:css('--fg'),'stroke-opacity':.35,'stroke-width':1,visibility:'hidden'});svg.appendChild(cross);
   const dots=[0,1,2,3].map(k=>{const c=el('circle',{r:4,fill:css(SCEN[k].c),stroke:css('--surface'),'stroke-width':2,visibility:'hidden'});svg.appendChild(c);return c;});
   const hit=el('rect',{x:m.l,y:m.t,width:iw,height:ih,fill:'transparent'});svg.appendChild(hit);
-  const move=ev=>{const rb=svg.getBoundingClientRect();const px=(ev.clientX-rb.left)*W/rb.width;let i=Math.round(START+(px-m.l)/iw*(END-START));i=Math.max(START,Math.min(END,i));
+  const move=ev=>{const rb=svg.getBoundingClientRect();const px=(ev.clientX-rb.left)*W/rb.width;let i=Math.round(START+(px-m.l)/iw*(VE-START));i=Math.max(START,Math.min(VE,i));
     cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('visibility','visible');
     let html='<div style="margin-bottom:4px"><b>'+lab(i)+'</b> · usia '+Math.floor(age(i))+'</div>';
     [0,1,2,3].forEach(k=>{const o=at(RES[k],i);dots[k].setAttribute('cx',x(i));dots[k].setAttribute('cy',y(o.b));dots[k].setAttribute('visibility','visible');
       html+='<div class="r"><span><i style="background:var('+SCEN[k].c+')"></i>'+SCEN[k].n+'</span><b>'+jt(o.b)+'</b></div>';});
-    tip.innerHTML=html;tip.hidden=false;const bw=box.clientWidth;let left=(x(i)/W)*bw+12;if(left+200>bw)left=(x(i)/W)*bw-212;tip.style.left=Math.max(0,left)+'px';tip.style.top='8px';};
+    tip.innerHTML=html;tip.hidden=false;const bw=box.clientWidth;let left=(x(i)/W)*bw+12;if(left+210>bw)left=(x(i)/W)*bw-222;tip.style.left=Math.max(0,left)+'px';tip.style.top='8px';};
   hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
   hit.addEventListener('pointerleave',()=>{tip.hidden=true;cross.setAttribute('visibility','hidden');dots.forEach(d=>d.setAttribute('visibility','hidden'));});}
 
 /* ---------- render ---------- */
-function render(){RES=SCEN.map(sim);
-  document.querySelectorAll('[data-scen]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.scen===scen)));
-  document.getElementById('legend').innerHTML=SCEN.map((s,k)=>'<span><i style="background:var('+s.c+')"></i>'+s.n+'</span>').join('');
-  const R=RES[scen], ai=mi(P.usia28);
-  const a28=ai>=START&&ai<=END?at(R,ai):null;
-  const livingAt=((+P.konsumsi)+(+P.keinginan))*Math.pow(1+P.infl/100,Math.floor((Math.max(START,Math.min(END,ai))-START)/12));
-  const need=(+P.danaNikah)+6*livingAt;
-  const pre=at(R,Math.max(START,Math.min(END,R.s2s)));
-  const wal=R.out.filter(o=>o.i<Math.min(R.s2s,mi(P.kontrak)+1));
-  const avgSave=wal.length?wal.reduce((a,o)=>a+(o.income-o.spend),0)/wal.length:0;
-  const ok=a28&&a28.b>=need;
-  const tiles=[
-    ['Target '+f(P.target)+' jt tercapai',R.hit!==null?lab(R.hit):'belum s.d. 2032',R.hit!==null?'usia '+Math.floor(age(R.hit)):'naikkan tabungan atau pemasukan',''],
-    ['Rata-rata ditabung / bulan',jt(avgSave),'selama masih kerja di WALHI',''],
-    ['Saldo saat berangkat S2',pre?jt(pre.b):'–',pre?lab(R.s2s)+', setelah biaya berangkat':'',''],
-    ['Saldo saat usia 28',a28?jt(a28.b):'–',a28?'butuh '+f(need)+' jt (nikah '+f(+P.danaNikah)+' + darurat '+f(6*livingAt)+')':'', a28?(ok?'ok':'no'):'']];
-  document.getElementById('tiles').innerHTML=tiles.map(t=>'<div class="tile"><span class="k">'+t[0]+'</span><span class="v">'+t[1]+'</span><span class="s">'+t[2]+'</span>'+
-    (t[3]?'<span class="pill '+t[3]+'">'+(t[3]==='ok'?'Siap nikah ✓':'Kurang '+f(need-a28.b)+' jt')+'</span>':'')+'</div>').join('');
-  const al=[]; if(R.s2e-1>ai) al.push('S2 baru selesai '+lab(R.s2e-1)+', setelah kamu berusia 28. Kalau ingin menikah di 28, pilih program 1 tahun, mulai lebih awal, atau rencanakan menikah sesudah pulang.');
-  if(R.out.some(o=>o.b<0)) al.push('Saldo sempat minus di skenario ini. Kurangi biaya berangkat, tambah pemasukan masa jeda, atau tunda modal bisnis.');
-  if(mi(P.s2Mulai)<=mi(P.kontrak)) al.push('Kuliah dimulai sebelum kontrak WALHI selesai. Pastikan bisa berhenti lebih awal tanpa penalti.');
-  document.getElementById('alerts').innerHTML=al.map(t=>'<div class="alert"></div>').join('');
-  document.querySelectorAll('#alerts .alert').forEach((d,j)=>d.textContent=al[j]);
-  // year table
-  const yrs={};R.out.forEach(o=>{const y=2027+Math.floor(o.i/12);(yrs[y]=yrs[y]||{inc:0,sp:0,int:0,end:0,last:0});yrs[y].inc+=o.income;yrs[y].sp+=o.spend;yrs[y].int+=o.interest;yrs[y].end=o.b;yrs[y].last=o.i;});
-  let h='<thead><tr><th>Tahun</th><th class="num">Usia akhir tahun</th><th class="num">Pemasukan</th><th class="num">Pengeluaran</th><th class="num">Imbal hasil</th><th class="num">Ditabung</th><th class="num">Saldo akhir</th></tr></thead><tbody>';
-  for(const y in yrs){const r=yrs[y];const sv=r.inc-r.sp;h+='<tr><td>'+y+(+y===2027?' (Jun–Des)':'')+'</td><td class="num">'+Math.floor(age(r.last))+'</td><td class="num">'+f(r.inc)+'</td><td class="num">'+f(r.sp)+'</td><td class="num">'+f(r.int)+'</td><td class="num '+(sv<0?'neg':'')+'">'+(sv<0?'−':'')+f(Math.abs(sv))+'</td><td class="num '+(r.end<0?'neg':'')+'">'+f(r.end)+'</td></tr>';}
-  document.getElementById('ytable').innerHTML=h+'</tbody>';
+function milestones(R){const ai=mi(P.usia28);const lvl=i=>Math.pow(1+P.infl/100,(i-START)/12);
+  const pre28=at(R,ai-1), need=(P.nikah?+P.danaNikah:0)+6*((+P.konsumsi)+(+P.keinginan))*lvl(ai);
+  const m5=R.s2e+60, m10=R.s2e+120; const k1=R.kids.length?R.kids[0]+216:null;
+  let kul=null; if(R.kids.length){const a=R.kids[0]+216,b=R.kids[R.kids.length-1]+264;const seg=R.out.filter(o=>o.i>=a&&o.i<b);if(seg.length){const mn=seg.reduce((p,o)=>o.b<p.b?o:p,seg[0]);kul={start:at(R,a).b,min:mn.b,minI:mn.i};}}
+  const minAll=R.out.reduce((p,o)=>o.b<p.b?o:p,R.out[0]);
+  return {ai,pre28,need,m5,m10,k1,kul,minAll,end:R.out[R.out.length-1]};}
+function render(){const ret=blended(inv);RES=SCEN.map(s=>sim(s,ret));
+  document.getElementById('legend').innerHTML=SCEN.map(s=>'<span><i style="background:var('+s.c+')"></i>'+s.n+'</span>').join('')+'<span class="note">· investasi '+PRESET[inv].n.toLowerCase()+' '+f(ret)+'%/th</span>';
+  const R=RES[scen], M=milestones(R), ok=M.pre28.b>=M.need;
+  const famNeed=6*(+P.hidupNikah)*Math.pow(1+P.infl/100,((M.kul?M.kul.minI:START)-START)/12);
+  const T=[
+    ['Target '+f(P.target)+' jt',R.hit!==null?lab(R.hit):'belum',R.hit!==null?'usia '+Math.floor(age(R.hit)):'naikkan tabungan',''],
+    ['Saat berangkat S2',jt(at(R,R.s2s).b),lab(R.s2s)+', setelah biaya berangkat',''],
+    ['Usia 28, sebelum nikah',jt(M.pre28.b),'butuh '+f(M.need)+' jt (nikah + darurat 6×)',ok?'ok|Siap nikah ✓':'no|Kurang '+f(M.need-M.pre28.b)+' jt'],
+    ['5 tahun setelah S2',jt(at(R,M.m5).b),lab(M.m5)+' · usia '+Math.floor(age(M.m5)),''],
+    ['10 tahun setelah S2',jt(at(R,M.m10).b),lab(M.m10)+' · usia '+Math.floor(age(M.m10)),''],
+    ['Anak 1 mulai kuliah',M.k1!==null?jt(at(R,M.k1).b):'–',M.k1!==null?lab(M.k1)+' · usia '+Math.floor(age(M.k1)):'tidak ada anak',
+      M.kul?(M.kul.min>=famNeed?'ok|Dana kuliah aman':'no|Saldo terendah '+jt(M.kul.min)):''],
+    ['Usia 55',jt(M.end.b),lab(M.end.i),'']];
+  document.getElementById('tiles').innerHTML=T.map(t=>{let p='';if(t[3]){const [c,s]=t[3].split('|');p='<span class="pill '+c+'">'+s+'</span>';}
+    return '<div class="tile"><span class="k">'+t[0]+'</span><span class="v">'+t[1]+'</span><span class="s">'+t[2]+'</span>'+p+'</div>';}).join('');
+  const al=[];
+  if(P.nikah&&R.s2e-1>M.ai)al.push('S2 baru selesai '+lab(R.s2e-1)+', setelah kamu berusia 28. Pilih program 1 tahun, mulai lebih awal, atau menikah sesudah pulang.');
+  if(M.minAll.b<0)al.push('Saldo sempat minus ('+jt(M.minAll.b)+', '+lab(M.minAll.i)+', usia '+Math.floor(age(M.minAll.i))+'). Kurangi pengeluaran di periode itu, tunda pembelian besar, atau tambah pemasukan.');
+  if(mi(P.s2Mulai)<=mi(P.kontrak))al.push('Kuliah dimulai sebelum kontrak WALHI selesai. Pastikan bisa berhenti lebih awal tanpa penalti.');
+  const AL=document.getElementById('alerts');AL.innerHTML='';al.forEach(t=>{const d=document.createElement('div');d.className='alert';d.textContent=t;AL.appendChild(d);});
+  // investment compare
+  PK.forEach(p=>{const c=document.querySelector('[data-bl="'+p+'"]');if(c)c.textContent=f(blended(p))+'%';});
+  const ms=[['Saat berangkat S2',R.s2s],['5 th setelah S2',M.m5],['10 th setelah S2',M.m10],['Usia 55',END()]];
+  let h='<thead><tr><th>Skema</th><th class="num">Imbal hasil</th>'+ms.map(x=>'<th class="num">'+x[0]+'</th>').join('')+'</tr></thead><tbody>';
+  PK.forEach(p=>{const Rp=sim(SCEN[scen],blended(p));h+='<tr'+(p===inv?' class="sel"':'')+'><td>'+PRESET[p].n+'</td><td class="num">'+f(blended(p))+'%</td>'+ms.map(x=>{const v=at(Rp,x[1]).b;return '<td class="num '+(v<0?'neg':'')+'">'+jt(v)+'</td>';}).join('')+'</tr>';});
+  document.getElementById('invcmp').innerHTML=h+'</tbody>';
+  // year table (view range)
+  const VE=vEnd(), yrs={};R.out.filter(o=>o.i<=VE).forEach(o=>{const y=2027+Math.floor(o.i/12);(yrs[y]=yrs[y]||{inc:0,sp:0,int:0,end:0,last:0});const Y=yrs[y];Y.inc+=o.income;Y.sp+=o.spend;Y.int+=o.interest;Y.end=o.b;Y.last=o.i;});
+  let t='<thead><tr><th>Tahun</th><th class="num">Usia</th><th class="num">Pemasukan</th><th class="num">Pengeluaran</th><th class="num">Imbal hasil</th><th class="num">Ditabung</th><th class="num">Saldo akhir</th></tr></thead><tbody>';
+  for(const y in yrs){const Y=yrs[y],sv=Y.inc-Y.sp;t+='<tr><td>'+y+(+y===2027?' (Jun–Des)':'')+'</td><td class="num">'+Math.floor(age(Y.last))+'</td><td class="num">'+f(Y.inc)+'</td><td class="num">'+f(Y.sp)+'</td><td class="num">'+f(Y.int)+'</td><td class="num '+(sv<0?'neg':'')+'">'+(sv<0?'−':'')+f(Math.abs(sv))+'</td><td class="num '+(Y.end<0?'neg':'')+'">'+jt(Y.end)+'</td></tr>';}
+  document.getElementById('ytable').innerHTML=t+'</tbody>';
   drawChart();}
 new ResizeObserver(()=>drawChart()).observe(box);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawChart);
 new MutationObserver(drawChart).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-buildSettings();syncS2Chips();render();
+buildSettings();buildInv();syncChips();render();
 })();
 </script>
