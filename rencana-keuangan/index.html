@@ -9,18 +9,18 @@
   --bg:#eef2f1; --surface:#ffffff; --fg:#16201e; --muted:#566663; --line:#d3dcda; --grid:#e6ecea;
   --accent:#2a7870; --accent-weak:#d6eae7; --warn:#9a4f17; --warn-weak:#f6e6d8; --good:#1f7a3a; --good-weak:#dcefe1;
   --band:#f2ebe0;
-  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1514; --surface:#171f1e; --fg:#e2eae8; --muted:#93a39f; --line:#2a3634; --grid:#222c2a;
   --accent:#62b8ad; --accent-weak:#1c3330; --warn:#e3a16b; --warn-weak:#33261b; --good:#5cc27a; --good-weak:#183222;
-  --band:#2a2620; --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark}}
+  --band:#2a2620; --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1514; --surface:#171f1e; --fg:#e2eae8; --muted:#93a39f; --line:#2a3634; --grid:#222c2a;
   --accent:#62b8ad; --accent-weak:#1c3330; --warn:#e3a16b; --warn-weak:#33261b; --good:#5cc27a; --good-weak:#183222;
-  --band:#2a2620; --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark}
+  --band:#2a2620; --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5}
 .wrap{max-width:1320px;margin:0 auto;display:grid;gap:16px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
@@ -87,8 +87,9 @@ input.num{width:84px} input.mon{width:156px}
         <h2>Skenario yang dirinci</h2>
         <div class="row" role="group" aria-label="Skenario">
           <button type="button" class="chip" data-scen="0" aria-pressed="true">Dasar</button>
-          <button type="button" class="chip" data-scen="1" aria-pressed="false">Karbon Sampan jalan</button>
-          <button type="button" class="chip" data-scen="2" aria-pressed="false">Karbon + bisnis sampingan</button>
+          <button type="button" class="chip" data-scen="1" aria-pressed="false">Karbon jalan, Sampan +2 jt</button>
+          <button type="button" class="chip" data-scen="2" aria-pressed="false">Konsultan karbon 10 jt</button>
+          <button type="button" class="chip" data-scen="3" aria-pressed="false">Konsultan + bisnis kopi</button>
         </div>
         <div class="row" role="group" aria-label="Jalur S2">
           <span class="note" style="margin-right:4px">Jalur S2:</span>
@@ -104,7 +105,7 @@ input.num{width:84px} input.mon{width:156px}
       <div class="card">
         <h2>Saldo tabungan per bulan</h2>
         <div class="legend" id="legend"></div>
-        <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-label="Grafik saldo tabungan tiga skenario dari Juni 2027 sampai Desember 2032"></svg><div class="tip" id="tip" hidden></div></div>
+        <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-label="Grafik saldo tabungan empat skenario dari Juni 2027 sampai Desember 2032"></svg><div class="tip" id="tip" hidden></div></div>
         <p class="note">Area berwarna = masa kuliah S2. Garis putus-putus = target tabungan. Garis tegak = usia 28.</p>
       </div>
 
@@ -142,17 +143,18 @@ input.num{width:84px} input.mon{width:156px}
       </ul>
     </div>
     <div class="card">
-      <h3>Kalau proyek karbon Sampan jalan</h3>
+      <h3>Kalau karbon Sampan terjual (perkiraan akhir 2027)</h3>
       <ul>
         <li><b>Anggap sebagai bonus, bukan rencana dasar.</b> Proyek karbon biasanya butuh bertahun-tahun dari registrasi, verifikasi, sampai kredit terjual. Jangan belanjakan sebelum uangnya masuk.</li>
-        <li><b>Minta kenaikan yang terikat peran.</b> Jelaskan tanggung jawab tambahanmu di proyek karbon, minta angka tetap per bulan atau fee per tahap, dan tuangkan dalam kontrak tertulis.</li>
+        <li><b>Peran sebagai konsultan/tenaga ahli dengan kontrak tertulis:</b> lingkup kerja, keluaran, honor per bulan atau per tahap. Honor dipotong PPh 21 bukan pegawai; simpan bukti potong untuk SPT.</li>
         <li>Tahun pertama, 100% kenaikannya masuk tabungan.</li>
       </ul>
     </div>
     <div class="card">
       <h3>Bisnis sampingan</h3>
       <ul>
-        <li><b>Pilih yang memperkuat CV S2 dan NGO-mu:</b> jasa pemetaan/GIS dan analisis tata ruang, riset & penulisan laporan, fasilitasi pelatihan, penerjemahan.</li>
+        <li><b>Kopi dari kelompok warga</b> (lebih masuk akal daripada kelapa segar: nilai per kg tinggi, awet, ongkos kirim sebanding). Beli lewat koperasi/kelompok, harga beli dan margin terbuka.</li>
+        <li>Mulai dengan mitra roasting di Jakarta dan pre-order 20–50 kg ke jaringan sendiri. Urus NIB, PIRT, dan cek kewajiban halal sebelum jualan rutin.</li>
         <li><b>Modal dari tabungan non-darurat, maksimal ±10% saldo.</b> Uji kecil dulu 3–6 bulan sebelum menambah modal.</li>
         <li><b>Rekening bisnis terpisah</b> dan catat laba bersih bulanan, bukan omzet.</li>
         <li><b>Cek kontrak WALHI:</b> larangan kerja lain dan konflik kepentingan. Klien dari sektor yang dikampanyekan WALHI jelas tidak boleh.</li>
@@ -181,7 +183,7 @@ const START=5, END=71; // Jun 2027 .. Des 2032, indeks bulan dari Jan 2027
 const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const mi=s=>{const [y,m]=String(s).split('-').map(Number);return (y-2027)*12+(m-1);};
 const lab=i=>BLN[((i%12)+12)%12]+' '+(2027+Math.floor(i/12));
-const DEF={saldo0:13.2,walhi:7,sampan:1.5,kontrak:'2029-11',jeda:5,karbonTambah:2,karbonMulai:'2028-07',
+const DEF={saldo0:13.2,walhi:7,sampan:1.5,kontrak:'2029-11',jeda:5,karbonTambah:2,karbonMulai:'2027-12',konsultan:10,
   bisnisLaba:2,bisnisModal:5,bisnisMulai:'2027-10',bisnisS2:50,gajiBaru:12,cariKerja:3,
   konsumsi:2.5,keinginan:1,infl:4,s2Mulai:'2030-09',s2Durasi:12,sampanS2:false,biayaIndoS2:1,biayaPersiapan:10,biayaBerangkat:25,
   usia28:'2031-12',danaNikah:75,target:100,ret:5};
@@ -190,18 +192,18 @@ const FIELDS=[
   ['g','Titik awal'],['saldo0','Saldo akhir Mei 2027','dari rencana pindahan','n'],['target','Target tabungan','','n'],
   ['g','Pemasukan'],['walhi','Gaji WALHI / bulan','mulai Feb 2027','n'],['sampan','Sampan / bulan','','n'],['kontrak','Kontrak WALHI selesai','','m'],
   ['jeda','Pemasukan setelah kontrak s.d. berangkat','perpanjangan / freelance','n'],['gajiBaru','Gaji NGO baru setelah S2','','n'],['cariKerja','Bulan mencari kerja setelah pulang','tanpa gaji','n'],
-  ['g','Proyek karbon Sampan'],['karbonTambah','Tambahan gaji Sampan / bulan','kalau karbon jalan','n'],['karbonMulai','Mulai','','m'],
-  ['g','Bisnis sampingan'],['bisnisLaba','Laba bersih / bulan setelah stabil','naik bertahap 6 bulan','n'],['bisnisModal','Modal awal','sekali di bulan mulai','n'],['bisnisMulai','Mulai','','m'],['bisnisS2','Laba saat kuliah S2 (%)','','n'],
+  ['g','Proyek karbon Sampan'],['karbonMulai','Karbon mulai terjual','perkiraan akhir 2027','m'],['karbonTambah','Skenario kecil: tambahan Sampan / bulan','','n'],['konsultan','Skenario konsultan: total honor Sampan / bulan','tenaga ahli proyek karbon','n'],
+  ['g','Bisnis sampingan (kopi warga)'],['bisnisLaba','Laba bersih / bulan setelah stabil','naik bertahap 6 bulan','n'],['bisnisModal','Modal awal','sekali di bulan mulai','n'],['bisnisMulai','Mulai','','m'],['bisnisS2','Laba saat kuliah S2 (%)','','n'],
   ['g','Pengeluaran'],['konsumsi','Konsumsi / bulan','setelah perabot lengkap','n'],['keinginan','Keinginan & sosial / bulan','','n'],['infl','Kenaikan biaya hidup / tahun (%)','','n'],
   ['g','S2 di luar negeri'],['s2Mulai','Mulai kuliah','','m'],['s2Durasi','Lama kuliah (bulan)','','n'],['biayaPersiapan','Biaya persiapan','tes bahasa, aplikasi, legalisasi; dicicil 12 bulan','n'],
   ['biayaBerangkat','Biaya berangkat','visa, tiket, deposit sewa, bulan pertama','n'],['biayaIndoS2','Biaya di Indonesia saat kuliah / bulan','porsi unit dll; hidup di sana ditanggung beasiswa','n'],['sampanS2','Sampan tetap jalan saat kuliah','','c'],
   ['g','Siap nikah'],['usia28','Bulan kamu berusia 28','','m'],['danaNikah','Dana nikah','sederhana ±30 · menengah ±75 · besar ±150','n'],
   ['g','Investasi'],['ret','Imbal hasil / tahun (%)','reksa dana pasar uang / SBN','n']];
-const KEY='rencana-keuangan-23-28-v1';
+const KEY='rencana-keuangan-23-28-v2';
 let P=Object.assign({},DEF), scen=0;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.P)Object.assign(P,s.P);if(s&&typeof s.scen==='number')scen=s.scen;}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({P,scen}));}catch(e){}};
-const SCEN=[{n:'Dasar',karbon:false,bisnis:false,c:'--s1'},{n:'Karbon jalan',karbon:true,bisnis:false,c:'--s2'},{n:'Karbon + bisnis',karbon:true,bisnis:true,c:'--s3'}];
+const SCEN=[{n:'Dasar',karbon:0,bisnis:false,c:'--s1'},{n:'Sampan +2 jt',karbon:1,bisnis:false,c:'--s2'},{n:'Konsultan 10 jt',karbon:2,bisnis:false,c:'--s3'},{n:'Konsultan + kopi',karbon:2,bisnis:true,c:'--s4'}];
 const f=v=>(Math.round(v*10)/10).toLocaleString('id-ID',{minimumFractionDigits:0,maximumFractionDigits:1});
 const jt=v=>(v<0?'−':'')+f(Math.abs(v))+' jt';
 const age=i=>28-(mi(P.usia28)-i)/12;
@@ -210,7 +212,7 @@ function sim(sc){const r=Math.pow(1+P.ret/100,1/12)-1;let b=+P.saldo0;const out=
   const s2s=mi(P.s2Mulai), s2e=s2s+(+P.s2Durasi), kontrak=mi(P.kontrak), km=mi(P.karbonMulai), bs=mi(P.bisnisMulai);
   for(let i=START;i<=END;i++){const inS2=i>=s2s&&i<s2e, after=i>=s2e, searching=after&&i<s2e+(+P.cariKerja);
     let salary=0; if(i<s2s) salary=i<=kontrak?+P.walhi:+P.jeda; else if(after&&!searching) salary=+P.gajiBaru;
-    const sampanOn=!inS2||P.sampanS2; const karbon=sc.karbon&&i>=km?+P.karbonTambah:0; const sampan=sampanOn?(+P.sampan)+karbon:0;
+    const sampanOn=!inS2||P.sampanS2; let sbase=+P.sampan; if(i>=km){if(sc.karbon===1)sbase+= +P.karbonTambah; else if(sc.karbon===2)sbase=Math.max(sbase,+P.konsultan);} const sampan=sampanOn?sbase:0;
     let bisnis=0,modal=0; if(sc.bisnis&&i>=bs){const k=Math.min(1,(i-bs+1)/6);bisnis=(+P.bisnisLaba)*k*(inS2?(+P.bisnisS2)/100:1);} if(sc.bisnis&&i===bs)modal=+P.bisnisModal;
     const infl=Math.pow(1+P.infl/100,Math.floor((i-START)/12)); const living=inS2?+P.biayaIndoS2:((+P.konsumsi)+(+P.keinginan))*infl;
     let s2c=0; if(i>=s2s-12&&i<s2s)s2c+=(+P.biayaPersiapan)/12; if(i===s2s)s2c+=+P.biayaBerangkat;
@@ -264,22 +266,22 @@ function drawChart(){const W=Math.max(320,box.clientWidth), H=Math.round(Math.mi
   const ai=mi(P.usia28); if(ai>=START&&ai<=END){svg.appendChild(el('line',{x1:x(ai),x2:x(ai),y1:m.t,y2:m.t+ih,stroke:css('--fg'),'stroke-width':1,'stroke-opacity':.5}));
     const t=el('text',{x:x(ai)-4,y:m.t+14,'text-anchor':'end',fill:css('--muted'),'font-size':11,'font-family':'var(--sans)'});t.textContent='Usia 28';svg.appendChild(t);}
   // lines (selected drawn last)
-  const order=[0,1,2].filter(k=>k!==scen).concat([scen]); const ends=[];
+  const order=[0,1,2,3].filter(k=>k!==scen).concat([scen]); const ends=[];
   for(const k of order){const r=RES[k];const d=r.out.map((o,j)=>(j?'L':'M')+x(o.i).toFixed(1)+','+y(o.b).toFixed(1)).join('');
     svg.appendChild(el('path',{d,fill:'none',stroke:css(SCEN[k].c),'stroke-width':k===scen?2.5:2,'stroke-opacity':k===scen?1:.75,'stroke-linejoin':'round','stroke-linecap':'round'}));
     const last=r.out[r.out.length-1];svg.appendChild(el('circle',{cx:x(last.i),cy:y(last.b),r:4,fill:css(SCEN[k].c),stroke:css('--surface'),'stroke-width':2}));
     ends.push({k,yv:y(last.b),v:last.b});}
-  if(m.r>60){ends.sort((a,b)=>a.yv-b.yv);for(let j=1;j<ends.length;j++)if(ends[j].yv-ends[j-1].yv<26)ends[j].yv=ends[j-1].yv+26;
+  if(m.r>60){ends.sort((a,b)=>a.yv-b.yv);for(let j=1;j<ends.length;j++)if(ends[j].yv-ends[j-1].yv<28)ends[j].yv=ends[j-1].yv+28;
     for(const e of ends){const t=el('text',{x:m.l+iw+10,y:e.yv-2,fill:css('--fg'),'font-size':11.5,'font-weight':e.k===scen?600:400,'font-family':'var(--sans)'});t.textContent=SCEN[e.k].n;svg.appendChild(t);
       const t2=el('text',{x:m.l+iw+10,y:e.yv+12,fill:css('--muted'),'font-size':11,'font-family':'IBM Plex Mono, monospace'});t2.textContent=f(e.v)+' jt';svg.appendChild(t2);}}
   // hover
   const cross=el('line',{y1:m.t,y2:m.t+ih,stroke:css('--fg'),'stroke-opacity':.35,'stroke-width':1,visibility:'hidden'});svg.appendChild(cross);
-  const dots=[0,1,2].map(k=>{const c=el('circle',{r:4,fill:css(SCEN[k].c),stroke:css('--surface'),'stroke-width':2,visibility:'hidden'});svg.appendChild(c);return c;});
+  const dots=[0,1,2,3].map(k=>{const c=el('circle',{r:4,fill:css(SCEN[k].c),stroke:css('--surface'),'stroke-width':2,visibility:'hidden'});svg.appendChild(c);return c;});
   const hit=el('rect',{x:m.l,y:m.t,width:iw,height:ih,fill:'transparent'});svg.appendChild(hit);
   const move=ev=>{const rb=svg.getBoundingClientRect();const px=(ev.clientX-rb.left)*W/rb.width;let i=Math.round(START+(px-m.l)/iw*(END-START));i=Math.max(START,Math.min(END,i));
     cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('visibility','visible');
     let html='<div style="margin-bottom:4px"><b>'+lab(i)+'</b> · usia '+Math.floor(age(i))+'</div>';
-    [0,1,2].forEach(k=>{const o=at(RES[k],i);dots[k].setAttribute('cx',x(i));dots[k].setAttribute('cy',y(o.b));dots[k].setAttribute('visibility','visible');
+    [0,1,2,3].forEach(k=>{const o=at(RES[k],i);dots[k].setAttribute('cx',x(i));dots[k].setAttribute('cy',y(o.b));dots[k].setAttribute('visibility','visible');
       html+='<div class="r"><span><i style="background:var('+SCEN[k].c+')"></i>'+SCEN[k].n+'</span><b>'+jt(o.b)+'</b></div>';});
     tip.innerHTML=html;tip.hidden=false;const bw=box.clientWidth;let left=(x(i)/W)*bw+12;if(left+200>bw)left=(x(i)/W)*bw-212;tip.style.left=Math.max(0,left)+'px';tip.style.top='8px';};
   hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
