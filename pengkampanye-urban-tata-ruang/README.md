@@ -33,6 +33,8 @@ saat grafnya terlalu ramai. Plugin *Obsidian Git* bisa dipakai untuk menarik pem
 | `modul/` | Daftar modul HTML; isinya diimpor setelah final |
 | `rujukan/` | Bahan rujukan pihak ketiga yang dibedah (transkrip video, skill & alat), dengan atribusi |
 | `peta-jalan-*.md` | Peta jalan belajar lintas isu (mis. video kampanye) |
+| `rujukan-walhi/` | Statuta WALHI 2025 & Deklarasi Sumba (PDF + catatan ringkasan) |
+| `supplementary-tata-ruang/` | Dokumen sumber tata ruang (RTRW, RDTR, KLHS, peta) + `daftar-dokumen.md` |
 | `_meta/` | Catatan tentang sistem vault ini sendiri |
 | `_templat/`, `_alat/` | Templat catatan; skrip `periksa.py`, `gabung.py`, `hub.py`, status `sinkron.json` |
 

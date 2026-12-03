@@ -11,6 +11,10 @@ Claude yang terpisah, lalu disambungkan lewat isu, konsep, regulasi, aktor, dan 
 **Mulai dari sini:** [[benang-merah]], yaitu delapan pola yang menghubungkan semua isu, ditambah daftar
 klaim yang *jangan* dipakai.
 
+## Rujukan dasar lembaga
+- [[deklarasi-sumba-keadilan-ekologis]]: rumusan resmi keadilan ekologis WALHI (PNLH XIV, 20 Sep 2025). Baca sebelum bicara atas nama lembaga
+- [[statuta-walhi-2025]]: nilai, prinsip, struktur, dan **larangan sumber pendanaan** (Pasal 41(2)). Cek setiap analisis grant
+
 ## Isu
 | Hub | Inti |
 |---|---|
@@ -31,6 +35,7 @@ klaim yang *jangan* dipakai.
 - [[peta-jalan-video-kampanye]]: jalur belajar video pendek (fase A–E), pilar konten, bank isu, daftar periksa unggah
 - Rujukan: [[video-rujukan-dunia-ngonten]] (transkrip & bedah), [[skill-dan-alat-video-claude]]
 - [[daftar-modul]]: 48 modul dan artefak belajar (isinya diimpor setelah final)
+- [[daftar-dokumen]]: dokumen sumber tata ruang (RTRW, RDTR, KLHS, peta) di `supplementary-tata-ruang/`
 
 ## Pekerjaan terbuka (dari log sesi terbaru)
 - **Akun video independen**: putuskan anonim/terbuka dan ke mana orang diarahkan untuk aksi; riset biaya
@@ -42,6 +47,9 @@ klaim yang *jangan* dipakai.
   didukung riset. → [[2026-11-06-advokasi-kebijakan-hariadi-dan-sampah]]
 - **Hutan Kota UI**: klaim "Pramono menyepakati 8 ha" baru dari judul berita; verifikasi sebelum
   dipakai. → [[2026-11-17-hutan-kota-ui-sekolah-rakyat]]
+- **Tata ruang × IAP**: workshop tata ruang (Eknas, lalu Eksekutif Daerah), penjajakan MoU WALHI–IAP,
+  dan **pelajari teks resmi PP 34/2026** (Forum Penataan Ruang, KKPR untuk PSN).
+  → [[2026-11-24-diskusi-tata-ruang-iap]]
 - **Tata ruang**: modul belajar tata ruang berikutnya. Mulai dari celah riset di [[benang-merah]].
 
 ## Konsep yang paling banyak menyambung
@@ -51,6 +59,7 @@ klaim yang *jangan* dipakai.
 
 ## Log sesi
 - [[2026-11-29-peta-jalan-video-kampanye]]
+- [[2026-11-24-diskusi-tata-ruang-iap]] *(diskusi ahli, dari notulensi)*
 - [[2026-11-21-sungai-jakarta-ruang-air]]
 - [[2026-11-17-roadmap-belajar-data-center-fgd]]
 - [[2026-11-17-hutan-kota-ui-sekolah-rakyat]]
