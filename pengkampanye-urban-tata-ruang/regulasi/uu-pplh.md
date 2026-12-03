@@ -1,6 +1,6 @@
 ---
 jenis: regulasi
-diperbarui: 2026-11-24
+diperbarui: 2026-12-03
 isu: [isu-advokasi-kebijakan, isu-data-center, isu-hutan-kota, isu-sampah, isu-sungai, isu-tata-ruang, isu-komunikasi-kampanye]
 tag: []
 ---
@@ -77,3 +77,14 @@ Isu: [[isu-sampah]], [[isu-advokasi-kebijakan]]
 Isu: [[isu-komunikasi-kampanye]]
 
 **Dipakai untuk.** Argumen pembelaan konten video advokasi lingkungan lewat Pasal 66 (anti-SLAPP); setelah MK 119/PUU-XXIII/2025 (amar belum dibaca) subjeknya disebut meluas ke 'setiap orang dalam segala bentuk partisipasi'. Lihat [[anti-slapp-untuk-konten]].
+
+### Dari [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
+Isu: [[isu-data-center]], [[isu-advokasi-kebijakan]]
+
+**Pasal 12 sebagai jangkar "kewajiban yang diabaikan".** Pemanfaatan sumber daya alam dilakukan berdasarkan RPPLH,
+atau bila belum ada, berdasarkan daya dukung dan daya tampung; untuk Kota Batam penetapannya wewenang wali kota yang
+juga Kepala BP Batam. Pasal ini tidak diubah UU 11/2020 maupun Perppu 2/2022 (dicek di salinan Wikisumber). Menjadi
+dasar pesan utama Brief v2 ([[pesan-utama-brief-v2-pusat-data]]) dan jalur pertama strategi
+([[strategi-dua-jalur-kebijakan-pusat-data]]). Cantolan lain untuk bahasa kritis: Ps. 1 angka 7–8, Ps. 19,
+Penjelasan Ps. 2 huruf f, g, j; Ps. 3 huruf f; Ps. 54; Ps. 65(1); Ps. 66; Ps. 68 huruf a
+([[leksikon-bahasa-kritis-walhi]], [[daya-dukung-daya-tampung]]).

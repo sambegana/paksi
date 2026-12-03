@@ -1,6 +1,6 @@
 ---
 jenis: konsep
-diperbarui: 2026-11-29
+diperbarui: 2026-12-03
 isu: [isu-komunikasi-kampanye]
 tag: [satire, komedi, meta-analisis]
 ---
@@ -22,3 +22,14 @@ Humor punya efek persuasif yang kecil dan berbentuk U terbalik: humor sedang dan
 **Dipakai untuk.** Menetapkan target realistis untuk video satire kampanye: perhatian, percakapan, persepsi norma; aksi diletakkan di anak tangga berikutnya ([[tangga-keterlibatan]]).
 
 **Batas.** Bukti kebanyakan dari AS dan sampel mahasiswa; belum ada studi efek satire video pendek di Indonesia.
+
+### Dari [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
+Isu: [[isu-komunikasi-kampanye]]
+
+**Untuk opini cetak.** Riset R8 (3 Des 2026) membuka abstrak replikasi: Skurka dkk. 2022 (*Human Communication
+Research* 48(1)) **gagal mengulang efek utama** Skurka dkk. 2018; yang tersisa hanya efek humor pada persepsi risiko
+usia 18–21,9 (terkonfirmasi, abstrak). Jadi **jangan menulis atau berasumsi "humor lebih ampuh daripada rasa takut"**.
+Fungsi yang aman dibela: menurunkan pertahanan pembaca yang lelah diceramahi, membuat dalih terlihat konyol
+(*prebunking*), dan memberi jeda di antara bagian berat. Bore & Reid 2014: satire berisiko mengurung isu di ranah
+lucu, penangkalnya ketukan serius sesudah tiap blok satir. Humor tidak pernah menyentuh agama, eskatologi, kematian,
+atau penderitaan warga. Penerapan di opini: [[suara-opini-yang-hidup]].

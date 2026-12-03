@@ -1,6 +1,6 @@
 ---
 jenis: konsep
-diperbarui: 2026-11-29
+diperbarui: 2026-12-03
 isu: [isu-komunikasi-kampanye]
 tag: [eppm, psikologi]
 ---
@@ -31,3 +31,16 @@ pilar Yakin bisa/Cara ikut, atau efikasi di komentar tersemat; di pilar Lihat ef
 cerita, tanpa "kamu harus/yuk kita/jangan lupa". Yang dijaga: feed yang isinya kehancuran semua mengajarkan sinisme
 ([[humor-dan-persuasi]]). Bingkai tetap berlaku di semua pilar: video "realitas saja" tetap memilih siapa yang
 tampil sebagai penyebab ([[zoom-out-episodik-ke-tematik]]).
+
+### Dari [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
+Isu: [[isu-komunikasi-kampanye]], [[isu-advokasi-kebijakan]]
+
+**Untuk opini "Akankah AI Memunahkan Manusia?".** Witte 1992 (abstrak): "Threat determines the intensity of response,
+whereas efficacy determines the nature of the response." Takut boleh dan perlu untuk intensitas (kekeringan, anggaran
+karbon, ibu yang membeli air); efikasi menentukan arah. Efikasi punya dua sisi: *response efficacy* (hitung beban
+kumulatif sebelum izin memang berguna) dan *self-efficacy* (alat hukumnya ada sejak 2009, presedennya Inpres 8/2018).
+Dalam opini ±1.000 kata, **sepertiga akhir** harus memberi keyakinan bahwa jalan keluarnya nyata; satu kalimat harapan
+di akhir tidak cukup. Ketegangan Tannenbaum (tak pernah berbalik arah) vs Feinberg & Willer (kiamat suram memicu
+penyangkalan) didamaikan: yang berbahaya adalah ancaman global abstrak tanpa pegangan sehari-hari, jadi turunkan skala
+ke satu pulau/waduk dan sebut ketidakadilan sebagai pilihan politik. Tidak ada "sudah terlambat". Lihat
+[[suara-opini-yang-hidup]], [[strategi-dua-jalur-kebijakan-pusat-data]].

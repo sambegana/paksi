@@ -1,6 +1,6 @@
 ---
 jenis: konsep
-diperbarui: 2026-11-24
+diperbarui: 2026-12-03
 isu: [isu-advokasi-kebijakan, isu-air, isu-data-center, isu-iklim-kota, isu-sampah, isu-tata-ruang]
 tag: []
 ---
@@ -47,3 +47,22 @@ Keadilan dalam hubungan manusia dengan alam: ekosistem dan makhluk lain punya kl
 **Dipakai untuk.** paradigma dalam empat lapis (ontologi krisis sosial-ekologis; epistemologi kritis; normatif transformatif; praksis rakyat terdampak sebagai subjek). Enam dimensi untuk sampah: distributif, prosedural (amdal PSEL 2 bulan otomatis), rekognisi (pemulung), ekologis, antargenerasi (kontrak 30 tahun), restoratif. Dibandingkan dengan paradigma pesaing: modernisasi ekologis/green growth, pembangunan berkelanjutan arus utama, behavioral, kapitalisme hijau.
 
 **kelemahan.** konsep longgar (perlu indikator); ketegangan manusia–alam (pemulung bergantung pada plastik, jadi butuh *just transition*); risiko meniadakan peran warga (±40% organik); *deep ecology* dikritik Guha (1989). Dokumen "Kompas" WALHI 2026 tidak mendefinisikannya eksplisit.
+
+### Dari [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
+Isu: [[isu-data-center]], [[isu-komunikasi-kampanye]], [[isu-advokasi-kebijakan]]
+
+**Tiga keadilan yang hilang, ditunjukkan lewat orang dan kejadian, bukan kuliah teori** (arahan pengguna 3 Des
+2026: "jangan sampe ambisi growth economy ini merugikan kita di keadilan antar generasinya, distribusinya,
+prosedural dll. keadilan itu hilang semua"):
+- *antargenerasi*: emisi yang dikunci pembangkit fosil baru 30–40 tahun; air tanah dan jatah atmosfer anak cucu;
+- *distributif*: untung ke pengelola KEK, operator, penyewa, dan investor; beban ke ibu-ibu Bakau Serip, nelayan
+  Teluk Mata Ikan, petani pantura, dan pembayar pajak lewat subsidi listrik ±Rp8 triliun (Dirut PLN, "perhitungan
+  awal", CNBC 26/11/2026, *pers*);
+- *prosedural*: jalur cepat ("fast-track execution", rilis BP Batam 26 Mei 2026, terkonfirmasi), warga tidak
+  ditanya, data per fasilitas tertutup; (pengakuan bila pas).
+
+Istilahnya boleh disebut **sekali sebagai simpulan**. Cantolan hukum: UU 32/2009 Penjelasan Ps. 2 huruf g
+(keadilan lintas daerah, generasi, gender) dan Ps. 3 huruf f; UUD 1945 Ps. 28H dan 33 ayat (4) (perlu dicek ulang
+sebelum dikutip). Di brief, keadilan ekologis muncul hanya di ringkasan dan penutup, ditempel ke asas keadilan
+lintas generasi ([[leksikon-bahasa-kritis-walhi]]).
+

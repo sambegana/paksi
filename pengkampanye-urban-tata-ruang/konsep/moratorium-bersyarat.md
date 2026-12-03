@@ -1,6 +1,6 @@
 ---
 jenis: konsep
-diperbarui: 2026-11-24
+diperbarui: 2026-12-03
 isu: [isu-advokasi-kebijakan, isu-air, isu-data-center]
 tag: []
 ---
@@ -29,3 +29,12 @@ Tidak ada alokasi air waduk/PDAM dan sambungan baru untuk DC di wilayah defisit 
 **Dasar.** (03), (06), (08); tuntutan WALHI–Trend Asia untuk Batam
 
 **Dipakai untuk.** TA1 strategi; jangkar tawar terhadap BP Batam dan Gubernur Jabar.
+
+### Dari [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
+Isu: [[isu-data-center]], [[isu-advokasi-kebijakan]]
+
+Alat penundaan yang dipilih untuk pusat data: **Instruksi Presiden, bertenggat, satu lapis (umum)**, dengan syarat
+air sebagai syarat izin ("izin baru hanya terbit bila kebutuhan yang ada ditambah yang sudah dijanjikan tidak melebihi
+air musim kemarau"). Preseden: Inpres 8/2018 (penundaan dan evaluasi izin sawit, paling lama tiga tahun; terkonfirmasi)
+dan Inpres 5/2019 (penghentian izin baru hutan primer dan gambut). Penundaan berjenjang ditolak karena membingungkan.
+→ [[strategi-dua-jalur-kebijakan-pusat-data]]

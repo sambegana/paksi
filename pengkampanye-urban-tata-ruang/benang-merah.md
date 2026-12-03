@@ -1,6 +1,6 @@
 ---
 jenis: sintesis
-diperbarui: 2026-11-29
+diperbarui: 2026-12-03
 tag: [lintas-isu]
 ---
 
@@ -203,6 +203,30 @@ surat siap pakai ke PPID BP Batam (lihat [[daftar-modul]]).
   (penggusuran, PSN, penolakan TPA/PSEL). Karena itu, disiplin verifikasi wajib sebelum menyebut
   nama korporasi. → [[ruang-sipil]], [[horizontalisasi-konflik]]
 
+## 9. Kewajiban yang diabaikan, bukan kekosongan aturan; beban diukur dengan ukuran hukum
+
+Di banyak isu, yang hilang bukan aturannya tetapi **pelaksanaan kewajiban yang sudah ada**. Membingkainya sebagai
+"belum ada regulasi" membuat negara tampak sekadar terlambat dan mengundang jawaban "tunggu perpres/UU baru".
+Membingkainya sebagai "undang-undang sudah mewajibkan, tetapi diabaikan" menaruh tanggung jawab pada pelaksana dan
+memberi tuntutan yang bisa dijalankan sekarang.
+- **Pusat data**: UU 32/2009 Ps. 12 sudah mewajibkan pemanfaatan SDA berdasarkan daya dukung dan daya tampung; beban
+  kumulatif di Batam dan Jatiluhur belum pernah diumumkan → [[pesan-utama-brief-v2-pusat-data]],
+  [[strategi-dua-jalur-kebijakan-pusat-data]] ("jalankan kewajiban yang ada sekarang, lalu kunci dalam aturan khusus").
+- **Tata ruang**: KLHS wajib memperhatikan D3TLH (Ps. 19) tetapi RTRW/RDTR jarang memuatnya → [[klhs]],
+  [[pemutihan-tata-ruang]].
+- **Air**: UU SDA Ps. 8 mendahulukan kebutuhan pokok dan pertanian rakyat → [[uu-sumber-daya-air]],
+  [[putusan-mk-85-2013]].
+
+**Beban vs ukuran.** Istilah gerakan (beban ekologis, beban kumulatif, ruang hidup) adalah *bingkai*; istilah hukum
+(daya dukung dan daya tampung, kehati-hatian, pencemar membayar) adalah *ukuran*. Keduanya dipakai berpasangan; istilah
+baru menambah, bukan mengganti istilah hukum. Uji juga jalan keluar tersirat tiap bingkai: "daya dukung listrik" bisa
+dijawab "tambah pembangkit fosil", jadi energi/emisi masuk daya tampung (anggaran karbon = daya tampung atmosfer).
+Pola ini berlaku juga untuk sampah (PSEL sebagai "EBT" vs beban emisi) dan air tanah.
+→ [[daya-dukung-daya-tampung]], [[leksikon-bahasa-kritis-walhi]]
+
+**Pakai untuk:** semua brief dan rilis: sebut pasal kewajibannya, siapa pemegang wewenangnya, dan apa yang belum
+dijalankan; pasangkan dengan satu langkah pertama yang murah (membuka satu dokumen lewat [[uu-kip]]).
+
 ## Sambungan yang JANGAN dipakai (belum didukung atau berisiko)
 
 | Klaim | Kenapa jangan |
@@ -213,6 +237,10 @@ surat siap pakai ke PPID BP Batam (lihat [[daftar-modul]]).
 | Ada data center di Pulau Rempang | Belum ada bukti; yang ada BP Batam membidik kawasan Barelang |
 | "38,6% sampah masuk sungai" | Yang benar: 38,6% **tidak tercatat** tujuannya |
 | E-waste data center di Indonesia | Belum diriset untuk Indonesia; kasus 914 kontainer Batam milik tiga importir dan tidak terkait data center |
+| Lumpur 30 Nov di Teluk Mata Ikan berasal dari lahan PT Equator Gate System Batam | Atribusi lemah: dua dari tiga laporan dari wartawan yang sama; warga menyebut pemilik lahan lain. Tulis "dari bukit yang sedang dipotong di kawasan proyek pusat data AI" ([[2026-12-03-brief-v2-dan-opini-ai-kiamat]]) |
+| Pusat data Batam "adalah ekosida"; WALHI mendorong ekosida masuk KUHP | Ekosida tidak dikenal hukum Indonesia; WALHI mendorong UU Pengadilan HAM, bukan KUHP ([[leksikon-bahasa-kritis-walhi]]) |
+| Rapa Nui sebagai contoh ekosida | Dibantah bukti 2021–2024 (DiNapoli dkk. 2021, bukan 2020); bencananya razia budak dan cacar |
+| Singapura membatasi air pusat data 1,8 l/kWh | Singapura hanya punya target WUE 2,0 yang tidak mengikat; 1,8 itu Johor (*pers*) |
 | Kutipan "seindah mall" dari Menteri LH | Muncul di ringkasan rilis, tetapi catatan riset lain tidak menemukan kutipan tersebut |
 
 ## Celah riset prioritas (lintas isu)

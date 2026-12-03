@@ -1,6 +1,6 @@
 ---
 jenis: indeks
-diperbarui: 2026-11-29
+diperbarui: 2026-12-03
 ---
 
 # Pengkampanye Urban & Tata Ruang
@@ -8,7 +8,7 @@ diperbarui: 2026-11-29
 Knowledge base kerja kampanye urban dan tata ruang berkeadilan. Isinya disaring dari sesi-sesi
 Claude yang terpisah, lalu disambungkan lewat isu, konsep, regulasi, aktor, dan tempat yang sama.
 
-**Mulai dari sini:** [[benang-merah]], yaitu delapan pola yang menghubungkan semua isu, ditambah daftar
+**Mulai dari sini:** [[benang-merah]], yaitu sembilan pola yang menghubungkan semua isu, ditambah daftar
 klaim yang *jangan* dipakai.
 
 ## Rujukan dasar lembaga
@@ -35,9 +35,16 @@ klaim yang *jangan* dipakai.
 - [[peta-jalan-video-kampanye]]: jalur belajar video pendek (fase A–E), pilar konten, bank isu, daftar periksa unggah
 - Rujukan: [[video-rujukan-dunia-ngonten]] (transkrip & bedah), [[skill-dan-alat-video-claude]]
 - [[daftar-modul]]: 48 modul dan artefak belajar (isinya diimpor setelah final)
+- **Pakem menulis**: [[pakem-brief-kebijakan-walhi]] (skill `brief-kebijakan-walhi`) · [[bahasa-indonesia-alami]] ·
+  [[leksikon-bahasa-kritis-walhi]] · [[suara-opini-yang-hidup]] · metode: [[metode-alur-persona-penulisan]]
+- **Keputusan kerja** (`keputusan/`): [[pesan-utama-brief-v2-pusat-data]] · [[strategi-dua-jalur-kebijakan-pusat-data]] ·
+  [[peta-jalan-advokasi-pusat-data]] · [[review-beramai-ramai-mematikan-suara]]
 - [[daftar-dokumen]]: dokumen sumber tata ruang (RTRW, RDTR, KLHS, peta) di `supplementary-tata-ruang/`
 
 ## Pekerjaan terbuka (dari log sesi terbaru)
+- **Pusat data (Des 2026)**: opini "Akankah AI Memunahkan Manusia?" putaran 2 sedang berjalan; lalu PPID, versi Jakarta
+  Post, policy paper, Brief v3 (menunggu 5 jawaban senior), finalisasi skill bahasa kritis; bedah tiga buku WALHI soal
+  ekosida dan bencana ekologis sedang dikerjakan. → [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
 - **Akun video independen**: putuskan anonim/terbuka dan ke mana orang diarahkan untuk aksi; riset biaya
   politik & gambut; pilot satire PSEL + "cara kerja PSEL". → [[2026-11-29-peta-jalan-video-kampanye]]
 - **FGD data center**: undangan menyebut 25 Nov, lampiran KAK 18 Nov; tanggal dan peran belum
@@ -60,6 +67,7 @@ klaim yang *jangan* dipakai.
 [[privatisasi-layanan-dasar]] · [[zona-pengorbanan]] · [[maladaptasi]]
 
 ## Log sesi
+- [[2026-12-03-brief-v2-dan-opini-ai-kiamat]] *(25 Nov–3 Des; lanjutan sesi 17 Nov)*
 - [[2026-11-29-peta-jalan-video-kampanye]]
 - [[2026-11-24-diskusi-tata-ruang-iap]] *(diskusi ahli, dari notulensi)*
 - [[2026-11-24-peta-belajar-tata-ruang]]

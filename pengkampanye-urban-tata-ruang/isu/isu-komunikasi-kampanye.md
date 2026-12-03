@@ -1,6 +1,6 @@
 ---
 jenis: isu
-diperbarui: 2026-11-29
+diperbarui: 2026-12-03
 tag: [video-pendek, satire, edukasi]
 ---
 
@@ -35,16 +35,24 @@ Peta jalan lengkap: [[peta-jalan-video-kampanye]].
 - [[video-rujukan-fabel-dan-praktik]] — transkrip & bedah 10 video fabel psikologi (mindtrap.id) dan praktik/bisnis
 - [[video-rujukan-cara-kerja]] — transkrip & bedah 5 video cara kerja/praktik (rumah Belanda, biogas, maggot, udang, insinerator)
 - [[skill-dan-alat-video-claude]] — skill Claude, Remotion, HyperFrames, Blender, lisensi
+- [[metode-alur-persona-penulisan]] — alur multi-agen (riset → sutradara → penulis → antitesis → interogasi → review berkurator) untuk opini
+
+## Menulis opini dan bahasa kampanye (Des 2026)
+- [[suara-opini-yang-hidup]] — show don't tell, variasi paragraf, kurva emosi, humor & satire aman, EPPM
+- [[review-beramai-ramai-mematikan-suara]] — koreksi fakta selalu diterima, saran gaya hanya bila lebih hidup, penjaga suara punya veto
+- [[leksikon-bahasa-kritis-walhi]] — register A/B/C, pasangan istilah, bumerang, ekosida "hati-hati"
+- [[bahasa-indonesia-alami]] — anti-kalke, kata rawan
+- Log: [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
 
 Pola lintas isu: [[benang-merah]]
 
 <!-- AUTO:mulai — dibuat hub.py, jangan disunting -->
 
-## Konsep (48)
-[[individualisasi-tanggung-jawab|Individualisasi tanggung jawab dan kritik…]] **×3** · [[bahasa-konkret-advokasi|Bahasa konkret tapi presisi]] **×2** · [[com-b|Model perubahan perilaku COM-B]] **×2** · [[jendela-kebijakan|Jendela kebijakan]] **×2** · [[ruang-sipil|Ruang sipil dan perlindungan pembela lingkungan]] **×2** · [[siaran-pers-walhi|Framework siaran pers WALHI]] **×2** · [[analisis-kontribusi|Klaim dampak kampanye dengan analisis…]] · [[ancaman-dan-efikasi|Ancaman tanpa jalan keluar membuat penonton…]] · [[anti-slapp-untuk-konten|Anti-SLAPP bisa menjadi argumen pembelaan…]] · [[aset-khas-akun|Ciri khas akun]] · [[caption-sebagai-penanda|Caption per kata berguna]] · [[celah-rasa-ingin-tahu|Celah rasa ingin tahu yang pas]] · [[distribusi-whatsapp|WhatsApp adalah mesin distribusi kedua]] · [[efek-kecil-intervensi-informasi|Informasi saja jarang mengubah perilaku]] · [[emosi-moral-dan-berbagi|Emosi moral menaikkan sebaran]] · [[fabel-konsep-kita|Rumus fabel → konsep bernama → "kita/negeri…]] · [[garis-fakta-fiksi|Satire berubah jadi disinformasi bila garis…]] · [[hero-hub-help|Hero-hub-help]] · [[humor-dan-persuasi|Humor membuka pintu, bukan mengubah sikap]] · [[jangkar-fakta-dalam-satire|Satu jangkar fakta bersumber mengubah tawa jadi…]] · [[keamanan-kreator|Risiko paling mungkin bagi kreator kritik…]] · [[kebijakan-platform-konten-sintetis|Label AI platform]] · [[kontrafaktual-harapan|Kontrafaktual harapan]] · [[kreator-sebagai-pintu-berita|Di Indonesia, kreator]] · [[laju-tutur-indonesia|Naskah bahasa Indonesia]] · [[menyindir-ke-atas|Satire kampanye menyasar pemegang kuasa, bukan…]] · [[mesin-tapi-jadi|Mesin 'Tapi–Jadi']] · [[metrik-empat-lapis|Ukur keluaran, serapan, hasil, dan dampak]] · [[mitos-perhatian-dan-neuro|Klaim 'neuro' yang jangan dipakai]] · [[norma-deskriptif-bumerang|Pesan 'semua orang begini' justru menormalkan…]] · [[pemasaran-sosial-hulu|Pemasaran sosial hulu]] · [[pembuka-tiga-detik|Detik pertama menentukan]] · [[pintu-kesehatan-dan-dompet|Masuk lewat pintu kesehatan dan dompet, bukan…]] · [[premis-aturan-dunia|"Di kota ini…"]] · [[sasaran-vs-audiens|Sasaran adalah orang yang memutuskan]] · [[satire-ambigu-dibaca-sesuai-ideologi|Satire yang ambigu dibaca sesuai keyakinan…]] · [[satire-sebagai-prebunking|Satire bisa menjadi inokulasi terhadap teknik…]] · [[satuan-pembanding|Satuan pembanding membuat angka besar terasa]] · [[serangan-buzzer|Kritik lewat satire mengundang kontra-narasi…]] · [[seri-dan-tokoh-berulang|Satu klip jarang mengubah apa pun]] · [[simulasi-data-bertangga|Simulasi data bertangga]] · [[sinyal-kapasitas|Penguasa membaca kapasitas organisasi, bukan…]] · [[takaran-keberanian-satire|Takaran keberanian satire dipilih sadar per video]] · [[tangga-keterlibatan|Video adalah anak tangga pertama]] · [[templat-naskah-satire-kampanye|Templat naskah satire kampanye 60 detik]] · [[uji-tares|Uji TARES sebelum mengunggah konten persuasif]] · [[uji-tetangga|Uji tetangga]] · [[zoom-out-episodik-ke-tematik|Cerita satu orang harus di-zoom out ke sistem]]
+## Konsep (51)
+[[individualisasi-tanggung-jawab|Individualisasi tanggung jawab dan kritik…]] **×3** · [[ancaman-dan-efikasi|Ancaman tanpa jalan keluar membuat penonton…]] **×2** · [[bahasa-konkret-advokasi|Bahasa konkret tapi presisi]] **×2** · [[com-b|Model perubahan perilaku COM-B]] **×2** · [[garis-fakta-fiksi|Satire berubah jadi disinformasi bila garis…]] **×2** · [[humor-dan-persuasi|Humor membuka pintu, bukan mengubah sikap]] **×2** · [[jendela-kebijakan|Jendela kebijakan]] **×2** · [[ruang-sipil|Ruang sipil dan perlindungan pembela lingkungan]] **×2** · [[siaran-pers-walhi|Framework siaran pers WALHI]] **×2** · [[analisis-kontribusi|Klaim dampak kampanye dengan analisis…]] · [[anti-slapp-untuk-konten|Anti-SLAPP bisa menjadi argumen pembelaan…]] · [[aset-khas-akun|Ciri khas akun]] · [[bahasa-indonesia-alami|Tulis langsung dalam bahasa Indonesia, jangan…]] · [[caption-sebagai-penanda|Caption per kata berguna]] · [[celah-rasa-ingin-tahu|Celah rasa ingin tahu yang pas]] · [[distribusi-whatsapp|WhatsApp adalah mesin distribusi kedua]] · [[efek-kecil-intervensi-informasi|Informasi saja jarang mengubah perilaku]] · [[emosi-moral-dan-berbagi|Emosi moral menaikkan sebaran]] · [[fabel-konsep-kita|Rumus fabel → konsep bernama → "kita/negeri…]] · [[hero-hub-help|Hero-hub-help]] · [[jangkar-fakta-dalam-satire|Satu jangkar fakta bersumber mengubah tawa jadi…]] · [[keamanan-kreator|Risiko paling mungkin bagi kreator kritik…]] · [[kebijakan-platform-konten-sintetis|Label AI platform]] · [[kontrafaktual-harapan|Kontrafaktual harapan]] · [[kreator-sebagai-pintu-berita|Di Indonesia, kreator]] · [[laju-tutur-indonesia|Naskah bahasa Indonesia]] · [[leksikon-bahasa-kritis-walhi|Tajam tidak sama dengan keras]] · [[menyindir-ke-atas|Satire kampanye menyasar pemegang kuasa, bukan…]] · [[mesin-tapi-jadi|Mesin 'Tapi–Jadi']] · [[metrik-empat-lapis|Ukur keluaran, serapan, hasil, dan dampak]] · [[mitos-perhatian-dan-neuro|Klaim 'neuro' yang jangan dipakai]] · [[norma-deskriptif-bumerang|Pesan 'semua orang begini' justru menormalkan…]] · [[pemasaran-sosial-hulu|Pemasaran sosial hulu]] · [[pembuka-tiga-detik|Detik pertama menentukan]] · [[pintu-kesehatan-dan-dompet|Masuk lewat pintu kesehatan dan dompet, bukan…]] · [[premis-aturan-dunia|"Di kota ini…"]] · [[sasaran-vs-audiens|Sasaran adalah orang yang memutuskan]] · [[satire-ambigu-dibaca-sesuai-ideologi|Satire yang ambigu dibaca sesuai keyakinan…]] · [[satire-sebagai-prebunking|Satire bisa menjadi inokulasi terhadap teknik…]] · [[satuan-pembanding|Satuan pembanding membuat angka besar terasa]] · [[serangan-buzzer|Kritik lewat satire mengundang kontra-narasi…]] · [[seri-dan-tokoh-berulang|Satu klip jarang mengubah apa pun]] · [[simulasi-data-bertangga|Simulasi data bertangga]] · [[sinyal-kapasitas|Penguasa membaca kapasitas organisasi, bukan…]] · [[suara-opini-yang-hidup|Opini yang benar tetapi mati tidak dibaca]] · [[takaran-keberanian-satire|Takaran keberanian satire dipilih sadar per video]] · [[tangga-keterlibatan|Video adalah anak tangga pertama]] · [[templat-naskah-satire-kampanye|Templat naskah satire kampanye 60 detik]] · [[uji-tares|Uji TARES sebelum mengunggah konten persuasif]] · [[uji-tetangga|Uji tetangga]] · [[zoom-out-episodik-ke-tematik|Cerita satu orang harus di-zoom out ke sistem]]
 
 ## Regulasi (6)
-[[uu-pplh|UU No. 32 Tahun 2009 tentang Perlindungan dan…]] **×8** · [[permen-lhk-10-2024|Permen LHK 10/2024 tentang pelindungan pejuang…]] **×2** · [[kuhp-2023|KUHP baru]] · [[putusan-mk-105-2024|Putusan MK 105/PUU-XXII/2024]] · [[uu-ite|UU ITE]] · [[uu-pdp|UU 27/2022 Pelindungan Data Pribadi]]
+[[uu-pplh|UU No. 32 Tahun 2009 tentang Perlindungan dan…]] **×9** · [[kuhp-2023|KUHP baru]] **×2** · [[permen-lhk-10-2024|Permen LHK 10/2024 tentang pelindungan pejuang…]] **×2** · [[putusan-mk-105-2024|Putusan MK 105/PUU-XXII/2024]] · [[uu-ite|UU ITE]] · [[uu-pdp|UU 27/2022 Pelindungan Data Pribadi]]
 
 ## Angka kunci (12) — lengkapnya di [[angka-kunci]]
 
@@ -64,6 +72,7 @@ Pola lintas isu: [[benang-merah]]
 | 9,5 juta ha | luas hutan & lahan yang pernah terbakar 2000–2024 (dikutip video sawit; BUKAN luas sawit) | MapBiomas Indonesia via video Dunia Ngonten | [belum-diverifikasi] ke MapBiomas | komunikasi | [[2026-11-29-peta-jalan-video-kampanye]] |
 
 ## Sumber sesi
+- [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
 - [[2026-11-29-peta-jalan-video-kampanye]]
 
 <!-- AUTO:selesai -->

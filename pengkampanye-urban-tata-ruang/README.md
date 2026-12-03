@@ -24,12 +24,13 @@ saat grafnya terlalu ramai. Plugin *Obsidian Git* bisa dipakai untuk menarik pem
 
 | Folder / berkas | Isi |
 |---|---|
-| `benang-merah.md` | Sintesis lintas isu: 8 pola, klaim yang jangan dipakai, celah riset |
+| `benang-merah.md` | Sintesis lintas isu: 9 pola, klaim yang jangan dipakai, celah riset |
 | `isu/` | Hub per isu: ringkasan, sambungan ke isu lain, daftar entitas, angka kunci |
 | `konsep/` `regulasi/` `aktor/` `tempat/` | Satu entitas per catatan. Bagian `Dari [[sesi]]` menunjukkan sesi mana yang memakainya. Entitas dengan **×N** di hub muncul di N sumber |
 | `angka-kunci.md` | Semua angka + sumber + status (`diverifikasi-di-sesi` / `belum-diverifikasi` / `dikoreksi`) |
 | `argumen-kampanye.md`, `pertanyaan-terbuka.md` | Bahan kerja per sumber |
 | `sesi/` | Log tiap sesi Claude (sumber), ditulis sekali |
+| `keputusan/` | Keputusan kerja (ADR, templat `_templat/keputusan.md`): tidak diubah, diganti dengan yang baru |
 | `modul/` | Daftar modul HTML; isinya diimpor setelah final |
 | `rujukan/` | Bahan rujukan pihak ketiga yang dibedah (transkrip video, skill & alat), dengan atribusi |
 | `peta-jalan-*.md` | Peta jalan belajar lintas isu (mis. video kampanye) |
