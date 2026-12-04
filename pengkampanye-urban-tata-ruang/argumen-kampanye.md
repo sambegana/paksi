@@ -93,6 +93,17 @@ Sumber utama: [[2026-11-06-repo-riset-sampah]]
 - **"NDC merencanakan emisi sampah naik, sambil menghitung pembakaran sebagai mitigasi"** (COP31) → SNDC +74% 2030; 61% metana; tak ikut deklarasi metana organik → *Kontra:* jangan tulis "menolak" deklarasi (hanya "tidak tercantum"); jangan pakai angka 9,02 Mt; hindari serangan ke tuan rumah (Silivri sengaja tidak dipakai).
 - **"Tutup kerannya dulu"** (lawan metafora "saldo sampah nol") → tidak ada yang mengepel lantai sambil membiarkan keran terbuka → *Kontra:* lapisan mitos adalah tafsir; pakai untuk pesan, bukan dikutip sebagai temuan.
 
+## Sampah — Modul 6 ekonomi politik & ratas PSEL
+Sumber utama: [[2026-12-04-modul-psel-dan-kajian-pltsa]]
+
+- **"Siapa membayar PSEL?"** → selisih di atas BPP ±Rp155 M/th per PSEL 1.000 t/hari, ±Rp529 rb/t; nasional 30.000 t/hari ≈ Rp139 T/30 th → kontra "ini harga EBT wajar" → bandingkan PLTS Cirata ±US$0,058 vs PSEL 0,20 (cek), hindari kata "subsidi".
+- **"Tagihan dipindah, bukan dihapus"** → selisih per ton PSEL (±Rp529 rb) ≈ tipping fee ITF Sunter (±Rp593 rb) yang membuat DKI mundur; Perpres 109 memindah beban dari APBD ke PLN/APBN → kontra "tipping fee dihapus, pemda untung" → pemda menanggung kompensasi pasokan.
+- **"Negara penjamin risiko"** (Gabor 2021, derisking state) → 5 dari 6 risiko di pihak publik; bank antre karena PLN/APBN membayar 30 th → kontra "alokasi risiko KPBU wajar" (PPP Reference Guide) → akui, lalu tunjukkan benturan dengan kewajiban pengurangan UU 18/2008.
+- **"Rebutan plastik"** → plastik ±2/3 energi tungku (model), pemulung 65% PET Jabodetabek; setiap operator berkepentingan plastik tetap ada → kontra "PSEL hanya residu" → residu tanpa plastik tak cukup kalori.
+- **"Tambahan membakar satu ton ≈ biaya penuh mengompos"** → premi PSEL ±US$32/t vs LCOW komunitas Bandung US$28–63/t (CPI 2025) → kontra "CPI dibiayai GAIA" → sebut sendiri; metodenya LCOW baku, sampel juga memuat swasta mahal.
+- **"Instrumen sama, arah sebaliknya"** → tuntut pembayaran per ton yang dialihkan dari TPA, setara Ps. 20 → kontra "TPS3R mangkrak" → mangkrak karena tak dibayar operasinya (margin komunitas −49% s.d. −628%, CPI).
+- **"Sampah lama menutup kekurangan 1.000 t"** (argumen lawan) → Putri Cempo dirancang 189 t/hari sampah lama, tetap kekurangan & menerima sampah Bali; fraksi halus 40–80%, nilai kalor 0,4–4,8 MJ/kg (Hernández Parrodi dkk. 2018); abu 15–25% (US EPA); stok terbatas vs kontrak 30 th → **titik lemah kita**: Bantargebang stoknya besar (39 juta t, 2022), jadi untuk Jakarta pakai argumen kualitas/abu/keselamatan, bukan aritmetika stok. Kartu: https://claude.ai/artifact/3NRPMQ9vUmndx2EyJyjT1k
+
 ## Sungai & hutan kota
 Sumber utama: [[2026-11-21-sungai-jakarta-ruang-air]]
 
