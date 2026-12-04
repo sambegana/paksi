@@ -161,4 +161,6 @@ Sumber utama: [[2026-11-24-diskusi-tata-ruang-iap]]
 - Nilai di Tabel 5 AMDAL Putri Cempo (NO2 663,3 µg/m³ dst.) itu hasil pemodelan atau pengukuran? Perlu dokumen AMDAL-nya.
 - Apakah Rorotan akan dikurangi bila PSEL Jakarta ±8.000 t/hari jadi dibangun? Kalau tidak, kapasitas termal DKI melampaui timbulannya.
 - Status operasi PLTSa Putri Cempo per Desember 2026, dan apakah masih menerima sampah dari luar Surakarta.
+- **Rilis WALHI 28 Sep 2026 memakai 36 MW per PSEL — untuk berapa t/hari?** Bila 1.000 t/hari, fisika (LHV 7, η 22%) hanya ±15–18 MW → beban Rp454 M/th kebesaran ±2×. Tanyakan ke penyusun sebelum dipakai ulang. ([[2026-12-04-modul-psel-dan-kajian-pltsa]])
+- **Tarif PSEL US$0,20/kWh dibayar dalam US$ atau dirupiahkan tetap?** Menentukan siapa menanggung risiko kurs. ([[2026-12-04-modul-psel-dan-kajian-pltsa]])
 
