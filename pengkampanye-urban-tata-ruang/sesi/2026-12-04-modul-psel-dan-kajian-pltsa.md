@@ -82,6 +82,8 @@ lalu memetakan kajian WALHI 2024 *Menabur Benih Kerusakan* sebagai basis vault.
 - [ ] Jawaban tugas M6 H1–H3 dari pengguna belum masuk; rapor M6 menyusul.
 - [ ] Verifikasi dari draf M3/M5/M9/M10: porsi sektor limbah 10,6% emisi; SE MenLH 2/2026 & ">300 kab/kota" larangan plastik; Perpres 109 Ps. 8 & 18; San Fernando 85%→20%; Pune 43% vs 98%.
 - [ ] Klaim Wagub Bali "gunung sampah Suwung habis bila PLTSa beroperasi" (Times Indonesia) → cek kutipan; kartu bantahan sampah lama.
+- [ ] Rilis respons ratas PSEL v3 (juru bicara tunggal Paksi; WALHI Sumsel belum bisa dimintai data, Palembang hanya sebagai pertanyaan: tonase, asal, abu). Sebelum kirim 7 Des: selaraskan angka Rp454 M (36 MW, rilis 28 Sep) dengan Wahyu; cek kalimat Jumhur di Katadata 16 Jul; cek apakah kata "percepat" ada di keterangan Seskab; cocokkan ucapan Zulhas "anak cucu"; kabari WALHI Sumsel (tembusan).
+- Keputusan metode: skill opini-bernyawa tidak dipakai penuh untuk rilis; yang dipinjam bingkai/kursi tertuduh, bank klaim, antitesis (jadi lembar tanya-jawab juru bicara), `periksa_naskah.py`, dan cek H-1. Skill penuh disimpan untuk opini lanjutan pasca-peresmian Palembang. Temuan: lead v2 menyatakan "sudah melampaui" porsi Jumhur padahal selisihnya 20,8% vs 20% dan lingkupnya belum jelas, jadi diganti dengan rumusan kompensasi.
 
 ## Terkait
 [[isu-sampah]], [[solusi-palsu]], [[walhi]], [[danantara]], [[konsorsium-psel]], [[bantargebang]],
