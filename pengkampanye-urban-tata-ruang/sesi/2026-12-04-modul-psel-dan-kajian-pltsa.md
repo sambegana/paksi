@@ -73,7 +73,7 @@ lalu memetakan kajian WALHI 2024 *Menabur Benih Kerusakan* sebagai basis vault.
 
 ## Belum selesai
 - [ ] Baca berita detik Sulsel 5 Agustus 2026 untuk kalimat "residu turun setelah pemilahan".
-- [ ] Verifikasi Chandra Waste Energy sebagai anak usaha [[chandra-asri]] (mitra PSEL Serang Raya).
+- [x] Verifikasi Chandra Waste Energy sebagai anak usaha [[chandra-asri]]: 100% tidak langsung via CDIA (media pasar modal, Jul 2026).
 - [ ] Status Putri Cempo per Desember 2026 (WALHI Jateng); isi AMDAL Benowo pasca-putusan MA (WALHI Jatim).
 - [ ] Wawancara WALHI Sulsel soal pengumpulan, iuran, dan pembakaran di sekitar TPA Antang/Tamalanrea.
 - [ ] Status PSEL Palembang (generasi Perpres 35/Sukawinatan atau proyek baru?), tipping fee, abu B3 → WALHI Sumsel.

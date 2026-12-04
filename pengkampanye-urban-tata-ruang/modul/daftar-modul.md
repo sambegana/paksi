@@ -57,6 +57,7 @@ Status `[ ]` = belum diimpor.
 - [ ] Modul 12 Hari 3 · Generasi Danantara (arsitektur, tahap I–III, Makassar, Jakarta >100%) — https://claude.ai/artifact/Gh5XfENtwfNkmU4iQ1BfU9
 - [ ] Bedah berita Ratas PSEL 3 Desember 2026 (percepatan, 21 lokasi, klaim yang jangan dipakai) — https://claude.ai/artifact/3ap3o1EnTBRQuyJuYK8p8A
 - [ ] Modul 6 Hari 1 · Ikuti Uangnya (arus uang & alokasi risiko Perpres 109, derisking state, kalkulator selisih tarif, cek fisika MW) — https://claude.ai/artifact/E1eRWHJsaVNVG2HwHku4Vs
+- [ ] Modul 6 Hari 2 · Peta Aktor PSEL (papan kuasa–kepentingan, pemenang tender I–II, rebutan plastik, bahasa per sasaran) — https://claude.ai/artifact/Eo39o3nQUEJNCNFEoSfb3s
 - [ ] Jawaban PSEL Tahap 2 (pribadi, versi final bersama pengguna) — https://claude.ai/artifact/HmbmFZy4irokz3832aUJkq
 
 ## [[2026-11-17-roadmap-belajar-data-center-fgd]]
