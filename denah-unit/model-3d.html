@@ -141,10 +141,15 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px}
 
       <div class="card">
         <h2>Tampilan</h2>
+        <div class="row" role="group" aria-label="Kasur kamar adik"><span class="empty" style="margin-right:4px">Kasur adik:</span>
+          <button type="button" class="chip" data-adik="160" aria-pressed="true">160×200</button>
+          <button type="button" class="chip" data-adik="sorong" aria-pressed="false">Sorong 120 + 100</button>
+        </div>
         <div class="toggles">
           <label><input type="checkbox" id="t-cut" checked> Potong dinding (lihat ke dalam)</label>
           <label><input type="checkbox" id="t-sorong"> Tarik kasur sorong (tamu/abang)</label>
           <label><input type="checkbox" id="t-sofa"> Buka sofa bed</label>
+          <label><input type="checkbox" id="t-ibu"> Ibu datang: tarik sorong adik</label>
           <label><input type="checkbox" id="t-labels" checked> Nama ruang</label>
         </div>
       </div>
@@ -162,7 +167,7 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px}
   </section>
 
   <section id="view-denah" hidden>
-    <div class="plan"><img src="denah.svg" alt="Denah 2D unit dengan tata letak furnitur v7, ukuran dalam sentimeter"></div>
+    <div class="plan"><img id="plan-img" src="denah.svg" alt="Denah 2D unit dengan tata letak furnitur, ukuran dalam sentimeter"></div>
     <p class="note">Denah yang sama dengan model 3D. Garis hijau adalah ruang bebas, arsir merah adalah konflik kecil pintu Kamar 2, garis oranye bergelombang adalah dinding lembap di sisi kamar mandi.</p>
   </section>
 
@@ -330,6 +335,11 @@ function wardrobe(g,M,x,y,w,d,h,front){const b=M(0xe7e0d3);box(g,x,y,w,d,0,h,b);
 // Kamar 1 · adik
 item({id:'kasur-adik',room:'Kamar 1 · Adik',name:'Kasur 160×200 (dipan opsional)',size:'160 × 200 cm',phase:'Des',price:2.0,sw:'#7fa7c9',
   note:'Desember: kasur saja, kamu pakai dulu di kamar ber-AC. Januari jadi milik adik, diganti dari gaji Februari. Dipan opsional di Maret.'},(g,M)=>bed(g,M,0,140,200,160,{frame:0xb48a60,blanket:0x7fa7c9,pillows:2}));
+const kasur160=ITEMS.find(i=>i.id==='kasur-adik');
+const ranjAdik=item({id:'ranjang-adik',room:'Kamar 1 · Adik',name:'Ranjang sorong 120 (adik)',size:'120 × 200 + sorong 100 × 200 cm',phase:'Des',price:3.5,sw:'#7fa7c9',
+  note:'Opsi pengganti kasur 160. Menempel ke dinding selatan, kepala di dinding jendela. Saat sorong masuk, ruang bebas ±120 cm ke meja kerja. Harga set masih perkiraan.'},(g,M)=>bed(g,M,0,180,200,120,{frame:0xb48a60,blanket:0x7fa7c9,pillows:1}));
+const sorongAdik=item({id:'sorong-adik',room:'Kamar 1 · Adik',name:'Kasur sorong 100 (untuk ibu)',size:'100 × 200 cm',phase:'Des',price:0,sw:'#b9a3d6',
+  note:'Ditarik saat ibu datang, jadi adik dan ibu tidur di kasur masing-masing. Saat ditarik, kursi kerja dipinggirkan dan lemari adik tertutup.'},(g,M)=>{box(g,0,79,200,100,0,12,M(0xb48a60));box(g,3,82,194,94,12,16,M(0xeee8f6));box(g,60,82,137,94,28,3,M(0xb9a3d6));});
 item({id:'lemari-adik',room:'Kamar 1 · Adik',name:'Lemari sliding 120',size:'120 × 55 × ±200 cm',phase:'Mar',price:1.5,sw:'#e7e0d3',
   note:'Di pojok dekat jendela, bukan di dinding lembap. Cek kedalaman dalam ≥55 cm.'},(g,M)=>wardrobe(g,M,30,0,120,55,200,'S'));
 item({id:'meja',room:'Kamar 1 · Adik',name:'Meja kerja + monitor arm',size:'±135 × 60 × 75 cm',phase:'Jan',price:1.7,sw:'#e9e1cf',
@@ -410,7 +420,7 @@ function applyPhase(){for(const it of ITEMS){const ghost=PH[it.phase]>phase;
   for(const m of it.mats){if(ghost){m.transparent=true;m.opacity=Math.min(m.userData.baseOpacity,0.13);m.depthWrite=false;}
     else{m.transparent=m.userData.baseTransparent;m.opacity=m.userData.baseOpacity;m.depthWrite=true;} m.needsUpdate=true;}
   it.group.traverse(o=>{if(o.isMesh)o.castShadow=!ghost;});}
-  let sum=0;for(const it of ITEMS)if(PH[it.phase]>=1&&PH[it.phase]<=Math.min(phase,6))sum+=it.price;
+  let sum=0;for(const it of ITEMS)if(!it.hidden&&PH[it.phase]>=1&&PH[it.phase]<=Math.min(phase,6))sum+=it.price;
   const nm={1:'Desember',2:'Januari',3:'Februari',4:'Maret',5:'April',6:'Mei',7:'Mei'}[phase];
   document.getElementById('tot-label').textContent='Furnitur & alat di model s.d. '+nm;
   document.getElementById('tot-val').textContent='± '+sum.toFixed(1).replace('.',',')+' jt';
@@ -421,6 +431,7 @@ function fmt(p){return p?('± '+p.toFixed(2).replace(/0$/,'').replace('.',',')+'
 function select(id,focus){selected=id;highlight();const it=ITEMS.find(i=>i.id===id);const box=document.getElementById('info');
   if(!it){box.innerHTML='<h2>Furnitur terpilih</h2><p class="empty">Klik furnitur di model atau di daftar untuk melihat ukuran, bulan beli, dan perkiraan harga.</p>';renderList();return;}
   if(id==='sorong'&&!tSor.checked){tSor.checked=true;tSor.dispatchEvent(new Event('change'));}
+  if(id==='sorong-adik'&&!tIbu.checked){tIbu.checked=true;tIbu.dispatchEvent(new Event('change'));}
   box.innerHTML='<h2>Furnitur terpilih</h2><div class="nm"></div><dl><dt>Ruang</dt><dd data-k="room"></dd><dt>Ukuran</dt><dd data-k="size"></dd><dt>Beli</dt><dd data-k="ph"></dd><dt>Perkiraan</dt><dd data-k="pr"></dd></dl><p class="empty" data-k="note"></p>';
   box.querySelector('.nm').textContent=it.name;box.querySelector('[data-k=room]').textContent=it.room;box.querySelector('[data-k=size]').textContent=it.size||'–';
   box.querySelector('[data-k=ph]').textContent=PHN[it.phase];box.querySelector('[data-k=pr]').textContent=it.id==='sorong'?'termasuk set ranjang':fmt(it.price);
@@ -429,7 +440,7 @@ function select(id,focus){selected=id;highlight();const it=ITEMS.find(i=>i.id===
   renderList();}
 function renderList(){const el=document.getElementById('list');el.innerHTML='';const rooms=[];ITEMS.forEach(i=>{if(!rooms.includes(i.room))rooms.push(i.room);});
   for(const r of rooms){const g=document.createElement('div');g.className='grp';const h=document.createElement('h3');h.textContent=r;g.appendChild(h);
-    for(const it of ITEMS.filter(i=>i.room===r)){const b=document.createElement('button');b.type='button';b.className='it';b.setAttribute('aria-selected',selected===it.id?'true':'false');
+    for(const it of ITEMS.filter(i=>i.room===r&&!i.hidden)){const b=document.createElement('button');b.type='button';b.className='it';b.setAttribute('aria-selected',selected===it.id?'true':'false');
       if(PH[it.phase]>phase)b.style.opacity='.5';
       b.innerHTML='<span class="sw"></span><span class="n"></span><span class="ph"></span>';b.querySelector('.sw').style.background=it.sw;
       b.querySelector('.n').textContent=it.name;const p=b.querySelector('.ph');p.textContent=it.phase==='ada'?'ada':it.phase;if(it.phase==='ada')p.classList.add('ada');
@@ -458,6 +469,17 @@ tSor.addEventListener('change',()=>{sorong.visible=tSor.checked;});
 tSofa.addEventListener('change',()=>{sofa.getObjectByName('open').visible=tSofa.checked;});
 tLab.addEventListener('change',()=>labels.forEach(l=>l.visible=tLab.checked));
 sorong.visible=false;
+const tIbu=document.getElementById('t-ibu'); const kursi=ITEMS.find(i=>i.id==='kursi');
+let adikBed='160'; try{const v=localStorage.getItem('unit-jasmine-adikbed');if(v==='sorong'||v==='160')adikBed=v;}catch(e){}
+const ranjAdikD=ITEMS.find(i=>i.id==='ranjang-adik'), sorongAdikD=ITEMS.find(i=>i.id==='sorong-adik');
+function applyAdikBed(){const s=adikBed==='sorong';kasur160.hidden=s;ranjAdikD.hidden=!s;sorongAdikD.hidden=!s;
+  kasur160.group.visible=!s;ranjAdikD.group.visible=s;sorongAdikD.group.visible=s&&tIbu.checked;tIbu.disabled=!s;
+  kursi.group.position.x=(s&&tIbu.checked)?0.42:0;
+  document.querySelectorAll('[data-adik]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.adik===adikBed)));
+  const img=document.getElementById('plan-img');if(img)img.src=s?'denah-sorong.svg':'denah.svg';
+  if(selected&&ITEMS.find(i=>i.id===selected&&i.hidden))select(null);applyPhase();}
+document.querySelectorAll('[data-adik]').forEach(b=>b.addEventListener('click',()=>{adikBed=b.dataset.adik;try{localStorage.setItem('unit-jasmine-adikbed',adikBed);}catch(e){}applyAdikBed();}));
+tIbu.addEventListener('change',applyAdikBed);
 
 /* ---------- picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
@@ -473,7 +495,7 @@ window.__resize=resize;new ResizeObserver(resize).observe(stage);
 function tick(now){requestAnimationFrame(tick);
   if(anim){let k=Math.min(1,(now-anim.s)/anim.d);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;camera.position.lerpVectors(anim.p0,anim.p1,k);controls.target.lerpVectors(anim.t0,anim.t1,k);if(k>=1)anim=null;}
   controls.update();renderer.render(scene,camera);labelR.render(scene,camera);}
-applyCut();applyPhase();resize();requestAnimationFrame(tick);
+applyCut();applyAdikBed();resize();requestAnimationFrame(tick);
 })();
 </script>
 
