@@ -32,7 +32,7 @@ Pola lintas isu: [[benang-merah]]
 ## Tempat & kasus (9)
 [[antalya-cop31|Antalya, Türkiye]] **×2** · [[yogyakarta|Yogyakarta]] **×2** · [[hulu-batanghari|Hulu Batanghari]] · [[kediri-klothok|TPA Klothok, Kediri]] · [[kendeng|Pegunungan Kendeng]] · [[preseden-dalam-negeri|Preseden dalam negeri untuk inventarisasi]] · [[rempang|Pulau Rempang, Batam]] · [[teluk-kelabat-dalam|Teluk Kelabat Dalam, Bangka Belitung]] · [[wadas|Wadas, Purworejo, Jawa Tengah]]
 
-## Angka kunci (28) — lengkapnya di [[angka-kunci]]
+## Angka kunci (29) — lengkapnya di [[angka-kunci]]
 
 | Angka | Konteks | Sumber | Status | Isu | Sesi |
 |---|---|---|---|---|---|
@@ -64,8 +64,10 @@ Pola lintas isu: [[benang-merah]]
 | Rp16.800/bulan; ≈Rp40,3 miliar/tahun untuk 200 ribu KK (≈1% RBC) | Iuran BPJS TK BPU (JKK+JKM) | atasan; hitungan sesi | [belum-diverifikasi] (tarif perlu dicek) | advokasi-kebijakan | [[2026-11-10-green-jobs-wkr-cop31]] |
 | ±12 bulan vs 3–5 bulan | waktu ideal menyusun RTRW vs praktik mengikuti tahun anggaran (Agustus–Desember) | narasumber IAP | [kata-narasumber] | tata-ruang, advokasi-kebijakan | [[2026-11-24-diskusi-tata-ruang-iap]] |
 | 8 nelayan dari 8 desa | yang diundang konsultasi GSW di Bekasi, dipilih camat | temuan lapangan WALHI | [kata-pengguna] temuan WALHI | tata-ruang, advokasi-kebijakan | [[2026-11-24-diskusi-tata-ruang-iap]] |
+| 1.000 t/hari take-or-pay; ±Rp73 M/th vs sewa Rp3 M | Pasal 17 perjanjian Pemkot Surabaya–PT Sumber Organik (Benowo); tarif naik s.d. tahun ke-20 | kajian WALHI 2024 hal. 38/30 (mengutip Kurniawan & Setyobudi; Manalu & Ma'ruf 2020; KPK 2020) | [diverifikasi-di-sesi] dibaca primer | sampah, advokasi-kebijakan | [[2026-12-04-modul-psel-dan-kajian-pltsa]] |
 
 ## Sumber sesi
+- [[2026-12-04-modul-psel-dan-kajian-pltsa]]
 - [[2026-11-24-diskusi-tata-ruang-iap]]
 - [[2026-11-21-sungai-jakarta-ruang-air]]
 - [[2026-11-17-roadmap-belajar-data-center-fgd]]

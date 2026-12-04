@@ -155,3 +155,10 @@ Sumber utama: [[2026-11-24-diskusi-tata-ruang-iap]]
 - Jalur ketiga usulan tindak lanjut pemandu (audio tidak jelas).
 - Rasio KKPD terhadap ruang ekonomi di Jakarta.
 - Verifikasi angka garis pantai Semarang mundur ±2,1 km dalam 5 tahun ke data citra atau riset.
+
+## Dari [[2026-12-04-modul-psel-dan-kajian-pltsa]]
+- Apakah kontrak PSEL generasi Danantara memuat klausul take-or-pay seperti Pasal 17 kontrak Benowo (1.000 t/hari, [[menabur-benih-kerusakan-2024]])? Berapa lama kewajiban pasokan daerah?
+- Nilai di Tabel 5 AMDAL Putri Cempo (NO2 663,3 µg/m³ dst.) itu hasil pemodelan atau pengukuran? Perlu dokumen AMDAL-nya.
+- Apakah Rorotan akan dikurangi bila PSEL Jakarta ±8.000 t/hari jadi dibangun? Kalau tidak, kapasitas termal DKI melampaui timbulannya.
+- Status operasi PLTSa Putri Cempo per Desember 2026, dan apakah masih menerima sampah dari luar Surakarta.
+

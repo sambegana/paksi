@@ -1,6 +1,6 @@
 ---
 jenis: tempat
-diperbarui: 2026-11-24
+diperbarui: 2026-12-04
 isu: [isu-iklim-kota, isu-sampah, isu-sungai]
 tag: []
 ---
@@ -26,3 +26,10 @@ Isu: [[isu-sampah]], [[isu-sungai]], [[isu-iklim-kota]]
 Isu: [[isu-sampah]]
 
 **Kasus.** Wamen LH (Jan 2026) mengakui mesin tak optimal karena kadar air sampah >70% padahal syaratnya <20%; Solo memasok 400 t/hari dari kebutuhan 530 t; menerima dan mengolah sampah dari Bali (kajian WALHI 2024, motifnya "diduga" untuk menyeimbangkan komposisi); abu B3 disimpan di ruang terbuka dekat permukiman; warga batuk, sesak, ruam; rilis WALHI 4 Sep 2026 soal warga menanggung "beban akibat buruknya pengelolaan sampah yang bukan mereka ciptakan". Contoh sempurna Sutton: kegagalan dialamatkan ke "sampah basah".
+
+### Dari [[menabur-benih-kerusakan-2024]], [[2026-12-04-modul-psel-dan-kajian-pltsa]]
+Isu: [[isu-sampah]], [[isu-sungai]]
+
+**Kasus (dibaca primer, versi Indonesia).** Rancangan PT SCMPP 389 t/hari = **200 t sampah baru + 189 t sampah lama TPA**, 10 MW net (8 MW ke PLN) (hal. 26/18). AMDAL 2018: PLTSa melampaui semua baku mutu yang dicantumkan, NO2 663,3 / SO2 1.493 / debu 381,4 µg/m³ (angka dokumen AMDAL, bukan pemantauan) (hal. 27/19). Per 2024 baru 2 dari 8 generator beroperasi (hal. 27/19). Per Oktober 2024 produksi 1,6 MW, 1 MW dijual ke PLN, dari rancangan 10 MW (hal. 33/25, sumber "dipahami bahwa"). Sampah dari Bali **"terindikasi"** dikirim PT Bali CMPP, satu kepemilikan dengan PT SCMPP (hal. 28/20). Abu dasar B3 menurut uji lab pengelola sendiri disimpan terbuka; tar ke Sungai Jengglong; "puluhan warga" berobat (hal. 28–29/20–21). **Koreksi atas catatan 15 Nov:** klaim sampah Bali bukan lagi "hanya sekunder", sudah ada di dokumen primer, dengan status "terindikasi".
+
+**Kajian Undip (Wisesa & Kismartini, 2026, KnE Social Sciences, DOI 10.18502/kss.v11i9.22034):** 5 informan (termasuk Wakil Direktur WALHI Jateng). Listrik aktual diperkirakan 1–1,6 MW dari rancangan 8–10 MW; pendapatan pemulung turun karena akses area pungut dibatasi; penyerapan tenaga kerja lokal terbatas; warga tak pernah menerima hasil uji emisi. Kesaksian, bukan pengukuran. [diverifikasi-di-sesi: dibaca]

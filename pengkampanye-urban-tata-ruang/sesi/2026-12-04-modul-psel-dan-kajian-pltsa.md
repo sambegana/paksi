@@ -1,0 +1,75 @@
+---
+jenis: sesi
+tanggal: 2026-12-04
+sumber: https://claude.ai/code/session_01HPqUVJanxtsD8MgXv3zeQP
+isu: [sampah, iklim, advokasi]
+tag: [psel, modul-12, wawancara, putri-cempo, benowo, makassar, danantara, kajian-walhi]
+---
+
+# Lanjutan kurikulum sampah: Modul 2 Hari 2, modul organik, wawancara PSEL tahap 2, Modul 12, kajian *Menabur Benih Kerusakan*
+
+Lanjutan dari [[2026-11-15-kampanye-sampah-zero-waste-psel]] (sesi yang sama, dicatat ulang karena
+pekerjaan sejak 24 November belum masuk vault).
+
+## Tujuan
+Melanjutkan kurikulum kampanye sampah; menyiapkan jawaban wawancara soal PSEL tahap 2 (1 Des 2026);
+lalu memetakan kajian WALHI 2024 *Menabur Benih Kerusakan* sebagai basis vault.
+
+## Yang dihasilkan
+- Modul (artefak HTML, isi modul saja, rapor dipisah atas permintaan pengguna): Mengapa TPS3R Mangkrak
+  (M2 H2), Sampah Organik Indonesia (modul khusus wawancara), Tiga Generasi PSEL (M12 H1), Rapor Tiga
+  Fasilitas (M12 H2), Generasi Danantara (M12 H3). Daftar URL di [[daftar-modul]].
+- Halaman pribadi: Rapor Neraca Massa, Jawaban PSEL Tahap 2 (versi final disusun bersama pengguna).
+- Catatan rujukan [[menabur-benih-kerusakan-2024]] + PDF versi Indonesia di `rujukan-walhi/`.
+- Vault digabung dari cabang `modest-mendel` ke cabang sesi ini (`claude/zealous-keller-uj31by`).
+
+## Keputusan
+- Rapor/jawaban pribadi dipisah dari halaman modul agar modul bisa dipakai orang lain (kata pengguna).
+- Gaya jawaban wawancara: suara pengguna yang "raw dan klasik"; pakem skill `menulis-indonesia`
+  (Tempo) dan "Framework rilis WALHI: gaya Uli dan Wahyu" dipakai untuk ketajaman, bukan untuk
+  menyeragamkan suara.
+- Pengguna sengaja membiarkan sebagian angka tanpa sumber di jawaban wawancara agar wartawan mengecek
+  sendiri (kata pengguna). Batas yang disepakati: klaim yang keliru tetap dikoreksi.
+
+## Temuan
+- **Menteri LH Jumhur Hidayat (16 Jul 2026, Katadata):** bila pemilahan berhasil, PSEL hanya kebagian
+  15–20% sampah; Danantara diminta tidak memakai volume hari ini sebagai dasar. (diverifikasi)
+- **Perpres 109/2025 Ps. 17(2): "kompensasi", bukan "denda"**, bila pasokan kurang. Kata "denda" dari
+  ucapan Jumhur. (diverifikasi via catatan riset yang membaca teks) → [[perpres-psel]]
+- **Makassar, Agustus 2026:** proyek dijadikan aglomerasi dengan Gowa–Maros karena residu turun setelah
+  aturan pemilahan berlaku 1 Agustus 2026 (detik Sulsel via ringkasan pencarian; belum dibaca langsung).
+  Bukti lapangan [[lock-in-psel]]. → [[makassar]]
+- **Jakarta:** rencana PSEL ±8.000 t/hari (estimasi Danantara) + RDF Rorotan ±2.400–2.500 t/hari ≈
+  115–120% timbulan DKI (8.702 t/hari SIPSN 2025). Hitungan kasar sesi; sajikan sebagai pertanyaan.
+- **ITF Sunter dihentikan 2023 karena tipping fee ±Rp476 M/tahun** (detikNews); Perpres 109 memindahkan
+  biaya itu dari APBD ke PLN/APBN sehingga rem fiskal pemda hilang. → [[ketimpangan-insentif-psel-tps3r]]
+- **PSEL tahap II:** 8 lokasi (antara lain Surabaya, Yogyakarta, Serang, Semarang, Lampung, Medan Raya),
+  CLoA Juli 2026, ±Rp18 T menurut Danantara (sumber lain ±Rp25 T); target 6 mitra baru akhir 2026.
+  Daftar "tahap 2" dari wartawan sebagian besar cocok.
+- **TPS3R tidak aktif:** ±32% (KLH, 3.989 unit) vs 41,65% (evaluasi TA 2015–2022) vs ±90% (riset
+  UI–Monash). Beda definisi. Kompas 16 Nov 2026 mengutip pengguna "26% TPS3R tidak aktif" → **keliru**:
+  26% itu bank sampah unit. [dikoreksi]
+- **Bank sampah:** Yogyakarta pernah mencatat ±180 dari 565 tinggal papan nama (Antara, sekitar 2019);
+  pengelola bank sampah induk Medan menombok ±Rp20 juta/bulan (Jakarta Post 2022).
+- **Kajian *Menabur Benih Kerusakan*** dibaca utuh: Pasal 17 kontrak Benowo take-or-pay 1.000 t/hari;
+  rancangan Putri Cempo memasukkan 189 t/hari sampah lama; detail di [[menabur-benih-kerusakan-2024]].
+- **Jurnal Wisesa & Kismartini (Undip, 2026)** tentang Putri Cempo → [[solo-putri-cempo]].
+
+## Klaim yang jangan dipakai
+- "MA sudah melarang insinerator" (MA 2016 membatalkan Perpres 18/2016 karena cacat, bukan melarang
+  pembakaran).
+- "Udara Benowo 8× standar" untuk rata-rata (rata-rata PM2.5 26,78 µg/m³ ≈ 2× pedoman WHO; 8× hanya puncak).
+- "PLTSa harus mengambil sampah Bali karena pemilahan Bali lebih baik" (tidak ada di kajian).
+- "Sisanya [sampah Kalbar] dibuang sembarangan": dari ±21% sisa, 16% dibuang sendiri ke TPS (SKI 2023).
+- Kaitan karhutla dengan pembakaran sampah di luar kejadian kecil Lamandau/Pekanbaru 2026.
+
+## Belum selesai
+- [ ] Baca berita detik Sulsel 5 Agustus 2026 untuk kalimat "residu turun setelah pemilahan".
+- [ ] Verifikasi Chandra Waste Energy sebagai anak usaha [[chandra-asri]] (mitra PSEL Serang Raya).
+- [ ] Status Putri Cempo per Desember 2026 (WALHI Jateng); isi AMDAL Benowo pasca-putusan MA (WALHI Jatim).
+- [ ] Wawancara WALHI Sulsel soal pengumpulan, iuran, dan pembakaran di sekitar TPA Antang/Tamalanrea.
+- [ ] Modul 13 (kritik berbasis bukti) belum dimulai.
+
+## Terkait
+[[isu-sampah]], [[solusi-palsu]], [[walhi]], [[danantara]], [[konsorsium-psel]], [[bantargebang]],
+[[surabaya-benowo]], [[jakarta]], [[bandung]]

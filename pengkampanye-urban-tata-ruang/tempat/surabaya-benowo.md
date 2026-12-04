@@ -1,6 +1,6 @@
 ---
 jenis: tempat
-diperbarui: 2026-11-24
+diperbarui: 2026-12-04
 isu: [isu-sampah]
 tag: []
 ---
@@ -26,3 +26,8 @@ Isu: [[isu-sampah]]
 Isu: [[isu-sampah]]
 
 **Kasus.** salah satu dari 2 PLTSa yang beroperasi; PM2.5 hingga 8× pedoman WHO (pemantauan WALHI Jatim, Jul 2025); sengketa informasi AMDAL dimenangkan WALHI Jatim sampai MA (Jul 2026).
+
+### Dari [[menabur-benih-kerusakan-2024]]
+Isu: [[isu-sampah]]
+
+**Kasus (dibaca primer).** BOT 20 tahun Pemkot–PT Sumber Organik (8 Agustus 2012); 1.000 t/hari = 400 t gasifikasi + 600 t gas TPA; 12 MW gasifikasi (9 MW ke PLN) + 2 MW gas TPA (hal. 37/29). **Pasal 17 perjanjian: Pemkot tetap membayar setara 1.000 t/hari walau pasokan kurang (take-or-pay), tarif naik sampai tahun ke-20; tipping fee hampir Rp73 miliar/tahun, sementara sewa yang diterima Pemkot Rp3 miliar** (hal. 38/30). Ini menjawab "skema biaya perlu dicek" di catatan sebelumnya. AMDAL ditolak dibuka dengan alasan hak cipta (hal. 40–41/32–33); informasi publik paling sedikit dari 4 kasus (hal. 41/33). ISPA "meningkat signifikan" tanpa angka (hal. 39/31) — jangan dipakai. Tahun operasi dan beberapa catatan kaki tidak konsisten di kajian.

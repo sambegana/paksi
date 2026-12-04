@@ -1,6 +1,6 @@
 ---
 jenis: tempat
-diperbarui: 2026-11-24
+diperbarui: 2026-12-04
 isu: [isu-air, isu-data-center, isu-hutan-kota, isu-iklim-kota, isu-sampah, isu-sungai, isu-tata-ruang]
 tag: []
 ---
@@ -54,3 +54,8 @@ Isu: [[isu-air]], [[isu-sungai]], [[isu-tata-ruang]]
 Isu: [[isu-iklim-kota]], [[isu-tata-ruang]], [[isu-air]]
 
 **Kasus.** Lokasi Be-Housing; Kampung Akuarium (kampung susun co-design) satu-satunya hunian relatif nyaman termal (tetapi ada inkonsistensi data: 1 dari 2 titik >30°C selama 12 jam); penurunan tanah >10 cm/tahun di titik-titik Jakarta Utara (Abidin dkk.); Tebet Eco Park sebagai rujukan infrastruktur hijau; KIP sejak 1969; diseminasi CLARE-ASEAN 5 Nov 2026.
+
+### Dari [[menabur-benih-kerusakan-2024]]
+Isu: [[isu-sampah]]
+
+**ITF Sunter (dibaca primer).** 2.200 t/hari; Jakpro (Pergub 50/2016, 33/2018); Fortum mundur Juni 2021 (buntu dengan PLN: *take and pay* vs *take or pay*); modal Rp4 T, total Rp5,2 T; tipping fee ±Rp600 rb/t ≈ Rp480 miliar/tahun × 25 tahun; Pj Gubernur: operasional Rp2 T/tahun "tidak sanggup dibiayai APBD"; PMD Rp517 miliar dialihkan Oktober 2023, Pergub belum dicabut sehingga statusnya "tunda/mangkrak" (hal. 18–20/10–12). Sebagian besar angka tanpa rujukan di kajian. Komposisi DKI (SIPSN 2022): sisa makanan 53,75% (hal. 18/10).

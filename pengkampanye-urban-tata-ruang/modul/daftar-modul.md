@@ -1,6 +1,6 @@
 ---
 jenis: indeks
-diperbarui: 2026-11-24
+diperbarui: 2026-12-04
 ---
 
 # Daftar modul
@@ -48,6 +48,14 @@ Status `[ ]` = belum diimpor.
 - [ ] Rapor Tugas Hari 1 — https://claude.ai/artifact/APhq71VG2VnNhqDuHLaZW8
 - [ ] Rapor Tugas Nilai Kalor — https://claude.ai/artifact/P4bfXJ6LhaTwzDAv4wnQgE
 - [ ] Rapor Neraca Massa (+ "papan parkir" 4 pertanyaan steelman) — https://claude.ai/artifact/1Zw3M1RoDwCGjZ7qMZWCm6
+
+## [[2026-12-04-modul-psel-dan-kajian-pltsa]]
+
+- [ ] Modul 2 Hari 2 · Mengapa TPS3R Mangkrak (32–90% tergantung definisi, ketimpangan insentif PSEL vs TPS3R) — https://claude.ai/artifact/XoGVpQK1YSZBGwkM5UygWk
+- [ ] Modul 12 Hari 1 · Tiga Generasi PSEL (linimasa 2008–2026, Perpres 18/2016 vs 35/2018 vs 109/2025) — https://claude.ai/artifact/N9cBdWz1BDHytqe41WGwx5
+- [ ] Modul 12 Hari 2 · Rapor Tiga Fasilitas (Putri Cempo, Benowo, Sunter→Rorotan; + jurnal Undip) — https://claude.ai/artifact/1mcUWH39FjKHDkDiAQfe4G
+- [ ] Modul 12 Hari 3 · Generasi Danantara (arsitektur, tahap I–III, Makassar, Jakarta >100%) — https://claude.ai/artifact/Gh5XfENtwfNkmU4iQ1BfU9
+- [ ] Jawaban PSEL Tahap 2 (pribadi, versi final bersama pengguna) — https://claude.ai/artifact/HmbmFZy4irokz3832aUJkq
 
 ## [[2026-11-17-roadmap-belajar-data-center-fgd]]
 

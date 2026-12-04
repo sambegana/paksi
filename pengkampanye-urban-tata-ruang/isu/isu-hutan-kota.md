@@ -30,7 +30,7 @@ Pola lintas isu: [[benang-merah]]
 [[walhi|WALHI]] **×10** · [[kementerian-lh|Kementerian Lingkungan Hidup / BPLH]] **×9** · [[kementerian-atr-bpn|Kementerian ATR/BPN]] **×5** · [[pemprov-dki-jakarta|Pemprov DKI Jakarta]] **×3** · [[kementerian-kehutanan|Kementerian Kehutanan]] **×2** · [[jaringan-warga-kota|JRMK]] · [[kementerian-sosial|Kementerian Sosial]] · [[pramono-anung|Pramono Anung, Gubernur DKI Jakarta]] · [[siura-studio|SIURA Studio]] · [[universitas-indonesia|Universitas Indonesia]]
 
 ## Tempat & kasus (9)
-[[jakarta|Jakarta]] **×8** · [[semarang-demak|Pesisir Semarang–Demak]] **×4** · [[bandung|Bandung / Cekungan Bandung / Kawasan Bandung Utara]] · [[durban|Durban, Afrika Selatan]] · [[gambut-lamandau-pekanbaru|Lamandau]] · [[hutan-kota-ui|Hutan Kota Universitas Indonesia]] · [[pesanggrahan|Kali Pesanggrahan]] · [[srengseng-sawah-jagakarsa|Srengseng Sawah, Jagakarsa, Jakarta Selatan]] · [[tahura-ngurah-rai-bali|Tahura Ngurah Rai, Denpasar–Badung, Bali]]
+[[jakarta|Jakarta]] **×9** · [[semarang-demak|Pesisir Semarang–Demak]] **×4** · [[bandung|Bandung / Cekungan Bandung / Kawasan Bandung Utara]] **×2** · [[durban|Durban, Afrika Selatan]] · [[gambut-lamandau-pekanbaru|Lamandau]] · [[hutan-kota-ui|Hutan Kota Universitas Indonesia]] · [[pesanggrahan|Kali Pesanggrahan]] · [[srengseng-sawah-jagakarsa|Srengseng Sawah, Jagakarsa, Jakarta Selatan]] · [[tahura-ngurah-rai-bali|Tahura Ngurah Rai, Denpasar–Badung, Bali]]
 
 ## Angka kunci (16) — lengkapnya di [[angka-kunci]]
 
