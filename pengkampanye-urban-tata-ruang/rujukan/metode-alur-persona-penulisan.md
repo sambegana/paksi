@@ -45,7 +45,7 @@ P5 8,5, 4/4 layak. Naskah final 999 kata (batas keras 1.000), 25 paragraf.
 **Hasil**: layak secara fakta (39 klaim, tidak ada yang belum terverifikasi di badan naskah), **ditolak pengguna
 karena kaku** ([[review-beramai-ramai-mematikan-suara]]).
 
-## Putaran 2: `opini-bernyawa-ai-kiamat` (3 Des 2026, sedang berjalan)
+## Putaran 2: `opini-bernyawa-ai-kiamat` (3 Des 2026, selesai: 1.249 kata + versi panjang)
 Riset berlapis → dua sutradara + pembela setan → produser ketua → esais → antitesis → sintesis → interogasi per
 paragraf → review hingga 10 putaran dengan kurator → pemeriksa akhir.
 
@@ -92,3 +92,11 @@ kritis, dan rata-rata skor ≥8,8.
 ## Kapan dipakai
 Untuk naskah publik yang harus tahan diperiksa ahli dan pihak yang dikritik. Untuk naskah pendek atau internal,
 cukup satu penulis + satu pemeriksa fakta + satu penjaga suara.
+
+## Sesudah putaran 2: satu agen, skill `opini-bernyawa` (4 Des 2026)
+Urutan kerja kedua putaran diringkas menjadi skill `.claude/skills/opini-bernyawa/` yang dijalankan satu agen
+dengan berganti topi. Uji iterasi 1–2 menambahkan dua hal:
+- pemilihan bingkai bersama pengguna dan uji kursi tertuduh ([[bingkai-opini-dipilih-pengguna]]);
+- peringatan KAKU otomatis.
+
+Rincian: [[2026-12-04-skill-opini-bernyawa-uji-bingkai]].

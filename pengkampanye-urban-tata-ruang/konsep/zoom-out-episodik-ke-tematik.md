@@ -22,3 +22,17 @@ Cerita episodik (satu tokoh) menggugah emosi tetapi mendorong penonton menyalahk
 **Dipakai untuk.** Format 'Kalau kamu…' Dunia Ngonten menaruh penonton sebagai pelaku tunggal yang serakah — risiko jebakan [[individualisasi-tanggung-jawab]]. Versi kampanye: 'kamu' adalah peran korporasi/pejabat, dan tangga eskalasi berakhir di aktor sistem.
 
 **Batas.** Zoom out menambah informasi; harus muat dalam ≤5 detik tambahan agar ritme tidak rusak.
+
+### Dari [[2026-12-04-skill-opini-bernyawa-uji-bingkai]]
+Isu: [[isu-komunikasi-kampanye]]
+
+Terbukti di uji skill `opini-bernyawa` (4 Des 2026): tiga naskah dengan adegan pembuka hidup tetap dinilai pengguna
+"cenderung nyalahin masyarakat". Contohnya: tempat sampah di dapur pembaca disebut "wajah sampah Indonesia"; "matikan
+dulu pompanya" tanpa menyebut pemilik pompa; "tertibkan… warga yang terpaksa pindah". Zoom out saja tidak cukup bila
+**isi adegannya** sudah menaruh warga di kursi penyebab. Penangkalnya:
+- taruh benda kuasa atau pejabat di adegan (generator PLTSa yang mogok, tembok laut retak, gubernur yang meminta satelit
+  "memotret" RTH);
+- tampilkan warga sebagai korban yang tahu atau pemilik hak;
+- belok ke tematik paling lambat paragraf tiga.
+
+→ [[bingkai-opini-dipilih-pengguna]]

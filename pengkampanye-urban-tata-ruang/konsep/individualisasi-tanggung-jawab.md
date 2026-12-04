@@ -48,3 +48,11 @@ sistem izin. Narasi kampanye perlu menunjuk keputusan negara, bukan hanya perusa
 perilaku individu. Buku 2025 menyebut pola ini sebagai upaya menyalahkan alam (hlm. 173) dan
 menyebut istilah-istilah penghalus sebagai "upaya untuk mengaburkan sebab yang sebenarnya"
 (hlm. 245).
+
+### Dari [[2026-12-04-skill-opini-bernyawa-uji-bingkai]]
+Isu: [[isu-komunikasi-kampanye]] · [[isu-sampah]]
+
+**Dipakai untuk.** Uji "kursi tertuduh" di skill `opini-bernyawa`: kursi penyebab hanya untuk pemegang kuasa. Bila
+naskah menyalahkan sebuah perilaku (menyedot air tanah, memakai lahan hijau, membuang sampah), sebut pembeda antara
+pengguna besar dan rumah tangga yang tak dilayani. Pagar ditaruh di dalam tuntutan: tanpa penggusuran, layanan dulu
+baru larangan. → [[bingkai-opini-dipilih-pengguna]]

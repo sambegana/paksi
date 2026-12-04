@@ -40,6 +40,7 @@ Peta jalan lengkap: [[peta-jalan-video-kampanye]].
 ## Menulis opini dan bahasa kampanye (Des 2026)
 - [[suara-opini-yang-hidup]] — show don't tell, variasi paragraf, kurva emosi, humor & satire aman, EPPM
 - [[review-beramai-ramai-mematikan-suara]] — koreksi fakta selalu diterima, saran gaya hanya bila lebih hidup, penjaga suara punya veto
+- [[bingkai-opini-dipilih-pengguna]] — 2–3 opsi bingkai dipilih pengguna sebelum menulis; warga tidak pernah di kursi penyebab (uji skill `opini-bernyawa`, 4 Des 2026)
 - [[leksikon-bahasa-kritis-walhi]] — register A/B/C, pasangan istilah, bumerang, ekosida "hati-hati"
 - [[bahasa-indonesia-alami]] — anti-kalke, kata rawan
 - Log: [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
@@ -100,6 +101,7 @@ Pola lintas isu: [[benang-merah]]
 | judul WALHI karhutla naik dari 2,1/minggu (Jun–Jul) ke 49,0/minggu (Okt); lonjakan pertama minggu 17 Agu (debat dengan Menteri LH 21 Agu) | idem | idem | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
 
 ## Sumber sesi
+- [[2026-12-04-skill-opini-bernyawa-uji-bingkai]]
 - [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
 - [[2026-11-29-peta-jalan-video-kampanye]]
 - [[2026-11-29-peta-jalan-video-kampanye-lanjutan]]

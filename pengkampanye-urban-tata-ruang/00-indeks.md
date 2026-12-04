@@ -43,12 +43,12 @@ klaim yang *jangan* dipakai.
   [[leksikon-bahasa-kritis-walhi]] · [[suara-opini-yang-hidup]] · metode: [[metode-alur-persona-penulisan]]
 - **Keputusan kerja** (`keputusan/`): [[pesan-utama-brief-v2-pusat-data]] · [[strategi-dua-jalur-kebijakan-pusat-data]] ·
   [[peta-jalan-advokasi-pusat-data]] · [[review-beramai-ramai-mematikan-suara]] ·
-  [[ekosida-sebagai-peringatan-arah-pusat-data]]
+  [[ekosida-sebagai-peringatan-arah-pusat-data]] · [[bingkai-opini-dipilih-pengguna]]
 - [[daftar-dokumen]]: dokumen sumber tata ruang (RTRW, RDTR, KLHS, peta) di `supplementary-tata-ruang/`
 
 ## Pekerjaan terbuka (dari log sesi terbaru)
 - **Pusat data (Des 2026)**: opini "Akankah AI Memunahkan Manusia?" putaran 2 selesai (1.249 kata + versi panjang);
-  metodenya kini skill `opini-bernyawa` (uji iterasi 1 menunggu penilaian pengguna). Berikutnya PPID, versi Jakarta
+  metodenya kini skill `opini-bernyawa` (`/opini-bernyawa`; uji iterasi 2 selesai, menunggu arahan bingkai pengguna → [[2026-12-04-skill-opini-bernyawa-uji-bingkai]]). Berikutnya PPID, versi Jakarta
   Post, policy paper, Brief v3 (menunggu 5 jawaban senior), finalisasi skill bahasa kritis; bedah tiga buku WALHI soal
   ekosida dan bencana ekologis selesai (lihat [[modul-ekosida-dan-bencana-ekologis]]). → [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
 - **Energi pusat data**: tetapkan konvensi hitungan MW (TI × PUE vs kontrak PLN); cocokkan angka PLTN ke RUPTL;
