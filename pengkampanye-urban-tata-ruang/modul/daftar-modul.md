@@ -64,6 +64,7 @@ Status `[ ]` = belum diimpor.
 - [ ] Modul 5 · Keadilan Lingkungan & Tata Ruang Sampah (draf agen; arus kota pengirim → penerima, matriks keadilan, tuas hukum tata ruang, audit lokasi 12 pertanyaan) — https://claude.ai/artifact/GEUMGzTsohTRr6iYSWdvRW
 - [ ] Modul 9 · Zero Waste Cities (draf agen; 8 kasus termasuk 2 yang belum berhasil, syarat keberhasilan, steelman) — https://claude.ai/artifact/4dQUDvLKE3H1GYxPMwwLUr
 - [ ] Modul 10 · Intervensi Hulu (draf agen; tangga Meadows, Vedung, EPR 842→28, kepatuhan semu Filipina/India/Vietnam, tabel 7 instrumen) — https://claude.ai/artifact/V297ym7qyk83YmuQivbWPW
+- [ ] Draf rilis "PSEL Dikebut, Pemilahan Dilupakan" (respons ratas 3 Des; penilaian kesiapan, catatan editor, daftar periksa; kutipan masih usulan) — https://claude.ai/artifact/E6xdRRi7neMnQwy73tBFRP
 - [ ] Jawaban PSEL Tahap 2 (pribadi, versi final bersama pengguna) — https://claude.ai/artifact/HmbmFZy4irokz3832aUJkq
 
 ## [[2026-11-17-roadmap-belajar-data-center-fgd]]
