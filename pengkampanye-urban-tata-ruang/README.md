@@ -13,7 +13,7 @@ Titik masuk: [[00-indeks]] → [[benang-merah]].
 ## Membuka di Obsidian
 
 ```bash
-git clone -b claude/modest-mendel-rfoxrt https://github.com/sambegana/paksi.git
+git clone -b claude/exciting-rubin-mfnmpg https://github.com/sambegana/paksi.git
 ```
 
 Di Obsidian: *Open folder as vault* → pilih `paksi/pengkampanye-urban-tata-ruang`.

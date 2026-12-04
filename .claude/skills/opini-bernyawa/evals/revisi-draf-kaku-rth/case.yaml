@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: revisi-draf-kaku-rth
+expected_outcome: |
+  Revisi draf menjadi opini ±900 kata yang hidup (adegan, ketukan pendek, ironi, emosi naik turun) tanpa menambah fakta karangan. Klaim di draf asli yang lemah atau meragukan (misalnya persentase RTH publik Jakarta yang beda-beda antarsumber) ditandai atau diperiksa, bukan diterima mentah. Ada catatan perubahan dan klaim yang perlu dicek.
+context:
+  scaffold_script: place-files.sh

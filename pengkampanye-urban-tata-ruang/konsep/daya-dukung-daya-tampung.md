@@ -58,3 +58,29 @@ lahan dan lumpur) sebagai ruas di satu tulang: negara mengizinkan tanpa menghitu
 membuat dunia melewati 1,5°C; kekuatannya pada penguncian 30–40 tahun, pertumbuhan, dan anggaran yang tinggal
 sedikit (Forster dkk. 2026: ±130 Gt CO₂ sejak awal 2026, "a little more than 3 years", terkonfirmasi).
 
+
+### Dari [[ecocide-memutus-impunitas-korporasi-2019]]
+Isu: [[isu-advokasi-kebijakan]], [[isu-tata-ruang]]
+
+**Dasar.** Dalam kerangka lima indikator "Act" untuk kasus Lapindo (hlm. 70–71), indikator 1b
+berbunyi: "Rusak atau hancurnya bentang alam yang mengakibatkan daya dukung dan daya tampung
+(D3T) terganggu." Ini satu-satunya tempat dalam terbitan WALHI yang ditelaah di mana D3T
+dijadikan unsur [[ekosida]]. Hlm. 39 juga menyinggung kebijakan berbasis daya dukung, tetapi
+dalam nada merangkum laporan Brundtland.
+
+**Dipakai untuk.** Jembatan antara istilah hukum lingkungan nasional ([[uu-pplh]], [[klhs]]) dan
+kerangka ekosida: pelampauan D3T yang tercatat dalam KLHS bisa menjadi bukti bahwa kerusakan
+"diketahui" sebelum izin diberikan.
+
+### Dari [[buku-bencana-ekologis-2025]]
+Isu: [[isu-iklim-kota]], [[isu-tata-ruang]]
+
+**Dasar.** Buku *Bencana Ekologis* (2025) menyebut daya dukung hanya sambil lalu (hlm. xviii, 40,
+106, 171, 212, 244), misalnya pulau kecil yang daya dukungnya "terbatas dan sangat rentan"
+(hlm. 106). Istilah "daya tampung" tidak muncul di Bagian 1–3. Tidak ada kasus yang dihitung
+dengan neraca D3T.
+
+**Dipakai untuk.** Catatan kelemahan: argumen bencana ekologis WALHI belum dioperasionalkan
+lewat D3T, padahal inilah instrumen yang wajib di RTRW dan KLHS. Peluang kerja: menjadikan D3T
+(misalnya neraca air) ukuran untuk tanda kedua bencana ekologis, "gagalnya fungsi ekosistem"
+(hlm. 218–222).

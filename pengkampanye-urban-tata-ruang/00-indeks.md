@@ -14,6 +14,10 @@ klaim yang *jangan* dipakai.
 ## Rujukan dasar lembaga
 - [[deklarasi-sumba-keadilan-ekologis]]: rumusan resmi keadilan ekologis WALHI (PNLH XIV, 20 Sep 2025). Baca sebelum bicara atas nama lembaga
 - [[statuta-walhi-2025]]: nilai, prinsip, struktur, dan **larangan sumber pendanaan** (Pasal 41(2)). Cek setiap analisis grant
+- Buku WALHI soal ekosida & bencana ekologis (ringkasan per bab dengan halaman): [[buku-bencana-ekologis-2025]] ·
+  [[ecocide-memutus-impunitas-korporasi-2019]] · [[riset-persepsi-publik-kejahatan-ekosida-2020]]. Sintesis siap pakai:
+  [[modul-ekosida-dan-bencana-ekologis]]; konsep [[ekosida]], [[bencana-ekologis]], [[merencanakan-bencana]],
+  [[impunitas-korporasi]]
 
 ## Isu
 | Hub | Inti |
@@ -38,13 +42,14 @@ klaim yang *jangan* dipakai.
 - **Pakem menulis**: [[pakem-brief-kebijakan-walhi]] (skill `brief-kebijakan-walhi`) · [[bahasa-indonesia-alami]] ·
   [[leksikon-bahasa-kritis-walhi]] · [[suara-opini-yang-hidup]] · metode: [[metode-alur-persona-penulisan]]
 - **Keputusan kerja** (`keputusan/`): [[pesan-utama-brief-v2-pusat-data]] · [[strategi-dua-jalur-kebijakan-pusat-data]] ·
-  [[peta-jalan-advokasi-pusat-data]] · [[review-beramai-ramai-mematikan-suara]]
+  [[peta-jalan-advokasi-pusat-data]] · [[review-beramai-ramai-mematikan-suara]] ·
+  [[ekosida-sebagai-peringatan-arah-pusat-data]]
 - [[daftar-dokumen]]: dokumen sumber tata ruang (RTRW, RDTR, KLHS, peta) di `supplementary-tata-ruang/`
 
 ## Pekerjaan terbuka (dari log sesi terbaru)
 - **Pusat data (Des 2026)**: opini "Akankah AI Memunahkan Manusia?" putaran 2 sedang berjalan; lalu PPID, versi Jakarta
   Post, policy paper, Brief v3 (menunggu 5 jawaban senior), finalisasi skill bahasa kritis; bedah tiga buku WALHI soal
-  ekosida dan bencana ekologis sedang dikerjakan. → [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
+  ekosida dan bencana ekologis selesai (lihat [[modul-ekosida-dan-bencana-ekologis]]). → [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
 - **Akun video independen**: putuskan anonim/terbuka dan ke mana orang diarahkan untuk aksi; riset biaya
   politik & gambut; pilot satire PSEL + "cara kerja PSEL". → [[2026-11-29-peta-jalan-video-kampanye]]
 - **FGD data center**: undangan menyebut 25 Nov, lampiran KAK 18 Nov; tanggal dan peran belum

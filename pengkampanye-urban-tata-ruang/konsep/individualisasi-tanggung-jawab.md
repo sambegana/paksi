@@ -34,3 +34,17 @@ Pembingkaian sampah sebagai soal perilaku individu (buang sembarangan, kurang me
 Isu: [[isu-komunikasi-kampanye]]
 
 **Dipakai untuk.** Membaca format satire orang kedua ('Kalau kamu tanam 1 pohon sawit…'): bila 'kamu' adalah warga biasa dan tangga eskalasi tidak berakhir di aktor sistem, video mengulang jebakan individualisasi. Versi politiknya: 'mereka menderita karena pilihannya sendiri' (video 'pejabat korup') menyalahkan pemilih miskin. Penawar: [[zoom-out-episodik-ke-tematik]], [[menyindir-ke-atas]].
+
+### Dari [[riset-persepsi-publik-kejahatan-ekosida-2020]]
+Isu: [[isu-komunikasi-kampanye]]
+
+**Dasar.** Dalam survei daring WALHI 2020 (1.000 responden usia 16–25 tahun, sebagian disebar
+lewat jejaring WALHI), 96,3% setuju korporasi perusak dikenai pidana, tetapi hanya 71,0% setuju
+bahwa kemudahan perizinan dari pemerintah ikut menjadi penyebab kerusakan, dengan 16,4% menjawab
+tidak tahu (hlm. 17, 19).
+
+**Dipakai untuk.** Petunjuk bahwa publik muda lebih mudah menyalahkan pelaku langsung daripada
+sistem izin. Narasi kampanye perlu menunjuk keputusan negara, bukan hanya perusahaan atau
+perilaku individu. Buku 2025 menyebut pola ini sebagai upaya menyalahkan alam (hlm. 173) dan
+menyebut istilah-istilah penghalus sebagai "upaya untuk mengaburkan sebab yang sebenarnya"
+(hlm. 245).

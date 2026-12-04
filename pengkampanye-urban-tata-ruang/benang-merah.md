@@ -256,3 +256,7 @@ dijalankan; pasangkan dengan satu langkah pertama yang murah (membuka satu dokum
    dan zona penyangga TPA.
 5. Satu tuntutan bersama untuk perlindungan pekerja informal di garis depan iklim (ojol dan PKL
    saat panas, pemulung, penjaga WKR). Saat ini masih sintesis dan belum diuji.
+6. Manfaat sosial-ekonomi pusat data Batam yang terverifikasi: pekerja tetap fasilitas yang sudah
+   beroperasi, pajak/PNBP, dan porsi kapasitas yang melayani pengguna Indonesia. Tanpa angka ini,
+   ujian proporsionalitas (*wanton*) di [[ekosida-sebagai-peringatan-arah-pusat-data]] hanya
+   bersandar pada angka AS dan target KEK Nongsa.

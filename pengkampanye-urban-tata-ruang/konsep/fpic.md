@@ -18,3 +18,15 @@ Isu: [[isu-data-center]], [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
 Hak yang dalam hukum & standar internasional melekat pada masyarakat adat.
 
 **Dipakai untuk.** Brief WALHI menuntut FPIC untuk semua warga terdampak → rawan diserang FH UI/ICEL; diperbaiki: FPIC untuk masyarakat adat & kampung tua Batam, partisipasi bermakna untuk lainnya. Pengalaman FPIC pengguna dari Kalbar.
+
+### Dari [[ecocide-memutus-impunitas-korporasi-2019]]
+Isu: [[isu-advokasi-kebijakan]], [[isu-tata-ruang]]
+
+**Dasar.** Dalam studi kasus PLTA Koto Panjang, WALHI menilai relokasi tanpa FPIC
+"sesungguhnya merupakan bentuk tindakan pengusiran paksa" (hlm. 124). Pemindahan sekurangnya
+2.623 KK tanpa FPIC lalu dijadikan salah satu "bentuk perbuatan" ekosida (hlm. 129).
+
+**Dipakai untuk.** Rumusan pakem untuk kasus relokasi proyek (PSN, bendungan, KEK): ketiadaan
+FPIC bukan cacat prosedur semata, melainkan pengusiran paksa. Batasan: dasar hukum yang dipakai
+buku untuk kasus ini (PP 27/1999) terbit setelah bendungan diresmikan, jadi rujuk instrumen yang
+berlaku pada waktu kejadian.

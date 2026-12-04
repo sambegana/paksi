@@ -66,3 +66,33 @@ Istilahnya boleh disebut **sekali sebagai simpulan**. Cantolan hukum: UU 32/2009
 sebelum dikutip). Di brief, keadilan ekologis muncul hanya di ringkasan dan penutup, ditempel ke asas keadilan
 lintas generasi ([[leksikon-bahasa-kritis-walhi]]).
 
+
+### Dari [[buku-bencana-ekologis-2025]]
+Isu: [[isu-iklim-kota]], [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
+
+**Dasar.** Buku *Bencana Ekologis* (WALHI, 2025) memakai keadilan ekologis sebagai lawan dari
+bencana ekologis. Bencana didefinisikan sebagai akumulasi krisis "yang disebabkan oleh
+ketidakadilan dan gagalnya sistem pengurusan alam" (hlm. 208), sehingga pemulihannya menuntut
+"pembalikan arah: menempatkan keadilan ekologis sebagai dasar segala keputusan politik dan
+ekonomi" (hlm. 245). Chalid Muhammad merumuskannya sebagai "tak akan ada keadilan sosial tanpa
+keadilan ekologis" (hlm. xv). Buku ini juga menyebut keadilan intra- dan antargenerasi sebagai
+prinsip reduksi risiko (hlm. 224), dan mengontraskan "logika ekstraktif" dengan "logika
+perawatan" (hlm. 245).
+
+**Dipakai untuk.** Menghubungkan keadilan ekologis dengan pencegahan bencana dan dengan
+[[ekosida]] sebagai pelanggaran paling berat. Tiga dimensi yang dipakai opini "Akankah AI
+Memunahkan Manusia?" (antargenerasi, distributif, prosedural) punya pijakan di buku ini:
+antargenerasi (hlm. 224), distributif ("siapa yang dibiarkan runtuh lebih dulu", hlm. 245), dan
+prosedural (konsultasi publik "kerap hanya menjadi formalitas", hlm. 230). Batasan: buku tidak
+memberi definisi baru; rumusan resmi tetap dari [[deklarasi-sumba-keadilan-ekologis]].
+
+### Dari [[ecocide-memutus-impunitas-korporasi-2019]]
+Isu: [[isu-advokasi-kebijakan]]
+
+**Dasar.** Buku 2019 menuntut hak atas lingkungan hidup diakui sebagai HAM yang tidak dapat
+dikurangi (Bab V, hlm. 132–135) dan menutup dengan seruan "Rights for Peoples, Rules for
+Corporations!!" (hlm. 13).
+
+**Dipakai untuk.** Sejarah posisi: sebelum Deklarasi Sumba, keadilan ekologis WALHI dibingkai
+lewat bahasa HAM dan [[impunitas-korporasi]]. Klaim *non-derogable* adalah posisi politik, bukan
+doktrin hukum positif.
