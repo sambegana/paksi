@@ -1,6 +1,6 @@
 ---
 jenis: regulasi
-diperbarui: 2026-11-24
+diperbarui: 2026-12-04
 isu: [isu-advokasi-kebijakan, isu-iklim-kota, isu-sampah, isu-tata-ruang]
 tag: []
 ---
@@ -8,6 +8,18 @@ tag: []
 # Perpres 109/2025 tentang PSEL (pengganti Perpres 35/2018)
 
 Terkait: [[isu-advokasi-kebijakan]], [[isu-iklim-kota]], [[isu-sampah]], [[isu-tata-ruang]]
+
+## Teks resmi dibaca (4 Des 2026) — mengoreksi ringkasan di bawah
+Sumber: salinan Setneg Perpres 109/2025 "Penanganan Sampah Perkotaan melalui Pengolahan Sampah menjadi Energi
+Terbarukan Berbasis Teknologi Ramah Lingkungan", ditetapkan & diundangkan 10 Okt 2025 (LN 2025/171), dari JDIH
+Kemenko Pangan (jdih.kemenkopangan.go.id/document/stream/pdf/32). Ps. 32 mencabut Perpres 35/2018. [diverifikasi-di-sesi: teks dibaca]
+- **Ps. 4(1)a:** sampah "yang disalurkan oleh Pemerintah Daerah ke PSEL paling sedikit 1.000 (seribu) ton/hari selama masa operasional PSEL". Ps. 4(1)d: komitmen Perda retribusi pelayanan kebersihan. Ps. 11: aglomerasi bila ambang tak terpenuhi.
+- **Ps. 17(1)–(2)e:** perjanjian kerja sama **antara Pemerintah Daerah dan BUPP PSEL** memuat "kompensasi apabila … ketersediaan Sampah tidak memenuhi ketentuan" Ps. 4(1)a dan Ps. 11. **Teks tidak menyebut siapa membayar kepada siapa** — "pemda membayar" adalah tafsiran (diperkuat ucapan Menteri LH Jumhur, Katadata 16 Jul 2026: "Kasihan itu pemda harus bayar denda").
+- **Ps. 19(2):** USD 0.20/kWh "untuk semua kapasitas"; (6)a tanpa negosiasi & tanpa eskalasi; **(6)c tidak dikenakan denda/penalti (take-and-pay) bila daya PJBL tak terpenuhi karena masalah teknis di luar kendali BUPP dan kecukupan pasokan sampah oleh Pemda**; (7) PLN wajib teken PJBL ≤10 hari kerja; (8) PJBL 30 tahun sejak COD.
+- **Ps. 20:** PLN "diberikan kompensasi atas semua biaya yang telah dikeluarkan" bila penugasan menaikkan BPP, termasuk jaringan. **APBN tidak disebut**; pembayar tidak disebut. APBN hanya muncul di Ps. 30(5) (pembinaan pembiayaan oleh Menkeu).
+- **Tipping fee/BLPS tidak disebut di mana pun** — "dihapus" adalah tafsiran dari diamnya teks, bukan bunyi pasal. Ps. 25: pemda menyelenggarakan PSEL tanpa subsidi pusat setelah PKS berakhir.
+- **Ps. 18(2)–(3):** persetujuan lingkungan ≤2 bulan; terbit otomatis lewat OSS bila lewat tenggat. [kini diverifikasi]
+- **Ps. 31a:** PSEL yang sudah berjalan tetap ikut Perpres 35/2018 (relevan untuk Palembang: proyek Perpres 35, Denera masuk 3 Des 2026 dan ingin mengalihkannya ke Perpres 109).
 
 ## Sumber
 <!-- gabung.py: sumber tambahan di bawah -->

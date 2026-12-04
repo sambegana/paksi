@@ -218,7 +218,7 @@ Hub tiap isu menampilkan potongan tabel ini.
 | Rp303 T; Rp1–1,5 juta/t | kebutuhan investasi 100% terkelola; biaya operasional | Bappenas via TLH 2026 | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | USD 0,20/kWh × 30 th; ≥1.000 t/hari | tarif & pasokan PSEL | Perpres 109/2025 | [diverifikasi-di-sesi] | sampah, iklim-kota | [[2026-11-06-repo-riset-sampah]] |
 | Rp87–91 T | nilai program 33 PSEL (Pandu Mei 2026; Rosan Okt 2025) | Kontan; Antara | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
-| 15–20% | porsi sampah untuk PSEL bila pemilahan berhasil (Menteri Jumhur) | Katadata 16 Jul 2026 | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
+| 15–20% | porsi sampah yang masuk PSEL "kalau gerakan pilah sampah itu sempurna … enggak sampai 1.000 ton" (Menteri Jumhur; basis persen tidak disebut, skala kota) | Katadata 16 Jul 2026 | [diverifikasi-di-sesi] kutipan langsung dibaca 4 Des 2026 | sampah | [[2026-11-06-repo-riset-sampah]] |
 | ±12% | batas WtE dalam peta jalan Menteri | KLH 8 Jun 2026 | [diverifikasi-di-sesi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | ±33.000 t/hari (22,48% timbulan, 2029) | target pengurangan PSEL | pemerintah, dikutip rekonstruksi | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | 11 lokasi: 14.928 t/hari, 310,3 MW | pipa proyek PSEL | Kontan/Investortrust | [belum-diverifikasi] | sampah, iklim-kota | [[2026-11-06-repo-riset-sampah]] |
