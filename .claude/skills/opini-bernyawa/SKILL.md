@@ -26,8 +26,8 @@ menyebut apa yang dulu ditangkap tahap itu supaya kamu tahu kenapa ia tidak bole
 
    | Mode | Kapan | Tahap |
    |---|---|---|
-   | **cepat** | tenggat hari ini, naskah ≤900 kata, isu sudah diriset di vault | 0, 1 ringan, 2 satu peta, 3, 5 ringkas, 6 satu putaran (penjaga suara + pemeriksa fakta + satu pembaca), 7 |
-   | **standar** (bawaan) | opini koran 900–1.300 kata | semua tahap; 6 dua–tiga putaran |
+   | **cepat** | tenggat hari ini/besok, naskah ≤900 kata | 0+0b dalam satu pesan, 1 dari vault + buka primer hanya untuk klaim di badan, 2 satu peta, 3, 6 satu putaran gabungan (penjaga suara + pemeriksa fakta + uji kursi tertuduh), 7 ringkas. Lewati 4 dan 5. Sasaran waktu ±¼ mode standar |
+   | **standar** (bawaan) | opini koran 900–1.300 kata | semua tahap; 6 satu putaran, putaran kedua hanya bila ada masalah kritis |
    | **mendalam** | isu baru, banyak angka/hukum, risiko tinggi, atau pengguna minta "secantik kemarin" | semua tahap; riset dan sebagian review boleh diserahkan ke subagen; 6 sampai dua putaran tenang berturut-turut (maks. 5) |
 
    Workflow multi-agen penuh hanya bila pengguna memintanya; metodenya di `references/proses-dan-persona.md`.
@@ -43,13 +43,32 @@ harus pembaca *pikir, rasakan, lakukan*, tuntutan dan pihak yang dituntut, posis
 sudah tercatat di vault, dan arahan pengguna **kata demi kata** (kutip; jangan ringkas — kritik pengguna adalah
 spesifikasi paling berharga).
 
+**Bila merevisi draf orang lain**, tulis juga daftar **isi yang dijaga**: setiap rekomendasi, tuntutan, dan posisi di
+draf asli, satu baris masing-masing. Tugasmu menghidupkan tulisan, bukan mengganti sikap penulisnya. Rekomendasi asli
+tetap ada di naskah (boleh dipertajam, digabung, atau diurutkan ulang). Bila kamu yakin salah satunya lemah atau
+bertentangan dengan bingkai, **jangan buang diam-diam**: pertahankan di naskah, lalu ajukan perubahannya sebagai usulan
+di laporan dengan alasan (uji iterasi 2: rekomendasi anggaran pengadaan lahan diganti "tagih dulu" dan disebut
+"mimpi" tanpa bertanya).
+
+### 0b. Bingkai dipilih bersama pengguna → `00-bingkai.md`
+Pilihan bingkai adalah keputusan kampanye, bukan keputusan penulis (uji iterasi 1: cerita dinilai hidup, tetapi
+bingkainya "cenderung nyalahin masyarakat"). Tawarkan **2–3 opsi bingkai**, masing-masing dalam empat fungsi Entman
+(masalah, sebab/pelaku, penilaian moral, jalan keluar), adegan pembuka yang cocok, dan risikonya: siapa yang bisa
+terseret ke kursi tertuduh, dan apa jawaban lawan. Tulis tiap opsi dengan **argumen terkuatnya dulu**, baru risikonya: opsi pelengkap yang
+sengaja dibuat lemah bukan pilihan. Tandai satu sebagai rekomendasi dengan alasan dari posisi lembaga di
+vault. **Tunggu pilihan pengguna sebelum menulis peta**; dalam mode cepat, kirim opsi bersama brief dan lanjutkan dengan
+rekomendasi bila pengguna tidak menjawab, lalu sebut bingkai yang dipakai di baris pertama laporan. Bila pengguna sudah
+memberi arah bingkai, tulis ulang arahnya dalam empat fungsi dan konfirmasi singkat. Bila tidak ada pengguna yang bisa
+ditanya (tugas otomatis), pakai rekomendasi dan tulis opsi lain di laporan. Cara dan contoh: `references/bingkai.md`.
+
 ### 1. Riset berlapis → `01-bank-klaim.md`
 Riset dengan beberapa lensa, bukan satu pencarian: (a) kabar lokal terbaru dan dokumen resmi; (b) angka global dari
 sumber primer; (c) bahan sastra — film, mitos, sejarah, tradisi lokal — yang akurat sampai ke adegan; (d) hukum dan
 wewenang (siapa menerbitkan izin, pasal yang masih berlaku); (e) argumen lawan terkuat; (f) warga: kutipan bersumber,
 nama, risiko. Setiap butir masuk bank klaim dengan **status** (terkonfirmasi / pers / hitungan / belum terverifikasi)
 dan sumber. Aturan bukti dan jebakan yang paling sering terjadi ada di `references/bukti-dan-fakta.md` — baca sebelum
-riset, karena di sanalah putaran 1–9 paling banyak kehilangan poin.
+riset, karena di sanalah putaran 1–9 paling banyak kehilangan poin. Hemat: mulai dari vault dan bank klaim yang sudah
+ada; buka sumber primer untuk klaim yang **masuk badan naskah**, bukan untuk semua yang ditemukan.
 
 ### 2. Dua peta adegan → `02-peta.md`
 Tulis **dua** peta yang berbeda sungguhan: Peta A setia pada struktur yang diusulkan pengguna; Peta B berani
@@ -62,6 +81,12 @@ kalimat per paragraf. Setelah draf jadi, pakai peta lagi sebagai alat cek. Kenap
 kebiasaan pertamamu; peta gabungan mengambil bagian terbaik dari yang kalah. Kurva emosi, EPPM, pembuka, dan penutup:
 `references/arsitektur.md`.
 
+**Pembuka harus membuktikan sesuatu**, bukan sekadar terlihat. Tanyakan: apa yang dibuktikan gambar ini, dan siapa
+yang duduk di dalamnya? Pembuka yang menang di uji iterasi 1 ("ada hutan yang tumbuh di atas sampah") langsung
+membuktikan bahwa kota *bisa* bila mau; pembuka yang dinilai kaku dimulai dengan pertanyaan lalu deret tiga angka.
+Lede berita bertanggal ("Pada 7 Oktober lalu, Menteri…") bukan adegan: taruh pembaca di tempat dulu, tanggal menyusul.
+Adegan episodik menggeser tanggung jawab ke orang yang ada di dalamnya, jadi pilih adegannya sesuai bingkai 0b.
+
 ### 3. Draf 1 → `03-draf-01.md`
 Tulis sekali jalan mengikuti peta, dengan suara di `references/suara.md` (baca **sebelum** menulis, bukan sesudah).
 Format berkas: judul, dek, baris penulis, `<!-- ISI MULAI -->` … `<!-- ISI SELESAI -->`, lalu `## Lampiran (tidak
@@ -71,8 +96,12 @@ diterbitkan)` memakai `assets/templat-lampiran.md`. Jalankan:
 python3 .claude/skills/opini-bernyawa/scripts/periksa_naskah.py <berkas> --batas <N>
 ```
 
-Skrip mengukur kata, sebaran paragraf, kalimat pukulan, anggaran angka, kata rawan. Ia tidak bisa mendengar suara;
-pakai sebagai alarm, bukan hakim.
+Skrip mengukur kata, sebaran paragraf, kalimat pukulan, anggaran angka, kata rawan, dan **penanda kaku** yang membuat
+pengguna menilai naskah "lebih kaku" di uji iterasi 1: pembuka pertanyaan atau deret angka, lede bertanggal, label yang
+mengumumkan isi ("Di sini ironinya", "Kabar baiknya", "Mari berhitung", "ada empat hal"), tuntutan berbentuk
+"Pertama… Kedua…", nama peraturan lengkap bernomor di badan, dan paragraf >110 kata yang padat angka atau pasal
+(terjemahkan pasal jadi akibat yang bisa dibayangkan; nomor dan rincian ke lampiran). Ia tidak bisa mendengar suara
+atau membaca bingkai; pakai sebagai alarm, bukan hakim.
 
 ### 4. Tesis–antitesis → `04-antitesis.md`, lalu draf 2
 Tulis opini tandingan terkuat (400–600 kata) dari dua–tiga posisi bermusuhan yang **nyata** untuk isu itu (misalnya
@@ -84,11 +113,14 @@ serangan paling mematikan, terurut, dengan paragraf yang diserang. Revisi: jawab
 Untuk **setiap** paragraf, isi tabel dengan daftar pertanyaan di `references/interogasi-dan-revisi.md` (fungsi, emosi,
 tunjukkan/beri tahu, bukti, kata mati, transisi, "bila dibuang?") dan tulis satu versi alternatif bila ada yang lebih
 hidup dan tetap benar. Tahap ini menangkap hal yang tak terlihat dari jauh: rujukan yang putus setelah paragraf
-dipindah, kalimat slogan, metafora yang menumpuk.
+dipindah, kalimat slogan, metafora yang menumpuk. Tutup dengan **uji kursi tertuduh** (`references/bingkai.md` §4):
+daftar setiap pelaku dan kursinya; warga kecil, konsumen, atau pembaca di kursi penyebab, eksplisit atau tersirat dari
+gambar, judul, dan sapaan, adalah masalah kritis.
 
 ### 6. Review bergilir → `06-review-rNN.md`, revisi → draf berikutnya
-Tiap putaran pilih 4–6 persona dari perpustakaan di `references/proses-dan-persona.md`. **Wajib**: penjaga suara dan
-pemeriksa fakta. Tambah minimal satu pembaca awam yang relevan dan satu pembaca bermusuhan; ganti persona lain tiap
+Tiap putaran pilih 4–6 persona dari perpustakaan di `references/proses-dan-persona.md`. **Wajib**: penjaga suara,
+pemeriksa fakta, dan warga yang paling mungkin terseret ke kursi tertuduh (rumah tangga, pemulung, penghuni kampung,
+pengguna sumur kecil) yang membaca dengan pertanyaan "apakah saya disalahkan?". Tambah minimal satu pembaca awam yang relevan dan satu pembaca bermusuhan; ganti persona lain tiap
 putaran agar sudut baru masuk. Untuk tiap persona: baca naskah **dari awal** dengan daftar periksa persona itu, tulis
 skor 1–10, layak/belum, masalah kritis, dan usulan konkret (kalimat lama → kalimat baru, neraca kata). Bila bisa
 memakai subagen, review mendalam boleh diserahkan supaya pembacanya tidak terikat pada niat penulis.
@@ -103,8 +135,9 @@ Lalu revisi dengan **aturan yang menyelamatkan suara** (sebab kegagalan putaran 
 - simpan daftar **kalimat JANGAN-diubah** (veto suara + koreksi fakta) dan cek tiap draf dengan `--kunci`;
 - catat di changelog: usulan, diterima/ditolak, alasan, ongkos kata.
 
-**Berhenti** bila nol masalah kritis dan putaran terakhir mengubah kurang dari ±10 kata. Putaran 8–9 workflow hanya
-mengubah satu kata: putaran konfirmasi kedua jarang berguna.
+**Berhenti** bila nol masalah kritis setelah satu putaran, atau bila putaran terakhir mengubah kurang dari ±10 kata.
+Putaran 8–9 workflow hanya mengubah satu kata, dan di uji iterasi 1 putaran kedua mode standar hanya mengubah 2 kata:
+putaran konfirmasi jarang sepadan dengan ongkosnya.
 
 Sebelum tahap 7, lakukan **baca dingin** (tandai tersandung, curiga, terpikat, "terdengar kantor") dan **uji ingatan**:
 tiga kalimat apa yang akan diingat pembaca awam sejam kemudian? Gambar yang menyiratkan sebab akan diingat, pagarnya
@@ -120,9 +153,10 @@ tersendiri setelah naskah final (lihat `references/arsitektur.md` §7).
 
 ## Laporan ke pengguna
 
-Kirim naskah (tanpa lampiran) sebagai berkas, lalu dalam pesan singkat: jumlah kata; riwayat skor bila ada; 2–4
+Kirim naskah (tanpa lampiran) sebagai berkas, lalu dalam pesan singkat: **bingkai yang dipakai** (satu baris, dan
+opsi lain bila pengguna belum memilih); jumlah kata; riwayat skor bila ada; 2–4
 kelemahan yang **masih** kamu lihat beserta usulan kalimatnya (jangan menyembunyikan kelemahan demi terlihat selesai);
-klaim yang statusnya masih pers/belum terverifikasi; daftar cek H-1; dan keputusan yang harus diambil manusia (byline,
+klaim yang statusnya masih pers/belum terverifikasi; bila merevisi draf, rekomendasi asli yang kamu usulkan diubah; daftar cek H-1; dan keputusan yang harus diambil manusia (byline,
 nama warga, persetujuan lembaga dan telaah hukum, hak jawab, surat informasi). Lihat
 `references/etika-dan-h1.md`.
 
@@ -130,6 +164,7 @@ nama warga, persetujuan lembaga dan telaah hukum, hak jawab, surat informasi). L
 
 | Berkas | Baca saat |
 |---|---|
+| `references/bingkai.md` | tahap 0b dan 5–6: empat fungsi bingkai, jebakan adegan episodik, uji kursi tertuduh, bingkai per isu |
 | `references/suara.md` | sebelum draf 1 dan setiap revisi gaya: teknik yang membuat hidup, tabel robot → hidup, pola mesin |
 | `references/arsitektur.md` | tahap 0 dan 2: kurva emosi, EPPM, pembuka, penutup, panjang per media, versi panjang |
 | `references/bukti-dan-fakta.md` | tahap 1, 6, 7: status klaim, jebakan fakta yang berulang, label berat (ekosida dsb.), satire dan hukum |

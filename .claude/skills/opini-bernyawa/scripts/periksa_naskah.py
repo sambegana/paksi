@@ -57,6 +57,19 @@ POLA_MESIN = {
     r"\bmari kita\b": "ajakan 'mari kita' (sering menggurui)",
 }
 
+BULAN = "Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember"
+
+# Penanda "kaku" dari uji iterasi 1 (naskah yang pengguna nilai "lebih kaku", 4 Des 2026).
+LABEL_PEMBUKA = re.compile(
+    r"(?:^|(?<=[.!?] ))(?:Di sini(?:lah)? ironinya|Kabar baik(?:nya)?(?: yang sungguhan)?[,:]|Mari (?:kita )?berhitung|"
+    r"(?:Karena itu|Untuk itu|Maka), (?:ada )?(?:dua|tiga|empat|lima|beberapa) (?:hal|langkah|tuntutan)|"
+    r"Pelajaran(?: yang)? (?:saya tarik|bisa dipetik)|Tulisan ini (?:bukan|tidak|ingin|hendak)|"
+    r"Ada (?:dua|tiga|empat|lima) (?:hal|alasan|masalah)(?: yang)?)", re.I)
+DAFTAR_BERNOMOR = re.compile(r"^(?:Pertama|Kedua|Ketiga|Keempat|Kelima)\b", re.I)
+NAMA_ATURAN_LENGKAP = re.compile(
+    r"\b(?:Undang-Undang|Peraturan (?:Pemerintah|Presiden|Menteri|Daerah|Gubernur)|Surat Keputusan|Keputusan Gubernur)"
+    r"(?: [A-Z][\w.]*){0,3} Nomor \d+")
+
 ANGKA = re.compile(r"(?<![\w/])(?:Rp\s?)?\d[\d.,]*\s?(?:persen|%|juta|miliar|triliun|ribu|MW|GW|TWh|L/detik|liter|ton|ha|km|°C)?", re.I)
 
 
@@ -137,6 +150,17 @@ def periksa(teks, batas=None, kunci=None):
     kv = sd / rata if rata else 0
     angka = angka_besaran(isi)
 
+    # Penanda kaku
+    label = [m.group(0) for m in LABEL_PEMBUKA.finditer(isi)]
+    bernomor = sum(1 for p in pars if DAFTAR_BERNOMOR.match(p))
+    aturan_lengkap = NAMA_ATURAN_LENGKAP.findall(isi)
+    p1 = pars[0] if pars else ""
+    k1 = kalimat(p1)[0] if p1 else ""
+    pembuka_tanya = k1.rstrip().endswith("?")
+    pembuka_bertanggal = bool(re.match(rf"^(?:Pada |Sejak |Hari ini, )?(?:\w+, )?\d{{1,2}} (?:{BULAN})\b|^(?:Pada )?(?:awal |akhir |pertengahan )?(?:{BULAN}) (?:lalu|\d{{4}})", k1))
+    pembuka_angka = len(angka_besaran(p1)) >= 3
+    padat = [i + 1 for i, p in enumerate(pars) if len(kata(p)) > 110 and (len(angka_besaran(p)) >= 3 or len(re.findall(r"\bPasal\b", p)) >= 2)]
+
     peringatan = []
     if batas and total > batas:
         peringatan.append(f"Melewati batas: {total} > {batas} kata")
@@ -162,6 +186,18 @@ def periksa(teks, batas=None, kunci=None):
         peringatan.append(f"{satu_kalimat} paragraf satu kalimat: bisa menjadi rumus baru (takaran 3–4 per ±1.200 kata)")
     for w, n in favorit.items():
         peringatan.append(f"Kata '{w}' muncul {n}×: periksa apakah menjadi tic")
+    if label:
+        peringatan.append("KAKU: label yang mengumumkan isi (" + "; ".join(sorted(set(label))) + "): buang labelnya, langsung tulis isinya")
+    if bernomor >= 2:
+        peringatan.append(f"KAKU: {bernomor} paragraf berpembuka Pertama/Kedua/Ketiga: itu bentuk policy brief. Jalin tuntutan dalam satu-dua paragraf yang bercerita, atau beri tiap tuntutan alamat dan gambar")
+    if len(aturan_lengkap) >= 2:  # sebutan lengkap pertama lazim di koran; yang kedua dst. membuat kaku
+        peringatan.append(f"KAKU: {len(aturan_lengkap)} nama peraturan lengkap bernomor di badan ('{aturan_lengkap[0]}…'): cukup sekali; selebihnya nama pendek (UU Penataan Ruang), nomor ke lampiran")
+    if pembuka_tanya or pembuka_angka:
+        peringatan.append("KAKU: pembuka berupa " + ("pertanyaan" if pembuka_tanya else "") + (" dan " if pembuka_tanya and pembuka_angka else "") + ("deret angka" if pembuka_angka else "") + ": mulai dari adegan yang bisa dilihat dan membuktikan sesuatu")
+    if pembuka_bertanggal:
+        peringatan.append("KAKU: kalimat pertama dibuka dengan tanggal seperti lede berita: taruh pembaca di tempat kejadian dulu, tanggal menyusul")
+    if padat:
+        peringatan.append(f"KAKU: paragraf {padat} panjang dan padat angka/pasal: pecah, terjemahkan pasal jadi akibat yang bisa dibayangkan, rincian ke lampiran")
     for k in hilang:
         peringatan.append(f"REGRESI: frasa kunci hilang/berubah: {k}")
 
@@ -182,6 +218,9 @@ def periksa(teks, batas=None, kunci=None):
         "paragraf_satu_kalimat": satu_kalimat,
         "kata_favorit": favorit,
         "frasa_kunci_hilang": hilang,
+        "penanda_kaku": {"label": label, "paragraf_bernomor": bernomor, "nama_aturan_lengkap": aturan_lengkap,
+                         "pembuka_tanya": pembuka_tanya, "pembuka_bertanggal": pembuka_bertanggal,
+                         "pembuka_deret_angka": pembuka_angka, "paragraf_padat": padat},
         "peringatan": peringatan,
     }
 

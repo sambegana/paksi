@@ -69,6 +69,8 @@ menggantikan rumus lama".
 | Titik dua | ≤5–6 per 300 kata (final 5,3; pernah 8 dalam 310 kata = nada laporan) |
 | Panjang paragraf | tiap tiga paragraf: satu panjang, satu sedang, satu sangat pendek; koefisien variasi ≥0,35 (final 0,41; robot 0,31) |
 | "bukan X, melainkan Y" | ≤2 |
+| Paragraf penjelasan | ≤±110 kata bila memuat ≥3 angka atau ≥2 pasal; pasal diterjemahkan jadi akibat yang bisa dibayangkan |
+| Nama peraturan lengkap bernomor | sekali di badan; selebihnya nama pendek |
 | Kata favorit (lalu, tetapi, juga) | hitung; "lalu" 9× dan "tetapi" 10× pernah lolos sampai editor menangkapnya |
 
 `scripts/periksa_naskah.py` menghitung sebagian besar takaran ini.

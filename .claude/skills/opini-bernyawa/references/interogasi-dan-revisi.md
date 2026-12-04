@@ -62,6 +62,7 @@ lebih hidup dan tetap benar.
 20. Bagaimana warga digambarkan: subjek yang tahu, atau korban yang "mengaku"?
 21. Adakah tuduhan yang tanpa sengaja ditaruh di mulut warga?
 22. Bila kalimat ini dipotong lawan dan dikutip sendirian, apakah masih benar?
+23. Siapa yang duduk di kursi penyebab di paragraf ini, termasuk yang tersirat dari gambar, judul, dan sapaan "Anda/kita"? Bila warga kecil atau pembaca, ubah gambarnya (`bingkai.md` §4).
 
 Tahap ini menangkap hal yang tak terlihat dari jauh: rujukan yang putus setelah paragraf dipindah ("Tak ada tulisan
 semacam itu" kehilangan acuan setelah paragraf film dipecah), kalimat slogan, metafora yang menumpuk (laci, obat,

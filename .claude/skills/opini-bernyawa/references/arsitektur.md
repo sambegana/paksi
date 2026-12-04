@@ -100,7 +100,10 @@ Pembuka yang bekerja: **adegan** konkret yang bisa dibayangkan dalam tiga detik,
   manusia yang memegang pena").
 - Penutup harus **dibayar** oleh isi sebelumnya: harapan hanya sah bila efikasi sudah ditunjukkan.
 - Warga sebagai subjek yang bertindak ("sudah berseru"), bukan latar penderitaan.
-- Tuntutan sebelum penutup: siapa, melakukan apa, kapan, dengan dasar apa. Satu slogan ringkas boleh ("Balik
+- Tuntutan sebelum penutup: siapa, melakukan apa, kapan, dengan dasar apa. "Siapa" berarti **nama lembaga atau
+  jabatan** (Kementerian ESDM, Gubernur Jawa Tengah, BOPPJ), bukan rujukan balik ("badan otorita itu", "pemberi izin
+  di pusat dan provinsi") atau "pemerintah": pembaca yang hanya membaca paragraf tuntutan harus tahu siapa yang ditagih
+  (uji iterasi 2, rob). Satu slogan ringkas boleh ("Balik
   urutannya: hitung dulu, baru izinkan.").
 
 ## 7. Panjang per media dan versi panjang
