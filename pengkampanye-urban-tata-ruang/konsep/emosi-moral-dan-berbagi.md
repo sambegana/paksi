@@ -22,3 +22,12 @@ Konten yang membangkitkan emosi lebih dibagikan. Kata moral-emosional menaikkan 
 **Dipakai untuk.** Arahkan kemarahan ke perilaku dan struktur (korporasi, kebijakan, pejabat dalam jabatannya), bukan ke kelompok warga; campur dengan geli dan kagum agar dibagikan juga oleh yang belum sepakat. Jangan menjejali naskah dengan kata kecaman.
 
 **Batas.** Hampir semua bukti dari AS dan teks (judul, cuitan), bukan video pendek Indonesia.
+
+### Dari [[2026-12-02-perhatian-publik-isu-lingkungan]]
+Isu: [[isu-komunikasi-kampanye]]
+
+(tambahan S2) Share bukan bukti dibaca: 59% tautan yang dibagikan tidak pernah diklik pembaginya.
+
+**Dasar.** Gabielkov dkk. (2016).
+
+**Dipakai untuk.** jangan menilai keberhasilan dari share; ukur lapis tindakan.

@@ -26,3 +26,19 @@ Isu: [[isu-sampah]], [[isu-sungai]], [[isu-iklim-kota]]
 Isu: [[isu-sampah]]
 
 **Kasus.** Wamen LH (Jan 2026) mengakui mesin tak optimal karena kadar air sampah >70% padahal syaratnya <20%; Solo memasok 400 t/hari dari kebutuhan 530 t; menerima dan mengolah sampah dari Bali (kajian WALHI 2024, motifnya "diduga" untuk menyeimbangkan komposisi); abu B3 disimpan di ruang terbuka dekat permukiman; warga batuk, sesak, ruam; rilis WALHI 4 Sep 2026 soal warga menanggung "beban akibat buruknya pengelolaan sampah yang bukan mereka ciptakan". Contoh sempurna Sutton: kegagalan dialamatkan ke "sampah basah".
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+**Kasus.** kajian WALHI 2024 — abu (dikategorikan operator sebagai limbah B3) disimpan terbuka dekat permukiman, puluhan warga berobat karena batuk & ruam; PLTSa **menerima** sampah dari Bali (karena operator TPST Denpasar gagal mengolah; dugaan untuk menyeimbangkan komposisi).
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-sampah]]
+
+**Kasus.** kebakaran TPA; KLH akui open dumping penyebab; Wali Kota janji larang open dumping; belum ada bukti pelaksanaan; rilis 4 Sep punya 75 berita kasus tetapi hanya 6 memuat WALHI.
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-sampah]]
+
+**keterangan.** abu disimpan terbuka dekat permukiman; warga batuk, sesak, ruam (kajian WALHI 2024,
+  via vault) — contoh "asap dan abu beracun"

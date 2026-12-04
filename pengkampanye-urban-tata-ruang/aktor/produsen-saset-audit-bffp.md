@@ -18,3 +18,6 @@ Isu: [[isu-sampah]]
 **Peran.** Lima teratas audit saset BFFP Indonesia bersama Unilever (Wings 1.251; Grup Salim 672; Mayora Indah 629; Santos Jaya Abadi/Kapal Api 454). Mayora juga disebut sponsor Paviliun Indonesia COP31.
 
 **Kepentingan / posisi.** tidak disebut
+
+### Dari [[2026-11-20-strategi-penggalangan-dana-walhi]]
+Isu: —

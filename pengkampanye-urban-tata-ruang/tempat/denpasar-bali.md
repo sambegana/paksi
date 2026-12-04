@@ -21,3 +21,8 @@ Isu: [[isu-sampah]]
 Isu: [[isu-tata-ruang]]
 
 **Kasus.** Denpasar menyesuaikan diri dengan RTRW Provinsi Bali; KLHS tidak diberikan dan konsultasi publik digelar mendadak; narasumber: Denpasar semestinya mengundang Badung saat menyusun tata ruang (lintas daerah)
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+**Kasus.** SIPSN 2026 — Denpasar masih *open dumping*, pengelolaan ±11% → klaim "pemilahan Bali lebih baik" keliru.

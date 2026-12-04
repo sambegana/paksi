@@ -74,3 +74,36 @@ Isu: [[isu-iklim-kota]], [[isu-advokasi-kebijakan]]
 **Peran.** Tuan rumah Paviliun Indonesia COP31; focal point UNFCCC; pembicara dan moderator dari KLH.
 
 **Kepentingan / posisi.** Pertimbangan nada: kritik kebijakan (Permenhut 6/2026, saluran RBC) dan penutup "it is the state's turn" disampaikan di rumah tuan rumah — disadari sebagai risiko politis.
+
+### Dari [[2026-12-02-perhatian-publik-isu-lingkungan]]
+Isu: [[isu-iklim-kota]], [[isu-advokasi-kebijakan]]
+
+**Jenis.** pemerintah
+
+**Peran.** (tambahan S2) Anggaran 2025 dipangkas ±30% (Rp1,07 T → Rp754 M; dana penegakan hukum naik, Katadata). Pascabanjir Sumatera: memanggil 8 perusahaan (Des 2025), menyegel perusahaan di Aceh, Sumut, Sumbar; menggugat 6 perusahaan senilai Rp4,84 T (PT NSHE Rp200,6 M, 30 Jan 2026; PT AR, PT TPL, PT PN, PT MST, PT TBS).
+
+**Kepentingan / posisi.** penegakan ada, tetapi tidak menghentikan percepatan proyek energi.
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+**Jenis.** pemerintah
+
+**Peran.** Menteri LH mengakui PSEL hanya kebagian 15–20% bila pemilahan berhasil (Katadata, 16 Jul 2026); Deputi PSLB3 (Kompas, Nov 2026) mengaku KLH belum punya data sampah makanan usaha kuliner, fokus program ke SPPG MBG, berencana regulasi pengurangan sampah makanan (pengawasan, sanksi, insentif), dan menyebut "kesadaran masyarakat rendah".
+
+**Kepentingan / posisi.** mengampanyekan pilah sampah sambil menjadi pihak dalam PSEL; janji EPR wajib.
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-sampah]], [[isu-iklim-kota]]
+
+**Jenis.** pemerintah
+
+**Peran.** Menteri LH membantah ada api di konsesi saat berdebat dengan WALHI di Konsultasi Nasional LH Pekanbaru (21 Agu); menyegel 50 badan usaha terkait karhutla (13 Sep, hingga 68 konsesi per Okt); mengumumkan 356 perusahaan dengan karhutla di konsesi setelah meminta laporan WALHI; mengakui open dumping penyebab kebakaran TPA Putri Cempo (4 Sep).
+
+**Kepentingan / posisi.** campuran bantahan dan tindakan penegakan.
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-sampah]]
+
+**Peran.** pemerintah · data 842/79/28 produsen; TPS3R 32% tidak aktif (via Kompas); ±25% sampah terkelola,
+  ±36,59% ke lingkungan (8 Sep 2026)

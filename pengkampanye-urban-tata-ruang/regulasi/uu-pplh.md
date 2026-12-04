@@ -88,3 +88,19 @@ dasar pesan utama Brief v2 ([[pesan-utama-brief-v2-pusat-data]]) dan jalur perta
 ([[strategi-dua-jalur-kebijakan-pusat-data]]). Cantolan lain untuk bahasa kritis: Ps. 1 angka 7–8, Ps. 19,
 Penjelasan Ps. 2 huruf f, g, j; Ps. 3 huruf f; Ps. 54; Ps. 65(1); Ps. 66; Ps. 68 huruf a
 ([[leksikon-bahasa-kritis-walhi]], [[daya-dukung-daya-tampung]]).
+
+### Dari [[2026-12-02-perhatian-publik-isu-lingkungan]]
+Isu: [[isu-iklim-kota]], [[isu-advokasi-kebijakan]]
+
+**Pokok.** (tambahan S2) KLH/BPLH menggugat PT NSHE (PLTA Batang Toru) di PN Jakarta Selatan, 30 Jan 2026, ganti rugi Rp200,6 miliar dengan tanggung jawab mutlak (*strict liability*); total gugatan ke 6 perusahaan Rp4,84 T (DAS Garoga dan Batang Toru). Pasal tidak disebut.
+
+**Masalah / celah.** gugatan dan pencabutan izin berjalan, tetapi proyek tetap dipercepat (Mei 2026).
+
+**Status.** [diverifikasi-di-sesi] (artikel Merdeka, 29 Mei 2026)
+
+### Dari sumber tak disebut
+Isu: —
+
+**Masalah / celah.** perlindungan di atas kertas belum menghapus risiko.
+
+**Status.** [belum-diverifikasi; sesi menyebut amar MK belum dibaca utuh]; sumber-sesi: [[2026-11-20-strategi-penggalangan-dana-walhi]]

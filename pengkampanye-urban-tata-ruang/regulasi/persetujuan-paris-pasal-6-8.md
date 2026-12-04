@@ -29,3 +29,13 @@ Isu: [[isu-iklim-kota]], [[isu-advokasi-kebijakan]]
 **Masalah / celah.** Per pertengahan 2026 (12 Juni 2026) baru 5 NMA tercatat di platform UNFCCC; Indonesia belum punya satu pun.
 
 **Status.** [belum-diverifikasi] (angka dari sesi sebelumnya; ditulis "per pertengahan 2026" karena bisa bertambah)
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-iklim-kota]], [[isu-advokasi-kebijakan]]
+
+**Pokok.** kerja sama non-pasar: hibah, pinjaman lunak, alih teknologi, kapasitas
+
+**Masalah / celah.** jalur sepi; klaim "Indonesia nol NMA terdaftar per Juni 2026, global 5" tak bisa dipastikan
+  (pencarian hanya menemukan program sampah organik Chile sebagai NMA ketiga dunia, Carbon Pulse)
+
+**Status.** definisi [diverifikasi-di-sesi] (FAQ UNFCCC); "Indonesia nol" [belum-diverifikasi]

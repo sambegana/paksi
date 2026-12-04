@@ -20,3 +20,12 @@ EPR wajib yang dipenuhi lewat pembakaran, offset, sertifikat palsu, atau PRO yan
 **Dasar.** Down To Earth/CSE (2024, 2026); WIEGO TB15 (2023)
 
 **Dipakai untuk.** argumen "EPR wajib saja tidak cukup — yang menentukan apa yang dihitung, siapa mengaudit, berapa iurannya"; kritik usulan APINDO (bank sampah & "biaya aktual" diakui sebagai kepatuhan).
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+pembakaran (PSEL, co-processing semen) dihitung produsen sebagai sampah "dikelola", padahal sampahnya jadi asap dan abu dan produsen tetap membuat plastik baru.
+
+**Dasar.** jawaban tertulis pengguna soal saset [kata-pengguna]; tuntutan S1: "pastikan pembakaran tidak dihitung sebagai pemenuhan kewajiban produsen".
+
+**Dipakai untuk.** tuntutan yang menyasar celah janji KLH (EPR wajib sudah dijanjikan; iuran, sanksi, dan aturan penghitungan belum dibuka).

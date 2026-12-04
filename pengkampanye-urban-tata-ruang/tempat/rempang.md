@@ -16,3 +16,8 @@ Terkait: [[isu-advokasi-kebijakan]], [[isu-tata-ruang]]
 Isu: [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
 
 **keterangan.** 2023: relokasi kampung tua untuk Rempang Eco-City (PSN) oleh BP Batam, bentrokan dengan aparat; preseden kerentanan kampung tua di bawah rezim BP Batam + PSN.
+
+### Dari [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]]
+Isu: [[isu-tata-ruang]]
+
+**keterangan.** disebut sebagai contoh logika "lawan" (perlawanan dari luar negara)

@@ -59,3 +59,19 @@ Isu: [[isu-advokasi-kebijakan]], [[isu-sampah]]
 Isu: [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
 
 **Pokok.** titik masuk pertama: minta data sejak penyusunan RTRW diumumkan; data "sementara" tetap boleh dibagikan dengan label sementara [kata-narasumber]; notulensi menyebut "UU Satu Data" — yang ada Perpres 39/2019 Satu Data Indonesia
+
+### Dari [[2026-12-02-perhatian-publik-isu-lingkungan]]
+Isu: [[isu-advokasi-kebijakan]]
+
+**Pokok.** (tambahan S2) Disebut sebagai tuas institusional yang mengunci perubahan setelah bingkai merebut perhatian; data permohonan PPID per topik diusulkan sebagai ukuran lapis tindakan.
+
+**Masalah / celah.** belum dicek apakah data permohonan PPID/pengaduan Ombudsman terbuka per substansi.
+
+**Status.** [belum-diverifikasi] ketersediaan data
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-advokasi-kebijakan]]
+
+**Pokok.** alat warga meminta data (prioritas "bertindak sebagai warga")
+
+**Status.** [belum-diverifikasi] (hanya disebut)

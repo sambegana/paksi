@@ -72,3 +72,10 @@ NbS sebagai kedok infrastruktur abu-abu; skema karbon/pasar; sponge city sebagai
 **Dasar.** FEBA dirancang menolak "business-as-usual dibungkus EbA".
 
 **Dipakai untuk.** Posisi WALHI sebagai pengawas mutu NbS (standar EbA berbasis hak untuk fase mangrove Tanggul Laut); sikap anti-karbon dalam arah WKR.
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]]
+Isu: [[isu-data-center]], [[isu-iklim-kota]], [[isu-sampah]]
+
+(tambahan S1) Di sektor energi: gas dijual sebagai "bahan bakar transisi" padahal emisinya separuh batu bara (403–513 g, sebelum kebocoran metana); co-firing biomassa memperpanjang umur PLTU dan mendorong kebun energi; PLTSa dihitung EBT di RUPTL padahal ±1,2 t CO₂/MWh (angka vault, belum diverifikasi).
+
+**Dipakai untuk.** menyambungkan kampanye energi DC dengan kampanye PSEL di satu pola.

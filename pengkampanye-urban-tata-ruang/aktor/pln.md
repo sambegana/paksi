@@ -54,3 +54,12 @@ Isu: [[isu-sampah]], [[isu-iklim-kota]]
 Isu: [[isu-iklim-kota]]
 
 **Peran.** Pembeli kelebihan listrik PLTMH Kamanggih yang dikelola koperasi warga.
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]]
+Isu: [[isu-data-center]], [[isu-iklim-kota]]
+
+**Jenis.** BUMN
+
+**Peran.** (tambahan S1) Tarif PLTS terapung Cirata 5,8 sen US$/kWh, kontrak 25 tahun; T-REC per jam baru 2028 (vault); power wheeling belum berlaku; kuota PLTS atap PLN sebagai penghambat; pasokan PLN disebut bisa terdampak pilot PGE Kamojang; kontrak BDx 1,2 GW (DCD, satu sumber).
+
+**Kepentingan / posisi.** menanggung lonjakan beban DC dan risiko biaya PLTN.

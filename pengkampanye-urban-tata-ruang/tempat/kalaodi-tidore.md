@@ -16,3 +16,8 @@ Terkait: [[isu-iklim-kota]]
 Isu: [[isu-iklim-kota]]
 
 **Kasus.** Wilayah adat; alang-alang jadi hutan pala & cengkih sejak 1970-an; adat mengenal kepemilikan pohon, bukan tanah; menebang satu pohon diputuskan bersama. Contoh utama paradoks penjaga.
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-iklim-kota]]
+
+**keterangan.** contoh kalimat kunci "pasar karbon membayar ancaman, bukan penjagaan" (via vault)

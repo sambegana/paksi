@@ -109,6 +109,10 @@ pengendalian air tanah atau tata ruang.**
 - **Hak atas kota:** akuifer diperlakukan sebagai milik bersama kota (Jogja Asat: hotel vs sumur
   warga). → [[hak-atas-kota]], [[milik-bersama-kota]], [[subsidence-first]]
 
+- **Waduk dengan tiga beban (Des 2026).** Jatiluhur–Cirata sekaligus menanggung air pendingin pusat data BDx, PLTS
+  terapung, dan PLTA penyeimbang surya, di samping irigasi dan air baku. Prioritas air warga harus tertulis sebelum
+  waduk dipakai menyeimbangkan beban industri → [[2026-12-01-sumber-energi-data-center-tropis]], [[jatiluhur-purwakarta]].
+
 ## 4. Solusi palsu dan penguncian energi fosil
 
 Teknologi dijual sebagai solusi, didorong status strategis, lalu bebannya dipindah ke warga dan
@@ -142,6 +146,11 @@ yang melaksanakan dan melapor peta jalan, sementara 343 TPA disanksi dan dua man
 dipidana. → [[sutton-kegagalan-dialamatkan-ke-lapangan]] (kegagalan dialamatkan ke pelaksana di
 lapangan, bukan ke desain kebijakan).
 ⚠️ Generalisasi "satu beban fiskal PLN/Danantara lintas isu" masih **spekulatif**.
+
+- **"Siapa yang membayar" menyatukan pusat data dan PSEL (Des 2026).** Tarif PSEL US$0,20/kWh selama 30 tahun dan
+  risiko biaya PLTN sama-sama jatuh ke PLN/APBN; subsidi listrik Rp245,58 T. Satu bingkai fiskal untuk dua kampanye
+  → [[nuklir-untuk-data-center]], [[lock-in-psel]], [[2026-12-02-perhatian-publik-isu-lingkungan]]. Jangan menulis
+  PLTN "dibangun untuk pusat data": belum ada dokumen yang menyatakannya.
 
 ## 6. Tenurial dan hak atas kota sebagai fondasi
 
@@ -227,6 +236,18 @@ Pola ini berlaku juga untuk sampah (PSEL sebagai "EBT" vs beban emisi) dan air t
 **Pakai untuk:** semua brief dan rilis: sebut pasal kewajibannya, siapa pemegang wewenangnya, dan apa yang belum
 dijalankan; pasangkan dengan satu langkah pertama yang murah (membuka satu dokumen lewat [[uu-kip]]).
 
+## 10. Pemerintah merespons, tetapi tidak bertindak
+
+Dari 33 rilis WALHI Agu–Okt 2026, 79% mendapat respons pemerintah tetapi hanya 24% berujung tindakan nyata. Isu
+Urban selalu direspons dan tidak satu pun berujung tindakan ([[respons-simbolik-vs-substantif]],
+[[skala-respons-pemerintah-0-4]]). Capaian yang ada datang lewat instrumen daerah, misalnya revisi Perda RZWP3K Babel
+yang menutup pintu IUP timah di wilayah tangkap, bukan lewat pencabutan izin pusat. Liputan luas cenderung menyertai
+tindakan, tetapi isu besar seperti karhutla mendorong keduanya sekaligus; jangan menjanjikan "viral = menang".
+→ [[2026-11-02-capaian-kampanye-respons-pemerintah]], [[2026-11-02-repo-capaian-kampanye-walhi]]
+
+**Pakai untuk:** ukur keberhasilan kampanye pada skala 0–4 (tidak ada → ditolak → diakui/dijanjikan → tindakan parsial →
+dipenuhi; skor 4 belum pernah terjadi Agu–Okt 2026), bukan jumlah tanggapan; untuk isu urban, cari tuas daerah (RDTR, perda, KKPR) yang bisa menghasilkan tindakan.
+
 ## Sambungan yang JANGAN dipakai (belum didukung atau berisiko)
 
 | Klaim | Kenapa jangan |
@@ -242,6 +263,11 @@ dijalankan; pasangkan dengan satu langkah pertama yang murah (membuka satu dokum
 | Rapa Nui sebagai contoh ekosida | Dibantah bukti 2021–2024 (DiNapoli dkk. 2021, bukan 2020); bencananya razia budak dan cacar |
 | Singapura membatasi air pusat data 1,8 l/kWh | Singapura hanya punya target WUE 2,0 yang tidak mengikat; 1,8 itu Johor (*pers*) |
 | Kutipan "seindah mall" dari Menteri LH | Muncul di ringkasan rilis, tetapi catatan riset lain tidak menemukan kutipan tersebut |
+| Polisilikon Xinjiang (kerja paksa) dan "SMR NuScale–UAMPS batal 2023" sebagai argumen energi pusat data | Masih ada di artefak sesi energi tropis, tetapi sesi itu sendiri menyatakan belum dicek ([[2026-12-01-sumber-energi-data-center-tropis]]) |
+| Pemda yang gagal memasok PSEL "didenda" | Perpres 109/2025 Ps. 17(2)e menyebut **kompensasi**. ⚠️ Draf jawaban wawancara 1 Des 2026 masih menulis "didenda" ([[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]) |
+| ±21% rumah tangga Kalbar membuang sampah sembarangan | Yang benar ±5% sembarangan; ±16% dibuang ke TPS (SKI 2023) |
+| ±26% bank sampah tak aktif sebagai angka TPS3R | Angka itu untuk bank sampah unit; Kompas 16 Nov 2026 salah atribusi |
+| PLTN dibangun untuk pusat data | Belum ada dokumen; argumen yang sah adalah jeda waktu (beban pusat data 2026–27, PLTN paling cepat 2032–33) |
 
 ## Celah riset prioritas (lintas isu)
 

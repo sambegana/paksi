@@ -16,3 +16,9 @@ Terkait: [[isu-advokasi-kebijakan]], [[isu-tata-ruang]]
 Isu: [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
 
 **Kasus.** Kemukus (lada jawa) sebagai "tanaman tabungan" terancam tambang batu **andesit** untuk Bendungan Bener (katalog keliru menulis "limestone").
+
+### Dari [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]]
+Isu: [[isu-tata-ruang]]
+
+**keterangan.** 2022 aparat menangkap warga di masjid — ritual melindungi lewat legitimasi, bukan fisik; contoh logika
+  "lawan"

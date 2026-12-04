@@ -32,3 +32,10 @@ Isu: [[isu-iklim-kota]]
 **Peran.** Penerbit Peta Jalan Pengembangan Tenaga Kerja Hijau (Apr 2025).
 
 **Kepentingan / posisi.** Mengakui kehutanan/lahan sebagai sektor green jobs, tapi hitungan belum menangkap penjaga. Sasaran tersirat (dengan BPS): statistik ketenagakerjaan.
+
+### Dari [[2026-12-02-perhatian-publik-isu-lingkungan]]
+Isu: [[isu-iklim-kota]]
+
+**Jenis.** pemerintah
+
+**Peran.** (tambahan S2) Potensi kerugian ekonomi akibat perubahan iklim Rp544 T (2020–2024), Rp408 T di antaranya pesisir. **Proyeksi tanpa intervensi**, bukan kerugian terjadi.

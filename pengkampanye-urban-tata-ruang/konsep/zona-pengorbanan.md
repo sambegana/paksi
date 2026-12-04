@@ -27,3 +27,10 @@ Wilayah dan kelompok (warga sekitar TPA atau insinerator, pemulung) yang ditempa
 **Dasar.** Armiero (*Wasteocene*), dipakai TLH WALHI 2026 [diverifikasi-di-sesi].
 
 **Dipakai untuk.** bantahan "bagus dong mengurangi sampah daerah lain": memindahkan bukan mengurangi; daerah yang memilah dihukum lewat kompensasi; asap dan abu pindah ke warga sekitar tungku. Kerja sama antardaerah boleh untuk kompos dan daur ulang, bukan untuk memberi makan tungku.
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]]
+Isu: [[isu-data-center]], [[isu-iklim-kota]], [[isu-tata-ruang]]
+
+(tambahan S1) Setiap pilihan energi DC memindahkan bebannya ke suatu tempat: kampung sekitar PLTU kalau fosil, wilayah adat kalau panas bumi, hutan Halmahera kalau baterai nikel, ratusan hektare ladang surya kalau "hijau di lokasi".
+
+**Dipakai untuk.** rumusan aman forum (lihat log S1); sambungan ke [[jejak-ruang-energi]].

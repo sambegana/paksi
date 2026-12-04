@@ -47,3 +47,32 @@ Isu: [[isu-sampah]], [[isu-iklim-kota]]
 **Masalah / celah.** menghukum daerah yang berhasil memilah; patah di asumsi A1 (sampah basah) dan H1 (produsen absen). Pendahulunya Perpres 18/2016 (dibatalkan MA lewat uji materi koalisi termasuk WALHI) dan Perpres 35/2018. Belum ditemukan uji materi atas Perpres 109.
 
 **Status.** Ps. 4 dan 17 [diverifikasi-di-sesi: teks dibaca]; "denda" [dikoreksi menjadi kompensasi]; Ps. 18 [belum-diverifikasi: sekunder].
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]], [[2026-11-29-peta-jalan-video-kampanye-lanjutan]]
+Isu: [[isu-sampah]], [[isu-iklim-kota]]
+
+**Pokok.** Ps. 4(1)a pasokan ≥1.000 t/hari; Ps. 17(2)e perjanjian memuat **kompensasi** bila pasokan kurang; PLN wajib beli ±US$0,20/kWh selama 30 tahun.
+
+**Masalah / celah.** S1 (jawaban wawancara final pengguna & draf Claude) memakai "**didenda**" — bertentangan dengan koreksi vault "denda → kompensasi"; S2 (naskah B4) sudah benar. Durasi kewajiban pasokan daerah belum dicek ke teks ("proyek puluhan tahun", bukan "kontrak 30 tahun").
+
+**Status.** Ps. 4 & 17 [diverifikasi-di-sesi sebelumnya]; pemakaian "denda" di S1 [dikoreksi → kompensasi]
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-sampah]]
+
+**Pokok.** Menko Pangan (9 Agu 2026) menyatakan Perpres 109/2025 mempercepat pembangunan PSEL di berbagai daerah, target 40 kota; pirolisis didorong sebagai pelengkap.
+
+**Masalah / celah.** menjadi dasar penolakan atas rilis WALHI "Hentikan program PSEL/PLTSa" (7 Agu) dan "Hentikan 33 PSEL senilai Rp89 triliun" (28 Sep) — skor 1.
+
+**Status.** [diverifikasi-di-sesi] (dari berita yang dikode; teks Perpres tidak dibaca)
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-sampah]], [[isu-iklim-kota]]
+
+**Pokok.** pasokan ≥1.000 t/hari, kontrak 30 tahun, PLN beli listrik US$0,20/kWh (via vault)
+
+**Masalah / celah.** daerah yang berhasil memilah justru membuat tungku kekurangan pasokan; Menteri LH menyebut hanya
+  15–20% sampah tersisa untuk PSEL bila pemilahan berhasil (vault ?). Nilai program Rp87–91 T kata pejabat
+  (Rosan, Okt 2025: Rp91 T; Pandu, Mei 2026: ±Rp87 T); jangan "Rp89 T".
+
+**Status.** [diverifikasi-di-sesi] via vault (pasokan, kontrak); 15–20% [belum-diverifikasi]

@@ -21,3 +21,8 @@ Isu: [[isu-tata-ruang]], [[isu-iklim-kota]], [[isu-air]]
 Isu: [[isu-tata-ruang]], [[isu-iklim-kota]]
 
 **Kasus.** transformasi Pantura 5 provinsi (tanggul, tol, kawasan ekonomi) mengancam petambak, pembudidaya kerang hijau, nelayan; Bekasi: semua PKKPRL tunduk pada PSN GSW, hanya 8 nelayan dari 8 desa diundang konsultasi; risiko "wallfront city"; garis pantai Semarang disebut mundur ±2,1 km dalam 5 tahun
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-tata-ruang]], [[isu-iklim-kota]]
+
+**Kasus.** tiga rilis kritik (cacat prosedur, minim partisipasi bermakna, KLHS/AMDAL) tanpa respons; Presiden: GSW mulai 2027 (16 Sep); WALHI melapor ke KKP saat Hari Keadilan Ekologis dan menyerahkan kajian awal GSW ke Kompas sebagai bahan liputan.

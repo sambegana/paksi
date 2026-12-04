@@ -47,3 +47,22 @@ Isu: [[isu-sampah]]
 **Masalah / celah.** Pasal 15 tak pernah punya alat penegakan; yang ditegakkan hanya ke pemda. Revisi UU masuk daftar panjang Prolegnas 2025–2029 (usulan Komisi IV dan seorang senator DPD), tidak masuk prioritas 2025/2026, tanpa naskah akademik baru. Rilis WALHI/AZWI 2025–2026 menuntut **penegakan**, bukan revisi.
 
 **Status.** [diverifikasi-di-sesi] untuk status Prolegnas (riset web).
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+**Pokok.** pengurangan sebagai pendekatan utama; Ps. 15 mewajibkan produsen mengelola kemasan yang sulit terurai (dasar EPR sejak 2008).
+
+**Masalah / celah.** aturan teknis baru 2019 (P.75) tanpa sanksi; penegakan ke pemda (343 TPA) tetapi tidak ke produsen.
+
+**Status.** [diverifikasi-di-sesi sebelumnya] (Ps. 15 dibaca di sesi lain); di S1 tidak dibuka ulang
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-sampah]]
+
+**Pokok.** membedakan pengurangan dan penanganan; pengelolaan adalah kewajiban negara (setengah "transaksi" pemilahan)
+
+**Masalah / celah.** klaim "UU menaruh pengurangan lebih awal" berisiko — UU tidak menetapkan urutan prioritas dan tidak
+  melarang pembakaran.
+
+**Status.** [dikoreksi] (klaim draf pengguna); tafsir asisten di sesi, pasal tidak disebut

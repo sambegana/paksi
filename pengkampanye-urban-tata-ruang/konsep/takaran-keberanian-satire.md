@@ -22,3 +22,12 @@ Paradoks satire: yang membuat lelucon lucu (penonton langsung mengenali sasarann
 **Dipakai untuk.** Diskusi 29 Nov 2026. **Posisi pengguna (kata pengguna):** alegori anonim di 'dunia alternatif' cukup aman; keberanian diperlukan; ad hominem kecil dari meme yang sudah viral (contoh 'Bolu Ketan') sah dalam takaran pas karena memantik, bukan produksi sendiri, asal tidak berlebihan; tidak bermaksud mengecilkan kelompok marginal. **Posisi Claude:** setuju soal keberanian dan sindiran sifat/perilaku publik sampai level 3; tidak menulis lelucon berbasis wajah atau warna kulit, menandainya bila muncul di naskah, dan menawarkan pengganti. Keputusan akhir di pengguna. Di dunia kucing, tokoh dikenali lewat properti jabatan (helm tambang, stempel izin), bukan ciri wajah.
 
 **Batas.** Risiko terbesar bukan vonis tetapi proses (laporan, pemeriksaan, penyitaan HP). Kebijakan aparat bisa berbeda dari tafsir MK.
+
+### Dari [[2026-11-29-peta-jalan-video-kampanye-lanjutan]]
+Isu: [[isu-komunikasi-kampanye]]
+
+L1 sistem · L2 jabatan & keputusan publik (bawaan Meowlawan) · L3 tuduhan pribadi bersyarat · tidak pernah: wajah, tubuh, warna kulit, asal daerah, agama, keluarga non-pejabat.
+
+**Dasar.** perdebatan pengguna–Claude 29 Nov; Rathje dkk. 2021 (rujukan kelompok lawan +67% peluang dibagikan per kata) sebagai "harga" yang diakui.
+
+**Dipakai untuk.** setiap naskah Meowlawan; Claude tidak menulis lelucon wajah/warna kulit; posisi pengguna yang berbeda dicatat.

@@ -38,3 +38,12 @@ Kontrak dan investasi jangka panjang (PSEL 30 tahun, pasokan ≥1.000 t/hari, ko
 **Dasar.** Perpres 109/2025 [diverifikasi-di-sesi: teks dibaca]; pengakuan Menteri LH bahwa PSEL hanya kebagian 15–20% bila pemilahan berhasil [diverifikasi-di-sesi lewat media].
 
 **Dipakai untuk.** bingkai C brief dan dimensi antargenerasi; "yang dikunci 30 tahun justru pembakarannya, pengurangannya masih janji".
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]], [[2026-11-29-peta-jalan-video-kampanye-lanjutan]]
+Isu: [[isu-sampah]], [[isu-advokasi-kebijakan]], [[isu-komunikasi-kampanye]]
+
+syarat pasokan ≥1.000 t/hari + kompensasi bila kurang membuat keberhasilan pemilahan menjadi beban bagi pemda.
+
+**Dasar.** pengakuan Menteri LH (Katadata, 16 Jul 2026): bila pemilahan berhasil PSEL hanya kebagian 15–20%, dan ia meminta Danantara tak memakai volume sampah hari ini sebagai dasar hitungan; opsi "perluas wilayah layanan, angkut truk dari jauh" (Katadata, 23 Jul 2026; pengusulnya tak dipastikan).
+
+**Dipakai untuk.** paragraf pembuka jawaban wawancara PSEL tahap 2 — "makin berhasil pemilahannya, makin besar risiko pemda membayar"; "kalau sampah satu kota berkurang, sampah kota lain didatangkan supaya tungkunya tetap makan" (sejalan dengan Putri Cempo menerima sampah dari Bali). Juga naskah satire "Tungku yang tidak boleh lapar" (S2/B4).

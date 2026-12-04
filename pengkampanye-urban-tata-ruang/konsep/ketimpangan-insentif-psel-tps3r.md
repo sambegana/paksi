@@ -20,3 +20,12 @@ PSEL mendapat jaminan pendapatan (PLN wajib beli listrik), jaminan pasokan (pemd
 **Dasar.** dirumuskan di sesi
 
 **Dipakai untuk.** Policy brief; menjawab serangan "TPS3R sudah gagal, makanya butuh PSEL" (gagal karena tak pernah diberi jaminan yang sama). Usulan: pemda membayar operator per ton yang dialihkan dari TPA ("tipping fee untuk pengurangan") — usulan, belum praktik umum.
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]], [[isu-advokasi-kebijakan]]
+
+bank sampah/TPS3R mati bukan karena kesadaran warga, tetapi karena tak ada yang membayar operasional; yang bertahan hanya di kawasan yang warganya mampu membayar iuran.
+
+**Dasar.** Yogyakarta 180 dari 565 bank sampah pernah tinggal papan nama (DLH Kota Yogyakarta via Antara, tahun kemungkinan ±2019); Medan, pengelola bank sampah induk nombok ±Rp20 juta/bulan (The Jakarta Post, 28 Jun 2022); TPS3R cenderung hidup di perumahan menengah-atas, perkantoran, dekat wisata (riset UI, via Detik/Kompas).
+
+**Dipakai untuk.** rangkaian argumen yang mati & kenapa → yang hidup & kenapa → "yang menentukan ada tidaknya yang membayar" → bila diserahkan ke pasar, kampung miskin ditinggal → mengolah sampah = layanan publik seperti mengangkut → insentif "bayaran untuk layanan yang mengurangi beban negara, bukan sedekah" → "pertanyaannya bukan perlu insentif atau tidak, tapi insentif untuk apa" (PSEL sudah dapat lahan, pasokan, harga listrik 30 tahun).

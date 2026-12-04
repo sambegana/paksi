@@ -21,3 +21,8 @@ Isu: [[isu-advokasi-kebijakan]]
 Isu: [[isu-air]], [[isu-sungai]], [[isu-tata-ruang]]
 
 **Kasus.** Jogja Asat (2014): sumur warga Kampung Miliran kering setelah hotel beroperasi (>40–50 KK terdampak menurut pemberitaan); izin air tanah hotel dicabut 1 Sep 2014, menurut warga sumur berair lagi 8 hari kemudian; hotel membantah [belum-diverifikasi secara hukum]; 2019 wali kota minta hotel pakai PDAM (dikritik karena PDAM juga pakai air tanah). Kampung Kali Code (Romo Mangunwijaya 1980–1985, Aga Khan Award 1992; studi 2023 menilai modelnya tak relevan lagi). Banyu Bening Sleman (panen air hujan, ditiru Babel).
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+**Kasus.** 180 dari 565 bank sampah pernah tercatat tinggal papan nama (DLH via Antara; tahun belum pasti); masuk daftar PSEL tahap 2.

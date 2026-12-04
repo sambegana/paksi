@@ -64,6 +64,13 @@ dan teks dalam kurungnya tidak cocok. Rujuk ke versi resmi bila pasal ini dipaka
   "lembaga keuangan internasional" atau "pemberi utang" menurut Pasal 41(2). Lembaga seperti Bank
   Dunia dan ADB jelas masuk kategori ini. Dana bilateral pemerintah perlu dinilai kasus per kasus.
   Penilaian ini belum dilakukan di sesi-sesi sebelumnya.
+- **Fundraising (dari [[2026-11-20-strategi-penggalangan-dana-walhi]]):** tabel 25 sumber dana
+  diuji terhadap Pasal 41(2). Hasilnya: 3 bermasalah (yayasan CSR bank, pengusaha properti bersyarat,
+  korporasi/BUMN) dan 14 perlu dicek atau lolos bersyarat. Concept note sesi itu menghapus frasa
+  "langsung maupun tidak langsung" (huruf c) dan "kejahatan ekonomi" (huruf d), sehingga larangannya
+  menyempit; pakai rumusan Statuta, bukan rumusan concept note. Yang belum ditetapkan: tafsir huruf (a)
+  untuk gaji pegawai perusahaan perusak, dan sikap terhadap dana pemerintah. Pasal 45 menunjuk Peraturan
+  Pelaksana atau keputusan Dewan Nasional bersama Eksekutif Nasional sebagai jalurnya.
 - **Koalisi:** syarat independensi (Pasal 5) adalah ukuran untuk menilai calon mitra.
 - **Litigasi:** Pasal 3 menempatkan litigasi sebagai kegiatan resmi lembaga, sejalan dengan tuas
   PTUN dan hak gugat di [[benang-merah]] (pola 8).

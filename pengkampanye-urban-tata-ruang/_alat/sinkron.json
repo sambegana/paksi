@@ -1,35 +1,54 @@
 {
-  "terakhir_sinkron": "2026-11-24T05:00:00Z",
-  "sesi_diimpor": [
-    "session_01HPqUVJyCMG22CmDwQrwUcX",
-    "session_01HPqUVJRX6ht5MZZh6D6cvz",
-    "session_01HPqUVJanxtsD8MgXv3zeQP",
-    "session_01HPqUVK3RM5Qw5VcV9A6mCK",
-    "session_01HPqUVJyCM8iNH99CBDD7NW",
-    "session_01HPqUVK1AvBn6b6CULXtN2E",
-    "session_01HPqUVLgeVPkWhMaWdx5QwM",
-    "session_01HPqUVLFHzpSd2cpkHBhmhT",
-    "session_01HPqUVJbLwaFCpBzxXqFE4C",
-    "session_01HPqUVJjpgprNdC4jcVwQQU",
-    "session_01SCeX4eajSop1fgTJqGM4od",
-    "session_01HPqUVL2XJhJSu89HyqMttw",
-    "session_01HPqUVKLhufyXeaNcg5Bm95",
-    "session_01HPqUVMJSY61uZAoZCt8FfC",
-    "session_01HPqUVMp8Dw26WEwCYyDC2V",
-    "session_01HPqUVJbyQDbnaDWEEffnYj"
-  ],
-  "branch_diimpor": [
-    "claude/riset-advokasi-sampah",
-    "claude/wawancara-kontan",
-    "claude/trusting-cori-urr48o",
-    "claude/dreamy-lamport-hrbnmr"
-  ],
-  "catatan": "Sesi pribadi (rumah, apartemen, motor, resep, LinkedIn, keamanan ponsel, akun) sengaja tidak diimpor.",
-  "sumber_lain": [
-    {
-      "tanggal": "2026-11-25",
-      "jenis": "notulensi diskusi ahli (Google Doc)",
-      "log": "2026-11-24-diskusi-tata-ruang-iap"
-    }
-  ]
+ "terakhir_sinkron": "2026-12-04T05:00:00Z",
+ "sesi_diimpor": [
+  "session_01HPqUVJyCMG22CmDwQrwUcX",
+  "session_01HPqUVJRX6ht5MZZh6D6cvz",
+  "session_01HPqUVJanxtsD8MgXv3zeQP",
+  "session_01HPqUVK3RM5Qw5VcV9A6mCK",
+  "session_01HPqUVJyCM8iNH99CBDD7NW",
+  "session_01HPqUVK1AvBn6b6CULXtN2E",
+  "session_01HPqUVLgeVPkWhMaWdx5QwM",
+  "session_01HPqUVLFHzpSd2cpkHBhmhT",
+  "session_01HPqUVJbLwaFCpBzxXqFE4C",
+  "session_01HPqUVJjpgprNdC4jcVwQQU",
+  "session_01SCeX4eajSop1fgTJqGM4od",
+  "session_01HPqUVL2XJhJSu89HyqMttw",
+  "session_01HPqUVKLhufyXeaNcg5Bm95",
+  "session_01HPqUVMJSY61uZAoZCt8FfC",
+  "session_01HPqUVMp8Dw26WEwCYyDC2V",
+  "session_01HPqUVJbyQDbnaDWEEffnYj",
+  "session_01HPqUVL79rZjynLjgaaHJ9E",
+  "session_01HPqUVNihKWNJxf7zGNgpTi",
+  "session_01HPqUVLE83uqEryF2xC3SjZ",
+  "session_01HPqUVNAYJQf79DwRdDMHLi",
+  "session_01HPqUVKDWZe64HNmYQoEXbC",
+  "session_01HPqUVKxibPhWPthGzb6HcN"
+ ],
+ "branch_diimpor": [
+  "claude/riset-advokasi-sampah",
+  "claude/wawancara-kontan",
+  "claude/trusting-cori-urr48o",
+  "claude/dreamy-lamport-hrbnmr",
+  "claude/confident-cray-pjz6jd"
+ ],
+ "catatan": "Sesi pribadi (rumah, apartemen, motor, resep, LinkedIn, keamanan ponsel, akun) sengaja tidak diimpor. Sesi 'Data center urban justice learning roadmap' (sesi kerja utama) dicatat lewat log harian sendiri. Branch intelligent-hawking (keuangan/rumah pribadi) dan Delta Kapuas (proyek terpisah) sengaja tidak diimpor.",
+ "sumber_lain": [
+  {
+   "tanggal": "2026-11-25",
+   "jenis": "notulensi diskusi ahli (Google Doc)",
+   "log": "2026-11-24-diskusi-tata-ruang-iap"
+  }
+ ],
+ "lanjutan_diimpor": [
+  {
+   "sesi": "session_01HPqUVJanxtsD8MgXv3zeQP",
+   "sampai": "2026-12-01T08:48:00Z",
+   "log": "2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan"
+  },
+  {
+   "sesi": "session_01HPqUVJbyQDbnaDWEEffnYj",
+   "sampai": "2026-11-30T08:43:00Z",
+   "log": "2026-11-29-peta-jalan-video-kampanye-lanjutan"
+  }
+ ]
 }

@@ -43,3 +43,10 @@ Respons adaptasi yang menambah risiko atau memindahkan beban: AC membuang panas 
 Isu: [[isu-iklim-kota]], [[isu-tata-ruang]]
 
 **Dipakai untuk.** Giant Sea Wall berisiko jadi "wallfront city", bukan waterfront city: tanggul 2 m membuat lantai satu rumah warga menghadap tembok; dijual sebagai adaptasi padahal masif dan menambah emisi (pengkampanye pesisir WALHI). Garis pantai bergeser — tanggul mengikuti garis pantai tahun berapa? [kata-narasumber]
+
+### Dari [[2026-12-02-perhatian-publik-isu-lingkungan]]
+Isu: [[isu-iklim-kota]], [[isu-sungai]]
+
+(tambahan S2) Negara cenderung menjawab bencana dengan tanggul dan beton; bingkai "bencana" berisiko mengundang respons infrastruktur.
+
+**Dipakai untuk.** peringatan saat menumpang isu bencana.

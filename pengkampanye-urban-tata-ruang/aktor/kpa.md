@@ -16,3 +16,6 @@ Terkait: [[isu-advokasi-kebijakan]], [[isu-tata-ruang]]
 Isu: [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
 
 **Peran.** Penerbit CATAHU (341 letusan konflik agraria 2025, ±914,5 ribu ha, 123.612 KK).
+
+### Dari [[2026-11-20-strategi-penggalangan-dana-walhi]]
+Isu: —

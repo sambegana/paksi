@@ -34,3 +34,12 @@ Isu: [[isu-sungai]], [[isu-hutan-kota]], [[isu-tata-ruang]], [[isu-sampah]], [[i
 **Peran.** Dinas SDA (pelaksana pembebasan lahan, drainase, penlok); Dinas LH (UPK Kebersihan Badan Air, data kualitas air); PPSU kelurahan (petugas umumnya warga setempat); Bappeda (RKPD, kalender 500); Dinas Kebudayaan & Disparekraf (kalender HUT ke-500 — pintu masuk termudah); Dinas Citata/Penataan Bangunan/DCKTRP (PBG/SLF, RDTR; mengakui sulit awasi bangunan lama); Distamhut (hutan kota, poligon SK 3487/1999); Dinas Perumahan; BPAD (aset); BPBD (data titik banjir)
 
 **Kepentingan / posisi.** proyek selesai tanpa konflik (Dinas SDA netral-teknis); membangun embung Lapangan Merah Srengseng Sawah (Des 2025)
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-iklim-kota]]
+
+**Jenis.** pemerintah
+
+**Peran.** atas rilis "Kendalikan sumber pencemar udara Jabodetabek" (17 Agu): penyemprotan air oleh damkar (19 Agu, mitigasi); Gubernur mengakui polusi tak bisa diatasi Pemprov sendiri, menunjuk industri dan PLTU batu bara di wilayah penyangga, target 10.000 bus listrik 2030 (20 Agu).
+
+**Kepentingan / posisi.** pengakuan + lempar ke pusat (skor 2, konvergensi). Lihat juga [[pramono-anung]].

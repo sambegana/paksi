@@ -32,3 +32,12 @@ Isu: [[isu-sampah]]
 **Peran.** 3,3–5 juta orang; mengumpulkan 65% PET di Jabodetabek (SWI 2022); tanpa status hukum di EPR maupun PSEL; dibayar hanya dari material laku; ±4.000 di Bantargebang tanpa rencana transisi; 1 dari 7 korban longsor Bantargebang 8 Mar 2026.
 
 **Kepentingan / posisi.** insinerator membuat mereka berebut plastik dan kertas kering; DRS dan penutupan TPA bisa menggusur mereka.
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+**Jenis.** komunitas / pekerja informal
+
+**Peran.** plastik & kertas yang mereka pungut juga dibutuhkan tungku → "tungku dan pemulung berebut sampah yang sama" (S1 & naskah B5).
+
+**Kepentingan / posisi.** daur ulang masih bertumpu pada mereka, kesejahteraan & kesehatan tak dijamin [kata-pengguna]. Klaim spesifik "ekonomi pemulung Putri Cempo terganggu" belum berbukti.

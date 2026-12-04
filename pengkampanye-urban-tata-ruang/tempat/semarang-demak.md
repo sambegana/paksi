@@ -31,3 +31,9 @@ Isu: [[isu-iklim-kota]], [[isu-tata-ruang]], [[isu-air]], [[isu-hutan-kota]]
 Isu: [[isu-iklim-kota]], [[isu-tata-ruang]]
 
 **Kasus.** Demak: kampung tenggelam, warga tetap membudidayakan kerang hijau di bekas kampung; narasumber: kerang hijau bisa jadi green belt; garis pantai Semarang disebut mundur ±2,1 km dalam 5 tahun [kata-narasumber]
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-air]], [[isu-tata-ruang]]
+
+**keterangan.** industri & hotel menyedot air tanah, kampung nelayan tenggelam; biaya meninggikan
+  lantai & beli air ditanggung warga, terberat perempuan

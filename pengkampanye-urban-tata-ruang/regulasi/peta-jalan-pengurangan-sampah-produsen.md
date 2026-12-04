@@ -56,3 +56,28 @@ Isu: [[isu-sampah]]
 **Masalah / celah.** 842 produsen dibina → 386 terdaftar → 79 menyerahkan → 28 melapor (KLH, 6 Okt 2026). Peta jalan tertutup: dari 10 pencemar teratas hanya Unilever dan Danone yang menyerahkan (Greenpeace 2024). Pengganti P.75 ditargetkan terbit Nov 2026 dengan kewajiban penuh 2028; per 6 Nov belum terbit (Permen LH terakhir 2026 bernomor 14). Rancangan memuat PRO nirlaba, iuran termodulasi tanpa angka, sanksi administratif, dan pengumuman nama, tapi belum mengatur saset, pemulung, atau apakah pembakaran dihitung.
 
 **Status.** angka 28/842 [diverifikasi-di-sesi: berita KLH]; "30% sampai 2029" dan "tanpa sanksi" [belum-diverifikasi ke teks peraturan].
+
+### Dari sumber tak disebut
+Isu: —
+
+**Pokok.** hanya 79 dari 386 produsen yang menyerahkan peta jalan. Akan digantikan peta jalan 2028–2037.
+
+**Status.** [diverifikasi-di-sesi lewat R6]; sumber-sesi: [[2026-11-20-strategi-penggalangan-dana-walhi]]
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+**Pokok.** produsen menyusun rencana pengurangan 30% sampai 2029; tanpa sanksi.
+
+**Masalah / celah.** 842 dibina → 79 serahkan peta jalan → 28 melaksanakan & melapor; janji EPR wajib — kewajiban penuh 2028 [belum-diverifikasi: dari catatan wawancara Kontan]; besaran iuran & sanksi belum dibuka (per peta janji pemerintah Nov 2026).
+
+**Status.** 28/842 [diverifikasi-di-sesi sebelumnya]; 2028 [belum-diverifikasi]
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-sampah]]
+
+**Pokok.** 842 produsen dibina → 79 menyerahkan peta jalan → 28 menjalankan dan melaporkan (KLH, Okt 2026)
+
+**Masalah / celah.** kewajiban ada, pelaksanaan buruk; yang ditindak/dipidana justru pejabat daerah pengelola TPA
+
+**Status.** [diverifikasi-di-sesi] via vault

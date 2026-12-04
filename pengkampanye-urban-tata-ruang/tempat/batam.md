@@ -41,3 +41,14 @@ Isu: [[isu-data-center]], [[isu-air]], [[isu-tata-ruang]]
 Isu: [[isu-sampah]], [[isu-data-center]]
 
 **Kasus.** 914 kontainer e-waste/limbah dari tiga importir (Bea Cukai Batam, Jan 2026); menteri menyebut kasusnya "masih didalami". Bukti lemahnya pengawasan impor; kandidat kampanye impor limbah B3 tersendiri.
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-data-center]], [[isu-air]]
+
+**Kasus.** data center di pulau kecil dihitung Pesisir (aturan lokus); BP Batam membantah krisis air, air pendingin dari [[kabil]]; judul media "Bahlil tawarkan pulau untuk data center" (27 Sep). Rempang: rilis kriminalisasi pejuang tanah ulayat tanpa respons.
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-data-center]], [[isu-air]]
+
+**keterangan.** 18 wilayah air mengalir <8 jam/hari; sisa air kota ±80 L/dtk vs proyeksi kebutuhan data center ±4×
+  itu pada 2032 (atau ±8,4% pasokan air kota); 16 proyek data center; DayOne 450 MW = 53% beban puncak

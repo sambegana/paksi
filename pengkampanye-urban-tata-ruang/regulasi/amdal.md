@@ -74,3 +74,12 @@ Isu: [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
 **Masalah / celah.** konsultasi AMDAL Giant Sea Wall tanpa membagikan dokumen AMDAL [temuan lapangan WALHI]
 
 **Status.** [kata-narasumber]
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-data-center]], [[isu-air]]
+
+**Pokok.** groundbreaking 22 Sep (2026) sebelum AMDAL & PBG beres; AMDAL hanya fase awal ±27 L/dtk vs beban penuh 384 L/dtk
+
+**Masalah / celah.** "AMDAL abal-abal" = dokumen ada, tapi tak menilai dampak sebenarnya (fase dipotong)
+
+**Status.** [diverifikasi-di-sesi] via vault

@@ -56,3 +56,10 @@ Isu: [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
 **Masalah / celah.** narasumber: akar masalah PSN ada di UUCK; tuntutan jangka panjang: revisi UU Penataan Ruang (yang diubah UUCK) menjadi payung omnibus lima dimensi yang memuat krisis tiga planet dan masyarakat sebagai co-creator
 
 **Status.** [kata-narasumber]
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-tata-ruang]]
+
+**Pokok.** izin ruang (KKPR) bisa keluar hampir otomatis lewat OSS; PSN tetap dapat izin walau tak sesuai RTRW daerah
+
+**Status.** [diverifikasi-di-sesi] via vault (dikutip sebagai butir vault; pasal tidak disebut)

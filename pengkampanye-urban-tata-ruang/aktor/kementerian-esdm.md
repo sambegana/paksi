@@ -44,3 +44,21 @@ Isu: [[isu-air]]
 **Jenis.** pemerintah
 
 **Peran.** pemegang kewenangan izin/penutupan sumur air tanah (menurut DLH Semarang) → target tuntutan audit & keterbukaan data sumur dalam industri
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]], [[2026-12-02-perhatian-publik-isu-lingkungan]]
+Isu: [[isu-data-center]], [[isu-iklim-kota]], [[isu-tata-ruang]]
+
+**Jenis.** pemerintah
+
+**Peran.** (tambahan S1+S2) Data potensi panas bumi 23.202,77 MW di 368 lokasi (Agu 2026); potensi PLTS terapung 91,6 GW; menyiapkan 28 tapak PLTN (Okt 2026). Wamen ESDM Yuliot Tanjung (29 Mei 2026) mempercepat PLTA Batang Toru 4×125 MW (±500 MW) dan meminta Kementerian Kehutanan mempercepat pemindahan 8 tiang transmisi di kawasan hutan.
+
+**Kepentingan / posisi.** proyek energi "strategis" dipercepat setelah bencana.
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-iklim-kota]]
+
+**Jenis.** pemerintah
+
+**Peran.** atas rilis "Hentikan eksploitasi atas nama transisi energi di Jawa" (8 Okt): panas bumi tetap didorong, Ciremai masuk lokasi penjajakan (12 Okt); PLTP Ungaran "aman jika dimitigasi" (13 Okt). Diam atas tuntutan cabut IUP PT Timah Batu Beriga.
+
+**Kepentingan / posisi.** penolakan (skor 1).

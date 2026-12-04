@@ -30,3 +30,12 @@ KUHP 441(2) bahkan menambah pidana 1/3 bila korban pejabat saat bertugas [SEDANG
 mengenal doktrin *actual malice* untuk tokoh publik; yang ada pembelaan kepentingan umum (KUHP 433 ayat 3), dinilai
 kasus per kasus. Pengguna berpendapat Presiden dan adiknya sah disindir "sebagai pengurus negara" (kata pengguna);
 secara etis disepakati untuk perilaku dalam jabatan, secara hukum tuduhan perbuatan pribadi tetap berisiko.
+
+### Dari [[2026-11-29-peta-jalan-video-kampanye-lanjutan]]
+Isu: [[isu-komunikasi-kampanye]]
+
+**Pokok.** lembaga pemerintah, institusi, korporasi, profesi, **jabatan** tak bisa menjadi korban pencemaran nama.
+
+**Masalah / celah.** orang pemegang jabatan tetap bisa mengadu atas kehormatan pribadinya; "pejabat = lembaga" (argumen pengguna) tidak berlaku secara hukum.
+
+**Status.** [diverifikasi-di-sesi] (PDF dibaca agen riset, sesi 29 Nov awal); tafsir jabatan vs orang = analisis sesi

@@ -23,3 +23,6 @@ Ruang aman untuk berkumpul, berpendapat, dan mengadvokasi tanpa intimidasi, krim
 Isu: [[isu-komunikasi-kampanye]]
 
 **Dipakai untuk.** Kampanye video satire: kreator kritik bisa diserang pendengung dan fitnah (kasus Bintang Emon 2020); lihat [[serangan-buzzer]]. Protokol keamanan digital, arsip bukti, dan cek hukum sebelum unggah masuk peta jalan video kampanye.
+
+### Dari [[2026-11-20-strategi-penggalangan-dana-walhi]]
+Isu: —

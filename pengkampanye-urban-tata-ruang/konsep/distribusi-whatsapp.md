@@ -24,3 +24,12 @@ WhatsApp untuk berita naik ke 56% (2026, +13 poin). Literasi digital turun dan h
 **Koreksi 30 Nov 2026.** Batas 16 MB untuk video WhatsApp sudah usang: video sebagai media kini ±64–100 MB tergantung koneksi dan dikompres otomatis; sebagai dokumen sampai 2 GB; Status dipotong per 30 detik [laporan sekunder, cek halaman bantuan WhatsApp]. Alasan versi kecil sekarang adalah kuota penerima (APJII 2026: 32,5% belanja kuota <Rp50 ribu/bulan).
 
 **Batas.** Analitik WhatsApp tidak ada; sebaran hanya bisa diperkirakan dari tautan dan komentar.
+
+### Dari [[2026-11-29-peta-jalan-video-kampanye-lanjutan]]
+Isu: [[isu-komunikasi-kampanye]]
+
+lihat koreksi 16 MB; risiko utama = konteks hilang saat diteruskan.
+
+**Dasar.** Dropbox (batas video), blog WhatsApp (Saluran), APJII 2026 (kuota).
+
+**Dipakai untuk.** kartu "fiktif" detik 0, sumber di layar, nama akun menempel, uji potong 15 detik, uji ke 5 penerima; Saluran WhatsApp tak menampilkan nomor pengikut kecuali ke admin yang menyimpan nomor itu → jangan kelola dari ponsel berisi kontak pendukung.

@@ -31,3 +31,18 @@ Isu: [[isu-sampah]], [[isu-tata-ruang]]
 Isu: [[isu-iklim-kota]]
 
 **Kasus.** Delta Kapuas Project (hutan desa, investor swasta) sebagai pembanding ide WKR.
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+**Kasus.** SKI 2023 — 6,7% RT diangkut petugas, 72,6% membakar, ±16% buang sendiri ke TPS, ±5% sembarangan/ke sungai; kampung halaman pengguna, pengangkutan minim [kata-pengguna]; Pontianak tanpa transportasi publik efisien [kata-pengguna].
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-iklim-kota]]
+
+**Kasus.** Kemenhut membekukan 5 PBPH (371.560 ha) termasuk Mayawana (3 Sep).
+
+### Dari [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]]
+Isu: [[isu-advokasi-kebijakan]]
+
+**keterangan.** CU Pancur Kasih & Keling Kumang sebagai preseden koperasi dari bawah

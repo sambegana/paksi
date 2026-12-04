@@ -54,3 +54,11 @@ Isu: [[isu-air]], [[isu-sungai]], [[isu-tata-ruang]]
 Isu: [[isu-iklim-kota]], [[isu-tata-ruang]], [[isu-air]]
 
 **Kasus.** Lokasi Be-Housing; Kampung Akuarium (kampung susun co-design) satu-satunya hunian relatif nyaman termal (tetapi ada inkonsistensi data: 1 dari 2 titik >30°C selama 12 jam); penurunan tanah >10 cm/tahun di titik-titik Jakarta Utara (Abidin dkk.); Tebet Eco Park sebagai rujukan infrastruktur hijau; KIP sejak 1969; diseminasi CLARE-ASEAN 5 Nov 2026.
+
+### Dari [[2026-11-20-strategi-penggalangan-dana-walhi]]
+Isu: [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-iklim-kota]]
+
+**Kasus.** polusi udara — Gubernur menunjuk PLTU dan industri penyangga, minta pusat turun tangan; KLH belum menjawab (skor 2).

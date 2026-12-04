@@ -1,6 +1,6 @@
 ---
 jenis: peta-jalan
-diperbarui: 2026-11-29
+diperbarui: 2026-12-04
 isu: [isu-komunikasi-kampanye]
 tag: [roadmap-belajar, video-pendek, satire, edukasi, akun-independen]
 ---
@@ -34,11 +34,13 @@ Hub: [[isu-komunikasi-kampanye]].
 1. **Anonim atau terbuka?** Usul: bio jujur "dikelola perorangan, tidak mewakili lembaga mana
    pun". Alasan: pengelola bekerja di WALHI; bila akun anonim lalu ketahuan, narasi "akun lembaga
    terselubung" mudah dibangun lawan (uji Authenticity di [[uji-tares]]). Jangan pakai data internal
-   lembaga yang belum publik.
+   lembaga yang belum publik. **Pembaruan 30 Nov** ([[2026-11-29-peta-jalan-video-kampanye-lanjutan]]):
+   sesi lanjutan menyarankan sebaliknya, "anonim ke publik, terbuka ke atasan" ([[keamanan-kreator]]).
+   Dua opsi ini bertentangan; pengguna belum memilih.
 2. **Ke mana orang diarahkan saat Bertindak/Bergabung?** Akun independen tidak punya organisasi
    penampung ([[sinyal-kapasitas]]). Pilihan: koalisi/petisi yang sudah ada, kanal konsultasi
    publik resmi, atau komunitas sendiri (kanal WhatsApp).
-3. Nama akun, karakter, dan penutup khas ([[aset-khas-akun]]).
+3. ~~Nama akun, karakter, dan penutup khas~~ — sudah diputuskan: Meowlawan, kucing, penutup struk ([[aset-khas-akun]]).
 
 ## 2. Sepuluh prinsip dari riset (pegangan sebelum masuk teknik)
 
@@ -108,7 +110,7 @@ konsesi, tanggung paru-paru anak. Sambungan ke [[manfaat-terpusat-biaya-tersebar
 
 ## 5. Jalur belajar (kerangka Sekolah Ngonten + lapisan yang tidak ada di sana)
 
-> **Versi kurikulum terbaru (HTML, v3 21 modul):** https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ
+> **Versi kurikulum terbaru (HTML; URL sama, kini v9 per 30 Nov, A4 v2):** https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ
 > (`docs/peta-belajar-video-kampanye.html`). Fase B dipecah menjadi 7 format: riset & jangkar fakta,
 > mesin "Kalau kamu…", satire, cara kerja, tur tandingan, praktik tanpa individualisasi, penutup & aksi.
 > Daftar unit di bawah adalah versi awal; ikuti versi HTML.

@@ -20,3 +20,12 @@ Isu: [[isu-tata-ruang]], [[isu-iklim-kota]]
 **Masalah / celah.** celah pelaksanaan (banyak RTRW belum tetapkan LP2B per bidang) + konflik norma dengan Cipta Kerja/PSN
 
 **Status.** [belum-diverifikasi]
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]]
+Isu: [[isu-tata-ruang]], [[isu-iklim-kota]]
+
+**Pokok.** (tambahan S1) PLTS darat ditolak bila mengonversi sawah LP2B, hutan, gambut, atau wilayah kelola rakyat.
+
+**Masalah / celah.** ladang surya bisa menjadi perampasan ruang baru berlabel hijau. Nomor regulasi tidak disebut.
+
+**Status.** [belum-diverifikasi] nomor regulasi tidak disebut

@@ -27,3 +27,9 @@ Isu: [[isu-air]]
 **Peran.** target cakupan air perpipaan 100% pada 2030; rencana menjadi perseroda & IPO (status perlu dicek)
 
 **Kepentingan / posisi.** perluasan pipa ke kampung miskin = kunci menghentikan penurunan tanah; orientasi laba berisiko meminggirkannya
+
+### Dari [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]]
+Isu: [[isu-air]]
+
+**Peran.** BUMD · air Jakarta kembali dikelola PAM Jaya setelah kontrak swasta berakhir 2023 — contoh logika
+  "bongkar" (Wright)

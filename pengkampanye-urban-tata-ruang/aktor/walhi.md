@@ -83,3 +83,45 @@ Isu: [[isu-iklim-kota]], [[isu-advokasi-kebijakan]], [[isu-tata-ruang]]
 Isu: [[isu-tata-ruang]], [[isu-advokasi-kebijakan]]
 
 **Peran.** Eknas sepakat menyusun workshop tata ruang (internal Eknas, lalu bersama Eksekutif Daerah) dan menjajaki MoU WALHI–IAP; tim urban mempelajari PP 34/2026 agar WALHI daerah masuk Forum Penataan Ruang
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]]
+Isu: [[isu-data-center]], [[isu-iklim-kota]]
+
+**Jenis.** masyarakat sipil
+
+**Peran.** (tambahan S1) Sebagian simpul WALHI mendampingi warga penolak PLTP dan menolak klaim "energi bersih" panas bumi.
+
+**Kepentingan / posisi.** posisi kampanye energi DC harus konsisten dengan simpul daerah: panas bumi hanya lapangan lama, wilayah baru wajib FPIC dengan hak menolak.
+
+### Dari [[2026-11-20-strategi-penggalangan-dana-walhi]]
+Isu: —
+
+**Peran.** 
+  - 29 provinsi, 498 organisasi anggota, 170 anggota individu (PNLH 2025) [diverifikasi-di-sesi].
+  - Pendanaannya bergantung pada lembaga internasional yang menyusut sejak 2025 [kata-pengguna].
+  - Pernah menjalankan Sahabat WALHI/Direct Dialogue 2004–2007 (lebih dari Rp81,4 juta) dan lelang lukisan 2013 [diverifikasi-di-sesi lewat R6].
+  - Komite Penerimaan Dana yang diusulkan: Direktur Eksekutif Nasional atau wakilnya, satu anggota Dewan Nasional, satu orang keuangan, dan wakil daerah.
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]], [[isu-advokasi-kebijakan]]
+
+**Jenis.** masyarakat sipil
+
+**Peran.** rilis 11 Agu & 28 Sep 2026 ("89 Triliun untuk 33 PSEL") — hentikan PSEL, buka dokumen, alihkan anggaran; hitungan beban PLN Rp454 miliar/th; kajian 2024 "Sowing the Seeds of Destruction" (Putri Cempo: abu B3 terbuka, warga batuk & ruam, menerima sampah Bali); garis karhutla menolak menyalahkan warga.
+
+**Kepentingan / posisi.** usulan "bayar per ton dialihkan" & "hentikan sampai Perpres direvisi" belum posisi resmi.
+
+### Dari [[2026-11-02-capaian-kampanye-respons-pemerintah]]
+Isu: [[isu-advokasi-kebijakan]], [[isu-komunikasi-kampanye]]
+
+**Jenis.** masyarakat sipil
+
+**Peran.** produksi 42 rilis unik Agu–Okt 2026 (43 baris di rekap divisi); laporan 372 korporasi terindikasi karhutla ke Presiden; kajian "Siapa di Balik Api?"; gugatan Teluk Kelabat Dalam (PTUN Jakarta).
+
+**Kepentingan / posisi.** mengukur capaian sebagai respons pemerintah; pemberitaan tambang didominasi WALHI daerah.
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-advokasi-kebijakan]]
+
+**Peran.** masyarakat sipil · kerangka empat tata; kalimat kunci COP31 "pasar karbon membayar ancaman, bukan
+  penjagaan"; Deklarasi Sumba sebagai pijakan versi kritis jawaban no. 5

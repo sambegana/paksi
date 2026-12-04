@@ -47,3 +47,10 @@ Tanggung jawab fisik dan/atau finansial pascakonsumsi digeser ke produsen supaya
 **Dasar.** Lindhqvist (1990/2000) [lewat catatan riset].
 
 **Dipakai untuk.** enam pengaman "EPR yang tidak simbolik": iuran setara biaya nyata (saset bayar tertinggi), hanya daur ulang mekanis yang dihitung, auditor ditunjuk dan dibayar regulator, data per merek terbuka, jasa pemulung dibayar dari iuran PRO, saset dihapus bertahap setelah isi ulang tersedia. Plus "produsen membayar, negara menyelenggarakan" (iuran membiayai angkutan sampai desa). Pelajaran Vietnam: iuran terlalu murah, jadi sebut angka minimum. Kerangka "petakan janji pemerintah": sudah dijanjikan / dijanjikan tapi isinya belum dibuka / tidak disentuh. Tuntut kolom 2 dan 3.
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]]
+Isu: [[isu-sampah]], [[isu-iklim-kota]], [[isu-data-center]]
+
+(tambahan S1) Diusulkan juga untuk limbah panel surya setelah 25–30 tahun, yang belum diatur.
+
+**Dipakai untuk.** syarat "riil hijau" PLTS atap: aturan daur ulang panel ditanggung produsen.

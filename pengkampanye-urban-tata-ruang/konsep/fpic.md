@@ -30,3 +30,10 @@ Isu: [[isu-advokasi-kebijakan]], [[isu-tata-ruang]]
 FPIC bukan cacat prosedur semata, melainkan pengusiran paksa. Batasan: dasar hukum yang dipakai
 buku untuk kasus ini (PP 27/1999) terbit setelah bendungan diresmikan, jadi rujuk instrumen yang
 berlaku pada waktu kejadian.
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]]
+Isu: [[isu-data-center]], [[isu-iklim-kota]], [[isu-tata-ruang]]
+
+(tambahan S1) Syarat untuk setiap wilayah kerja panas bumi baru dan proyek panas bumi untuk DC, dengan hak menolak; juga syarat PLTS darat di lahan baru.
+
+**Dipakai untuk.** membedakan panas bumi lapangan lama (bersyarat) dari wilayah baru (tolak tanpa FPIC).

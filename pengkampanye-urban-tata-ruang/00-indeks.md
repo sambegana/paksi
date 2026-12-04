@@ -47,11 +47,17 @@ klaim yang *jangan* dipakai.
 - [[daftar-dokumen]]: dokumen sumber tata ruang (RTRW, RDTR, KLHS, peta) di `supplementary-tata-ruang/`
 
 ## Pekerjaan terbuka (dari log sesi terbaru)
-- **Pusat data (Des 2026)**: opini "Akankah AI Memunahkan Manusia?" putaran 2 sedang berjalan; lalu PPID, versi Jakarta
+- **Pusat data (Des 2026)**: opini "Akankah AI Memunahkan Manusia?" putaran 2 selesai (1.249 kata + versi panjang);
+  metodenya kini skill `opini-bernyawa` (uji iterasi 1 menunggu penilaian pengguna). Berikutnya PPID, versi Jakarta
   Post, policy paper, Brief v3 (menunggu 5 jawaban senior), finalisasi skill bahasa kritis; bedah tiga buku WALHI soal
   ekosida dan bencana ekologis selesai (lihat [[modul-ekosida-dan-bencana-ekologis]]). → [[2026-12-03-brief-v2-dan-opini-ai-kiamat]]
+- **Energi pusat data**: tetapkan konvensi hitungan MW (TI × PUE vs kontrak PLN); cocokkan angka PLTN ke RUPTL;
+  cek posisi lembaga soal panas bumi. → [[2026-12-01-sumber-energi-data-center-tropis]], [[nuklir-untuk-data-center]]
+- **Fundraising WALHI**: berhenti 3 Des (batas pemakaian); proposal akhir belum ditulis; concept note merumuskan
+  Pasal 41(2) lebih sempit dari Statuta. → [[2026-11-20-strategi-penggalangan-dana-walhi]]
+- **Wawancara PSEL 1 Des**: ganti "didenda" jadi "kompensasi" sebelum dikirim. → [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
 - **Akun video independen**: putuskan anonim/terbuka dan ke mana orang diarahkan untuk aksi; riset biaya
-  politik & gambut; pilot satire PSEL + "cara kerja PSEL". → [[2026-11-29-peta-jalan-video-kampanye]]
+  politik & gambut; pilot satire PSEL + "cara kerja PSEL". → [[2026-11-29-peta-jalan-video-kampanye]], [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] (peta belajar v9; C1 belum mulai)
 - **FGD data center**: undangan menyebut 25 Nov, lampiran KAK 18 Nov; tanggal dan peran belum
   dipastikan. Simulasi FGD dan tugas peta aktor Batam belum dikerjakan. Modul L2–L8 belum dibuat.
   → [[2026-11-17-roadmap-belajar-data-center-fgd]]
@@ -73,10 +79,16 @@ klaim yang *jangan* dipakai.
 
 ## Log sesi
 - [[2026-12-03-brief-v2-dan-opini-ai-kiamat]] *(25 Nov–3 Des; lanjutan sesi 17 Nov)*
-- [[2026-11-29-peta-jalan-video-kampanye]]
+- [[2026-12-02-perhatian-publik-isu-lingkungan]]
+- [[2026-12-01-sumber-energi-data-center-tropis]]
+- [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] *(lanjutan 15 Nov)*
+- [[2026-11-29-peta-jalan-video-kampanye]] · [[2026-11-29-peta-jalan-video-kampanye-lanjutan]]
+- [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]] *(wacana; bukan posisi WALHI)*
+- [[2026-11-25-wawancara-celah-kesadaran-dampak]]
 - [[2026-11-24-diskusi-tata-ruang-iap]] *(diskusi ahli, dari notulensi)*
 - [[2026-11-24-peta-belajar-tata-ruang]]
 - [[2026-11-21-sungai-jakarta-ruang-air]]
+- [[2026-11-20-strategi-penggalangan-dana-walhi]] *(cek Statuta Ps. 41(2))*
 - [[2026-11-17-roadmap-belajar-data-center-fgd]]
 - [[2026-11-17-hutan-kota-ui-sekolah-rakyat]]
 - [[2026-11-15-advokasi-ai-data-center]]
@@ -90,6 +102,7 @@ klaim yang *jangan* dipakai.
 - [[2026-11-05-advokasi-kebijakan-iklim-urban]]
 - [[2026-11-04-raker-tata-ruang-pengkampanye-urban]]
 - [[2026-11-03-analisis-grant-eba-walhi]]
+- [[2026-11-02-capaian-kampanye-respons-pemerintah]] · [[2026-11-02-repo-capaian-kampanye-walhi]] *(branch confident-cray)*
 - [[2026-10-21-ruang-sipil-preman-ormas-demo]]
 
 ## Catatan kumpulan

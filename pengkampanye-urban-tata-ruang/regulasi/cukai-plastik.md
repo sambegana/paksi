@@ -20,3 +20,12 @@ Isu: [[isu-sampah]]
 **Masalah / celah.** ditolak Forum Lintas Asosiasi (16–17 asosiasi) sejak 2016; kantong berbayar 2016 berhenti dalam 7 bulan.
 
 **Status.** [belum-diverifikasi] (cukai plastik 2027: NOT FOUND, Nota Keuangan belum dibaca)
+
+### Dari [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]
+Isu: [[isu-sampah]]
+
+**Pokok.** dibahas sejak 2016, tidak pernah berlaku.
+
+**Masalah / celah.** bukti "negara memilih tidak menyentuh hulu" (kecepatan timpang dengan PSEL).
+
+**Status.** [belum-diverifikasi] di sesi ini (dari vault/catatan repo)

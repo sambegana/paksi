@@ -18,3 +18,10 @@ Isu: [[isu-data-center]], [[isu-air]], [[isu-tata-ruang]]
 Penilaian dampak gabungan semua fasilitas dalam satu waduk/wilayah sungai/pulau dan seluruh fase hingga beban penuh, bukan AMDAL per proyek per fase.
 
 **Dipakai untuk.** Celah AMDAL BDx (27 vs 384 L/dtk); tuntutan brief WALHI yang dinilai paling kuat & sulit dibantah; pertanyaan ke ICEL (Permen LH cukup atau perlu PP?).
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]]
+Isu: [[isu-data-center]], [[isu-tata-ruang]]
+
+(tambahan S1) Proyek panas bumi apa pun untuk DC tunduk pada kajian kumulatif.
+
+**Dipakai untuk.** syarat panas bumi.

@@ -20,3 +20,8 @@ Isu: [[isu-advokasi-kebijakan]]
 **Masalah / celah.** jangan menuntut diskresi baru untuk eksekutif. Tuntut penegakan sanksi yang ada secara transparan, ditambah jalur pengadilan.
 
 **Status.** [belum-diverifikasi]
+
+### Dari sumber tak disebut
+Isu: —
+
+**Status.** [diverifikasi-di-sesi lewat A3]; sumber-sesi: [[2026-11-20-strategi-penggalangan-dana-walhi]]

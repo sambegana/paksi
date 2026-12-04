@@ -22,3 +22,14 @@ Pasal 65 jo. 67: melawan hukum memperoleh/mengungkapkan/menggunakan data pribadi
 **Dipakai untuk.** Jangan tampilkan wajah warga, nomor telepon, alamat, plat nomor tanpa izin; jangan pakai klon suara atau wajah orang nyata.
 
 **Batas.** Penerapan pada konten kreatif belum teruji; unsur 'melawan hukum' tetap disyaratkan.
+
+### Dari sumber tak disebut
+Isu: —
+
+**Pokok.** 
+  - Daftar donatur tidak boleh dipakai untuk kampanye lain (Rumah Gerakan) tanpa persetujuan.
+  - Catatan perkara penerima Dana Solidaritas adalah data pribadi spesifik (Pasal 4(2)).
+  - Data kesehatan peserta acara butuh DPIA.
+  - PP 33/2026 berlaku 16 Jan 2027.
+
+**Status.** [diverifikasi-di-sesi]; sumber-sesi: [[2026-11-20-strategi-penggalangan-dana-walhi]]

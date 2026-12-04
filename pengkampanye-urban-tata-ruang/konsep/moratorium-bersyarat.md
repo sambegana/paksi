@@ -38,3 +38,10 @@ air sebagai syarat izin ("izin baru hanya terbit bila kebutuhan yang ada ditamba
 air musim kemarau"). Preseden: Inpres 8/2018 (penundaan dan evaluasi izin sawit, paling lama tiga tahun; terkonfirmasi)
 dan Inpres 5/2019 (penghentian izin baru hutan primer dan gambut). Penundaan berjenjang ditolak karena membingungkan.
 → [[strategi-dua-jalur-kebijakan-pusat-data]]
+
+### Dari [[2026-12-01-sumber-energi-data-center-tropis]]
+Isu: [[isu-data-center]], [[isu-iklim-kota]]
+
+(tambahan S1) Versi energi: tidak ada sambungan baru sebelum operator menunjukkan rencana pasokan bersih yang additional, di jaringan yang sama, dicocokkan per jam, dengan target naik bertahap.
+
+**Dipakai untuk.** tuntutan ke-2 di artefak Uji Energi Hijau Riil.

@@ -44,3 +44,12 @@ di akhir tidak cukup. Ketegangan Tannenbaum (tak pernah berbalik arah) vs Feinbe
 penyangkalan) didamaikan: yang berbahaya adalah ancaman global abstrak tanpa pegangan sehari-hari, jadi turunkan skala
 ke satu pulau/waduk dan sebut ketidakadilan sebagai pilihan politik. Tidak ada "sudah terlambat". Lihat
 [[suara-opini-yang-hidup]], [[strategi-dua-jalur-kebijakan-pusat-data]].
+
+### Dari [[2026-12-02-perhatian-publik-isu-lingkungan]]
+Isu: [[isu-komunikasi-kampanye]]
+
+(tambahan S2) Isu lingkungan sudah punya kemarahan (Kompas: >separuh headline lingkungan bernada khawatir/marah); yang biasanya kurang adalah rasa "kita bisa menang". Kemarahan kolektif paling menggerakkan bila disertai keyakinan bahwa tindakan bisa berhasil.
+
+**Dasar.** Valentino dkk. (2011), *Journal of Politics* (marah mendorong partisipasi; khawatir/sedih membuat menarik diri); van Zomeren dkk. (2008).
+
+**Dipakai untuk.** menjawab kebutuhan "kabar gembira" (judul artikel Kompas) lewat tuntutan yang bisa dimenangkan.

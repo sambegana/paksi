@@ -155,3 +155,16 @@ Sumber utama: [[2026-11-24-diskusi-tata-ruang-iap]]
 - Jalur ketiga usulan tindak lanjut pemandu (audio tidak jelas).
 - Rasio KKPD terhadap ruang ekonomi di Jakarta.
 - Verifikasi angka garis pantai Semarang mundur ±2,1 km dalam 5 tahun ke data citra atau riset.
+
+## Impor Des 2026 (energi pusat data, fundraising, capaian kampanye)
+- **Konvensi hitungan MW pusat data**: MW TI × PUE × faktor beban, atau MW kontrak PLN × faktor beban? Tetapkan satu
+  dan tandai setiap angka (MW TI / fasilitas / kontrak). BDx 640 MW belum jelas jenisnya. → [[nuklir-untuk-data-center]]
+- **Posisi panas bumi**: sesi energi tropis menyebut panas bumi lapangan lama "bersyarat", sementara sebagian simpul
+  WALHI dan JATAM menolak label hijaunya. Cek ke posisi lembaga sebelum dipakai atas nama WALHI. → [[panas-bumi-bersyarat]]
+- **Statuta Pasal 41(2)**: tafsir huruf (a) untuk gaji pegawai perusahaan perusak, dan sikap terhadap dana pemerintah.
+  Concept note fundraising merumuskan larangan lebih sempit dari Statuta. → [[statuta-walhi-2025]]
+- **Fundraising** berhenti 3 Des: debat ronde 3 skor 6,5 "belum layak", proposal akhir belum ditulis. →
+  [[2026-11-20-strategi-penggalangan-dana-walhi]]
+- **Video kampanye**: anonim ke publik atau bio terbuka? Dua saran bertentangan. → [[peta-jalan-video-kampanye]]
+- **PLTN**: cocokkan angka 2×250 MW, tahun, dan nama pulau tapak ke dokumen RUPTL 2025–2034.
+

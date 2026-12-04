@@ -1,6 +1,6 @@
 ---
 jenis: data
-diperbarui: 2026-11-25
+diperbarui: 2026-12-04
 ---
 
 # Angka kunci
@@ -106,7 +106,7 @@ Hub tiap isu menampilkan potongan tabel ini.
 | 24,7% | Sampah nasional tercatat terkelola; 241 dari 509 kab/kota <10%; tak satu pun 100% | SIPSN dashboard 2026 | [diverifikasi-di-sesi] (definisi "terkelola" tak ada di file) | sampah | [[2026-11-15-kampanye-sampah-zero-waste-psel]] |
 | 67,8% / 306 kab/kota / 4 kab/kota | Porsi sampah dari kab/kota open dumping / jumlah kab/kota open dumping / yang sanitary landfill | SIPSN dashboard 2026 | [diverifikasi-di-sesi] | sampah | [[2026-11-15-kampanye-sampah-zero-waste-psel]] |
 | 47 dari 510 | Kab/kota dengan RIPS sah; 20 dari 32 kab/kota ≥1.000 t/hari belum punya RIPS | SIPSN dashboard 2026 | [diverifikasi-di-sesi] | sampah, tata-ruang | [[2026-11-15-kampanye-sampah-zero-waste-psel]] |
-| ±1,2% / >22.000 unit / ±26% | Porsi timbulan dikelola bank sampah / BSU aktif (22.212) / tak aktif | SIPSN dashboard 2026 (satuan kolom diasumsikan t/hari) | [belum-diverifikasi] | sampah | [[2026-11-15-kampanye-sampah-zero-waste-psel]] |
+| ±1,2% / >22.000 unit / ±26% | Porsi timbulan dikelola bank sampah / BSU aktif (22.212) / tak aktif | SIPSN dashboard 2026 (satuan kolom diasumsikan t/hari) | [belum-diverifikasi]; ±26% = bank sampah unit tak aktif, **jangan** diatribusikan ke TPS3R (Kompas 16 Nov 2026 salah kutip) | sampah | [[2026-11-15-kampanye-sampah-zero-waste-psel]] |
 | ±52,6 juta t/th vs ±33 juta t | Timbulan nasional dashboard 2026 vs SIPSN 2024 — beda cakupan, jangan tulis "naik 60%" | SIPSN | [diverifikasi-di-sesi] | sampah | [[2026-11-15-kampanye-sampah-zero-waste-psel]] |
 | ±25% terkelola; 36,59% masuk lingkungan | Angka resmi KLH | KLH, 8 Sep 2026 | [diverifikasi-di-sesi] | sampah | [[2026-11-09-wawancara-kontan-sampah-plastik]] |
 | 39% | Klaim pengelolaan sampah "baru 39 persen" | KLH 2025 via Kompas | [belum-diverifikasi] | sampah | [[2026-11-15-kampanye-sampah-zero-waste-psel]] |
@@ -139,7 +139,7 @@ Hub tiap isu menampilkan potongan tabel ini.
 | 33 | Target jumlah fasilitas PSEL | Bisnis/Tempo/Bloomberg Technoz | [belum-diverifikasi] | sampah | [[2026-11-09-wawancara-kontan-sampah-plastik]] |
 | 8 pemenang, ±Rp25 T | PSEL tahap II (CLoA 13 Jul 2026) | Bisnis, Jul 2026 | [belum-diverifikasi] | sampah | [[2026-11-09-wawancara-kontan-sampah-plastik]] |
 | US$5 miliar | Investasi Danantara bersama 6 pemda | Bisnis, Mei 2026 | [belum-diverifikasi] | sampah | [[2026-11-15-kampanye-sampah-zero-waste-psel]] |
-| Rp87–91 T | Nilai yang sering dibulatkan "Rp89 T" (Rosan Okt 2025: Rp91 T; Pandu Mei 2026: ±Rp87 T) — konteks tidak dirinci di sesi | pernyataan pejabat | [dikoreksi] (Rp89 T tak bersumber; pakai rentang beratribusi) | sampah | [[2026-11-09-wawancara-kontan-sampah-plastik]] |
+| Rp87–91 T | Nilai yang sering dibulatkan "Rp89 T" (Rosan Okt 2025: Rp91 T; Pandu Mei 2026: ±Rp87 T) — konteks tidak dirinci di sesi | pernyataan pejabat | [dikoreksi] (Rp89 T tak bersumber; pakai rentang beratribusi). ⚠️ Judul rilis WALHI 28 Sep 2026 sendiri memakai "89 Triliun untuk 33 PSEL": pilih satu angka beratribusi sebelum dikutip | sampah | [[2026-11-09-wawancara-kontan-sampah-plastik]] |
 | 57,2% / 27,6% | RT membakar sampah / diangkut petugas, nasional | SKI 2023 (Kemenkes) | [diverifikasi-di-sesi] (via catatan repo) | sampah, iklim-kota | [[2026-11-09-wawancara-kontan-sampah-plastik]] |
 | 80,8% / 5,7% | Perdesaan: membakar / diangkut | SKI 2023 | [diverifikasi-di-sesi] (via catatan repo) | sampah | [[2026-11-09-wawancara-kontan-sampah-plastik]] |
 | 40,2% / 43,3% | Perkotaan: membakar / diangkut | SKI 2023 | [diverifikasi-di-sesi] (via catatan repo) | sampah | [[2026-11-09-wawancara-kontan-sampah-plastik]] |
@@ -214,16 +214,16 @@ Hub tiap isu menampilkan potongan tabel ini.
 | ±40% (39,4–39,9%) | sisa makanan dalam komposisi; Jakarta ±54%, Surabaya 55% | SIPSN 2024 | [diverifikasi-di-sesi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | ±11% (2010) → ±19–20% (2024) | porsi plastik dalam sampah | pejabat KLH via Antara 2025 | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | 19,8 kg (2017) → ±28 kg (2025/26) | konsumsi plastik per kapita | Inaplas (berkepentingan) | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
-| 0,53% vs 3% | rata-rata APBD persampahan kab/kota vs anjuran | Bappenas, SIPD 2025 | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
+| 0,53% vs 3% | rata-rata APBD persampahan kab/kota vs anjuran | Bappenas, SIPD 2025 | [diverifikasi-di-sesi lewat media] (Kompas 9 Okt 2025; lihat baris Bappenas via Kompas) | sampah | [[2026-11-06-repo-riset-sampah]] |
 | Rp303 T; Rp1–1,5 juta/t | kebutuhan investasi 100% terkelola; biaya operasional | Bappenas via TLH 2026 | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | USD 0,20/kWh × 30 th; ≥1.000 t/hari | tarif & pasokan PSEL | Perpres 109/2025 | [diverifikasi-di-sesi] | sampah, iklim-kota | [[2026-11-06-repo-riset-sampah]] |
 | Rp87–91 T | nilai program 33 PSEL (Pandu Mei 2026; Rosan Okt 2025) | Kontan; Antara | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
-| 15–20% | porsi sampah untuk PSEL bila pemilahan berhasil (Menteri Jumhur) | Katadata 16 Jul 2026 | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
+| 15–20% | porsi sampah untuk PSEL bila pemilahan berhasil (Menteri Jumhur) | Katadata 16 Jul 2026 | [diverifikasi-di-sesi] (ditemukan ulang di [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]) | sampah | [[2026-11-06-repo-riset-sampah]] |
 | ±12% | batas WtE dalam peta jalan Menteri | KLH 8 Jun 2026 | [diverifikasi-di-sesi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | ±33.000 t/hari (22,48% timbulan, 2029) | target pengurangan PSEL | pemerintah, dikutip rekonstruksi | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | 11 lokasi: 14.928 t/hari, 310,3 MW | pipa proyek PSEL | Kontan/Investortrust | [belum-diverifikasi] | sampah, iklim-kota | [[2026-11-06-repo-riset-sampah]] |
 | Rp11–16 T/th (33 unit) | ilustrasi pembayaran bruto PLN (bukan subsidi) | hitungan penyusun | [belum-diverifikasi] | sampah, iklim-kota | [[2026-11-06-repo-riset-sampah]] |
-| Rp454,12 miliar/th; Rp13,62 T/30 th | beban per PSEL 36 MW, CF 80% (WALHI memakai CF 18% di dokumen lain) | rilis WALHI 28 Sep 2026 | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
+| Rp454,12 miliar/th; Rp13,62 T/30 th | beban per PSEL 36 MW, CF 80% (WALHI memakai CF 18% di dokumen lain) | rilis WALHI 28 Sep 2026 | aritmetika dicek (36 MW × 8.760 × 80% × Rp1.800) = batas atas; BPP Rp1.500/kWh [belum-diverifikasi] ([[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]]) | sampah | [[2026-11-06-repo-riset-sampah]] |
 | 2 dari 12 | PLTSa yang beroperasi | Katadata 27 Jan 2026 | [diverifikasi-di-sesi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | >70% vs <20% | kadar air sampah Putri Cempo vs syarat mesin (Wamen LH) | Metrotvnews 22 Jan 2026 | [diverifikasi-di-sesi] | sampah | [[2026-11-06-repo-riset-sampah]] |
 | 400 t vs 530 t/hari | pasokan Solo vs kebutuhan PLTSa | RRI (cuplikan) | [belum-diverifikasi] | sampah | [[2026-11-06-repo-riset-sampah]] |
@@ -496,3 +496,194 @@ Hub tiap isu menampilkan potongan tabel ini.
 | ±Rp1.200 T | klaim "potensi perputaran ekonomi laut" KSN Jabodetabek-Punjur | slide narasumber IAP | [belum-diverifikasi] slide, metode tak disebut | tata-ruang | [[2026-11-24-diskusi-tata-ruang-iap]] |
 | >40% | porsi sampah sisa makanan (organik) di sampah perkotaan kawasan Jabodetabek-Punjur (Bantargebang, Burangkeng, Mekarsari) | slide narasumber IAP | [belum-diverifikasi] slide | sampah | [[2026-11-24-diskusi-tata-ruang-iap]] |
 | 10 tahun | usulan sewa perairan Pulau Pari untuk karbon biru | temuan lapangan WALHI | [kata-pengguna] temuan WALHI | iklim-kota | [[2026-11-24-diskusi-tata-ruang-iap]] |
+| 23,2 GW (23.202,77 MW), 368 lokasi | potensi panas bumi Indonesia | ESDM via Katadata, Agu 2026 | [diverifikasi-di-sesi] berita | iklim-kota, data-center | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| ±2,78 GW (±11,6%) | panas bumi terpasang | Kontan; Republika, Okt 2026 | [diverifikasi-di-sesi] berita | iklim-kota, data-center | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 1.932 MW (±70%) | kapasitas panas bumi yang dikelola PGE | Republika, 2026 | [diverifikasi-di-sesi] berita | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| ±5,1 GW, 110 proyek | tambahan panas bumi di RUPTL, mayoritas swasta | Kontan | [diverifikasi-di-sesi] judul berita | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 5 MW | pilot pasokan PLTP Kamojang untuk DC hijau (kajian, belum kontrak) | ThinkGeoEnergy; Petromindo | [diverifikasi-di-sesi] berita | data-center, iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 500 MW; 2032–2034 | PLTN pertama (SMR), Sumatra & Kalimantan; tanggal berbeda antar-pejabat (2030–2034) | Kontan; CNBC Indonesia Okt 2026 | [belum-diverifikasi] tanggal | iklim-kota, data-center | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 7 GW hingga 2040 | rencana PLTN PLN (judul lain menyebut "hingga 2034") | Detik, 2025 | [belum-diverifikasi] inkonsisten antarjudul | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 28 tapak | lokasi potensial PLTN | ESDM via CNBC Indonesia, Okt 2026 | [diverifikasi-di-sesi] berita | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| +9,3 GW | tambahan gas RUPTL 2025–2029 | CREA | [diverifikasi-di-sesi] (konsisten vault) | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 5,1–6,4 / 7,8–16 / 6–147 / 8–83 / 403–513 / 751–1.095 gCO₂e/kWh | emisi siklus hidup nuklir / angin darat / PLTA / surya PV / gas PLTGU / batu bara | UNECE 2021 via ringkasan sekunder & Our World in Data | [belum-diverifikasi] ke laporan asli | iklim-kota, data-center | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 30–47 g (median); Patuha 43 g | emisi siklus hidup panas bumi per jenis; lapangan gas tak terkondensasi tinggi bisa jauh di atasnya | NREL; tinjauan sistematis; LCA PLTP Patuha | [diverifikasi-di-sesi] sekunder | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| US$38–78 / 66–109 / 141–255 per MWh | LCOE tanpa subsidi surya utilitas / panas bumi / nuklir (konteks AS) | Lazard LCOE+ Jun 2025 | [diverifikasi-di-sesi] konteks AS, jangan dipakai sebagai biaya Indonesia | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 192 MWp (±145 MWac); 245 GWh/th; ±14,6% | PLTS Terapung Cirata: kapasitas, produksi, faktor kapasitas per MWp | Bisnis; hitungan sesi | [diverifikasi-di-sesi] berita + hitungan | iklim-kota, data-center | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 5,8 sen US$/kWh, 25 tahun | tarif PLTS Cirata (PLTU disebut 6–8 sen, satu sumber sekunder) | Bloomberg Technoz | [diverifikasi-di-sesi] berita; pembanding PLTU [belum-diverifikasi] | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 15–18% | faktor kapasitas surya tropis (jawaban awal, dari ingatan) | tidak disebut | [belum-diverifikasi] | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 91,6 GW | potensi PLTS terapung | ESDM | [diverifikasi-di-sesi] berita | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| ±655 GW | potensi PLTS atap rumah tangga | IESR, Agu 2025 | [diverifikasi-di-sesi] berita | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| ±3.300 GW (dulu ±207 GW); 3.300–20.000 GW | potensi teknis surya ESDM; rentang IESR | IESR via Kabarbursa; Kontan (7,7 TW) | [diverifikasi-di-sesi] berita; angka antarsumber berbeda | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| ±1,59 GW | seluruh PLTS terpasang, Q1 2026 | IESR | [diverifikasi-di-sesi] berita | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| US$70/kWh (−45% dari 2024); LFP US$81 vs NMC US$128 | harga paket baterai stasioner 2025; semua segmen | BNEF, 2025 | [diverifikasi-di-sesi] | iklim-kota, data-center | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 9–11% | biaya modal proyek baterai di Indonesia | IEA | [diverifikasi-di-sesi] sekunder | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| >90% | mobil listrik terjual di Indonesia 2025 memakai LFP | Jakarta Post | [diverifikasi-di-sesi] berita | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 76–126 GW; 85 jam/th (0,25%) | beban baru yang bisa diserap jaringan AS bila beban besar fleksibel | Duke Nicholas Institute, 2025 | [diverifikasi-di-sesi] konteks AS; metode dikritik | data-center | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| ≥30% | listrik DC hub ASEAN dari surya & angin jaringan 2030 tanpa baterai | Ember | [diverifikasi-di-sesi] | data-center, iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 1.040 MW | PLTA pompa Upper Cisokan | tidak disebut | [belum-diverifikasi] status & jadwal | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| ±730 MWp; 700–1.000 ha; ±1,4 GWh; atap ±1% | kebutuhan surya + baterai untuk DC 100 MW TI 24 jam | hitungan sesi (PUE 1,4; beban 70%; Cirata) | [belum-diverifikasi] hitungan kasar, belum musim hujan | data-center, tata-ruang | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 98 MW rata-rata; ≈0,86 TWh/th | beban fasilitas DC 100 MW TI (× PUE 1,4 × 70%) | hitungan sesi | [belum-diverifikasi] basis beda dengan hitungan vault lain | data-center | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| ≈0,75 juta t CO₂/th | emisi DC 100 MW TI bila dari jaringan Jawa-Bali (0,87 t/MWh) | hitungan sesi, faktor vault | [belum-diverifikasi] hitungan | data-center, iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 1,2 GW | perjanjian pasokan listrik BDx–PLN | DCD | [belum-diverifikasi] satu sumber (sudah ada di catatan pln vault) | data-center | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 7–8 korban jiwa | kebocoran H₂S PLTP Sorik Marapi | Mongabay / sumber berbeda | [belum-diverifikasi] | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| ≥22 orang | warga dan jurnalis mengalami kekerasan terkait PLTP Poco Leok | Mongabay | [belum-diverifikasi] | iklim-kota | [[2026-12-01-sumber-energi-data-center-tropis]] |
+| 339 headline; 44/33/23% | sentimen negatif/netral/positif headline Harian Kompas 2025 | Kompas, Tim Jurnalisme Data, Des 2025 | [diverifikasi-di-sesi] | advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 24,2 / 20,1 / 16,2% | porsi topik ekonomi / politik / internasional di headline Kompas 2025; lingkungan tidak disebut (<10%) | Kompas, Des 2025 | [diverifikasi-di-sesi] | advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| >50% | headline lingkungan bersentimen negatif; >separuh bernada khawatir/marah | Kompas, Des 2025 | [diverifikasi-di-sesi] | advokasi-kebijakan, iklim-kota | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 81%; 38% (global 27%); 36% | ingin negara berperan lebih besar; pembatasan BBM fosil lebih merugikan ekonomi; EBT memicu pemadaman | Ipsos People & Climate Change 2025 (daring, 24 Jan–7 Feb 2025) | [diverifikasi-di-sesi] PDF dibaca | iklim-kota, advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| ≥90% | warga Indonesia khawatir dampak iklim terhadap diri sendiri | Pew via Kompas Lestari, Nov 2025 | [belum-diverifikasi] cuplikan | iklim-kota | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 85,3%; 66,2%; 11,5%; 59%; 86,7% | banjir Sumatera: faktor manusia; deforestasi; curah hujan; tidak puas respons pusat; setuju status bencana nasional | Median, 9–13 Jan 2026 (pengguna medsos; metode & MoE tidak dilaporkan) via CNN Indonesia | [diverifikasi-di-sesi] tidak representatif | iklim-kota, tata-ruang | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| Rp68,6 T vs Rp32,6 T | kerugian ekonomi banjir Sumatera | CELIOS (per 30 Nov 2025); Bank Mandiri | [belum-diverifikasi] cuplikan; estimasi beda | iklim-kota | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 1.006 | korban meninggal banjir Sumatera per 13 Des 2025 | BNPB via NU Online | [belum-diverifikasi] sekunder | iklim-kota | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| −30% (Rp1,07 T → Rp754 M) | pemangkasan anggaran KLH 2025 | Katadata | [diverifikasi-di-sesi] berita | advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| −50,35% | pemangkasan anggaran BMKG 2025, dibantah Istana | Katadata; Bisnis | [belum-diverifikasi] diperdebatkan | iklim-kota | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| Rp470,9 M | pemangkasan anggaran BNPB 2025 | Metro TV | [belum-diverifikasi] cuplikan | iklim-kota | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| Rp544 T (Rp408 T pesisir) | potensi kerugian akibat iklim 2020–2024 — proyeksi tanpa intervensi | Bappenas via Bisnis | [dikoreksi] bukan kerugian terjadi | iklim-kota | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 28 perusahaan (20 Jan 2026) | izin dicabut pascabanjir Sumatera | Kompas | [diverifikasi-di-sesi] judul berita | iklim-kota, tata-ruang | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| Rp4,84 T (6 perusahaan); Rp200,6 M (NSHE) | gugatan KLH, DAS Garoga & Batang Toru | Merdeka, 29 Mei 2026 | [diverifikasi-di-sesi] | iklim-kota, advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 4×125 MW (±500 MW) | PLTA Batang Toru dipercepat ESDM, 29 Mei 2026 | Merdeka | [diverifikasi-di-sesi] | iklim-kota | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 35.959 (4 Des 2025); 160.799 | puncak harian & total pembaca Wikipedia "Toba Pulp Lestari" Jan 2025–Nov 2026; turun ke 10% dalam 3 hari | Wikimedia Pageviews API, diolah sesi | [diverifikasi-di-sesi] | advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 36.742 (29 Agu 2025) | puncak harian "Pembunuhan Affan Kurniawan" (pembanding) | Wikimedia Pageviews API | [diverifikasi-di-sesi] | advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 322.387; puncak 7.839 | total & puncak pembaca "Danantara" (perhatian paling stabil) | Wikimedia Pageviews API | [diverifikasi-di-sesi] | sampah, advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 118.291; puncak 2.619; 32 hari | total, puncak, lama turun ke 10% "Banjir dan longsor Sumatra 2025" | Wikimedia Pageviews API | [diverifikasi-di-sesi] | iklim-kota | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 107 ribu vs 43 ribu; 31.897 | pembaca Des 2025 TPL vs artikel banjir; "Daftar Menteri Kehutanan" | Wikimedia Pageviews API | [diverifikasi-di-sesi] | iklim-kota, advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 66 / 4.591 | puncak harian / total 23 bulan artikel "Pusat data" (PLTSa 106 / 7.914; PHK 64 / 9.168; deforestasi 302 / 16.511) | Wikimedia Pageviews API | [diverifikasi-di-sesi] | data-center, sampah | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 170 → 3.058 dalam 3 hari | lonjakan pembaca "Kabupaten Raja Ampat", Jun 2025 | Wikimedia Pageviews API | [diverifikasi-di-sesi] | advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 4 dari 5 IUP; ±60 ribu | izin tambang Raja Ampat dicabut 10 Jun 2025; tanda tangan petisi | Greenpeace Indonesia | [diverifikasi-di-sesi] judul rilis | advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| Rp10,37 M; 87.695 donasi; 24 jam | penggalangan dana korban Sumatera (Ferry Irwandi, Kitabisa) | RCTI+, detikInet | [diverifikasi-di-sesi] berita | iklim-kota, advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 32.828 | pendukung petisi "Shutdown TPL" sejak 2021 (cuplikan tanpa tanggal) | change.org | [belum-diverifikasi] | advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 59% | tautan yang dibagikan tidak pernah diklik pembaginya | Gabielkov dkk., 2016 | [diverifikasi-di-sesi] literatur dikutip | advokasi-kebijakan | [[2026-12-02-perhatian-publik-isu-lingkungan]] |
+| 29 provinsi; 498 organisasi anggota; 170 anggota individu | Skala WALHI | PNLH 2025 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 90% | Indonesia di World Giving Index (porsi yang berdonasi) | CAF World Giving Index 2024 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 1,55% pendapatan; peringkat 21/101 | Porsi pendapatan yang didonasikan | World Giving Report 2025 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| Rp44,7 triliun | Penghimpunan ZIS | BAZNAS 2025 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| Rp500 juta (Opsi A) / Rp330 juta (Opsi B) | Anggaran pilot Feb–Sep 2027 dari luar donasi publik. Opsi A: tim 290, iklan 60, upah 30, sistem 20, hukum 20, daerah 20, konten 15, cadangan 45 (juta) | Hitungan sesi (D4) | belum-diverifikasi (ilustrasi) | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 140–340 Pemulih (Rp14–34 juta per bulan) | Target per 30 Sep 2027 | Concept note | belum-diverifikasi (target) | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| ≥50 Pemulih Perintis | Target per 30 Apr 2027 | Concept note | belum-diverifikasi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 1.700–2.300 Pemulih; Rp2,0–2,8 miliar per tahun | Target akhir 2029 | Concept note | belum-diverifikasi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| ±825 donatur; ±Apr 2028 | Titik impas skenario dasar | Hitungan sesi | belum-diverifikasi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| ±4.100 donatur | Titik impas bila minimum Rp20 ribu | Hitungan sesi | belum-diverifikasi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| Rp400 ribu | Biaya akuisisi per donatur | Asumsi sesi | belum-diverifikasi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| Rp1,26–1,80 miliar | Kebutuhan tahap 2 (18 bulan) | Concept note | belum-diverifikasi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| ±21% | Biaya penggalangan program matang (tim 9,5%, bayar 3%, akuisisi 8,3%), di atas batas 10% | Ilustrasi C1/C4 | belum-diverifikasi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 10% | Batas biaya PUB | PP 29/1980 Pasal 6 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 3+1 bulan | Masa izin PUB | Permensos 8/2021 Pasal 11 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| Rp5 juta | Ambang identifikasi penyumbang | Perpres 18/2017 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 14,4% | Retensi donatur sekali-beri (vs ±90% untuk yang lain di rilis yang sama) | FEP, rilis 29 Okt 2026, data AS | diverifikasi-di-sesi (dikoreksi dari ±19%) | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 24% per tahun | Retensi ("1 dari 9" adalah angka setengah tahun) | R6 | dikoreksi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| ~25%; pesepeda 42% | Retensi peserta acara | R6 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 0,34% | Konversi pendukung advokasi ke donatur | R2 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| ±1,4% vs ±0,05% | Respons email advokasi vs email penggalangan | M+R 2026, data AS (sekunder) | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 22,2% / 14,3% / 13,3% / 2% / 0% | Biaya transaksi donasi Rp20 ribu: VA / kartu / direct debit / GoPay recurring / QRIS (tidak berulang) | R5 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| −13% | Penurunan rata-rata donasi akibat ajakan berbasis identitas | Kessler & Milkman | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 13,3% / 92,7% / 81% | Pengguna internet 16+ yang memakai Discord / WhatsApp / TikTok | R1 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 79 dari 386 | Produsen yang menyerahkan peta jalan P.75/2019 | R6 | diverifikasi-di-sesi | sampah | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 34 lokasi; 476 relawan | Audit merek saset 2023–24 | R6 | diverifikasi-di-sesi | sampah | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| >Rp81,4 juta | Hasil Sahabat WALHI/Direct Dialogue 2004–2007 | R6 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 13,7% | Potongan ACT yang membuat izinnya dicabut (2022) | Kemensos | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 9 kasus; 36 korban | Represi dan kriminalisasi 2025 versi WALHI | NU Online, 29 Jan 2026 | belum-diverifikasi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| >50 kasus (2015–2025) | Kriminalisasi pembela lingkungan dan pemimpin adat | HRW, 28 Jul 2026 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| r ≈ 0,05 | Efek "korban yang dikenali" | Lee & Feeley 2016 (meta-analisis) | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| ±90% dari 110 | Lembaga nirlaba besar AS yang bertumpu pada satu jenis sumber | Foster & Fine 2007 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 30→46 donatur; 186→318 berhenti berlangganan | Efek satu email pengingat | Damgaard & Gravert 2016/2018 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| US$850 ribu (10 donasi, 2002–2017) | Donasi Epstein ke MIT yang disembunyikan | Goodwin Procter, 2020 | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-20-strategi-penggalangan-dana-walhi]] |
+| 15–20% | porsi sampah untuk PSEL bila pemilahan berhasil (Menteri LH) | Katadata, 16 Jul 2026 | [diverifikasi-di-sesi] lewat pemberitaan | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| Rp454 miliar/th; ±Rp13,6 T/30 th | beban PLN per PSEL 36 MW (252,29 juta kWh/th × selisih Rp1.800/kWh; CF 80% = batas atas) | rilis WALHI 28 Sep 2026 | [diverifikasi-di-sesi] aritmetika; BPP Rp1.500/kWh [belum-diverifikasi] | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ±Rp3.300 vs ±Rp1.500/kWh | harga beli listrik PSEL vs BPP rata-rata yang dipakai rilis | rilis WALHI 28 Sep 2026 | [belum-diverifikasi] (BPP) | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| CF 18% | asumsi operasi PSEL di laporan WALHI lain (proyek tak balik modal) | TLH 2026 (WALHI) | [belum-diverifikasi] | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| Rp5–6 T | anggaran PSEL "Bantargebang" (pertanyaan wartawan) | konpres Des 2026 (kata wartawan) | [belum-diverifikasi] tak ditemukan; jangan diulang | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ±Rp3 T | PSEL Kota Bekasi (Ciketing Udik, Kec. Bantar Gebang) | Fortune IDN | [diverifikasi-di-sesi] berita | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ±US$1 miliar; ±8.000 t/hari | investasi PSEL Jakarta | Bisnis, 4 Mei 2026 (Danantara) | [diverifikasi-di-sesi] berita | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| Rp2 T per 1.000 t/hari | kebutuhan investasi PSEL | CEO Danantara via Jawapos | [diverifikasi-di-sesi] berita | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 9 lokasi; akhir 2027 | PSEL tahap 2 (Medan, Lampung, Serang, Kota & Kab. Bekasi, Bogor, Yogyakarta, Surabaya, Semarang) | konpres Menko Pangan–DKI–KLH–Danantara, Des 2026 | [kata-pengguna] dari pertanyaan wartawan | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ±0,5% (0,53%) | rata-rata APBD untuk sampah | Bappenas via Kompas, 9 Okt 2025 | [diverifikasi-di-sesi] lewat media | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 180 dari 565 | bank sampah Kota Yogyakarta pernah tinggal papan nama | DLH Kota Yogyakarta via Antara (±2019?) | [belum-diverifikasi] tahun | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ±Rp20 juta/bulan | pengelola bank sampah induk Medan menombok | The Jakarta Post, 28 Jun 2022 | [diverifikasi-di-sesi] berita; satu kasus | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ±26% | bank sampah unit tidak aktif (BUKAN TPS3R) | SIPSN 2026 | [belum-diverifikasi]; Kompas 16 Nov salah atribusi ke TPS3R [dikoreksi] | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ±32% ("sepertiga") | TPS3R tidak aktif | KLH via Kompas Jul 2025 | [belum-diverifikasi] (beda definisi dengan 41,65%/90%) | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ±11%; open dumping | pengelolaan sampah Denpasar | SIPSN 2026 | [diverifikasi-di-sesi] data unggahan | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 6,7% / 72,6% / ±16% / ±5% | RT Kalbar: diangkut / membakar / buang sendiri ke TPS / sembarangan-sungai | SKI 2023, Kemenkes | [diverifikasi-di-sesi]; "±21% dibuang sembarangan" [dikoreksi → ±5%] | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ≤5 ha | kebakaran lahan terpicu pembakaran sampah, Lamandau & Pekanbaru 2026 | catatan repo `tpa_gambut_karhutla.md` | [diverifikasi-di-sesi] via catatan repo; "karhutla besar dari bakar sampah" [dikoreksi] | sampah, iklim-kota | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 7 tewas | longsor Bantargebang 8 Mar 2026 | KLH 21 Apr 2026 | [diverifikasi-di-sesi] (vault) | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 343 TPA | TPA milik pemda dikenai sanksi (produsen tidak) | KLH 2026 / Republika | [belum-diverifikasi] di sesi ini | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 28 dari 842 | produsen melaksanakan & melapor peta jalan | KLH, Okt 2026 | [diverifikasi-di-sesi] (vault) | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 2028 | kewajiban penuh EPR | catatan wawancara Kontan | [belum-diverifikasi] | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| ±2/3 | porsi energi PSEL Makassar dari plastik | model sesi 15–16 Nov | [belum-diverifikasi] model | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 39,36% (311 kab/kota) | sisa makanan dari timbulan 2024 | SIPSN via Kompas 16 Nov 2026 | [diverifikasi-di-sesi] artikel | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 49,87% | sampah mudah terurai Jakarta | kajian DLH DKI 2022 via Kompas | [diverifikasi-di-sesi] artikel | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 23–48 juta t; 115–184 kg/kapita/th; Rp213–551 T (4–5% PDB) | susut & sisa pangan 2000–2019 | Bappenas 2021 via Kompas | [diverifikasi-di-sesi] artikel | sampah, iklim-kota | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| Rp10.000/bulan | iuran kebersihan warung Palmerah lewat RT | Kompas 16 Nov 2026 | [diverifikasi-di-sesi] artikel | sampah | [[2026-12-01-kampanye-sampah-zero-waste-psel-lanjutan]] |
+| 64–100 MB (media); 2 GB (dokumen) | batas video WhatsApp kini; **16 MB usang** | Dropbox & laporan pihak ketiga | [dikoreksi] 16 MB; angka baru [belum-diverifikasi] ke WhatsApp | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| 32,5% | pengguna internet belanja kuota <Rp50 rb/bulan | APJII 2026 | [diverifikasi-di-sesi] sekunder | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| 30–60 dtk; 720p; ±10–16 MB | target versi WhatsApp hemat kuota | aturan kerja B9 | [diverifikasi-di-sesi] (keputusan) | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| 10–12 beat; 6–8 kata/kalimat; "Tapi" 11–17%; "Selamat" 83–93% | anatomi mesin Tapi–Jadi | pengukuran sesi atas 13 video | [diverifikasi-di-sesi] pengukuran | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| 1,7–2,3 kata/dtk (47 jeda >0,5 dtk) | laju narasi fabel mindtrap.id | pengukuran Whisper di sesi | [diverifikasi-di-sesi] pengukuran | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| 2,22–2,42 vs 3,08 kata/dtk | laju 5 video cara kerja Indonesia vs Inggris | pengukuran sesi | [diverifikasi-di-sesi] pengukuran | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| d≈0,43; memudar ±2 minggu | efek inokulasi/prebunking | Banas & Rains; Roozenbeek dkk. 2022 | [belum-diverifikasi] ke sumber primer di sesi | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| ±67% per kata | kenaikan peluang dibagikan bila merujuk kelompok lawan | Rathje dkk. 2021 | [belum-diverifikasi] di bagian ini (dari riset agen) | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| 8.977 judul | uji lapangan celah rasa ingin tahu (terlalu kabur & terlalu lengkap sama-sama kalah) | tidak disebut | [belum-diverifikasi] | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| "TikTok 240 juta" | angka data iklan > total pengguna internet → bukan jumlah orang | data iklan platform | [dikoreksi] tafsir | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| 34/100 | skor korupsi di video rujukan = angka 2023 | video Dunia Ngonten | [dikoreksi] usang | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| 5–15% | ambang ledak metana (keselamatan biogas) | pengetahuan umum, tak dicek | [belum-diverifikasi] | komunikasi-kampanye, sampah | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| US$25/kursi/bulan | Remotion untuk organisasi >3 orang (gratis perorangan) | halaman lisensi | [diverifikasi-di-sesi] (log lama) | komunikasi-kampanye | [[2026-11-29-peta-jalan-video-kampanye-lanjutan]] |
+| 42 rilis unik (43 baris) | produksi rilis Divisi Kampanye WALHI Eknas Agu–Okt 2026; Hutan & Kebun 12, Pesisir 10 (11 baris), Urban 7, Pangan 6, Iklim 4, Tambang 1, lintas bidang 2 | tabel rilis laporan divisi, 2026 | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 33 rilis bertuntutan spesifik; 79% direspons; 24% (8) berujung tindakan nyata; 0 dipenuhi | respons pemerintah atas rilis Agu–Okt, dicari s.d. 2 Nov 2026 (versi awal 21%, sebelum Batu Beriga) | pengodean sesi + pemeriksa adversarial | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 9 tindakan unik; 3 terkait langsung WALHI | 8 karhutla + 1 revisi zonasi Batu Beriga | tindakan_unik.csv | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| Urban: 5 rilis, 100% direspons, 0% tindakan nyata (2 ditolak, 3 dijanjikan), median 2 hari ke respons | PSEL ×2, data center AI, TPA Putri Cempo, polusi Jabodetabek | ringkasan_per_isu.json | diverifikasi-di-sesi | sampah, data-center, tata-ruang | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| Pesisir: 9 rilis dikode, 56% direspons, 11% tindakan nyata (1), median 7 hari | RUU DK, tambak Pantura, GSW, Batu Beriga | idem | diverifikasi-di-sesi | tata-ruang | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| Hutan & Kebun: 10 rilis, 100% direspons, 60% tindakan nyata | karhutla | idem | diverifikasi-di-sesi | iklim-kota | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| Iklim 33% direspons/0% tindakan; Pangan 80%/20%; Tambang 100%/0% (1 rilis ditolak) | idem | idem | diverifikasi-di-sesi | iklim-kota | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 1.267 berita menyebut WALHI (843 dengan WALHI di judul) Agu–Okt 2026 | Google News RSS | pemantauan sesi | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| Urban & Tata Ruang 187 berita / 116 media (127 dengan WALHI di judul) | pemberitaan umum per isu Agu–Okt | pemberitaan_divisi.json | diverifikasi-di-sesi | tata-ruang, sampah | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| Hutan & Kebun 661/259 media; Tambang 198/126; Pangan 153/94; Iklim 91/64; Pesisir 45/30 (kliping PELA) | idem | idem | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 47% (93 dari 198) berita Tambang & Energi beririsan isu lain; 29 berita Urban (PSEL tertangkap kata "energi") | irisan multi-label | analisis sesi | diverifikasi-di-sesi | sampah | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 336 berita memuat WALHI terkait langsung rilis (selain Pesisir): Hutan & Kebun 183, Urban 84, Pangan 41, Iklim 19, Tambang 3 | pemberitaan per rilis H-1 s.d. H+14 | idem | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| median 16–17 berita memuat WALHI per rilis bertindakan vs 4 per rilis tanpa respons | korelasi, bukan kausal | idem | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 27 dari 43 berita kliping PELA tertangkap metode otomatis; 51 berita otomatis tak ada di kliping; 5 dari 51 ternyata tak memuat WALHI di isi | kalibrasi recall | idem | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| kliping PELA: 65 baris, 59 tautan unik, 14–16 berita Juli → 45 unik Agu–Okt (tim menyebut 69/64) | rekonsiliasi angka tim | Google Sheet tim PELA, unduh 6 Nov 2026 | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 9 berita kontra-narasi pro-PSN pada hari rilis tambak Pantura (24 Sep), 6 menyebut WALHI | kontra-narasi | idem | diverifikasi-di-sesi | tata-ruang | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 347 judul karhutla menyebut WALHI (1 Jun–2 Nov 2026) = 56,7% judul aktor non-pemerintah (65,7% bila hanya OMS); KLH 212; BNPB 676; Kemenhut 624; WALHI di 155 media vs Greenpeace 89 | studi rintisan karhutla | Google News RSS, kueri mingguan | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| judul WALHI karhutla naik dari 2,1/minggu (Jun–Jul) ke 49,0/minggu (Okt); lonjakan pertama minggu 17 Agu (debat dengan Menteri LH 21 Agu) | idem | idem | diverifikasi-di-sesi | komunikasi-kampanye | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| studi karhutla: 14 tuntutan → 50% direspons, 21% tindakan, indeks tertimbang 27% (unit 12 narasi: 58/25/31%) | sensitivitas definisi | idem | diverifikasi-di-sesi | advokasi-kebijakan | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 202.004 ha terbakar Jan–Jul 2026, naik 69% dari 2025 | konteks karhutla | SiPongi Kemenhut (dikutip di laporan) | belum-diverifikasi | iklim-kota | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 32 PBPH disanksi (5 dicabut), 24 di antaranya dilaporkan WALHI ke Presiden; Bareskrim 20 korporasi tersangka, 5 dilaporkan WALHI | klaim capaian karhutla | laporan divisi tim WALHI, 2026 | kata-pengguna | iklim-kota | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 33 PSEL senilai Rp89 triliun; Danantara target groundbreaking 12 kota akhir 2026; PSEL Makassar Rp3,5 T | tuntutan & respons PSEL | rilis WALHI 28 Sep; Danantara 6 Okt; Pemkot Makassar 8 Okt | diverifikasi-di-sesi | sampah | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| Perpres 109/2025: target PSEL 40 kota | pernyataan Menko Pangan 9–19 Agu 2026 | berita | diverifikasi-di-sesi | sampah | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| rumah oksigen: 2 lokasi provinsi, 43 titik kota | Kalteng/Palangka Raya, 1 Sep 2026 | infopublik | diverifikasi-di-sesi | iklim-kota | [[2026-11-02-capaian-kampanye-respons-pemerintah]] |
+| 384 L/dtk vs ±27 L/dtk | kebutuhan air BDx Jatiluhur beban penuh vs yang dibahas AMDAL fase awal | Trend Asia (estimasi) / dokumen AMDAL | [diverifikasi-di-sesi] via vault | data-center, air | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 22 Sep (2026) | groundbreaking BDx sebelum AMDAL & PBG | via vault | [diverifikasi-di-sesi] via vault | data-center | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 18 wilayah, <8 jam/hari | wilayah Batam dengan air mengalir terbatas | via vault | [diverifikasi-di-sesi] via vault | air | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±80 L/dtk; ±4× pada 2032 | sisa air kota Batam vs proyeksi kebutuhan data center | BP Batam | [diverifikasi-di-sesi] via vault | air, data-center | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±8,4% | porsi pasokan air kota Batam yang diproyeksi untuk data center | BP Batam | [diverifikasi-di-sesi] via vault | air, data-center | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 32 juta L/hari ≈ 320 ribu orang (100 L/org/hari) atau ±210 ribu (150 L) | kebutuhan air 10 data center Batam 2032 | BP Batam via Katadata | [diverifikasi-di-sesi] via vault; konversi orang bergantung standar | air, data-center | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 16 proyek | pipeline data center Batam | BP Batam, Sep–Okt 2026 | [diverifikasi-di-sesi] via vault | data-center | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 450 MW = 53% beban puncak | kontrak DayOne–PLN Batam | via vault | [diverifikasi-di-sesi] via vault | data-center | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ≈2 juta orang | 450 MW × 70% beban ≈ 2,76 TWh/thn ÷ ±1.400 kWh/kapita (ESDM 2024, perlu dicek) | hitungan asisten | [belum-diverifikasi] (hitungan; per kapita termasuk industri, jadi konservatif) | data-center | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| >1,6 juta orang | orang yang harus hemat 20 L/hari untuk mengimbangi 384 L/dtk | hitungan asisten | [belum-diverifikasi] (hitungan) | air, data-center | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±1% vs 53% | porsi listrik nasional data center vs beban puncak Batam (kecil nasional, menentukan lokal) | via vault | [diverifikasi-di-sesi] via vault | data-center | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 66,7% batu bara, EBT 16,3%; ±82% fosil | bauran pembangkitan listrik 2025 | ESDM | [diverifikasi-di-sesi] via vault | iklim-kota | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±19 GW | PLTU captive kawasan industri | CREA via pemberitaan | [belum-diverifikasi] (sebut CREA) | iklim-kota | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 842 / 79 / 28 | produsen dibina / serahkan peta jalan / jalankan & laporkan | KLH, Okt 2026 | [diverifikasi-di-sesi] via vault | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 5,7% / 80,8% | rumah tangga desa yang sampahnya diangkut / membakar | SKI 2023, Kemenkes | [diverifikasi-di-sesi] via vault | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 57,2% / 40,2%; 77,2% vs 29,6% | membakar sampah nasional / kota; kelompok ekonomi terbawah vs teratas | SKI 2023 | [diverifikasi-di-sesi] via vault | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±40% | sisa makanan dalam timbulan sampah | SIPSN 2024 | [diverifikasi-di-sesi] via vault | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 31,7% vs 2,8% | pengurangan sampah Banyumas vs rata-rata nasional (target 30%); penanganan 28,7% vs target 70% | SIPSN 2025 | [diverifikasi-di-sesi] via vault | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±25% / ±36,59% | sampah terkelola / masuk lingkungan | KLH, 8 Sep 2026 | [diverifikasi-di-sesi] via vault | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 32% (3.989 unit) / 41,65% / ±90% | TPS3R tidak aktif / tidak berfungsi / mangkrak | KLH via Kompas Jul 2025 / evaluasi 2015–2022 / CARP UI–Monash 2025 | [belum-diverifikasi]; "20an% SIPSN" [dikoreksi] | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 0,53% vs 3% | anggaran persampahan kab/kota rata-rata vs anjuran | Bappenas | [belum-diverifikasi] (vault ?) | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| >300 kab/kota (216 pada 2025) | daerah dengan aturan pembatasan plastik sekali pakai | KLH, Jun 2026 | [diverifikasi-di-sesi] via vault | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 1,7–2,7% | porsi sampah nasional yang ditangani bank sampah | KLHK | [diverifikasi-di-sesi] via vault | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| Rp87–91 T | nilai program PSEL kata pejabat (Rosan Okt 2025 Rp91 T; Pandu Mei 2026 ±Rp87 T) | pernyataan pejabat via vault | [diverifikasi-di-sesi] via vault; "Rp89 T" [dikoreksi] | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±28× (100 thn), ±80× (20 thn) | potensi pemanasan metana vs CO2 | IPCC | [diverifikasi-di-sesi] via vault | iklim-kota, sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±1,9 t; hemat ±1,4–1,7 t CO2/thn | komuter mobil 20 km sekali jalan (40 km × 250 hari, 12 km/L, 2,3 kg CO2/L); motor hemat 0–0,3 t | hitungan asisten | [belum-diverifikasi] (hitungan) | iklim-kota, tata-ruang | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±52× / 131× | pemakaian tas katun untuk impas dampak iklim vs kantong plastik | Danish EPA 2018 / UK Environment Agency 2011 | [belum-diverifikasi] | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±9% | plastik yang pernah diproduksi yang didaur ulang (global) | Geyer dkk. 2017 | [belum-diverifikasi] | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 15% | kemasan fleksibel Unilever yang dapat dipakai ulang/didaur ulang/dikompos | data Unilever via vault | [diverifikasi-di-sesi] via vault | sampah | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| ±257 ribu ha (2023), ±261 ribu ha (2024) | deforestasi | Auriga Nusantara | [belum-diverifikasi] | iklim-kota | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 10% terkaya ≈ separuh emisi | ketimpangan emisi global | Oxfam 2020 | [belum-diverifikasi] | iklim-kota | [[2026-11-25-wawancara-celah-kesadaran-dampak]] |
+| 53% vs 26% (323 kampanye, 1900–2006) | keberhasilan kampanye tanpa kekerasan vs bersenjata; menurun sejak 2010-an | Chenoweth & Stephan 2011 | [belum-diverifikasi] | advokasi-kebijakan | [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]] |
+| ±58–59% | pekerja Indonesia di sektor informal | BPS 2024 | [belum-diverifikasi] (sesi minta cek angka terbaru) | advokasi-kebijakan | [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]] |
+| 4 orang > 100 juta termiskin | harta empat orang terkaya vs gabungan 100 juta termiskin | Oxfam & INFID 2017 | [belum-diverifikasi] (sesi minta cek) | advokasi-kebijakan | [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]] |
+| ±separuh | porsi pertumbuhan output pertanian Tiongkok 1978–84 terkait sistem tanggung jawab keluarga | Lin, AER 1992 | [belum-diverifikasi] (sesi minta cek) | advokasi-kebijakan | [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]] |
+| ±separuh orang | proporsi "kooperator bersyarat" dalam eksperimen | Fehr & Gächter | [belum-diverifikasi] | advokasi-kebijakan | [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]] |
+| 7 uji acak | tinjauan bantuan tunai (termasuk Indonesia) tanpa penurunan kerja sistematis | Banerjee, Hanna, Kreindler & Olken 2017 | [belum-diverifikasi] | advokasi-kebijakan | [[2026-11-28-agama-kontrol-sosial-dan-strategi-gerakan]] |

@@ -23,3 +23,8 @@ Isu: [[isu-data-center]], [[isu-air]]
 **Peran.** DayOne NDP 72 MW (penyewa Oracle) dan DayOne Kabil + Firmus/NVIDIA 360–450 MW (target Q1 2027); total US$12 miliar menurut BP Batam. Operator paling dekat dengan konflik Sambau.
 
 **posisi.** HR Director NDP: "Penyediaan air untuk masyarakat warga itu kan bukan di kami." Lawan.
+
+### Dari [[2026-11-25-wawancara-celah-kesadaran-dampak]]
+Isu: [[isu-data-center]]
+
+**Peran.** korporasi · kontrak 450 MW dengan PLN Batam (= 53% beban puncak Batam)

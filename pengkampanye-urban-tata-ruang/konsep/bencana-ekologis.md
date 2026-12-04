@@ -52,3 +52,13 @@ pengurangan risiko menyasar sebab struktural, bukan hanya kesiapsiagaan.
   hidrometeorologis yang diberi label ulang. Sebut sumber aslinya.
 - Daya dukung dan daya tampung, yang seharusnya menjadi jembatan teknis, nyaris tidak
   dioperasionalkan di buku 2025; lihat [[daya-dukung-daya-tampung]].
+
+## Sumber
+<!-- gabung.py: sumber tambahan di bawah -->
+
+### Dari [[2026-12-02-perhatian-publik-isu-lingkungan]]
+Isu: [[isu-iklim-kota]], [[isu-tata-ruang]], [[isu-komunikasi-kampanye]]
+
+(tambahan S2) Jebakan naturalisasi: kata "bencana alam" menghapus pelakunya. Bingkai bencana hanya berguna bila langsung diikuti "siapa yang mengubah tata ruangnya". Publik sudah siap: survei Median 85,3% menyebut banjir Sumatera faktor manusia.
+
+**Dipakai untuk.** urutan etis saat bencana: kebutuhan korban dan kritik respons pemerintah dulu (59% tidak puas), baru penyebab.
