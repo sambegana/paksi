@@ -1,0 +1,321 @@
+<title>Modul D2 Alur Produksi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase D Produksi · Modul D2</span>
+  <h1>Alur produksi dengan Claude</h1>
+  <p class="prose" style="font-size:1.1rem">Jalur mana yang realistis untuk satu orang, siapa mengerjakan apa, dan di mana aturan kerja dari modul-modul sebelumnya dipakai. Pegangannya: <mark>Claude mengerjakan yang bisa diulang, kamu memegang keputusan dan tanda tangan</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±3 jam + produksi</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Video 30 detik</b></div>
+    <div><span class="eyebrow">Keluaran</span><b>Spesifikasi produksi</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Memilih jalur produksi berdasarkan waktu, alat, dan gaya yang sudah terbukti di rujukan kita.</li>
+    <li>Menjalankan alur dua belas langkah dari brief sampai unggah.</li>
+    <li>Membagi kerja Claude menjadi peran kru yang masing-masing membaca aturan kerjanya sendiri di vault.</li>
+    <li>Mencatat waktu dan biaya nyata, bukan perkiraan.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Tiga jalur</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Jalur</th><th>Alat</th><th>Waktu per video 60 dtk</th><th>Kekuatan</th><th>Kelemahan</th></tr></thead>
+      <tbody>
+        <tr><td><b>HP</b></td><td>CapCut, gambar 2D atau kolase, suara direkam di HP</td><td>3–6 jam</td><td>Mulai hari ini; tanpa PC</td><td>Sulit konsisten; setiap video dikerjakan ulang dari nol</td></tr>
+        <tr><td><b>PC ringan + Claude</b></td><td>Remotion (React → video) atau HyperFrames (HTML → video); karakter 2D SVG</td><td>3–5 hari untuk video pertama; 1–2 hari setelah video ke-3</td><td>Angka dan teks di layar persis; adegan, caption, struk dipakai ulang; Claude menulis kodenya</td><td>Butuh PC dengan Node.js; render di PC-mu</td></tr>
+        <tr><td><b>3D penuh</b></td><td>Blender + Claude (skrip Python atau Blender MCP)</td><td>3–7 hari untuk pemula</td><td>Paling dekat estetika Dunia Ngonten</td><td>Butuh GPU; animasi karakter dan kamera tetap butuh keterampilan manusia; Blender MCP menjalankan kode bebas</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">Perkiraan waktu dari agen riset produksi, <b>belum diuji</b>. Latihan modul ini mengganti perkiraan itu dengan catatan nyata.</p>
+  <div class="callout">
+    <b>Usulku: PC ringan + Claude, gaya 2D datar</b>
+    <p><b>Alasannya dari rujukan kita sendiri, bukan selera.</b> Dua keluarga format yang paling dekat dengan Meowlawan memakai 2D: fabel mindtrap.id (2D gelap minimal, ±1 juta tayangan ke atas menurut pengamatanmu) dan seri biogas–maggot (2D datar, seri bernomor sampai Part 7). 3D penuh bukan syarat ramai.</p>
+    <p><b>Alasan teknis:</b> angka, kartu fakta, dan struk harus persis, dan itu kekuatan jalur kode. Remotion gratis untuk perorangan dan perusahaan sampai 3 orang (lisensi Remotion); akun independen masuk kategori ini. Model video generatif (Veo, Kling, Seedance) sering mengacaukan teks dan angka di layar, jadi hanya dipakai untuk gambar suasana, bila dipakai sama sekali.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Karakter yang bisa digerakkan</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Di jalur kode, Meowlawan dibuat sebagai <b>gambar vektor bersendi</b> (SVG dengan bagian terpisah: kepala, telinga robek, mata, badan, ekor bengkok, kalung rafia). Remotion menggerakkan bagian-bagian itu: berkedip, telinga berkedut, ekor bergoyang, kepala menoleh. Gerak kecil yang berulang sudah cukup; video rujukan 2D pun hampir tidak menggerakkan tubuh tokohnya.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Siapa menggambar</th><th>Hasil</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude menulis SVG</b></td><td>Bentuk geometris sederhana; cukup untuk pilot dan menguji alur</td><td>Kualitas ilustrasi terbatas; dipakai sebagai pengganti sementara</td></tr>
+        <tr><td><b>Ilustrator manusia</b></td><td>Karakter khas yang sulit ditiru; pembeda terkuat dari banjir video kucing AI</td><td>Minta berkas vektor berlapis; kontrak menyebut hak pakai penuh dan kerahasiaan identitas pemesan</td></tr>
+        <tr><td><b>Model gambar AI</b></td><td>Cepat, tapi wajah dan proporsi berubah antargambar</td><td>Sulit dijaga konsisten; berisiko terbaca bertemplat</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose"><b>Urutan yang disarankan:</b> pilot memakai SVG buatan Claude untuk menguji seluruh alur. Bila pilot menunjukkan format ini layak diteruskan (E1), baru pesan ilustrasi final ke ilustrator.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Alur dua belas langkah</h2><span class="t">±35 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Langkah</th><th>Dikerjakan</th><th>Aturan kerja yang dibaca</th><th>Keluaran</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Brief</td><td>Kamu + Claude</td><td>A1 kartu strategi, B2 uji isu, A4 persona</td><td>Isu, tahap corong, persona, kanal, satu jangkar fakta</td></tr>
+        <tr><td>2</td><td>Tiga konsep</td><td>Claude; <b>kamu memilih</b></td><td>B1 kitab persona, lima format inti</td><td>Tiga premis satu kalimat, satu dipilih</td></tr>
+        <tr><td>3</td><td>Naskah</td><td>Claude</td><td>B3–B7 sesuai format; B8 penutup per tahap</td><td>Naskah suara + naskah layar + struk</td></tr>
+        <tr><td>4</td><td>Pemeriksaan</td><td>Claude sebagai pemeriksa terpisah; <b>kamu menyetujui</b></td><td>Takaran keberanian, angka-kunci, uji potong 15 dtk, C1 (setelah dipelajari)</td><td>Daftar periksa lolos atau catatan revisi</td></tr>
+        <tr><td>5</td><td>Suara</td><td>Kamu merekam; layanan suara bila pilihan C/D</td><td>D1</td><td>Berkas suara −14 LUFS</td></tr>
+        <tr><td>6</td><td>Peta waktu</td><td>Claude (Whisper)</td><td>D1</td><td>Cap waktu per kata</td></tr>
+        <tr><td>7</td><td>Daftar gambar</td><td>Claude</td><td>D1 ritme visual; B1 dunia "Di kota ini"</td><td>Satu baris per kalimat: adegan, gerak, caption, kartu</td></tr>
+        <tr><td>8</td><td>Animasi</td><td>Claude menulis kode Remotion</td><td>Spesifikasi produksi (modul ini)</td><td>Proyek Remotion</td></tr>
+        <tr><td>9</td><td>Cek bingkai</td><td>Claude membuat gambar diam per adegan; <b>kamu melihat</b></td><td>D1 zona aman, caption</td><td>Revisi sebelum render penuh</td></tr>
+        <tr><td>10</td><td>Render</td><td>PC-mu</td><td>—</td><td>Berkas induk 1080×1920, 30 fps</td></tr>
+        <tr><td>11</td><td>Versi dan uji</td><td>Claude mengekspor; kamu menguji ke orang</td><td>B9 daftar periksa distribusi; D1 uji tanpa suara</td><td>Versi per kanal, versi WhatsApp, metadata dibersihkan</td></tr>
+        <tr><td>12</td><td>Unggah dan catat</td><td><b>Kamu</b></td><td>B9 urutan unggah; metrik empat lapis</td><td>Log waktu, biaya, dan angka 48 jam</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Kenapa suara sebelum animasi.</b> Di animasi, gambar dipotong mengikuti suara, bukan sebaliknya. Mengubah naskah setelah animasi jadi berarti mengulang animasi. Karena itu langkah 4 (pemeriksaan) harus selesai sebelum langkah 5.</p>
+    <p><b>Tiga titik yang selalu dipegang manusia:</b> memilih konsep (2), menyetujui naskah setelah pemeriksaan (4), dan menekan tombol unggah (12). Claude tidak pernah mengunggah atas nama akun.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Kru: satu Claude, beberapa peran</h2><span class="t">±20 menit</span></div>
+  <div class="prose">
+    <p>Frameflux membagi pekerjaan ke delapan "kru AI" yang masing-masing memegang satu tahap. Gagasan yang berguna dari situ bukan jumlah krunya, tapi <b>pemisahan peran</b>: penulis naskah tidak memeriksa naskahnya sendiri. Untuk Meowlawan, setiap peran membaca aturan kerjanya sendiri dari vault. Inilah rancangan skill <code>video-kampanye</code> nanti.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Peran</th><th>Tugas</th><th>Membaca di vault</th></tr></thead>
+      <tbody>
+        <tr><td><b>Pemantau isu</b></td><td>Memilih isu dan jangkar fakta</td><td>Protokol B2, angka-kunci, jendela kebijakan</td></tr>
+        <tr><td><b>Ahli strategi</b></td><td>Memilih tahap, pilar, format, penutup</td><td>Tabel keputusan E3 (setelah ada), B8</td></tr>
+        <tr><td><b>Penulis</b></td><td>Tiga konsep, lalu naskah suara dan layar</td><td>Templat B3–B7, kitab persona B1, D1</td></tr>
+        <tr><td><b>Pemeriksa</b></td><td>Fakta, takaran keberanian, hukum, keadilan tur tandingan</td><td>Takaran keberanian, angka-kunci, uji tetangga, C1</td></tr>
+        <tr><td><b>Sutradara visual</b></td><td>Daftar gambar dan kode animasi</td><td>D1 ritme dan caption, spesifikasi produksi</td></tr>
+        <tr><td><b>Distribusi</b></td><td>Versi per kanal, judul, deskripsi</td><td>Daftar periksa B9</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">Peran pemeriksa sebaiknya dijalankan sebagai agen terpisah yang hanya diberi naskah dan aturan, tanpa melihat alasan penulis. Pemeriksa yang ikut membaca alasan penulis cenderung setuju.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Siapa menjalankan apa, dan keamanannya</h2><span class="t">±25 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Di sesi Claude cloud (seperti sekarang)</th><th>Di PC-mu</th></tr></thead>
+      <tbody>
+        <tr><td>Riset dan cek fakta, naskah, daftar gambar, kode Remotion, gambar diam untuk dicek, transkrip Whisper, ukur kenyaringan dan kata/detik</td><td>Render penuh (di cloud ±6 detik per bingkai: 60 detik video = 1.800 bingkai, terlalu lambat), mendengar hasil akhir, unggah</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Yang dipasang di PC:</b> Node.js dari nodejs.org (bukan berkas <code>.msi</code> dari folder Drive kursus), lalu proyek Remotion dari repo. Remotion mengunduh peramban dan ffmpeg sendiri saat render pertama.</p>
+  </div>
+  <div class="callout">
+    <b>Keamanan produksi</b>
+    <p><b>Bersihkan metadata.</b> Berkas video bisa membawa nama perangkat, nama pembuat, tanggal, bahkan lokasi bila direkam di HP. Sebelum unggah: <code>ffmpeg -i induk.mp4 -map_metadata -1 -c copy bersih.mp4</code>. Ini bagian dari pemisahan identitas akun (C2).</p>
+    <p><b>Skrip pihak ketiga dibaca dulu.</b> Skill dari Drive sudah diperiksa di sesi ini; skill atau plugin baru diperiksa dengan cara yang sama sebelum dijalankan.</p>
+    <p><b>Blender MCP</b> (bila suatu saat dipakai) menjalankan kode bebas lewat soket tanpa autentikasi: nyalakan mode aman dan batasi ke localhost.</p>
+    <p><b>Repo ini publik.</b> Proyek Remotion boleh ada di repo, tapi berkas suara mentah, naskah yang belum terbit, dan apa pun yang mengarah ke identitas pengelola akun tidak di-push ke sini.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Biaya dan log</h2><span class="t">±15 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pos</th><th>Perkiraan</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Langganan Claude</td><td>Sudah ada</td><td>—</td></tr>
+        <tr><td>Remotion</td><td>Gratis (perorangan, ≤3 orang)</td><td>Lisensi Remotion</td></tr>
+        <tr><td>Layanan suara (pilihan C/D)</td><td>±US$6–22 per bulan</td><td>Cek ulang harga</td></tr>
+        <tr><td>Ilustrator karakter final</td><td>Ditentukan setelah pilot</td><td>Opsional</td></tr>
+        <tr><td>Musik</td><td>Gratis (bebas royalti) atau tanpa musik</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Log per video</b> (dicatat di langkah 12): jam kerja per langkah, biaya, masalah yang muncul, dan apa yang akan diubah di video berikutnya. Setelah tiga video, perkiraan waktu di Bagian 1 diganti angka nyata, dan ritme unggah di B8 disesuaikan dengan angka itu.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Satu video 30 detik dari ujung ke ujung</h2><span class="t">beberapa hari</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-j1">1. Brief</label><span class="hint">Isu, tahap corong, persona, kanal utama, satu jangkar fakta dengan statusnya di angka-kunci.</span><textarea id="f-j1"></textarea></div>
+    <div class="field"><label for="f-j2">2. Konsep yang dipilih dan alasannya</label><span class="hint">Dari tiga konsep yang ditawarkan Claude.</span><textarea id="f-j2"></textarea></div>
+    <div class="field"><label for="f-j3">3. Hasil pemeriksaan</label><span class="hint">Apa yang ditemukan pemeriksa, apa yang diubah.</span><textarea id="f-j3"></textarea></div>
+    <div class="field"><label for="f-j4">4. Log waktu dan biaya per langkah</label><span class="hint">Jam untuk langkah 1–12; biaya yang keluar; langkah yang paling lama.</span><textarea id="f-j4" style="min-height:140px"></textarea></div>
+    <div class="field"><label for="f-j5">5. Pelajaran untuk video berikutnya</label><span class="hint">Tiga hal yang diubah; apakah jalur yang dipilih tetap masuk akal.</span><textarea id="f-j5"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Urutan</td><td>Animasi sebelum suara</td><td>Suara dulu, naskah berubah setelah animasi</td><td>Naskah dikunci setelah pemeriksaan, suara sebelum animasi</td></tr>
+        <tr><td>Pemeriksaan</td><td>Tidak ada</td><td>Dilakukan penulis sendiri</td><td>Pemeriksa terpisah, temuan dicatat</td></tr>
+        <tr><td>Hasil</td><td>Tidak selesai</td><td>Selesai, gagal cek bingkai atau uji</td><td>Lolos cek bingkai, uji tanpa suara, dan uji potong</td></tr>
+        <tr><td>Keamanan</td><td>Metadata tidak dibersihkan</td><td>Metadata bersih</td><td>Metadata bersih, tidak ada jejak identitas di repo</td></tr>
+        <tr><td>Log</td><td>Tidak ada</td><td>Total waktu saja</td><td>Per langkah, dengan biaya dan pelajaran</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf spesifikasi produksi</h2>
+  <ol class="goals">
+    <li>Jalur bawaan: Remotion, gaya 2D datar, karakter SVG bersendi; 1080×1920, 30 fps; 3D penuh hanya bila pilot membuktikan perlu.</li>
+    <li>Alur dua belas langkah; naskah dikunci setelah pemeriksaan, suara sebelum animasi, cek bingkai sebelum render penuh.</li>
+    <li>Peran terpisah: penulis tidak memeriksa naskahnya sendiri; pemeriksa hanya menerima naskah dan aturan.</li>
+    <li>Manusia memegang tiga keputusan: memilih konsep, menyetujui naskah, menekan unggah.</li>
+    <li>Model video generatif hanya untuk gambar suasana; tidak pernah untuk angka, teks, atau tokoh.</li>
+    <li>Metadata dibersihkan sebelum unggah; tidak ada berkas suara mentah atau jejak identitas pengelola di repo publik.</li>
+    <li>Log waktu dan biaya per video; perkiraan diganti angka nyata setelah tiga video.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul D2 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Rujukan di vault: skill-dan-alat-video-claude (paket Drive, mromidev, Remotion, HyperFrames, Blender MCP, Motion Format, Frameflux), keamanan-kreator, kebijakan-platform-konten-sintetis.</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/GG8BZ2oqMrm4KbTTJHXkE2">D1 Suara, ritme, caption</a>. Berikutnya: modul C atau E sesuai urutan yang kamu pilih.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-d2-latihan";
+  var ids = ["f-j1", "f-j2", "f-j3", "f-j4", "f-j5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL D2", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>

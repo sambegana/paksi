@@ -11,7 +11,7 @@ Disusun 29 Nov 2026 dari: bedah skill video Claude ([[skill-dan-alat-video-claud
 satire Dunia Ngonten yang ditranskrip dan dibedah ([[video-rujukan-dunia-ngonten]]), silabus kursus
 Sekolah Ngonten, dan enam riset paralel (psikologi & neurosains; persuasi & satire; behavioural &
 social marketing; audiens Indonesia; hukum & etika; produksi). Log: [[2026-11-29-peta-jalan-video-kampanye]].
-Hub: [[isu-komunikasi-kampanye]].
+Hub: [[isu-komunikasi-kampanye]]. Aturan kerja yang dihasilkan modul (draf, A1–D2): [[aturan-kerja-video-meowlawan]].
 
 ## 1. Posisi akun (kata pengguna, 29 Nov 2026)
 

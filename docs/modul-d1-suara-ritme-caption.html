@@ -1,0 +1,321 @@
+<title>Modul D1 Suara dan Caption</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom baca 70ch, tabel bukti dalam wadah gulir, formulir kartu strategi di akhir. Identitas visual sama dengan Peta Belajar (kuning = penanda kata kunci). */
+:root{
+  --paper:#F2F4EF; --panel:#E7EBE4; --ink:#16201B; --muted:#56635C; --line:#CDD5CB;
+  --accent:#0D6A5B; --mark:#F4C41A; --mark-ink:#16201B; --warn:#A8441D; --field:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211D; --ink:#E6ECE7; --muted:#9DABA3; --line:#2B3731;
+  --accent:#5BC4AA; --mark:#E7B913; --mark-ink:#16201B; --warn:#E28457; --field:#0C110F; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:52px}
+.prose{max-width:70ch;display:grid;gap:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.2vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.hero{padding-top:44px;padding-bottom:30px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meta div{display:grid;gap:2px}
+.meta b{font:700 1.3rem var(--display)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px}
+.sechead .t{margin-left:auto;font:500 .78rem var(--mono);color:var(--muted)}
+ol.goals,ul.tight{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ev{display:inline-block;font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.ev.k{border-color:var(--accent);color:var(--accent);background:transparent}
+.ev.l{border-color:var(--warn);color:var(--warn);background:transparent}
+.callout{border-left:4px solid var(--mark);background:var(--panel);padding:14px 16px;display:grid;gap:6px;max-width:70ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--panel);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.path .n{font:800 1.3rem var(--display);color:var(--accent)}
+.path p{font-size:.9rem}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:70ch}
+.compare div{padding:12px 14px;border:1px solid var(--line);display:grid;gap:4px}
+.compare .bad{border-color:var(--warn)} .compare .good{border-color:var(--accent)}
+.compare b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.compare .bad b{color:var(--warn)} .compare .good b{color:var(--accent)}
+.ladder{display:grid;gap:0;max-width:760px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rung b{font-family:var(--display)}
+@media (max-width:560px){.rung{grid-template-columns:1fr;gap:2px}}
+/* form */
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field .hint{font-size:.84rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:400 .95rem/1.5 var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem var(--body);padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.status{font:500 .8rem var(--mono);color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--ink)}
+.example{background:var(--panel);padding:16px;display:grid;gap:8px;font-size:.92rem}
+.example dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+.example dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.example dd{margin:0}
+@media (max-width:560px){.example dl{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Meowlawan · Fase D Produksi · Modul D1</span>
+  <h1>Suara, ritme, dan caption</h1>
+  <p class="prose" style="font-size:1.1rem">Berapa kata per detik untuk bahasa Indonesia, suara siapa yang menghidupkan si kucing, dan bagaimana caption membantu tanpa mengganggu. Pegangannya: <mark>naskah ditulis untuk telinga, caption ditulis untuk mata yang sedang sibuk</mark>.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Durasi</span><b>±2,5 jam</b></div>
+    <div><span class="eyebrow">Bagian</span><b>6</b></div>
+    <div><span class="eyebrow">Latihan</span><b>Rekam & ukur</b></div>
+    <div><span class="eyebrow">Keluaran</span><b>Spesifikasi audio</b></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Tujuan belajar</span>
+  <h2>Setelah modul ini kamu bisa</h2>
+  <ol class="goals">
+    <li>Menulis naskah dengan jumlah kata yang pas untuk durasinya, dalam dua mode tempo.</li>
+    <li>Memilih suara narator dengan menimbang identitas, keaslian, dan aturan pengungkapan.</li>
+    <li>Mengukur laju bicara dan kenyaringan rekaman sendiri.</li>
+    <li>Menata caption dan kartu fakta yang terbaca tanpa suara dan tidak bertabrakan dengan tombol aplikasi.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 1</span><h2>Laju bicara: dua mode tempo</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p>Skill video Claude yang beredar memakai patokan bahasa Inggris 3,7 kata per detik. Untuk bahasa Indonesia, patokan itu terlalu cepat. Kata bahasa Indonesia rata-rata lebih panjang (±2,2 suku kata), sehingga narasi Dunia Ngonten yang terasa cepat pun hanya ±2,4 kata per detik, setara ±5 suku kata per detik. Selisihnya soal panjang kata, bukan kecepatan bicara.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Mode</th><th>Kata/detik</th><th>Kata per 60 dtk</th><th>Jeda</th><th>Dipakai untuk</th><th>Rujukan terukur</th></tr></thead>
+      <tbody>
+        <tr><td><b>Cepat</b></td><td>2,4–2,6</td><td>±145–155</td><td>Hampir tanpa jeda &gt;0,5 dtk</td><td>Satire "Di kota ini", mesin Tapi–Jadi, praktik</td><td>Dunia Ngonten 2,37–2,50; biogas 2,22–2,26; kos-kosan 2,60</td></tr>
+        <tr><td><b>Fabel</b></td><td>1,7–2,2</td><td>±105–130</td><td>Banyak jeda dramatis (8–47 per video)</td><td>Fabel → konsep → kalimat kutipan</td><td>mindtrap.id 1,71–2,26</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Dasar bukti.</b> Pengukuran Whisper di sesi kita atas belasan video rujukan <span class="ev">SEDANG</span>, ditambah satu studi laju bicara spontan orang dewasa Surakarta: 104–119 kata per menit (Aliyah, Sutanto & Wiliyanto 2024) <span class="ev l">SATU STUDI</span>. Narasi rekaman memang lebih cepat dari percakapan. Kesetaraan suku kata per detik masih hitungan, belum diuji.</p>
+    <p><b>Kalimat pendek.</b> Rata-rata kalimat di video Dunia Ngonten hanya 6–8 kata, dan kata pertama diucapkan di detik 0,00. Kalimat pendek memberi ruang napas tanpa jeda, dan setiap kalimat bisa menjadi satu potongan gambar.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 2</span><h2>Menulis untuk telinga</h2><span class="t">±20 menit</span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Di naskah tertulis</th><th>Diucapkan</th><th>Kenapa</th></tr></thead>
+      <tbody>
+        <tr><td>PSEL</td><td>"tungku sampah jadi listrik"</td><td>Singkatan tidak dikenal telinga; di dunia fabel cukup "tungku"</td></tr>
+        <tr><td>29.000.000 liter/hari</td><td>"dua puluh sembilan juta liter sehari"</td><td>Tulis naskah suara dengan angka yang sudah dieja, agar narator dan suara sintetis tidak salah baca</td></tr>
+        <tr><td>Rp1.200.000.000.000</td><td>"satu koma dua triliun"</td><td>Bulatkan; angka persis ada di kartu fakta</td></tr>
+        <tr><td>Kalimat 20 kata dengan anak kalimat</td><td>Tiga kalimat pendek</td><td>Telinga tidak bisa membaca ulang</td></tr>
+        <tr><td>"Sebagaimana diatur dalam Pasal…"</td><td>"Aturannya bilang…"</td><td>Nomor pasal masuk kartu fakta, bukan narasi</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Dua naskah, satu video.</b> Naskah suara berisi kata yang diucapkan apa adanya. Naskah layar berisi caption dan kartu fakta. Keduanya sengaja tidak identik (Bagian 5).</p>
+    <p><b>Baca keras sebelum dikunci.</b> Kalimat yang membuatmu tersandung saat dibaca keras akan membuat narator tersandung juga.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 3</span><h2>Suara siapa</h2><span class="t">±30 menit</span></div>
+  <div class="prose">
+    <p>Ini keputusan terbuka sejak B1. Ada tiga kepentingan yang saling tarik: <b>keaslian</b> (narator manusia membedakan Meowlawan dari banjir video kucing AI), <b>keamanan</b> (suara adalah penanda identitas yang kuat), dan <b>aturan platform</b> (suara sintetis yang realistis wajib dilabeli di Meta dan TikTok).</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pilihan</th><th>Keaslian</th><th>Risiko identitas</th><th>Label</th><th>Biaya dan kerja</th></tr></thead>
+      <tbody>
+        <tr><td><b>A. Suaramu sendiri</b></td><td>Tinggi</td><td><b>Tinggi.</b> Rekan kerja, keluarga, dan lawan yang pernah mendengarmu bicara di forum publik bisa mengenali</td><td>Tidak perlu</td><td>Murah; butuh mikrofon dan ruang tenang</td></tr>
+        <tr><td><b>B. Narator lain yang dipercaya</b></td><td>Tinggi</td><td>Berpindah ke orang itu; ia ikut menanggung risiko</td><td>Tidak perlu</td><td>Bergantung jadwal orang lain; perlu kesepakatan tertulis soal risiko dan berhenti</td></tr>
+        <tr><td><b>C. Suara sintetis dari teks</b></td><td>Rendah; berisiko terbaca "konten AI bertemplat"</td><td>Rendah</td><td>Wajib di Meta dan TikTok bila realistis; tulis "Narasi: suara sintetis" di semua kanal</td><td>±US$6–22/bulan (cek ulang)</td></tr>
+        <tr><td><b>D. Suaramu diubah ke suara sintetis (speech-to-speech)</b></td><td>Sedang–tinggi: tempo, jeda, dan emosi tetap milikmu</td><td>Sedang. Warna suara hilang, tapi pilihan kata, logat, dan gaya bicara tetap bisa dikenali</td><td>Sama dengan C</td><td>Sama dengan C, ditambah waktu rekam</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>Usulku: D untuk pilot, dengan dua syarat</b>
+    <p>D menjaga hal yang membuat narasi terasa hidup (ritme dan sela sinis manusia) sambil menyembunyikan warna suara. Syarat pertama: label "Narasi: suara sintetis" selalu dipasang, sesuai aturan platform dan prinsip kejujuran akun. Syarat kedua: suara sasaran dipilih dari pustaka suara bawaan layanan, <b>tidak pernah</b> klon suara orang nyata.</p>
+    <p><b>Jangan andalkan pengubah nada sederhana</b> (pitch shift) di aplikasi edit. Perubahan nada biasa bisa dibalik sebagian, dan warna suara tetap terdengar. Kalau keamanan identitas adalah prioritas, A tidak dipakai. Keputusannya tetap di tanganmu; apa pun yang dipilih dicatat di kitab persona.</p>
+  </div>
+  <div class="prose">
+    <p><b>Suara si kucing.</b> Meowlawan sebagai narator orang ketiga dengan sela sinis membutuhkan satu warna suara yang konsisten di semua video. Tokoh lain (Kucing Gendut Kantor, Burung Beo Istana) tidak perlu berbicara panjang; satu atau dua kalimat cukup, atau ucapannya ditampilkan sebagai teks. Satu narator jauh lebih mudah dijaga daripada lima pengisi suara.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 4</span><h2>Rekam, ukur, dan atur kenyaringan</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p><b>Merekam di rumah.</b> Ruangan kecil yang penuh kain (lemari pakaian terbuka, kasur) lebih baik daripada mikrofon mahal di ruang kosong yang memantul. Jarak mulut ke mikrofon HP ±15–20 cm, sedikit menyamping agar huruf "p" dan "b" tidak meletup. Matikan kipas dan kulkas yang terdengar. Rekam 10 detik hening dulu untuk referensi derau.</p>
+    <p><b>Patokan kenyaringan.</b> Video rujukan semuanya di sekitar −14 LUFS (kenyaringan rata-rata terintegrasi), dengan musik dan efek 5–10 dB di bawah suara. Angka −14 berasal dari pengukuran praktisi dan rujukan umum normalisasi YouTube, bukan dokumen resmi yang kita baca <span class="ev">PRAKTISI</span>. Puncak sejati dijaga ≤ −1 dBTP agar tidak pecah saat dikompres platform.</p>
+  </div>
+  <div class="example">
+    <span class="eyebrow">Perintah ukur (dijalankan Claude atau di PC-mu)</span>
+    <dl>
+      <dt>Ukur kenyaringan</dt><dd><code>ffmpeg -i rekaman.wav -af ebur128=peak=true -f null -</code> → baca baris "I:" (LUFS) dan "Peak:"</dd>
+      <dt>Samakan ke −14</dt><dd><code>ffmpeg -i rekaman.wav -af loudnorm=I=-14:TP=-1:LRA=11 hasil.wav</code> (versi dua tahap lebih akurat; Claude bisa menyiapkannya)</dd>
+      <dt>Ukur kata/detik</dt><dd>Transkrip Whisper dengan cap waktu per kata (alat yang sudah dipakai di sesi ini), lalu jumlah kata dibagi durasi dari kata pertama sampai kata terakhir</dd>
+    </dl>
+  </div>
+  <div class="prose">
+    <p><b>Musik.</b> Lagu populer dari pustaka TikTok atau Instagram hanya berlaku di platform itu; video yang sama diunggah ke tempat lain bisa dibisukan atau diblokir. Pakai musik bebas royalti yang lisensinya jelas, atau tanpa musik sama sekali. <b>Bunyi khas</b> lebih berguna daripada musik: satu "meong" pendek dan bunyi mesin struk di penutup adalah aset khas yang membuat akun dikenali dari suara saja.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 5</span><h2>Caption dan kartu fakta</h2><span class="t">±25 menit</span></div>
+  <div class="prose">
+    <p><b>Prinsip multimedia</b> (Mayer): tonjolkan kata kunci, buang detail memikat yang tidak relevan, dan hati-hati dengan teks layar yang identik kata per kata dengan narasi, kecuali teks pendek, label, dan istilah <span class="ev">SEDANG–KUAT</span>. Ringkasan yang sedikit berbeda dari narasi membantu; teks yang identik justru merugikan (Yue, Bjork & Bjork 2013) <span class="ev">SEDANG</span>. Detail memikat yang tidak relevan menurunkan pemahaman (Sundararajan & Adesope 2020, meta-analisis) <span class="ev k">KUAT</span>. Catatan: riset ini dari konteks belajar, bukan feed media sosial.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Unsur</th><th>Aturan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Caption</b></td><td>1–3 kata per kemunculan, di sepertiga tengah layar. Putih dengan garis tepi gelap; kuning hanya untuk angka, korban, dan pelaku</td></tr>
+        <tr><td><b>Kartu fakta</b></td><td>Terpisah dari caption, tampil minimal 2–3 detik, format "Data: [lembaga], [tahun]"; tanda "bukan fiksi" di dunia fabel</td></tr>
+        <tr><td><b>Kartu detik 0</b></td><td>"Cerita ini fiktif. Angka bertanda bukan." atau "Kotanya fiktif. Caranya nyata." (B7)</td></tr>
+        <tr><td><b>Zona aman</b></td><td>Jauhi kira-kira seperlima bawah layar (keterangan dan nama akun) dan pita kanan (tombol suka, komentar, bagikan). Ukuran persis berbeda antarplatform dan berubah; cek dengan tangkapan layar pratinjau unggah <span class="ev l">PRAKTISI</span></td></tr>
+        <tr><td><b>Nama akun</b></td><td>Dibakar ke video di pojok yang aman, kecil, sepanjang video (B9)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><b>Data yang belum ada.</b> Belum ada data Indonesia soal berapa persen penonton menonton tanpa suara. Angka global "85%" tidak punya dasar kuat dan tidak dipakai. Pegangan amannya: video harus tetap bisa dipahami tanpa suara (uji tanpa suara), dan tetap bermakna tanpa gambar (uji dengar saja).</p>
+    <p><b>Caption juga untuk teman tuli.</b> Ini alasan aksesibilitas, terlepas dari data menonton tanpa suara.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Bagian 6</span><h2>Ritme visual mengikuti suara</h2><span class="t">±15 menit</span></div>
+  <div class="prose">
+    <p>Di animasi, suara direkam <b>sebelum</b> gambar dibuat, lalu gambar dipotong mengikuti suara. Ini praktik baku industri animasi, dan alur Motion Format juga menaruh suara sebelum animasi. Cap waktu per kata dari Whisper menjadi peta untuk caption dan pergantian gambar.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Video rujukan</th><th>Potongan gambar</th><th>Gaya</th></tr></thead>
+      <tbody>
+        <tr><td>Dunia Ngonten (sawit, tambang)</td><td>2 per video</td><td>Kamera mengalir terus; dunia bergerak, bukan gambar yang dipotong</td></tr>
+        <tr><td>Dunia Ngonten (pejabat korup)</td><td>±20 (tiap 2–3 dtk)</td><td>Potongan cepat</td></tr>
+        <tr><td>Biogas, maggot</td><td>0</td><td>Kamera mengalir di satu adegan 2D</td></tr>
+        <tr><td>Rujukan skill mromidev</td><td>0–1</td><td>Kamera diam ±80% bingkai, dorongan pelan, gerakan berupa ledakan singkat</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose"><b>Untuk Meowlawan:</b> satu kalimat satu gambar sebagai bawaan. Kamera mengalir untuk mesin Tapi–Jadi (setiap "Jadi" menambah komponen ke adegan yang sama). Potongan cepat hanya untuk satire yang memang bertumpu pada daftar.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="eyebrow">Latihan</span><h2>Rekam dan ukur 60 detik</h2><span class="t">±45 menit</span></div>
+  <form id="kartu">
+    <div class="field"><label for="f-i1">1. Naskah suara</label><span class="hint">Ambil naskah B4, B5, atau B7. Ubah semua angka dan singkatan menjadi kata yang diucapkan. Mode tempo apa? Berapa kata?</span><textarea id="f-i1" style="min-height:140px"></textarea></div>
+    <div class="field"><label for="f-i2">2. Naskah layar</label><span class="hint">Caption 1–3 kata per kemunculan dan kartu fakta dengan sumbernya. Mana yang kuning?</span><textarea id="f-i2"></textarea></div>
+    <div class="field"><label for="f-i3">3. Hasil ukur</label><span class="hint">Rekam dengan HP, kirim berkasnya; Claude mengukur kata/detik, LUFS, dan puncak. Tulis angkanya di sini.</span><textarea id="f-i3"></textarea></div>
+    <div class="field"><label for="f-i4">4. Uji tanpa suara dan uji dengar saja</label><span class="hint">Tunjukkan ke dua orang: satu tanpa suara, satu hanya mendengar. Apa yang mereka tangkap?</span><textarea id="f-i4"></textarea></div>
+    <div class="field"><label for="f-i5">5. Pilihan suara</label><span class="hint">A, B, C, atau D, dan alasannya. Apa yang akan membuatmu mengganti pilihan?</span><textarea id="f-i5"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="salin">Salin latihan</button>
+      <button type="button" class="ghost" id="kosongkan">Kosongkan</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="keluaran" readonly hidden aria-label="Teks latihan untuk disalin"></textarea>
+  </form>
+
+  <h3>Rubrik umpan balik</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kriteria</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Laju</td><td>Di luar mode</td><td>Dalam mode, kalimat panjang</td><td>Dalam mode, rata-rata ≤8 kata per kalimat</td></tr>
+        <tr><td>Naskah suara</td><td>Angka dan singkatan mentah</td><td>Sebagian dieja</td><td>Semua siap diucapkan</td></tr>
+        <tr><td>Kenyaringan</td><td>Tidak diukur</td><td>Diukur, belum dinormalisasi</td><td>−14 ±1 LUFS, puncak ≤ −1 dBTP</td></tr>
+        <tr><td>Caption</td><td>Identik dengan narasi</td><td>Ringkas, warna tidak konsisten</td><td>1–3 kata, kuning hanya untuk angka, korban, pelaku; di zona aman</td></tr>
+        <tr><td>Uji</td><td>Tidak ada</td><td>Salah satu</td><td>Lolos uji tanpa suara dan uji dengar saja</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Masuk vault setelah umpan balik</span>
+  <h2>Draf spesifikasi audio dan caption</h2>
+  <ol class="goals">
+    <li>Mode cepat 2,4–2,6 kata/detik (±145–155 kata per 60 detik); mode fabel 1,7–2,2 dengan jeda dramatis. Kalimat rata-rata ≤8 kata; kata pertama di detik 0.</li>
+    <li>Naskah suara terpisah dari naskah layar; angka dan singkatan dieja sebagai ucapan.</li>
+    <li>Master −14 LUFS terintegrasi, puncak sejati ≤ −1 dBTP; musik dan efek 5–10 dB di bawah suara; musik bebas royalti atau tanpa musik.</li>
+    <li>Bunyi khas: "meong" pendek dan bunyi mesin struk di penutup.</li>
+    <li>Suara sintetis selalu dilabeli "Narasi: suara sintetis"; tidak pernah klon suara orang nyata; pengubah nada sederhana tidak dianggap penyamaran.</li>
+    <li>Caption 1–3 kata di sepertiga tengah; kuning hanya untuk angka, korban, pelaku; kartu fakta ≥2–3 detik dengan sumber; zona aman dicek per platform.</li>
+    <li>Suara direkam dan diukur sebelum animasi; cap waktu per kata menjadi peta caption dan potongan.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Modul D1 dari <a href="https://claude.ai/artifact/Yc1ineWZbhjeU7W5PuQyKZ">Peta Belajar Video Kampanye</a>. Konsep terkait di vault: laju-tutur-indonesia, caption-sebagai-penanda, kebijakan-platform-konten-sintetis, aset-khas-akun, keamanan-kreator; rujukan video-rujukan-dunia-ngonten, video-rujukan-fabel-dan-praktik, skill-dan-alat-video-claude.</span>
+  <span>Sebelumnya: <a href="https://claude.ai/artifact/Vjpc4QNfSJcvwaooffWLkb">B9 Distribusi</a>. Berikutnya: D2 Alur produksi dengan Claude.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "meowlawan-d1-latihan";
+  var ids = ["f-i1", "f-i2", "f-i3", "f-i4", "f-i5"];
+  var labels = {};
+  ids.forEach(function(id){ var l = document.querySelector('label[for="'+id+'"]'); labels[id] = l ? l.textContent : id; });
+  var status = document.getElementById("status");
+  var out = document.getElementById("keluaran");
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY) || "{}"); ids.forEach(function(id){ if (d[id]) document.getElementById(id).value = d[id]; }); } catch(e){} }
+  function save(){ try { var d = {}; ids.forEach(function(id){ d[id] = document.getElementById(id).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", save); });
+  load();
+  function teks(){
+    var lines = ["LATIHAN MEOWLAWAN · MODUL D1", ""];
+    ids.forEach(function(id){ var v = document.getElementById(id).value.trim(); lines.push(labels[id]); lines.push(v || "(kosong)"); lines.push(""); });
+    return lines.join("\n");
+  }
+  document.getElementById("kartu").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = teks();
+    function fallback(){ out.hidden = false; out.value = t; out.focus(); out.select(); status.textContent = "Teks sudah dipilih. Salin manual lalu tempel ke chat."; }
+    try {
+      navigator.clipboard.writeText(t).then(function(){ status.textContent = "Tersalin. Tempel ke chat."; out.hidden = true; }, fallback);
+    } catch(err){ fallback(); }
+  });
+  document.getElementById("kosongkan").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = ""; });
+    save(); out.hidden = true; status.textContent = "Latihan dikosongkan.";
+  });
+})();
+</script>

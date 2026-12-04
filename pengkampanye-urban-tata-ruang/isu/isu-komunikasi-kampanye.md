@@ -35,6 +35,7 @@ Peta jalan lengkap: [[peta-jalan-video-kampanye]].
 - [[video-rujukan-fabel-dan-praktik]] — transkrip & bedah 10 video fabel psikologi (mindtrap.id) dan praktik/bisnis
 - [[video-rujukan-cara-kerja]] — transkrip & bedah 5 video cara kerja/praktik (rumah Belanda, biogas, maggot, udang, insinerator)
 - [[skill-dan-alat-video-claude]] — skill Claude, Remotion, HyperFrames, Blender, lisensi
+- [[aturan-kerja-video-meowlawan]] — rangkuman draf aturan kerja modul A1–D2 (bahan skill `video-kampanye`)
 
 Pola lintas isu: [[benang-merah]]
 
