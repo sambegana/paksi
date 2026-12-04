@@ -53,6 +53,14 @@ lalu memetakan kajian WALHI 2024 *Menabur Benih Kerusakan* sebagai basis vault.
   pengelola bank sampah induk Medan menombok ±Rp20 juta/bulan (Jakarta Post 2022).
 - **Kajian *Menabur Benih Kerusakan*** dibaca utuh: Pasal 17 kontrak Benowo take-or-pay 1.000 t/hari;
   rancangan Putri Cempo memasukkan 189 t/hari sampah lama; detail di [[menabur-benih-kerusakan-2024]].
+- **Ratas PSEL 3 Des 2026 (Nusa Dua):** Presiden minta PSEL dipercepat; Seskab Teddy: "Presiden ingin
+  pemerintah pusat turun langsung" (bukan "ambil alih"; tak ada kutipan langsung Presiden). Zulhas: 21 lokasi
+  untuk 44 kab/kota, >30.000 t/hari (Katadata: ±22,5% timbulan; hitungan sesi 20,8% dari 144.562 t/hari) →
+  melampaui 15–20% versi Jumhur. Groundbreaking: Denpasar Raya 27,2%, Kota Bekasi 18,86%, Bogor Raya 1 18,41%,
+  operasi akhir 2027. Bantargebang 1.000–2.000 t/hari, Rp3–6 T, groundbreaking ±Jan 2027, operasi pertengahan
+  2028, lahan 36 bulan lalu 30 tahun (Pramono). Palembang ±1.000 t/hari diresmikan ±8 Des 2026. Peserta menurut
+  detik: Zulhas, Bahlil, Rosan, Dony Oskaria, Mensesneg, Seskab (Menteri LH tak tercantum). Enam artikel tak
+  menyebut pemilahan/pengurangan/TPS3R/EPR. Bedah: https://claude.ai/artifact/3ap3o1EnTBRQuyJuYK8p8A
 - **Jurnal Wisesa & Kismartini (Undip, 2026)** tentang Putri Cempo → [[solo-putri-cempo]].
 
 ## Klaim yang jangan dipakai
@@ -68,7 +76,9 @@ lalu memetakan kajian WALHI 2024 *Menabur Benih Kerusakan* sebagai basis vault.
 - [ ] Verifikasi Chandra Waste Energy sebagai anak usaha [[chandra-asri]] (mitra PSEL Serang Raya).
 - [ ] Status Putri Cempo per Desember 2026 (WALHI Jateng); isi AMDAL Benowo pasca-putusan MA (WALHI Jatim).
 - [ ] Wawancara WALHI Sulsel soal pengumpulan, iuran, dan pembakaran di sekitar TPA Antang/Tamalanrea.
-- [ ] Modul 13 (kritik berbasis bukti) belum dimulai.
+- [ ] Status PSEL Palembang (generasi Perpres 35/Sukawinatan atau proyek baru?), tipping fee, abu B3 → WALHI Sumsel.
+- [ ] Baca artikel Investortrust 1 Des 2026 "70% pendanaan tahap II dari bank asing" (baru judul).
+- [ ] Modul berikutnya diusulkan M6 (ekonomi politik) lalu M13; menunggu persetujuan pengguna.
 
 ## Terkait
 [[isu-sampah]], [[solusi-palsu]], [[walhi]], [[danantara]], [[konsorsium-psel]], [[bantargebang]],
