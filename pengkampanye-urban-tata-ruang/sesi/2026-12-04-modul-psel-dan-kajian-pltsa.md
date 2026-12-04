@@ -78,7 +78,10 @@ lalu memetakan kajian WALHI 2024 *Menabur Benih Kerusakan* sebagai basis vault.
 - [ ] Wawancara WALHI Sulsel soal pengumpulan, iuran, dan pembakaran di sekitar TPA Antang/Tamalanrea.
 - [ ] Status PSEL Palembang (generasi Perpres 35/Sukawinatan atau proyek baru?), tipping fee, abu B3 → WALHI Sumsel.
 - [ ] Baca artikel Investortrust 1 Des 2026 "70% pendanaan tahap II dari bank asing" (baru judul).
-- [ ] Modul berikutnya diusulkan M6 (ekonomi politik) lalu M13; menunggu persetujuan pengguna.
+- [x] M6 Hari 1–3 selesai (arus uang, peta aktor, anggaran tandingan); M3, M5, M9, M10 dibuat sekaligus atas permintaan pengguna (draf lewat agen paralel; angka bertanda "cek" belum diverifikasi ulang).
+- [ ] Jawaban tugas M6 H1–H3 dari pengguna belum masuk; rapor M6 menyusul.
+- [ ] Verifikasi dari draf M3/M5/M9/M10: porsi sektor limbah 10,6% emisi; SE MenLH 2/2026 & ">300 kab/kota" larangan plastik; Perpres 109 Ps. 8 & 18; San Fernando 85%→20%; Pune 43% vs 98%.
+- [ ] Klaim Wagub Bali "gunung sampah Suwung habis bila PLTSa beroperasi" (Times Indonesia) → cek kutipan; kartu bantahan sampah lama.
 
 ## Terkait
 [[isu-sampah]], [[solusi-palsu]], [[walhi]], [[danantara]], [[konsorsium-psel]], [[bantargebang]],

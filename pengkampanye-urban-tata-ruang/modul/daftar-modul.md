@@ -60,6 +60,10 @@ Status `[ ]` = belum diimpor.
 - [ ] Modul 6 Hari 2 · Peta Aktor PSEL (papan kuasa–kepentingan, pemenang tender I–II, rebutan plastik, bahasa per sasaran) — https://claude.ai/artifact/Eo39o3nQUEJNCNFEoSfb3s
 - [ ] Modul 6 Hari 3 · Anggaran Tandingan (biaya per ton PSEL vs kompos komunitas CPI 2025, kalkulator alokasi ulang, tuntutan "instrumen sama, arah sebaliknya", tugas akhir policy brief) — https://claude.ai/artifact/HJomDQkAdcJDX5pw22WU5o
 - [ ] Kartu bantahan "sampah lama menutup kekurangan 1.000 t" — https://claude.ai/artifact/3NRPMQ9vUmndx2EyJyjT1k
+- [ ] Modul 3 · Dampak & Krisis Sampah (draf agen; buku besar dampak berlabel bukti A–D, pembakaran terbuka SKI 2023, TPA/metana/api/longsor, klaim jangan dipakai) — https://claude.ai/artifact/7WzrRmNFTSFQ8WmAFgXTnk
+- [ ] Modul 5 · Keadilan Lingkungan & Tata Ruang Sampah (draf agen; arus kota pengirim → penerima, matriks keadilan, tuas hukum tata ruang, audit lokasi 12 pertanyaan) — https://claude.ai/artifact/GEUMGzTsohTRr6iYSWdvRW
+- [ ] Modul 9 · Zero Waste Cities (draf agen; 8 kasus termasuk 2 yang belum berhasil, syarat keberhasilan, steelman) — https://claude.ai/artifact/4dQUDvLKE3H1GYxPMwwLUr
+- [ ] Modul 10 · Intervensi Hulu (draf agen; tangga Meadows, Vedung, EPR 842→28, kepatuhan semu Filipina/India/Vietnam, tabel 7 instrumen) — https://claude.ai/artifact/V297ym7qyk83YmuQivbWPW
 - [ ] Jawaban PSEL Tahap 2 (pribadi, versi final bersama pengguna) — https://claude.ai/artifact/HmbmFZy4irokz3832aUJkq
 
 ## [[2026-11-17-roadmap-belajar-data-center-fgd]]
